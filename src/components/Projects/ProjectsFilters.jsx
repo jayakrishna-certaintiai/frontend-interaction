@@ -21,7 +21,7 @@ const styles = {
       flexDirection: "column",
       marginTop: "13rem",
       marginLeft: "20px",
-      borderBottom: "1px solid #E4E4E4",
+      // borderBottom: "1px solid #E4E4E4",
       borderTopLeftRadius: "10px",
       borderTopRightRadius: "10px",
       borderLeft: "1px solid #E4E4E4",
@@ -289,12 +289,10 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       if (scale === "min" || scale === "max") {
         const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
         updatedField[scale === "min" ? 0 : 1] = value;
+
         const minValue = parseFloat(updatedField[0]);
         const maxValue = parseFloat(updatedField[1]);
-        if (field === "rndPotential") {
-          setRndPotentialCountError('');
-          setPositiveNumberError('');
-        }
+        //cost
         if (field === "s_fte_cost") {
           setProjectsCountError2('');
           setPositiveNumberError2('');
@@ -307,10 +305,52 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
           setProjectsCountError4('');
           setPositiveNumberError4('');
         }
+        //qre
+        if (field === "s_fte_qre_cost") {
+          setQreFteCountError('');
+          setQreFteNumberError('');
+        }
+        if (field === "s_subcon_qre_cost") {
+          setQreSubconCountError('');
+          setQreSubconNumberError('');
+        }
+        if (field === "s_qre_cost") {
+          setQreTotalCountError('');
+          setQreTotalNumberError('');
+        }
+
+        //hours
+        if (field === "s_fte_hours") {
+          setFteHoursCountError('');
+          setFteHoursNumberError('');
+        }
+        if (field === "s_subcon_hours") {
+          setSubconHoursCountError('');
+          setSubconHoursNumberError('');
+        }
+        if (field === "s_total_hours") {
+          setTotalHoursCountError('');
+          setTotalHoursNumberError('');
+        }
+        //rnd
+        if (field === "rndPotential") {
+          setRndPotentialCountError('');
+          setPositiveNumberError('');
+        }
+        if (field === "s_rnd_adjustment") {
+          setRndAdjustmentCountError('');
+          // setRndAdjustmentNumberError('');
+        }
+        if (field === "rndFinal") {
+          setRndFinalCountError('');
+          setRndFinalNumberError('');
+        }
+        if (field === "s_rd_credits") {
+          setrndCreditsCountError('');
+          setRndCreditsNumberError('');
+        }
+
         if (value < 0) {
-          if (field === "rndPotential") {
-            setPositiveNumberError("Only positive num");
-          }
           if (field === "s_fte_cost") {
             setPositiveNumberError2("Only positive num");
           }
@@ -320,12 +360,45 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
           if (field === "s_total_project_cost") {
             setPositiveNumberError4("Only positive num");
           }
+          //qre
+          if (field === "s_fte_qre_cost") {
+            setQreFteNumberError("Only positive num");
+          }
+          if (field === "s_subcon_qre_cost") {
+            setQreSubconNumberError("Only positive num");
+          }
+          if (field === "s_qre_cost") {
+            setQreTotalNumberError("Only positive num");
+          }
+
+          //hours
+          if (field === "s_fte_hours") {
+            setFteHoursNumberError("Only positive num");
+          }
+
+          if (field === "s_subcon_hours") {
+            setSubconHoursNumberError("Only positive num");
+          }
+          if (field === "s_total_hours") {
+            setTotalHoursNumberError("Only positive num");
+          }
+
+          //rnd
+          if (field === "rndPotential") {
+            setPositiveNumberError("Only positive num");
+          }
+          // if (field === "s_rnd_adjustment") {
+          //   setRndAdjustmentNumberError("Only positive num");
+          // }
+          if (field === "rndFinal") {
+            setRndFinalNumberError("Only positive num");
+          }
+          if (field === "s_rd_credits") {
+            setRndCreditsNumberError("Only positive num");
+          }
         }
         else {
           if (minValue && maxValue && minValue > maxValue) {
-            if (field === "rndPotential") {
-              setRndPotentialCountError("Max should be greater than Min");
-            }
             if (field === "s_fte_cost") {
               setProjectsCountError2("Max should be greater than Min");
             }
@@ -334,6 +407,39 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
             }
             if (field === "s_total_project_cost") {
               setProjectsCountError4("Max should be greater than Min");
+            }
+            //qre
+            if (field === "s_fte_qre_cost") {
+              setQreFteCountError("Max should be greater than Min");
+            }
+            if (field === "s_subcon_qre_cost") {
+              setQreSubconCountError("Max should be greater than Min");
+            }
+            if (field === "s_qre_cost") {
+              setQreTotalCountError("Max should be greater than Min");
+            }
+            //hours
+            if (field === "s_fte_hours") {
+              setFteHoursCountError("Max should be greater than Min");
+            }
+            if (field === "s_subcon_hours") {
+              setSubconHoursCountError("Max should be greater than Min");
+            }
+            if (field === "s_total_hours") {
+              setTotalHoursCountError("Max should be greater than Min");
+            }
+            //rnd
+            if (field === "rndPotential") {
+              setRndPotentialCountError("Max should be greater than Min");
+            }
+            if (field === "s_rnd_adjustment") {
+              setRndAdjustmentCountError("Max should be greater than Min");
+            }
+            if (field === "rndFinal") {
+              setRndFinalCountError("Max should be greater than Min");
+            }
+            if (field === "s_rd_credits") {
+              setrndCreditsCountError("Max should be greater than Min");
             }
           }
         }
@@ -397,7 +503,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
       financialSummaryStatus,
       claimsFormstatusId: [updatedClaimsFormStatusId],
       claimsFormstatus,
-      finalReviewStatusId: [updatedFinSumStatusId],
+      finalReviewStatusId: [updatedFinalReviewStatusId],
       finalReviewStatus,
       lastUpdateById: [updatedLastUpdatedById],
       lastUpdateBy,
@@ -615,6 +721,23 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     triggerProjectClearFilters();
     setIsProjectFilterApplied(false);
     setShowAccountingYear(false);
+    setShowFteCost(false);
+    setShowSubconCost(false);
+    setShowTotalProjectCost(false);
+    setShowQreFte(false);
+    setShowQreSubcon(false);
+    setShowQreTotal(false);
+    setShowFteHours(false);
+    setShowSubconHours(false);
+    setShowTotalHours(false);
+    setShowRndAdjustment(false);
+    setShowRndFinal(false);
+    setShowRndCredits(false);
+    setShowRnDPotential(false);
+    setShowSurveySentDate(false);
+    setShowSurveyReminderDate(false);
+    setShowSurveyResponseDate(false);
+    setShowLastUpdatedDate(false);
   };
 
   const applyFilters = () => {
@@ -730,13 +853,13 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     }
   };
 
-  const updateFilters = (newFilters) => {
-    setProjectFilterState(newFilters);
-    const count = countActiveFilters(newFilters);
-    setActiveFilterCount(count);
+  // const updateFilters = (newFilters) => {
+  //   setProjectFilterState(newFilters);
+  //   const count = countActiveFilters(newFilters);
+  //   setActiveFilterCount(count);
 
-    localStorage.setItem("projectFilters", JSON.stringify(newFilters));
-  };
+  //   localStorage.setItem("projectFilters", JSON.stringify(newFilters));
+  // };
 
   return (
     <Drawer
@@ -1314,7 +1437,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_cost) ? projectFilterState.s_fte_cost[0] : ''}
+                              value={projectFilterState.s_fte_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1334,7 +1457,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_cost) ? projectFilterState.s_fte_cost[1] : ''}
+                              value={projectFilterState.s_fte_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1359,7 +1482,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_cost) ? projectFilterState.s_subcon_cost[0] : ''}
+                              value={projectFilterState.s_subcon_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1379,7 +1502,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_cost) ? projectFilterState.s_subcon_cost[1] : ''}
+                              value={projectFilterState.s_subcon_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1403,7 +1526,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_project_cost) ? projectFilterState.s_total_project_cost[0] : ''}
+                              value={projectFilterState.s_total_project_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_project_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1423,7 +1546,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_project_cost) ? projectFilterState.s_total_project_cost[1] : ''}
+                              value={projectFilterState.s_total_project_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_project_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1447,7 +1570,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_qre_cost) ? projectFilterState.s_fte_qre_cost[0] : ''}
+                              value={projectFilterState.s_fte_qre_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_qre_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1467,7 +1590,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_qre_cost) ? projectFilterState.s_fte_qre_cost[1] : ''}
+                              value={projectFilterState.s_fte_qre_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_qre_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1492,7 +1615,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_qre_cost) ? projectFilterState.s_subcon_qre_cost[0] : ''}
+                              value={projectFilterState.s_subcon_qre_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_qre_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1512,7 +1635,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_qre_cost) ? projectFilterState.s_subcon_qre_cost[1] : ''}
+                              value={projectFilterState.s_subcon_qre_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_qre_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1537,7 +1660,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_qre_cost) ? projectFilterState.s_qre_cost[0] : ''}
+                              value={projectFilterState.s_qre_cost?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_qre_cost", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1557,7 +1680,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_qre_cost) ? projectFilterState.s_qre_cost[1] : ''}
+                              value={projectFilterState.s_qre_cost?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_qre_cost", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1584,7 +1707,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_hours) ? projectFilterState.s_fte_hours[0] : ''}
+                              value={projectFilterState.s_fte_hours?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_hours", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1604,7 +1727,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_fte_hours) ? projectFilterState.s_fte_hours[1] : ''}
+                              value={projectFilterState.s_fte_hours?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_fte_hours", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1629,7 +1752,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_hours) ? projectFilterState.s_subcon_hours[0] : ''}
+                              value={projectFilterState.s_subcon_hours?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_hours", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1649,7 +1772,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_subcon_hours) ? projectFilterState.s_subcon_hours[1] : ''}
+                              value={projectFilterState.s_subcon_hours?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_subcon_hours", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1674,7 +1797,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_hours) ? projectFilterState.s_total_hours[0] : ''}
+                              value={projectFilterState.s_total_hours?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_hours", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1694,7 +1817,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_total_hours) ? projectFilterState.s_total_hours[1] : ''}
+                              value={projectFilterState.s_total_hours?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_total_hours", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1719,7 +1842,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[0] : ''}
+                              value={projectFilterState.rndPotential?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1736,7 +1859,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[1] : ''}
+                              value={projectFilterState.rndPotential?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1760,7 +1883,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rnd_adjustment) ? projectFilterState.s_rnd_adjustment[0] : ''}
+                              value={projectFilterState.s_rnd_adjustment?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_rnd_adjustment", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1780,7 +1903,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rnd_adjustment) ? projectFilterState.s_rnd_adjustment[1] : ''}
+                              value={projectFilterState.s_rnd_adjustment?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_rnd_adjustment", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1805,7 +1928,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndFinal) ? projectFilterState.rndFinal[0] : ''}
+                              value={projectFilterState.rndFinal?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "rndFinal", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1825,7 +1948,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.rndFinal) ? projectFilterState.rndFinal[1] : ''}
+                              value={projectFilterState.rndFinal?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "rndFinal", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -1850,7 +1973,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="min"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rd_credits) ? projectFilterState.s_rd_credits[0] : ''}
+                              value={projectFilterState.s_rd_credits?.[0] ?? ''}
                               onChange={handleFilterChange({ field: "s_rd_credits", scale: "min" })}
                               placeholder="Min Value"
                               fullWidth
@@ -1870,7 +1993,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                             <TextField
                               name="max"
                               type="number"
-                              value={Array.isArray(projectFilterState?.s_rd_credits) ? projectFilterState.s_rd_credits[1] : ''}
+                              value={projectFilterState.s_rd_credits?.[1] ?? ''}
                               onChange={handleFilterChange({ field: "s_rd_credits", scale: "max" })}
                               fullWidth
                               placeholder="Max Value"
@@ -2027,4 +2150,3 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
 }
 
 export default ProjectsFilters;
-

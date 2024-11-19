@@ -5,7 +5,6 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
-import { useLocation } from "react-router-dom";
 
 export const ProjectContext = createContext();
 
@@ -35,7 +34,7 @@ export const ProjectProvider = ({ children }) => {
     claimsFormstatus: [],
     finalReviewStatus: [],
     lastUpdateBy: [],
-    s_fte_cost: [0, null],
+    s_fte_cost: [null, null],
     s_subcon_cost: [0, null],
     s_total_project_cost: [0, null],
     s_fte_qre_cost: [0, null],
@@ -49,8 +48,6 @@ export const ProjectProvider = ({ children }) => {
     rndFinal: [0, null],
     s_rd_credits: [0, null],
   });
-
-
   const [clearProjectFilterTrigger, setClearProjectFilterTrigger] = useState(false);
   const [isProjectFilterApplied, setIsProjectFilterApplied] = useState(false);
   const [sortParams, setSortPrams] = useState({ sortField: null, sortOrder: null });
