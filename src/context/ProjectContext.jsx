@@ -138,13 +138,13 @@ export const ProjectProvider = ({ children }) => {
       case "Project Cost - Total":
         sortField = "s_total_project_cost";
         break;
-      case "R&D (%) - Potential":
+      case "QRE (%) - Potential":
         sortField = "rndPotential";
         break;
-      case "R&D (%) - Adjustment":
+      case "QRE (%) - Adjustment":
         sortField = "s_rnd_adjustment";
         break;
-      case "R&D (%) - Final":
+      case "QRE (%) - Final":
         sortField = "rndFinal";
         break;
       case "QRE - FTE":
@@ -159,7 +159,7 @@ export const ProjectProvider = ({ children }) => {
       case "QRE - Total":
         sortField = "s_qre_cost";
         break;
-      case "R&D Credits":
+      case "QRE Credits":
         sortField = "s_rd_credits";
         break;
       case "Timesheet Status":
@@ -840,7 +840,7 @@ export const ProjectProvider = ({ children }) => {
     if (options.maxRnDExpense != null && options.maxRnDExpense)
       queryParams.append("maxRnDExpense", options.maxRnDExpense);
 
-    // Uncomment these lines if the R&D potential fields are used
+    // Uncomment these lines if the QRE potential fields are used
     // if (options.minRnDPotential != null)
     //     queryParams.append("minRnDPotential", options.minRnDPotential);
 
