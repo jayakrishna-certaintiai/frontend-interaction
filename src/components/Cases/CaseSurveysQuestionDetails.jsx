@@ -144,7 +144,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 </Box>
                 <Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
-                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project Id - <span style={{ color: "#FD5707" }}>{projectIdentifier}</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{projectIdentifier}</span></Typography>
                         <Typography sx={{ fontSize: "15px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
                         <Typography sx={{ fontSize: "12px", color: "#29B1A8", fontWeight: "500" }}>{formattedReminderDate} <span style={{ color: "black" }}> - Last Reminder Sent On</span></Typography>
                     </Box>
