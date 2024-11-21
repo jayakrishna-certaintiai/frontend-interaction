@@ -70,9 +70,8 @@ function ContactsTableBody({ data, currentPage, itemsPerPage }) {
             <ContactTableCell
               id={row?.contactId}
               name={
-                row?.firstName || row?.lastName
-                  ? row?.firstName + " " + row?.lastName
-                  : ""
+                  row?.firstName ? row?.firstName : "" + " " + row?.lastName? row?.lastName : ""
+                  
               }
             />
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
