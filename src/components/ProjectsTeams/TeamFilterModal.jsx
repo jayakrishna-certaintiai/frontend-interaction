@@ -268,25 +268,6 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
         fetchTeamMemberList();
     }, []);
 
-    // useEffect(() => {
-    //     if (clearTeamMemberFilterTrigger) {
-    //         setHourlyRate({ min: null, max: null });
-    //         setRndHours({ min: null, max: null });
-    //         setRndCost({ min: null, max: null });
-    //         setRndPotential({ min: null, max: null });
-    //         setTotalCost({ min: null, max: null });
-    //         setTotalHours({ min: null, max: null });
-    //         setShowHourlyRate(false);
-    //         setShowRnd(false);
-    //         setShowRndHours(false);
-    //         setShowRndCost(false);
-    //         setShowTotalCost(false);
-    //         setShowTotalHours(false);
-    //         setClearTeamMemberFilterTrigger(false);
-    //         setTriggerFilter(true);
-    //     }
-    // }, [clearTeamMemberFilterTrigger])
-
     useEffect(() => {
         if (open) {
             document.body.style.overflow = "hidden";
