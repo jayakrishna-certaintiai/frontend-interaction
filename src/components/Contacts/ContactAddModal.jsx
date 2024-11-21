@@ -67,6 +67,11 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
         file: null,
     });
 
+    useEffect(() => {
+        console.log();
+        console.log("The client list :",clientList);
+    }, [clientList])
+
     // Form validation rules
     const validationRules = useMemo(() => ({
         client: {

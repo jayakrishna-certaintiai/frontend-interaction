@@ -368,12 +368,6 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
         }
     };
 
-    // const applyFilter = () => { };
-
-    // const clearFilter = () => {
-    //     setClearTeamMemberFilterTrigger(true);
-    // }
-
     return (
         <Drawer
             anchor="left"

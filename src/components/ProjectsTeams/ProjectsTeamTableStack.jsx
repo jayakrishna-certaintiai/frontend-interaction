@@ -99,7 +99,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
         try {
             const response = await axios.request(config);
-            // fetchUserDetails();
         } catch (error) {
             console.error(error);
         }
@@ -113,8 +112,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
     const handleUploadClick = () => {
         setModalOpen(true);
     };
-
-
 
     const handleModalClose = () => {
         setModalOpen(false);
@@ -268,7 +265,8 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     isPinnedState={pinStates[currentState]}
                     onPinClicked={() => togglePinState(currentState)}
                 />
-                <AddTeamModal open={modalOpen} handleClose={handleModalClose} />
+
+                <AddTeamModal open={modalOpen} handleClose={handleModalClose} type="upload" />
                 <CustomPagination
                     currentPage={currentPage}
                     totalPages={totalPages}
