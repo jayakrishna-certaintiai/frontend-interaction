@@ -6,15 +6,16 @@ import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
 import SearchIcon from "@mui/icons-material/Search";
 import MinMaxFilter from "../FilterComponents/MinMaxFilter";
+import ActionButton from "../FilterComponents/ActionButton";
 
 const styles = {
     drawerPaper: {
         "& .MuiDrawer-paper": {
             // borderRadius: "20px",
-            height: "72.5%",
+            height: "70.5%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "13.9rem",
+            marginTop: "12.5rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
@@ -163,18 +164,64 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [rndCost, setRndCost] = useState({ min: null, max: null });
     const [showRndCost, setShowRndCost] = useState(false);
     const [filterValues, setFilterValues] = useState({});
-    const [hourlyRateError,setHourlyRateError] = useState("");
-    const [totalHoursError,setTotalHoursError] = useState("");
-    const [totalCostError,setTotalCostError] = useState("");
-    const [rndPotentialError,setRndPotentialError] = useState("");
-    const [rndHoursError,setRndHoursError] = useState("");
-    const [rndCostError,setRndCostError] = useState("");
+    const [hourlyRateError, setHourlyRateError] = useState("");
+    const [totalHoursError, setTotalHoursError] = useState("");
+    const [totalCostError, setTotalCostError] = useState("");
+    const [rndPotentialError, setRndPotentialError] = useState("");
+    const [rndHoursError, setRndHoursError] = useState("");
+    const [rndCostError, setRndCostError] = useState("");
     const [searchTerm, setSearchTerm] = useState('');
     const [clearTeamMemberFilterTrigger, setClearTeamMemberFilterTrigger] = useState(false);
 
     const handleSearchInputChange = (event) => {
         const value = event.target.value.toLowerCase();
         setSearchTerm(value);
+    };
+
+    const clearFilters = () => {
+        setTeamMemberIds([]);
+        setEmployeeIds([]);
+        setDesignations([]);
+        setNames([]);
+        setEmployementTypes([]);
+        setEmployeeTitles([]);
+        setCompanyNames([]);
+        setProjectIds([]);
+        setProjectCodes([]);
+        setProjectNames([]);
+        setHourlyRate({ min: null, max: null });
+        setTotalHours({ min: null, max: null });
+        setTotalCost({ min: null, max: null });
+        setRndPotential({ min: null, max: null });
+        setRndHours({ min: null, max: null });
+        setRndCost({ min: null, max: null });
+        setTotalHoursError("");
+        setRndPotentialError("");
+        setTotalCostError("");
+        setHourlyRateError("");
+        setRndHoursError("");
+
+    };
+
+    // qreCosts
+
+    const applyFilters = () => {
+        const filters = {
+            ...(teamMemberIds.length > 0 && {teamMemberIds: teamMemberIds}),
+            ...(employeeIds.length > 0 && {employeeIds: employeeIds}),
+            ...(designations.length > 0 && {employeeTitles:designations}),
+            ...(names.length && {names: names}),
+            ...(employementTypes.length && {employementTypes: employementTypes}),
+            ...(companyNames.length && {companyNames: companyNames}),
+            ...(projectIds.length && {projectIds: projectIds}),
+            ...(projectCodes.length && {projectCodes: projectCodes}),
+            ...(projectNames.length && {projectNames: projectNames}),
+            ...((hourlyRate.min || hourlyRate.max) && {hourlyRate: [hourlyRate.min, hourlyRate.max]}),
+            ...((totalHours.min || totalHours.max) && {totalHours: [totalHours.min, totalHours.max]}),
+            ...((totalCost.min || totalCost.max && {totalCosts: [totalCost.min, totalCost.max]})),
+            ...((rndCost.min || rndCost.max && {qreCosts: [rndCost.min, rndCost.max]})),
+            ...((rndPotential.min || rndPotential.max && {rndPotentials: [rndPotential.min, rndPotential.max]}))
+        }
     };
 
     const fetchTeamMemberList = async () => {
@@ -220,7 +267,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const handleFilterChange = ({ field, scale, value }) => {
         const numericValue = Number(value);
         let errorMessage = "";
-    
+
         const updateField = (fieldState, setFieldState, minError, maxError) => {
             if (numericValue < 0) {
                 errorMessage = "The input value should be positive";
@@ -242,7 +289,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 }
             }
         };
-    
+
         switch (field) {
             case "hourlyRate":
                 updateField(
@@ -253,7 +300,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 );
                 setHourlyRateError(errorMessage);
                 break;
-    
+
             case "totalHours":
                 updateField(
                     totalHours,
@@ -263,7 +310,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 );
                 setTotalHoursError(errorMessage);
                 break;
-    
+
             case "totalCost":
                 updateField(
                     totalCost,
@@ -273,7 +320,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 );
                 setTotalCostError(errorMessage);
                 break;
-    
+
             case "rndPotential":
                 updateField(
                     rndPotential,
@@ -283,7 +330,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 );
                 setRndPotentialError(errorMessage);
                 break;
-    
+
             case "rndHours":
                 updateField(
                     rndHours,
@@ -293,7 +340,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 );
                 setRndHoursError(errorMessage);
                 break;
-    
+
             case "rndCost":
                 updateField(
                     rndCost,
@@ -303,12 +350,12 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 );
                 setRndCostError(errorMessage);
                 break;
-    
+
             default:
                 console.warn(`Unhandled field: ${field}`);
         }
     };
-    
+
     const applyFilter = () => { };
 
     const clearFilter = () => {
@@ -537,7 +584,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                 </Collapse>
                                             )} {field.label === "Hourly Rate" && (
                                                 <Collapse in={showHourlyRate}>
-                                                   <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={hourlyRate?.min} maxValue={hourlyRate?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={hourlyRateError} field={"hourlyRate"} />
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={hourlyRate?.min} maxValue={hourlyRate?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={hourlyRateError} field={"hourlyRate"} />
                                                 </Collapse>
                                             )} {field.label === "Total Hours" && (
                                                 <Collapse in={showTotalHours}>
@@ -565,6 +612,18 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                             </Box>
                         </AccordionDetails>
                     </Accordion>
+                </Box>
+                <Box sx={styles.footer}>
+                    <ActionButton
+                        label="Clear"
+                        color={styles.clearButton.color}
+                        onClick={clearFilters}
+                    />
+                    <ActionButton
+                        label="Apply"
+                        color={styles.applyButton.color}
+                        onClick={applyFilters}
+                    />
                 </Box>
             </Box>
         </Drawer>

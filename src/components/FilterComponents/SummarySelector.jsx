@@ -149,7 +149,7 @@ const styles = {
     },
 };
 
-function SummarySelector({ open, handleClose, onApplyFilters }) {
+function SummarySelector({ open, handleClose, onApplyFilters, getSummaryListing }) {
     const {
         caseFilterState,
         setCaseFilterState,
@@ -157,7 +157,7 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
         setIsCaseFilterApplied,
         triggerCaseClearFilters,
         detailedCase,
-        getSummaryListing,
+        // getSummaryListing,
     } = useContext(CaseContext);
     const [summaryProjectNames, setProjectNames] = useState(caseFilterState.summaryProjectNames);
     const [createdOn, setCreatedON] = useState(caseFilterState.createdOn);

@@ -143,9 +143,9 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         if (filters.projectCodes && filters.projectCodes.length > 0) {
             queryParams.append("projectCodes", filters.projectCodes);
         }
-        if (filters.projectCodes && filters.projectCodes.length > 0) {
-            queryParams.append("projectCodes", filters.projectCodes);
-        }
+        // if (filters.projectCodes && filters.projectCodes.length > 0) {
+        //     queryParams.append("projectCodes", filters.projectCodes);
+        // }
 
         if (filters.summaryProjectNames && filters.summaryProjectNames.length > 0) {
             queryParams.append("caseProjectNames", JSON.stringify(filters.summaryProjectNames));
@@ -166,6 +166,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         setLoader(true);
         try {
             const response = await axios.get(url, payload);
+            console.log(response?.data?.data);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
@@ -467,6 +468,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                                         page={page}
                                         documentType={documentType}
                                         onApplyFilters={applyFiltersAndFetch}
+                                        getSummaryListing={getSummaryListing}
                                         style={{ position: 'absolute', left: 0 }}
                                     />
                                 ) : (

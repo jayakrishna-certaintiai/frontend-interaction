@@ -91,10 +91,19 @@ export const ProjectTeamProvider = ({ children }) => {
         getProjectsTeamMembers();
     }, [sortParams])
 
-    const getProjectsTeamMembers = async () => {
+    const getProjectsTeamMembers = async (filter={}) => {
+        setLoading(true);
         try {
-            setLoading(true);
             const queryParams = new URLSearchParams();
+            if (filter?.teamMembers && filter?.teamMembers?.length) queryParams.append("teamMembers", filter?.teamMembers);
+            if (filter?.employeeIds && filter?.employeeIds?.length) queryParams.append("employeeIds", filter?.employeeIds);
+            if (filter?.employeeTitles && filter?.employeeTitles?.length) queryParams.append("employeeTitles", filter?.employeeTitles);
+            if (filter?.names && filter?.names?.length) queryParams.append("names", filter?.names);
+            if (filter?.employementTypes && filter?.employementTypes?.length) queryParams.append("employementTypes", filter?.employementTypes);
+            if (filter?.companyNames && filter?.companyNames?.length) queryParams.append("companyNames", filter?.companyNames);
+            if (filter?.projectIds && filter?.projectIds?.length) queryParams.append("projectIds", filter?.projectIds);
+            if (filter?.projectCodes && filter?.projectCodes?.length) queryParams.append("projectCodes", filter?.projectCodes);
+            
             if (sortParams?.sortField && sortParams?.sortOrder) {
                 queryParams.append("sortField", sortParams.sortField);
                 queryParams.append("sortOrder", sortParams.sortOrder);
