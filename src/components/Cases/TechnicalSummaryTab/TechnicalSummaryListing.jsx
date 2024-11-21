@@ -140,8 +140,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             queryParams.append("sortOrder", technicalSummarySortParams.sortOrder);
         }
 
-        if (filters.projectCodes && filters.projectCodes.length > 0) {
-            queryParams.append("projectCodes", filters.projectCodes);
+        if (filters.caseProjectCodes && filters.caseProjectCodes.length > 0) {
+            queryParams.append("caseProjectCodes", JSON.stringify(filters.caseProjectCodes));
         }
         // if (filters.projectCodes && filters.projectCodes.length > 0) {
         //     queryParams.append("projectCodes", filters.projectCodes);

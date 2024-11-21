@@ -319,10 +319,12 @@ function SummarySelector({ open, handleClose, onApplyFilters, getSummaryListing 
     };
 
     const applyFilters = () => {
+        console.log(projectCodes);
+        console.log(summaryProjectNames);
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
-            ...(summaryProjectNames?.length > 0 && { summaryProjectNames }),
-            ...(projectCodes?.length > 0 && { projectCodes }),
+            ...(summaryProjectNames?.length > 0 && { summaryProjectNames: summaryProjectNames }),
+            ...(projectCodes?.length > 0 && { caseProjectCodes: projectCodes }),
             ...(createdOnStartDate && { createdOnStartDate }),
             ...(createdOnEndDate && { createdOnEndDate }),
         };
