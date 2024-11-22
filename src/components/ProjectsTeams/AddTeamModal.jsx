@@ -152,7 +152,7 @@ export const AddTeamModal = ({ open, handleClose, type, data }) => {
         const { file, companyId } = payload;
 
         const userId = localStorage.getItem("userid");
-        const apiUrl = `${BaseURL}/api/v1/projects/${userId}/${companyId}/upload-project-team-sheet`;
+        const apiUrl = `${BaseURL}/api/v1/contacts/${userId}/${companyId}/upload-project-team-sheet`;
 
         const formData = new FormData();
         formData.append("file", file);
