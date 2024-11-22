@@ -73,6 +73,8 @@ function SummaryInfoboxTable({ summaryDetails }) {
                         <TableHead>
                             <TableRow>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Technical Summary ID</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Project Name</TableCell>
+                                <TableCell sx={{ ...styles.tableHeadCell }}>Project ID</TableCell>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Created By</TableCell>
                                 <TableCell sx={{ ...styles.tableHeadCell }}>Created On</TableCell>
                             </TableRow>
@@ -81,6 +83,12 @@ function SummaryInfoboxTable({ summaryDetails }) {
                             <TableRow sx={styles.tableRow}>
                                 <TableCell sx={styles.tableCell}>
                                     {summaryDetails?.TechnicalSummaryId}
+                                </TableCell>
+                                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                                    {summaryDetails?.projectName}
+                                </TableCell>
+                                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                                    {summaryDetails?.projectId}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
                                     {summaryDetails?.createdBy}

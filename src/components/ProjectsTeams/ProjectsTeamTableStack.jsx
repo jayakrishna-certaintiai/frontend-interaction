@@ -46,8 +46,8 @@ const tableData = {
         "Total Hours",
         "Hourly Rate",
         "Total Cost",
-        "R&D Potential (%)",
-        "R&D Credits",
+        "QRE Potential (%)",
+        "QRE Credits",
         "QRE Cost",
     ],
 };
@@ -70,7 +70,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
     const { teamMembers, getProjectsTeamMembers, currentState, setCurrentState, loading } = useContext(ProjectTeamContext)
 
-    useEffect(() => {
+  useEffect(() => {
         getProjectsTeamMembers();
     }, []);
 
