@@ -362,38 +362,36 @@ function ProjectsInfo() {
   };
 
   const handleApiCalls = async (filters = {}) => {
-    if (projectId && companyId) {
-      switch (selectedTab) {
-        case "Team":
-          const teamData = await fetchTeamData(filters);
-          break;
-        case "Financial":
-          try {
-            // Fetch data only if it has not been previously set or if it's changed
-            const [financialData, projectDetails] = await Promise.all([
-              fetchFinancialData(),
-              fetchProjectDetails(),
-            ]);
-            setFinancialData(financialData);
-            setDetails(projectDetails);
-          } catch (error) {
-            console.error("Error fetching financial or project details:", error);
-          }
-          break;
-        case "Details":
-          // Only fetch project details if the data hasn't been set yet
-          if (!details) {
-            const projectDetails = await fetchProjectDetails();
-            setDetails(projectDetails);
-          }
-          break;
-        case "Timesheets":
-          const timesheetData = await fetchTimesheetData(filters);
-          break;
-        default:
-          console.error("Invalid tab selected");
-          break;
-      }
+    switch (selectedTab) {
+      case "Team":
+        const teamData = await fetchTeamData(filters);
+        break;
+      case "Financial":
+        try {
+          // Fetch data only if it has not been previously set or if it's changed
+          const [financialData, projectDetails] = await Promise.all([
+            fetchFinancialData(),
+            fetchProjectDetails(),
+          ]);
+          setFinancialData(financialData);
+          setDetails(projectDetails);
+        } catch (error) {
+          console.error("Error fetching financial or project details:", error);
+        }
+        break;
+      case "Details":
+        // Only fetch project details if the data hasn't been set yet
+        if (!details) {
+          const projectDetails = await fetchProjectDetails();
+          setDetails(projectDetails);
+        }
+        break;
+      case "Timesheets":
+        const timesheetData = await fetchTimesheetData(filters);
+        break;
+      default:
+        console.error("Invalid tab selected");
+        break;
     }
   };
 
