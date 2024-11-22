@@ -48,11 +48,14 @@ function Financial({
       "11": "Nov",
       "12": "Dec"
     }
-    const changedDates = dates?.map(d => {
-      const day = d.slice(-2);
-      const year = d.slice(2, 4);
-      return (`${hash[day]}-${year}`);
-    })
+    const changedDates = Array.isArray(dates)
+      ? dates.map(d => {
+        const day = d.slice(-2);
+        const year = d.slice(2, 4);
+        return `${hash[day]}-${year}`;
+      })
+      : []; // Fallback to an empty array if dates is not an array
+
     setFormattedDays(changedDates);
   }
 
