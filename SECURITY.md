@@ -15,7 +15,7 @@ The following table lists the versions of this project that currently receive se
 
 If you discover a security vulnerability in this project, please follow these steps to report it responsibly:
 
-1. **Contact Us**: Send an email to [security@example.com] with the details of the vulnerability. Include as much information as possible, such as:
+1. **Contact Us**: Send an email to info@certainti.ai with the details of the vulnerability. Include as much information as possible, such as:
    - Steps to reproduce the issue.
    - Any code, logs, or screenshots that demonstrate the vulnerability.
 
