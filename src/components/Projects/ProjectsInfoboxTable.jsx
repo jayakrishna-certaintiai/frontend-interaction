@@ -446,7 +446,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
                   {info?.totalCosts !== undefined ? formatCurrency(info?.totalCosts, 'en-US') : ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.rndExpense !== undefined ? formatCurrency(info?.rndExpense, 'en-US') : ""}
+                  {info?.totalRnDCosts !== undefined ? formatCurrency(info?.totalRnDCosts, 'en-US') : ""}
                 </TableCell>
                 <CompanyTableCell id={info?.companyId} name={info?.companyName} />
                 <TableCell sx={styles.tableCell}>
