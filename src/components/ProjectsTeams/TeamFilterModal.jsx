@@ -125,7 +125,7 @@ const styles = {
     },
 };
 
-const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Designation" }, { label: "Accounts" }, { label: "Employee" }, { label: "Employeement Type" }, { label: "Project Ids" }, { label: "Project Codes" }, { label: "Projects" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Cost" }, { label: "Rnd Potential" }, /*{ label: "Rnd Hours" },*/ { label: "Rnd Cost" }];
+const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Designation" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Projects" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
 
 export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [teamMemberIds, setTeamMemberIds] = useState([]);
@@ -327,8 +327,8 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                 updateField(
                     totalCost,
                     setTotalCost,
-                    "The min value of Total Cost should be less than the max value of Total Cost",
-                    "The max value of Total Cost should be greater than the min value of Total Cost"
+                    "The min value of Total Expense should be less than the max value of Total Expense",
+                    "The max value of Total Expense should be greater than the min value of Total Expense"
                 );
                 setTotalCostError(errorMessage);
                 break;
@@ -422,7 +422,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                     field.label === "Employee Ids" ? showEmployeeIds :
                                                                         field.label === "Designation" ? showDesignations :
                                                                             field.label === "Accounts" ? showCompanyNames :
-                                                                                field.label === "Employee" ? showNames :
+                                                                                field.label === "Employee Name" ? showNames :
                                                                                     field.label === "Employeement Type" ? showEmployementTypes :
                                                                                         field.label === "Employee Titles" ? showEmployeeTitles :
                                                                                             field.label === "Project Ids" ? showProjectIds :
@@ -430,10 +430,10 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                                                     field.label === "Projects" ? showProjectNames :
                                                                                                         field.label === "Hourly Rate" ? showHourlyRate :
                                                                                                             field.label === "Total Hours" ? showTotalHours :
-                                                                                                                field.label === "Total Cost" ? showTotalCost :
-                                                                                                                    field.label === "Rnd Potential" ? showRnd :
+                                                                                                                field.label === "Total Expense" ? showTotalCost :
+                                                                                                                    field.label === "QRE Potential" ? showRnd :
                                                                                                                         field.label === "Rnd Hours" ? showRndHours :
-                                                                                                                            field.label === "Rnd Cost" ? showRndCost :
+                                                                                                                            field.label === "QRE Cost" ? showRndCost :
                                                                                                                                 false
                                                             }
                                                             onChange={e => {
@@ -461,7 +461,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                         setShowCompanyNames(false);
                                                                         setCompanyNames([]);
                                                                     }
-                                                                } else if (field.label === "Employee") {
+                                                                } else if (field.label === "Employee Name") {
                                                                     if (e.target.checked) setShowNames(true);
                                                                     else {
                                                                         setShowNames(false);
@@ -509,13 +509,13 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                         setShowTotalHours(false);
                                                                         setHourlyRate({ min: null, max: null });
                                                                     }
-                                                                } else if (field.label === "Total Cost") {
+                                                                } else if (field.label === "Total Expense") {
                                                                     if (e.target.checked) setShowTotalCost(true);
                                                                     else {
                                                                         setShowTotalCost(false);
                                                                         setTotalCost({ min: null, max: null });
                                                                     }
-                                                                } else if (field.label === "Rnd Potential") {
+                                                                } else if (field.label === "QRE Potential") {
                                                                     if (e.target.checked) setShowRnd(true);
                                                                     else {
                                                                         setShowRnd(false);
@@ -527,7 +527,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                         setShowRndHours(false);
                                                                         setRndHours({ min: null, max: null });
                                                                     }
-                                                                } else if (field.label === "Rnd Cost") {
+                                                                } else if (field.label === "QRE Cost") {
                                                                     if (e.target.checked) setShowRndCost(true);
                                                                     else {
                                                                         setShowRndCost(false);
@@ -568,7 +568,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                     {<PrimaryContactsFilter setPrimaryContacts={setCompanyNames} primaryContacts={companyNames} primaryContactsList={filterCompanyNames} />}
                                                 </Collapse>
                                             )}
-                                            {field.label === "Employee" && (
+                                            {field.label === "Employee Name" && (
                                                 <Collapse in={showNames}>
                                                     {<PrimaryContactsFilter primaryContactsList={filterValues?.names} primaryContacts={names} setPrimaryContacts={setNames} />}
                                                 </Collapse>
@@ -578,7 +578,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                 </Collapse>
                                             )} {field.label === "Project Ids" && (
                                                 <Collapse in={showProjectIds}>
-                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.projectIds} primaryContacts={projectIds} setPrimaryContacts={setProjectIds} />}
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.projectCodes} primaryContacts={projectCodes} setPrimaryContacts={setProjectCodes} />}
                                                 </Collapse>
                                             )} {field.label === "Project Codes" && (
                                                 <Collapse in={showProjectCodes} >
@@ -596,11 +596,11 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                 <Collapse in={showTotalHours}>
                                                     <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={totalHours?.min} maxValue={totalHours?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalHoursError} field={"totalHours"} />
                                                 </Collapse>
-                                            )} {field.label === "Total Cost" && (
+                                            )} {field.label === "Total Expense" && (
                                                 <Collapse in={showTotalCost}>
                                                     <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={totalCost?.min} maxValue={totalCost?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalCostError} field={"totalCost"} />
                                                 </Collapse>
-                                            )} {field.label === "Rnd Potential" && (
+                                            )} {field.label === "QRE Potential" && (
                                                 <Collapse in={showRnd}>
                                                     <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={rndPotential?.min} maxValue={rndPotential?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPotentialError} field={"rndPotential"} />
                                                 </Collapse>
@@ -608,7 +608,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                 <Collapse in={showRndHours}>
                                                     <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={rndHours?.min} maxValue={rndHours?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndHoursError} field={"rndHours"} />
                                                 </Collapse>
-                                            )} {field.label === "Rnd Cost" && (
+                                            )} {field.label === "QRE Cost" && (
                                                 <Collapse in={showRndCost}>
                                                     <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={rndCost?.min} maxValue={rndCost?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndCostError} field={"rndCost"} />
                                                 </Collapse>

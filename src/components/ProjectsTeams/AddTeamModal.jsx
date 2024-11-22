@@ -155,7 +155,7 @@ export const AddTeamModal = ({ open, handleClose, type, data }) => {
         const apiUrl = `${BaseURL}/api/v1/contacts/${userId}/${companyId}/upload-project-team-sheet`;
 
         const formData = new FormData();
-        formData.append("file", file);
+        formData.append("projectTeam", file);
         formData.append("companyId", companyId);
 
         toast.loading("Uploading team sheet...");
