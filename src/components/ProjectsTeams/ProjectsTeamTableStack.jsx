@@ -41,13 +41,13 @@ const tableData = {
         "Employement Type",
         "Designation",
         "Company Name",
-        "Project Code",
+        "Project Ids",
         "Project Name",
         "Total Hours",
         "Hourly Rate",
-        "Total Cost",
+        "Total Expense",
         "QRE Potential (%)",
-        "QRE Credits",
+        "R&D Credits",
         "QRE Cost",
     ],
 };
@@ -203,7 +203,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task.employementType?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task?.teamMemberId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        // task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.totalCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.totalHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndCredits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||

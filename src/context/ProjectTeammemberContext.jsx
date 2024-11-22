@@ -57,7 +57,7 @@ export const ProjectTeamProvider = ({ children }) => {
             case "Company Name":
                 sortField = "companyName";
                 break;
-            case "Project Code":
+            case "Project Ids":
                 sortField = "projectCode";
                 break;
             case "Project Name":
@@ -69,10 +69,10 @@ export const ProjectTeamProvider = ({ children }) => {
             case "Hourly Rate":
                 sortField = "hourlyRate";
                 break;
-            case "Total Cost":
+            case "Total Expense":
                 sortField = "totalCost";
                 break;
-            case "R&D Potential (%)":
+            case "QRE Potential (%)":
                 sortField = "rndPotential";
                 break;
             case "R&D Credits":
