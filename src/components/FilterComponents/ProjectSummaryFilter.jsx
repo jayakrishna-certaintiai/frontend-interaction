@@ -15,20 +15,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import ActionButton from "../FilterComponents/ActionButton";
 import { Authorization_header } from "../../utils/helper/Constant";
 import StatusFilter from "./StatusFilter";
-import { useFormik } from "formik";
 import { ProjectContext } from "../../context/ProjectContext";
-
-const triangleStyle = {
-    display: 'inline-block',
-    width: 0,
-    height: 0,
-    marginTop: "5px",
-    marginRight: '10px',
-    borderLeft: '8px solid transparent',
-    borderRight: '8px solid transparent',
-    borderBottom: '12px solid black',
-    transition: 'transform 0.3s ease',
-};
 
 const styles = {
     drawerPaper: {
@@ -49,7 +36,8 @@ const styles = {
         flexDirection: "column",
         flex: 10,
         marginTop: "-0%",
-        width: "17rem"
+        width: "17rem",
+        
     },
     header: {
         display: "flex",
@@ -64,33 +52,11 @@ const styles = {
     title: {
         fontWeight: "500",
         textTransform: "capitalize",
-        marginRight: '-10px',
-        color: 'black',
-        fontSize: '16px',
+        marginRight: "-10px",
+        color: "black",
+        fontSize: "16px",
         position: "sticky",
         backgroundColor: "#ececec",
-    },
-    closeButton: {
-        color: "#9F9F9F",
-        "&:hover": { color: "#FD5707" },
-        marginRight: "-15px"
-    },
-    accordion: {
-        flex: 1,
-        overflow: 'auto',
-        backgroundColor: 'transparent',
-    },
-    accordionSummary: {
-        display: 'flex',
-        alignItems: 'center',
-        cursor: 'pointer',
-        backgroundColor: 'transparent',
-        '&:hover': { backgroundColor: '#03A69B1A' },
-        padding: '10px',
-        marginTop: "-20px"
-    },
-    accordionDetails: {
-        overflowX: 'hidden',
     },
     footer: {
         display: "flex",
@@ -101,47 +67,11 @@ const styles = {
         gap: 1,
     },
     textField: {
-        fontSize: '0.82rem',
-        padding: '2px 0px',
-        height: '32px',
+        fontSize: "0.82rem",
+        padding: "2px 0px",
+        height: "32px",
         width: "120px",
         borderRadius: "20px",
-    },
-    applyButton: {
-        color: "#00A398",
-    },
-    clearButton: {
-        color: "#9F9F9F",
-    },
-    searchBox: {
-        mt: 1,
-        alignItems: "center",
-        display: "flex",
-        p: 1,
-        pl: 2,
-        width: "115%"
-    },
-    inputBase: {
-        borderRadius: "20px",
-        width: "80%",
-        height: "35px",
-        border: "1px solid #9F9F9F",
-        mr: 2,
-    },
-    searchIcon: {
-        color: "#9F9F9F",
-        ml: "3px",
-        mr: "-3px",
-        width: "20px",
-        height: "20px",
-    },
-    inputStyle: {
-        borderRadius: "20px",
-        width: "90%",
-        height: "37px",
-        border: "1px solid #9F9F9F",
-        mt: 2,
-        ml: 1.5,
     },
 };
 
@@ -152,163 +82,90 @@ function ProjectSummaryFilter({ open, handleClose, projectId, onApplyFilters }) 
         clearProjectFilterTrigger,
         setIsProjectFilterApplied,
         triggerProjectClearFilters,
-        getSummaryListing,
     } = useContext(ProjectContext);
-    const [createdOn, setCreatedOn] = useState(projectFilterState.createdOn);
-    const [showCreatedOn, setShowCreatedOn] = useState(false);
-    const [caseId, setCaseId] = useState(projectFilterState.caseId);
-    const [caseIdList, setCaseIdList] = useState([]);
-    const [currentPageProjects, setCurrentPageProjects] = useState(1);
-    const [itemsPerPage, setItemsPerPage] = useState(20);
-    const [filteredRows, setFilteredRows] = useState([]);
-    const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-    const [createdOnStartDate, setCreatedOnStartDate] = useState('');
-    const [createdOnEndDate, setCreatedOnEndDate] = useState('');
-    const [dateError, setDateError] = useState("");
-    const [responseDateError, setResponseDateError] = useState("");
-    const [showdateError, setShowDateError] = useState(false);
-    const [summaryStatus, setStatus] = useState(projectFilterState.summaryStatus || []);
+
+    // Temporary state for filters
+    const [tempCreatedOnStartDate, setTempCreatedOnStartDate] = useState("");
+    const [tempCreatedOnEndDate, setTempCreatedOnEndDate] = useState("");
+    const [tempSummaryStatus, setTempSummaryStatus] = useState([]);
+
     const [statusList, setStatusList] = useState([]);
+    const [showCreatedOn, setShowCreatedOn] = useState(false);
     const [showStatus, setShowStatus] = useState(false);
-
-    const [searchTerm, setSearchTerm] = useState('');
-    const filterFields = [
-        { label: 'Status' },
-        { label: 'Created On' },
-    ];
+    const [dateError, setDateError] = useState("");
 
     useEffect(() => {
-        if (open) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "auto";
-        }
-    }, [open]);
+        const fetchFilterSummaryList = async () => {
+            try {
+                const url = `${BaseURL}/api/v1/projects/get-summary-filter-values?projectIdentifier=${projectId}`;
+                const response = await axios.get(url, Authorization_header());
+                const data = response?.data?.data || {};
+                setStatusList(data?.summaryStatus || []);
+            } catch (error) {
+                console.error(error);
+            }
+        };
 
-    const currentData = filteredRows?.slice(
-        (currentPageProjects - 1) * itemsPerPage,
-        currentPageProjects * itemsPerPage
-    );
-
-    while (currentData?.length < itemsPerPage) {
-        currentData?.push({});
-    }
-
-    useEffect(() => {
-        const updateCaseId = caseIdList?.find((c) => c?.name === caseId)?.caseIds;
-        const updatedStatusId = statusList?.find((proj) => proj?.name === summaryStatus)?.statusId;
-        setProjectFilterState(prev => ({
-            ...prev,
-            createdOnStartDate,
-            createdOnEndDate,
-            caseIds: [updateCaseId],
-            caseId,
-            statusId: [updatedStatusId],
-            summaryStatus,
-        }));
-    }, [caseId, summaryStatus, statusList, createdOnStartDate, createdOnEndDate,]);
-
-    const fetchFilterSummaryList = async () => {
-        try {
-            const url = `${BaseURL}/api/v1/projects/get-summary-filter-values?projectIdentifier=${projectId}`;
-            const response = await axios.get(url, Authorization_header());
-            const data = response?.data?.data || {};
-            setStatusList(data?.summaryStatus || []);
-        } catch (error) {
-            console.error(error);
-        }
-    };
-
-    useEffect(() => {
         fetchFilterSummaryList();
-    }, [projectFilterState.companyIds]);
+    }, [projectId]);
 
     useEffect(() => {
         if (clearProjectFilterTrigger) {
-            setCreatedOnStartDate([]);
-            setCreatedOnEndDate([]);
-            setDateError([]);
-            setStatus([]);
-            setResponseDateError([]);
-            setProjectFilterState({
-                projectId: [],
-                caseId: [],
-                sentBy: [],
-                sentTo: [],
-                summaryStatus: [],
-                createdOnStartDate: [],
-                createdOnEndDate: [],
-            });
-            setShowDateError(false);
+            setTempCreatedOnStartDate("");
+            setTempCreatedOnEndDate("");
+            setTempSummaryStatus([]);
+            setDateError("");
+            triggerProjectClearFilters();
             setShowCreatedOn(false);
             setShowStatus(false);
-
         }
-    }, [clearProjectFilterTrigger]);
+    }, [clearProjectFilterTrigger, triggerProjectClearFilters]);
 
-    let projectsOptions;
-    useEffect(() => {
-        const shouldFetchWithFiltersProjects =
-            projectFilterState.projectId?.length > 0 ||
-            projectFilterState.caseId?.length > 0 ||
-            projectFilterState.summaryStatus?.length > 0;
-        if (shouldFetchWithFiltersProjects) {
-            projectsOptions = {
-                ...(projectFilterState.caseId?.length > 0 && {
-                    caseId: projectFilterState.caseId,
-                }),
-                ...(projectFilterState.projectId?.length > 0 && {
-                    projectId: projectFilterState.projectId,
-                }),
-                ...(projectFilterState.summaryStatus?.length > 0 && {
-                    summaryStatus: projectFilterState.summaryStatus,
-                }),
-            };
-        }
-    }, [projectFilterState]);
-
-    const clearFilters = () => {
-        setSearchTerm('');
-        setStatus([]);
-        setDateError([]);
-        setProjectFilterState({
-            projectId: [],
-            createdOnStartDate: '',
-            createdOnEndDate: '',
-            summaryStatus: [],
-        });
-        onApplyFilters({});
-        triggerProjectClearFilters();
-        setIsProjectFilterApplied(false);
-        setShowDateError(false);
-        setShowCreatedOn(false);
-    };
-
-    const applyFilters = () => {
-        const filters = {
-            ...(projectId && { projectId }),
-            ...(createdOnStartDate && { createdOnStartDate }),
-            ...(createdOnEndDate && { createdOnEndDate }),
-            ...(summaryStatus?.length > 0 && { summaryStatus }),
-        };
-        getSummaryListing(filters);
-    };
     const handleDateChange = (dateType) => (event) => {
         const value = event.target.value;
-
-        if (dateType === 'createdOnStartDate') {
-            setCreatedOnStartDate(value);
-            if (createdOnEndDate && new Date(value) <= new Date(createdOnEndDate)) {
+        if (dateType === "createdOnStartDate") {
+            setTempCreatedOnStartDate(value);
+            if (tempCreatedOnEndDate && new Date(value) > new Date(tempCreatedOnEndDate)) {
+                setDateError("Start date cannot be after end date");
+            } else {
                 setDateError("");
             }
-        } else if (dateType === 'createdOnEndDate') {
-            setCreatedOnEndDate(value);
-            if (createdOnStartDate && new Date(value) < new Date(createdOnStartDate)) {
-                setDateError("Lesser Start Date");
+        } else if (dateType === "createdOnEndDate") {
+            setTempCreatedOnEndDate(value);
+            if (tempCreatedOnStartDate && new Date(value) < new Date(tempCreatedOnStartDate)) {
+                setDateError("End date cannot be before start date");
             } else {
                 setDateError("");
             }
         }
+    };
+
+    const clearFilters = () => {
+        setTempCreatedOnStartDate("");
+        setTempCreatedOnEndDate("");
+        setTempSummaryStatus([]);
+        setDateError("");
+        onApplyFilters({});
+        triggerProjectClearFilters();
+        setIsProjectFilterApplied(false);
+        setShowCreatedOn(false);
+        setShowStatus(false);
+    };
+
+    const applyFilters = () => {
+        const filters = {
+            ...(tempCreatedOnStartDate && { createdOnStartDate: tempCreatedOnStartDate }),
+            ...(tempCreatedOnEndDate && { createdOnEndDate: tempCreatedOnEndDate }),
+            ...(tempSummaryStatus.length > 0 && { summaryStatus: tempSummaryStatus }),
+        };
+
+        setProjectFilterState((prevState) => ({
+            ...prevState,
+            ...filters,
+        }));
+
+        onApplyFilters(filters);
+        setIsProjectFilterApplied(true);
     };
 
     return (
@@ -321,124 +178,85 @@ function ProjectSummaryFilter({ open, handleClose, projectId, onApplyFilters }) 
         >
             <Box sx={styles.drawerContainer}>
                 <Box sx={styles.header}>
-                    <Typography sx={styles.title}>
-                        Summary Filter
-                    </Typography>
+                    <Typography sx={styles.title}>Summary Filter</Typography>
                 </Box>
-                <Box sx={styles.accordion}>
-                    <Accordion
-                        sx={{
-                            height: "100%",
-                            overflow: 'auto',
-                            backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
-                            '&:hover': { backgroundColor: '#FFFFFF' },
-                            boxShadow: 'none',
-                            borderRadius: "20px",
-                        }}
-                        expanded={isAccordionOpen}
-                    >
-                        <AccordionDetails sx={styles.accordionDetails}>
-                            <Box>
-                                {filterFields
-                                    .filter(field => field.label.toLowerCase().includes(searchTerm))
-                                    .map((field, index) => (
-                                        <Box key={index}>
-                                            <FormControlLabel
-                                                control={
-                                                    <>
-                                                        <Checkbox
-                                                            checked={
-                                                                field.label === "Status"
-                                                                    ? showStatus
-                                                                    : field.label === "Created On"
-                                                                        ? showCreatedOn
-                                                                        : false
-                                                            }
-                                                            onChange={(e) => {
-                                                                if (field.label === "Status") {
-                                                                    setStatus([]);
-                                                                    if (e.target.checked) {
-                                                                        setShowStatus(true);
-                                                                    } else {
-                                                                        setShowStatus(false);
-                                                                    }
-                                                                }
-                                                                else if (field.label === "Created On") {
-                                                                    setCreatedOn([]);
-                                                                    if (e.target.checked) {
-                                                                        setShowCreatedOn(true);
-                                                                    } else {
-                                                                        setShowCreatedOn(false);
-                                                                    }
-                                                                }
-                                                            }}
-                                                            sx={{
-                                                                "&.Mui-checked": {
-                                                                    color: "#00A398",
-                                                                },
-                                                                "& .MuiSvgIcon-root": {
-                                                                    fontSize: 20,
-                                                                },
-                                                            }}
-                                                        />
-                                                    </>
-                                                }
-                                                label={field.label}
-                                            />
-                                            {field.label === 'Status' && (
-                                                <Collapse in={showStatus}>
-                                                    <StatusFilter
-                                                        status={summaryStatus}
-                                                        statusList={statusList}
-                                                        setStatus={setStatus}
-                                                    />
-                                                </Collapse>
-                                            )}
-                                            {field.label === 'Created On' && (
-                                                <Collapse in={showCreatedOn}>
-                                                    <Box display="flex" gap={3}>
-                                                        <TextField
-                                                            type="date"
-                                                            label="Start Date"
-                                                            value={createdOnStartDate || ""}
-                                                            onChange={handleDateChange('createdOnStartDate')}
-                                                            fullWidth
-                                                            InputLabelProps={{ shrink: true }}
-                                                            InputProps={{
-                                                                sx: styles.textField,
-                                                            }}
-                                                            error={!!dateError}
-                                                            helperText={dateError}
-                                                        />
-                                                        <TextField
-                                                            type="date"
-                                                            label="End Date"
-                                                            value={createdOnEndDate || ""}
-                                                            onChange={handleDateChange('createdOnEndDate')}
-                                                            fullWidth
-                                                            InputLabelProps={{ shrink: true }}
-                                                            InputProps={{
-                                                                sx: styles.textField,
-                                                            }}
-                                                        />
-                                                    </Box>
-                                                </Collapse>
-                                            )}
-                                        </Box>
-                                    ))}
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
+                <Box sx={{px: "5%"}}>
+                    <FormControlLabel
+                        control={
+                            <Checkbox
+                                checked={showStatus}
+                                onChange={(e) => setShowStatus(e.target.checked)}
+                                sx={{
+                                    color: "#9F9F9F",
+                                    "&.Mui-checked": {
+                                        color: "#00A398",
+                                    },
+                                }}
+                            />
+                        }
+                        label="Status"
+                    />
+                    <Collapse in={showStatus}>
+                        <StatusFilter
+                            status={tempSummaryStatus}
+                            statusList={statusList}
+                            setStatus={setTempSummaryStatus}
+                        />
+                    </Collapse>
+                    <FormControlLabel
+                        control={
+                            <Checkbox
+                                checked={showCreatedOn}
+                                onChange={(e) => setShowCreatedOn(e.target.checked)}
+                                sx={{
+                                    color: "#9F9F9F",
+                                    "&.Mui-checked": {
+                                        color: "#00A398",
+                                    },
+                                }}
+                            />
+                        }
+                        label="Created On"
+                    />
+                    <Collapse in={showCreatedOn}>
+                        <Box display="flex" gap={3}>
+                            <TextField
+                                type="date"
+                                label="Start Date"
+                                value={tempCreatedOnStartDate || ""}
+                                onChange={handleDateChange("createdOnStartDate")}
+                                fullWidth
+                                InputLabelProps={{ shrink: true }}
+                                InputProps={{
+                                    sx: {...styles.textField},
+                                    
+                                }}
+                                error={!!dateError}
+                                helperText={dateError}
+                            />
+                            <TextField
+                                type="date"
+                                label="End Date"
+                                value={tempCreatedOnEndDate || ""}
+                                onChange={handleDateChange("createdOnEndDate")}
+                                fullWidth
+                                InputLabelProps={{ shrink: true }}
+                                InputProps={{
+                                    sx: {...styles.textField},
+                                }}
+                            />
+                        </Box>
+                    </Collapse>
                 </Box>
                 <Box sx={styles.footer}>
                     <ActionButton
                         label="Clear"
-                        color={styles.clearButton.color}
+                        color="#9F9F9F"
                         onClick={clearFilters}
                     />
                     <ActionButton
                         label="Apply"
-                        color={styles.applyButton.color}
+                        color="#00A398"
                         onClick={applyFilters}
                     />
                 </Box>
@@ -448,4 +266,3 @@ function ProjectSummaryFilter({ open, handleClose, projectId, onApplyFilters }) 
 }
 
 export default ProjectSummaryFilter;
-

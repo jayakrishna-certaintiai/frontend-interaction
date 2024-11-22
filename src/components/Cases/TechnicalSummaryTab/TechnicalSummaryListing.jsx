@@ -143,9 +143,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         if (filters.caseProjectCodes && filters.caseProjectCodes.length > 0) {
             queryParams.append("caseProjectCodes", JSON.stringify(filters.caseProjectCodes));
         }
-        // if (filters.projectCodes && filters.projectCodes.length > 0) {
-        //     queryParams.append("projectCodes", filters.projectCodes);
-        // }
 
         if (filters.summaryProjectNames && filters.summaryProjectNames.length > 0) {
             queryParams.append("caseProjectNames", JSON.stringify(filters.summaryProjectNames));
@@ -216,23 +213,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
 
     }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
-
-    // useEffect(() => {
-    //     const filtered = projectSummaryData.filter((data) =>
-    //         data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.summaryStatus?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
-    //         data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
-    //         FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
-    //         data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
-    //     );
-    //     const newData = filtered.slice(currentPageNumber * rowsPerPage, (currentPageNumber * rowsPerPage) + rowsPerPage);
-    //     setFilteredData(newData);
-    // }, [projectSummaryData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
