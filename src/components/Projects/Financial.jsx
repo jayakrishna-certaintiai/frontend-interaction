@@ -96,7 +96,7 @@ function Financial({
             />
           </Box>
           <Box>
-            <InputLabel sx={styles.label}>R&D Expenses</InputLabel>
+            <InputLabel sx={styles.label}>QRE Expenses</InputLabel>
             <InputBase
               type="text"
               sx={styles.inputBase}

@@ -329,41 +329,6 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
     }
   }
 
-
-  const fetchCompanyData = async () => {
-    try {
-      const response1 = await axios.get(
-        `${BaseURL}/api/v1/company/${localStorage.getItem(
-          "userid"
-        )}/get-company-list`, Authorization_header()
-      );
-      setClientsData(response1?.data?.data?.list);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  useEffect(() => {
-    fetchCompanyData();
-  }, [localStorage?.getItem("keys")]);
-
-  // const fetchProjectDetailsw = async () => {
-  //     try {
-  //         const response1 = await axios.get(
-  //             `${BaseURL}/api/v1/company/${localStorage.getItem(
-  //                 "userid"
-  //             )}/${comId}/${projectId}/project-details`, Authorization_header()
-  //         );
-  //         setClientsData(response1?.data?.data?.list);
-  //     } catch (error) {
-  //         console.error(error);
-  //     }
-  // };
-
-  // useEffect(() => {
-  //     fetchProjectDetailsw();
-  // }, [localStorage?.getItem("keys")]);
-
   const addContact = async (contactInfo) => {
     const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
       "userid"
@@ -433,9 +398,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707", fontSize: "20px", }}>
-            {/* {page === "companies" ? "Accounts" : page}{" "} */}
-            {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
-            <span style={styles.appleSpan}>{`${info?.projectCode?.toLocaleString('en-US') || ""}`} <ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /> </span>
+            <span style={styles.appleSpan}>{`${info?.projectCode?.toLocaleString('en-US') || ""}`} <ChevronRightIcon sx={{ fontSize: "22px", mb: -0.5 }} /> </span>
             {projectId && (
               <span style={{ ...styles.optionalIdentifierStyle }}>{projectId} - </span>
             )}
@@ -443,12 +406,6 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
           </Typography>
         </Box>
       </Box >
-      {/* <Box><TableCell sx={{ ...styles.tableCell, color: "#FD5707", fontSize: "17px", paddingBottom: "10px" }}>
-        {`${info?.projectCode?.toLocaleString('en-US') || ""}`} -
-      </TableCell >
-        <TableCell sx={{ ...styles.tableCell, color: "#00A398", fontSize: "17px", }}>
-          {`${info?.projectName?.toLocaleString('en-US') || ""}`}
-        </TableCell></Box> */}
       <Box sx={styles.boxStyle}>
         <TableContainer>
           <Table sx={styles.tableStyle} aria-label="simple table">
@@ -457,9 +414,9 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
                 {/* <TableCell sx={{ ...styles.tableHeadCell, mt: "10px" }}>Project ID</TableCell> */}
                 {/* <TableCell sx={styles.tableHeadCell}>Project Name</TableCell> */}
                 <TableCell sx={styles.tableHeadCell}>Total hours</TableCell>
-                <TableCell sx={styles.tableHeadCell}>R&D Potential(%)</TableCell>
+                <TableCell sx={styles.tableHeadCell}>QRE Potential(%)</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
-                <TableCell sx={styles.tableHeadCell}>R&D Expense</TableCell>
+                <TableCell sx={styles.tableHeadCell}>QRE Expense</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
@@ -486,17 +443,17 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.totalCosts ? formatCurrency(info?.totalCosts, 'en-US') : ""}
+                  {info?.totalCosts !== undefined ? formatCurrency(info?.totalCosts, 'en-US') : ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.rndExpense ? formatCurrency(info?.rndExpense, 'en-US') : ""}
+                  {info?.rndExpense !== undefined ? formatCurrency(info?.rndExpense, 'en-US') : ""}
                 </TableCell>
                 <CompanyTableCell id={info?.companyId} name={info?.companyName} />
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.accountingYear ? `FY ${+(info?.accountingYear) - 1}-${info?.accountingYear.slice(-2)}` : ""}
+                  {info?.fiscalYear ? `FY ${+(info?.fiscalYear) - 1}-${info?.fiscalYear.slice(-2)}` : ""}
                 </TableCell>
                 {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.qrePercentage?.toFixed(2).toLocaleString('en-US') || ""}
