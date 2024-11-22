@@ -142,13 +142,13 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
       if (rndAdjustment + rndPotential < 0) {
         setErrorMessages(prev => ({
           ...prev,
-          [`${rowIndex}-${columnName}`]: "R&D Final is Negitive"
+          [`${rowIndex}-${columnName}`]: "QRE Final is Negitive"
         }));
         return;
       } else if (rndAdjustment + rndPotential > 100) {
         setErrorMessages(prev => ({
           ...prev,
-          [`${rowIndex}-${columnName}`]: "R&D Final is exceeding 100"
+          [`${rowIndex}-${columnName}`]: "QRE Final is exceeding 100"
         }));
         return;
       }

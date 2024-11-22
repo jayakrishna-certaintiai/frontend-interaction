@@ -265,10 +265,10 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     { label: 'Project Hours - FTE' },
     { label: 'Project Hours - Sub-Con' },
     { label: 'Project Hours - Total' },
-    { label: 'R&D (%) - Potential' },
-    { label: 'R&D (%) - Adjustment' },
-    { label: 'R&D (%) - Final' },
-    { label: 'R&D Credits' },
+    { label: 'QRE (%) - Potential' },
+    { label: 'QRE (%) - Adjustment' },
+    { label: 'QRE (%) - Final' },
+    { label: 'QRE Credits' },
     // { label: 'Project Identifiers' },
     { label: "Survey-Sent Date" },
     { label: "Survey-Reminder Sent Date" },
@@ -980,13 +980,13 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                                                                   ? showSubconHours
                                                                                   : field.label === "Project Hours - Total"
                                                                                     ? showTotalHours
-                                                                                    : field.label === "R&D (%) - Potential"
+                                                                                    : field.label === "QRE (%) - Potential"
                                                                                       ? showRnDPotential
-                                                                                      : field.label === "R&D (%) - Adjustment"
+                                                                                      : field.label === "QRE (%) - Adjustment"
                                                                                         ? showRndAdjustment
-                                                                                        : field.label === "R&D (%) - Final"
+                                                                                        : field.label === "QRE (%) - Final"
                                                                                           ? showRndFinal
-                                                                                          : field.label === "R&D Credits"
+                                                                                          : field.label === "QRE Credits"
                                                                                             ? showRndCredits
                                                                                             : field.label === "Survey-Sent Date"
                                                                                               ? showSurveySentDate
@@ -1229,7 +1229,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                       s_total_hours: [0, null],
                                     }));
                                   }
-                                } else if (field.label === "R&D (%) - Potential") {
+                                } else if (field.label === "QRE (%) - Potential") {
                                   if (e.target.checked) {
                                     setShowRnDPotential(true);
                                   } else {
@@ -1242,7 +1242,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                 }
 
 
-                                else if (field.label === "R&D (%) - Adjustment") {
+                                else if (field.label === "QRE (%) - Adjustment") {
                                   if (e.target.checked) {
                                     setShowRndAdjustment(true);
                                   } else {
@@ -1253,7 +1253,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                     }));
                                   }
                                 }
-                                else if (field.label === "R&D (%) - Final") {
+                                else if (field.label === "QRE (%) - Final") {
                                   if (e.target.checked) {
                                     setShowRndFinal(true);
                                   } else {
@@ -1264,7 +1264,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                     }));
                                   }
                                 }
-                                else if (field.label === "R&D Credits") {
+                                else if (field.label === "QRE Credits") {
                                   if (e.target.checked) {
                                     setShowRndCredits(true);
                                   } else {
@@ -1862,7 +1862,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                           {/* </Box> */}
                         </Collapse>
                       )}
-                      {field.label === 'R&D (%) - Potential' && (
+                      {field.label === 'QRE (%) - Potential' && (
                         <Collapse in={showRnDPotential}>
                           <Box display="flex" gap={3}>
                             <TextField
@@ -1903,7 +1903,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                         </Collapse>
                       )}
 
-                      {field.label === 'R&D (%) - Adjustment' && (
+                      {field.label === 'QRE (%) - Adjustment' && (
                         <Collapse in={showRndAdjustment}>
                           <Box display="flex" gap={3}>
                             <TextField
@@ -1948,7 +1948,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                           {/* </Box> */}
                         </Collapse>
                       )}
-                      {field.label === 'R&D (%) - Final' && (
+                      {field.label === 'QRE (%) - Final' && (
                         <Collapse in={showRndFinal}>
                           <Box display="flex" gap={3}>
                             <TextField
@@ -1993,7 +1993,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                           {/* </Box> */}
                         </Collapse>
                       )}
-                      {field.label === 'R&D Credits' && (
+                      {field.label === 'QRE Credits' && (
                         <Collapse in={showRndCredits}>
                           <Box display="flex" gap={3}>
                             <TextField

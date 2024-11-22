@@ -27,7 +27,7 @@ const tableData = {
     "Document Name",
     "Account",
     "Category",
-    "R&D Potential (%)",
+    "QRE Potential (%)",
     "Status",
     "Projects",
     "Uploaded On",

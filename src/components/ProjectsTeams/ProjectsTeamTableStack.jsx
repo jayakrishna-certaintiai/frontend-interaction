@@ -45,8 +45,8 @@ const tableData = {
         "Total Hours",
         "Hourly Rate",
         "Total Cost",
-        "R&D Potential (%)",
-        "R&D Credits",
+        "QRE Potential (%)",
+        "QRE Credits",
         "QRE Cost",
     ],
 };
@@ -72,7 +72,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
     useEffect(() => {
         getProjectsTeamMembers();
     }, [])
-  
+
     const updatePinState = async (newState) => {
         const newPinnedObject = {
             ...pinnedObject,
@@ -109,7 +109,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
         setModalOpen(true);
     };
 
-    
+
 
     const handleModalClose = () => {
         setModalOpen(false);
@@ -207,8 +207,8 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task?.rndCredits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
                         task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                        task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                        task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+                    task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
+                    task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
 
                 })
 
