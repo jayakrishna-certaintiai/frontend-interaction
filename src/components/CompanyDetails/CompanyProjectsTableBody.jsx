@@ -8,7 +8,7 @@ const cellStyle = {
   borderLeft: "1px solid #ddd",
   borderTop: "1px solid #ddd",
   textAlign: "center",
-  py: 0.5,
+  py: 1.5,
   fontSize: "12px",
 };
 const currencyCellStyle = {
@@ -48,7 +48,7 @@ function CompanyProjectsTableBody({ filledRows }) {
         <TableRow key={rowIndex} sx={{ overflowY: "auto" }}>
           <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
           <ProjectTableCell id={row?.projectId} name={row?.projectName} />
-          <TableCell sx={{...cellStyle, textAlign: "left"}}>
+          <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
             {row?.spocName || ""}
           </TableCell>
           <TableCell sx={currencyCellStyle}>

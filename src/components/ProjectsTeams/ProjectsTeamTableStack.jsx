@@ -70,7 +70,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
     const { teamMembers, getProjectsTeamMembers, currentState, setCurrentState, loading } = useContext(ProjectTeamContext)
 
-    useEffect(() => {
+  useEffect(() => {
         getProjectsTeamMembers();
     }, []);
 
