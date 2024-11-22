@@ -122,17 +122,9 @@ function ProjectsInfo() {
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     const ProjectId = queryParams.get("projectId");
-    const CompanyId = queryParams.get("companyId");
-
-    console.log("Extracted ProjectId:", ProjectId);
-    console.log("Extracted CompanyId:", CompanyId);
 
     if (ProjectId) setProjectId(ProjectId);
-    if (CompanyId) setCompanyId(CompanyId);
   }, [location.search]);
-
-  console.log("selectedProject", selectedProject);
-
 
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {

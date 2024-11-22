@@ -142,7 +142,6 @@ const DocumentsModal = ({
   };
 
   const onFormSubmit = (e) => {
-    console.log("all", companyId, doc, files);
 
     e.preventDefault();
     setClientError("");

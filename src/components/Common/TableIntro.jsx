@@ -1,7 +1,6 @@
-import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
-import { Drawer, Tooltip } from "@mui/material";
+import { Tooltip } from "@mui/material";
 import {
   Box,
   Button,
@@ -284,11 +283,6 @@ function TableIntro({
     },
   });
 
-  // const projectNavs = [
-  //   { name: "All Projects", isAuth: true },
-  //   { name: "Uploaded Projects", isAuth: true }
-  // ];
-
   const handlePinClick = () => {
     if (onPinClicked) {
       onPinClicked(heading);
@@ -487,7 +481,9 @@ function TableIntro({
   return (
     <>
 
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: page !== "projectTeam" ? 5 : 0 }}>
+
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 5 }}>
+
         {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
           {!(page === "alerts") && (
             <HiFilter

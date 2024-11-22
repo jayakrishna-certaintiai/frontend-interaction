@@ -1,15 +1,22 @@
-import { CheckBox } from "@mui/icons-material";
-import { Accordion, Drawer, FormControlLabel, InputAdornment, InputBase } from "@mui/material";
-import { useEffect, useState } from "react";
+import { Accordion, AccordionDetails, Box, Checkbox, Collapse, Drawer, FormControlLabel, InputAdornment, InputBase, Typography } from "@mui/material";
+import { useContext, useEffect, useState } from "react";
+import PrimaryContactsFilter from "../FilterComponents/PrimaryContactsFilter";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import { Authorization_header } from "../../utils/helper/Constant";
+import SearchIcon from "@mui/icons-material/Search";
+import MinMaxFilter from "../FilterComponents/MinMaxFilter";
+import ActionButton from "../FilterComponents/ActionButton";
+import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
 
 const styles = {
     drawerPaper: {
         "& .MuiDrawer-paper": {
             // borderRadius: "20px",
-            height: "72.5%",
+            height: "70.5%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "13.9rem",
+            marginTop: "12.5rem",
             marginLeft: "20px",
             borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
@@ -118,15 +125,17 @@ const styles = {
     },
 };
 
-const filterFields = [{ label: "Team Member Ids" }, { label: "Employee Ids" }, { label: "Company" }, { label: "Employee" }, { label: "Employeement Type" }, { label: "Employee Titles" }, { label: "Project Ids" }, { label: "Project Codes" }, { label: "Projects" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Cost" }, { label: "Rnd Potential" }, { label: "Rnd Hours" }, { label: "Rnd Cost" }];
+const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Designation" }, { label: "Accounts" }, { label: "Employee" }, { label: "Employeement Type" }, { label: "Project Ids" }, { label: "Project Codes" }, { label: "Projects" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Cost" }, { label: "Rnd Potential" }, /*{ label: "Rnd Hours" },*/ { label: "Rnd Cost" }];
 
-function TeamFilter({ open, handleClose, onApplyFilters }) {
+export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [teamMemberIds, setTeamMemberIds] = useState([]);
     const [showTeamMemberIds, setShowTeamMemberIds] = useState(false);
     const [employeeIds, setEmployeeIds] = useState([]);
     const [showEmployeeIds, setShowEmployeeIds] = useState(false);
     // const [companyList, setCompanyList] = useState([]);
     // const [showCompany, setShowCompany] = useState(false);
+    const [designations, setDesignations] = useState([]);
+    const [showDesignations, setShowDesignations] = useState(false);
     const [companyIds, setCompanyIds] = useState([]);
     const [showCompanyIds, setShowCompanyIds] = useState(false);
     const [names, setNames] = useState([]);
@@ -136,6 +145,7 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [employeeTitles, setEmployeeTitles] = useState([]);
     const [showEmployeeTitles, setShowEmployeeTitle] = useState(false);
     const [companyNames, setCompanyNames] = useState([]);
+    // const [companyIds, setCompanyIds] = useState([]);
     const [showCompanyNames, setShowCompanyNames] = useState(false);
     const [projectIds, setProjectIds] = useState([]);
     const [showProjectIds, setShowProjectIds] = useState(false);
@@ -155,47 +165,108 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [showRndHours, setShowRndHours] = useState(false);
     const [rndCost, setRndCost] = useState({ min: null, max: null });
     const [showRndCost, setShowRndCost] = useState(false);
+    const [filterValues, setFilterValues] = useState({});
+    const [filterCompanyNames, setFilterCompanyNames] = useState([]);
+    const [hourlyRateError, setHourlyRateError] = useState("");
+    const [totalHoursError, setTotalHoursError] = useState("");
+    const [totalCostError, setTotalCostError] = useState("");
+    const [rndPotentialError, setRndPotentialError] = useState("");
+    const [rndHoursError, setRndHoursError] = useState("");
+    const [rndCostError, setRndCostError] = useState("");
     const [searchTerm, setSearchTerm] = useState('');
+    const [clearTeamMemberFilterTrigger, setClearTeamMemberFilterTrigger] = useState(false);
+    const [triggerFilter, setTriggerFilter] = useState(false);
+    const { getFilterstate } = useContext(ProjectTeamContext)
 
     const handleSearchInputChange = (event) => {
         const value = event.target.value.toLowerCase();
         setSearchTerm(value);
     };
 
+    useEffect(() => {
+        const companyId = companyNames.map((name) => {
+            const account = filterValues.accounts.find(acc => acc.companyName === name);
+            return account ? account.companyId : null; // Return null if no matching account is found
+        });
+        // console.log(companyId);
+        setCompanyIds(companyId);
+    }, [companyNames, filterValues.accounts]);
+
+    const clearFilters = () => {
+        console.log("clearing the filters");
+        setTeamMemberIds([]);
+        setEmployeeIds([]);
+        setDesignations([]);
+        setNames([]);
+        setEmployementTypes([]);
+        setEmployeeTitles([]);
+        setCompanyNames([]);
+        setProjectIds([]);
+        setProjectCodes([]);
+        setProjectNames([]);
+        setHourlyRate({ min: null, max: null });
+        setTotalHours({ min: null, max: null });
+        setTotalCost({ min: null, max: null });
+        setRndPotential({ min: null, max: null });
+        setRndHours({ min: null, max: null });
+        setRndCost({ min: null, max: null });
+        setTotalHoursError("");
+        setRndPotentialError("");
+        setTotalCostError("");
+        setHourlyRateError("");
+        setRndHoursError("");
+        setTriggerFilter(true);
+        
+    };
+
+    useEffect(() => {
+        if (triggerFilter) {
+            applyFilters();
+        }
+    }, [triggerFilter])
+
+    // qreCosts
+
+    const applyFilters = () => {
+        const filters = {
+            ...(teamMemberIds.length > 0 && { teamMemberIds: teamMemberIds }),
+            ...(employeeIds.length > 0 && { employeeIds: employeeIds }),
+            ...(designations.length > 0 && { employeeTitles: designations }),
+            ...(names.length && { names: names }),
+            ...(employementTypes.length && { employementTypes: employementTypes }),
+            ...(companyIds.length && { companyIds: companyIds }),
+            ...(projectIds.length && { projectIds: projectIds }),
+            ...(projectCodes.length && { projectCodes: projectCodes }),
+            ...(projectNames.length && { projectNames: projectNames }),
+            ...((hourlyRate?.min || hourlyRate?.max) && { hourlyRate: [hourlyRate.min, hourlyRate.max] }),
+            ...((totalHours?.min || totalHours?.max) && { totalHours: [totalHours.min, totalHours.max] }),
+            ...((totalCost?.min || totalCost?.max) && { totalCosts: [totalCost.min, totalCost.max] }),
+            ...((rndCost?.min || rndCost?.max) && { qreCosts: [rndCost.min, rndCost.max] }),
+            ...((rndPotential?.min || rndPotential?.max) && { rndPotentials: [rndPotential.min, rndPotential.max] }),
+        }
+        getFilterstate(filters);
+    };
+
     const fetchTeamMemberList = async () => {
         try {
-            const url = `${BaseURL}/api/v1/projects/get-projects-filter-values`;
+            const url = `${BaseURL}/api/v1/contacts/get-contact-filter-values`;
             const response = await axios.get(url, Authorization_header());
-            const data = response?.data?.data || {};
-            // setCompany(data?.companyIds || []);
-            // setSpocNameList(data?.spocNames || []);
-            // setSpocEmailList(data?.spocEmails || []);
+            setFilterValues(response?.data?.data);
         } catch (error) {
             console.error(error);
         }
     };
 
     useEffect(() => {
-        fetchTeamMemberList();
-    }, []);
+        console.log(filterValues?.accounts)
+        const names = filterValues?.accounts?.map(a => a.companyName);
+        setFilterCompanyNames(names);
+        console.log(names);
+    }, [filterValues])
 
     useEffect(() => {
-        if (clearTeamMemberFilterTrigger) {
-            setHourlyRate({ min: null, max: null });
-            setRndHours({ min: null, max: null });
-            setRndCost({ min: null, max: null });
-            setRndPotential({ min: null, max: null });
-            setTotalCost({ min: null, max: null });
-            setTotalHours({ min: null, max: null });
-            setShowHourlyRate(false);
-            setShowRnd(false);
-            setShowRndHours(false);
-            setShowRndCost(false);
-            setShowTotalCost(false);
-            setShowTotalHours(false);
-            setClearTeamMemberFilterTrigger(false);
-        }
-    }, [clearTeamMemberFilterTrigger])
+        fetchTeamMemberList();
+    }, []);
 
     useEffect(() => {
         if (open) {
@@ -205,11 +276,97 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
         }
     }, [open]);
 
-    const applyFilter = () => { };
+    const handleFilterChange = ({ field, scale, value }) => {
+        const numericValue = Number(value);
+        let errorMessage = "";
 
-    const clearFilter = () => {
-        setClearTeamMemberFilterTrigger(true);
-    }
+        const updateField = (fieldState, setFieldState, minError, maxError) => {
+            if (numericValue < 0) {
+                errorMessage = "The input value should be positive";
+            } else {
+                if (scale === "max") {
+                    if (fieldState?.min && numericValue <= fieldState.min) {
+                        errorMessage = maxError;
+                    } else {
+                        errorMessage = "";
+                    }
+                    setFieldState({ ...fieldState, max: numericValue });
+                } else if (scale === "min") {
+                    if (fieldState?.max && numericValue >= fieldState.max) {
+                        errorMessage = minError;
+                    } else {
+                        errorMessage = "";
+                    }
+                    setFieldState({ ...fieldState, min: numericValue });
+                }
+            }
+        };
+
+        switch (field) {
+            case "hourlyRate":
+                updateField(
+                    hourlyRate,
+                    setHourlyRate,
+                    "The min value of Hourly Rate should be less than the max value of Hourly Rate",
+                    "The max value of Hourly Rate should be greater than the min value of Hourly Rate"
+                );
+                setHourlyRateError(errorMessage);
+                break;
+
+            case "totalHours":
+                updateField(
+                    totalHours,
+                    setTotalHours,
+                    "The min value of Total Hours should be less than the max value of Total Hours",
+                    "The max value of Total Hours should be greater than the min value of Total Hours"
+                );
+                setTotalHoursError(errorMessage);
+                break;
+
+            case "totalCost":
+                updateField(
+                    totalCost,
+                    setTotalCost,
+                    "The min value of Total Cost should be less than the max value of Total Cost",
+                    "The max value of Total Cost should be greater than the min value of Total Cost"
+                );
+                setTotalCostError(errorMessage);
+                break;
+
+            case "rndPotential":
+                updateField(
+                    rndPotential,
+                    setRndPotential,
+                    "The min value of RnD Potential should be less than the max value of RnD Potential",
+                    "The max value of RnD Potential should be greater than the min value of RnD Potential"
+                );
+                setRndPotentialError(errorMessage);
+                break;
+
+            case "rndHours":
+                updateField(
+                    rndHours,
+                    setRndHours,
+                    "The min value of RnD Hours should be less than the max value of RnD Hours",
+                    "The max value of RnD Hours should be greater than the min value of RnD Hours"
+                );
+                setRndHoursError(errorMessage);
+                break;
+
+            case "rndCost":
+                updateField(
+                    rndCost,
+                    setRndCost,
+                    "The min value of RnD Cost should be less than the max value of RnD Cost",
+                    "The max value of RnD Cost should be greater than the min value of RnD Cost"
+                );
+                setRndCostError(errorMessage);
+                break;
+
+            default:
+                console.warn(`Unhandled field: ${field}`);
+        }
+    };
 
     return (
         <Drawer
@@ -244,12 +401,12 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
                         sx={{
                             height: "100%",
                             overflow: 'auto',
-                            backgroundColor: isAccordionOpen ? '#FFFFFF' : 'transparent',
+                            backgroundColor: open ? '#FFFFFF' : 'transparent',
                             '&:hover': { backgroundColor: '#FFFFFF' },
                             boxShadow: 'none',
                             borderRadius: "20px",
                         }}
-                        expanded={isAccordionOpen}
+                        expanded={open}
                     >
                         <AccordionDetails sx={styles.accordionDetails}>
                             <Box>
@@ -259,24 +416,25 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
                                             <FormControlLabel
                                                 control={
                                                     <>
-                                                        <CheckBox
+                                                        <Checkbox
                                                             checked={
                                                                 field.label === "Team Member Ids" ? showTeamMemberIds :
                                                                     field.label === "Employee Ids" ? showEmployeeIds :
-                                                                        field.label === "Company" ? showCompanyNames :
-                                                                            field.label === "Employee" ? showNames :
-                                                                                field.label === "Employeement Type" ? showEmployementTypes :
-                                                                                    field.label === "Employee Titles" ? showEmployeeTitles :
-                                                                                        field.label === "Project Ids" ? showProjectIds :
-                                                                                            field.label === "Project Codes" ? showProjectCodes :
-                                                                                                field.label === "Projects" ? showProjectNames :
-                                                                                                    field.label === "Hourly Rate" ? showHourlyRate :
-                                                                                                        field.label === "Total Hours" ? showTotalHours :
-                                                                                                            field.label === "Total Cost" ? showTotalCost :
-                                                                                                                field.label === "Rnd Potential" ? showRnd :
-                                                                                                                    field.label === "Rnd Hours" ? showRndHours :
-                                                                                                                        field.label === "Rnd Cost" ? showRndCost :
-                                                                                                                            false
+                                                                        field.label === "Designation" ? showDesignations :
+                                                                            field.label === "Accounts" ? showCompanyNames :
+                                                                                field.label === "Employee" ? showNames :
+                                                                                    field.label === "Employeement Type" ? showEmployementTypes :
+                                                                                        field.label === "Employee Titles" ? showEmployeeTitles :
+                                                                                            field.label === "Project Ids" ? showProjectIds :
+                                                                                                field.label === "Project Codes" ? showProjectCodes :
+                                                                                                    field.label === "Projects" ? showProjectNames :
+                                                                                                        field.label === "Hourly Rate" ? showHourlyRate :
+                                                                                                            field.label === "Total Hours" ? showTotalHours :
+                                                                                                                field.label === "Total Cost" ? showTotalCost :
+                                                                                                                    field.label === "Rnd Potential" ? showRnd :
+                                                                                                                        field.label === "Rnd Hours" ? showRndHours :
+                                                                                                                            field.label === "Rnd Cost" ? showRndCost :
+                                                                                                                                false
                                                             }
                                                             onChange={e => {
                                                                 if (field.label === "Team Member Ids") {
@@ -291,7 +449,13 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                         setShowEmployeeIds(false);
                                                                         setEmployeeIds([]);
                                                                     }
-                                                                } else if (field.label === "Company") {
+                                                                } else if (field.label === "Designation") {
+                                                                    if (e.target.checked) setShowDesignations(true);
+                                                                    else {
+                                                                        setShowDesignations(false);
+                                                                        setDesignations([]);
+                                                                    }
+                                                                } else if (field.label === "Accounts") {
                                                                     if (e.target.checked) setShowCompanyNames(true);
                                                                     else {
                                                                         setShowCompanyNames(false);
@@ -342,7 +506,7 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                 } else if (field.label === "Total Hours") {
                                                                     if (e.target.checked) setShowTotalHours(true);
                                                                     else {
-                                                                        setShowHourlyRate(false);
+                                                                        setShowTotalHours(false);
                                                                         setHourlyRate({ min: null, max: null });
                                                                     }
                                                                 } else if (field.label === "Total Cost") {
@@ -384,12 +548,88 @@ function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                 }
                                                 label={field.label}
                                             />
-                                            {field.label}
+                                            {field.label === "Team Member Ids" && (
+                                                <Collapse in={showTeamMemberIds}>
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.employeeIds} primaryContacts={teamMemberIds} setPrimaryContacts={setTeamMemberIds} />}
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Employee Ids" && (
+                                                <Collapse in={showEmployeeIds}>
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.employeeIds} setPrimaryContacts={setEmployeeIds} primaryContacts={employeeIds} />}
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Designation" && (
+                                                <Collapse in={showDesignations}>
+                                                    {<PrimaryContactsFilter setPrimaryContacts={setDesignations} primaryContacts={designations} />}
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Accounts" && (
+                                                <Collapse in={showCompanyNames}>
+                                                    {<PrimaryContactsFilter setPrimaryContacts={setCompanyNames} primaryContacts={companyNames} primaryContactsList={filterCompanyNames} />}
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Employee" && (
+                                                <Collapse in={showNames}>
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.names} primaryContacts={names} setPrimaryContacts={setNames} />}
+                                                </Collapse>
+                                            )} {field.label === "Employeement Type" && (
+                                                <Collapse in={showEmployementTypes}>
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.employementTypes} primaryContacts={employementTypes} setPrimaryContacts={setEmployementTypes} />}
+                                                </Collapse>
+                                            )} {field.label === "Project Ids" && (
+                                                <Collapse in={showProjectIds}>
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.projectIds} primaryContacts={projectIds} setPrimaryContacts={setProjectIds} />}
+                                                </Collapse>
+                                            )} {field.label === "Project Codes" && (
+                                                <Collapse in={showProjectCodes} >
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.projectCodes} primaryContacts={projectCodes} setPrimaryContacts={setProjectCodes} />}
+                                                </Collapse>
+                                            )} {field.label === "Projects" && (
+                                                <Collapse in={showProjectNames}>
+                                                    {<PrimaryContactsFilter primaryContactsList={filterValues?.projectNames} primaryContacts={projectNames} setPrimaryContacts={setProjectNames} />}
+                                                </Collapse>
+                                            )} {field.label === "Hourly Rate" && (
+                                                <Collapse in={showHourlyRate}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={hourlyRate?.min} maxValue={hourlyRate?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={hourlyRateError} field={"hourlyRate"} />
+                                                </Collapse>
+                                            )} {field.label === "Total Hours" && (
+                                                <Collapse in={showTotalHours}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={totalHours?.min} maxValue={totalHours?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalHoursError} field={"totalHours"} />
+                                                </Collapse>
+                                            )} {field.label === "Total Cost" && (
+                                                <Collapse in={showTotalCost}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={totalCost?.min} maxValue={totalCost?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalCostError} field={"totalCost"} />
+                                                </Collapse>
+                                            )} {field.label === "Rnd Potential" && (
+                                                <Collapse in={showRnd}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={rndPotential?.min} maxValue={rndPotential?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPotentialError} field={"rndPotential"} />
+                                                </Collapse>
+                                            )} {field.label === "Rnd Hours" && (
+                                                <Collapse in={showRndHours}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={rndHours?.min} maxValue={rndHours?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndHoursError} field={"rndHours"} />
+                                                </Collapse>
+                                            )} {field.label === "Rnd Cost" && (
+                                                <Collapse in={showRndCost}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={rndCost?.min} maxValue={rndCost?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndCostError} field={"rndCost"} />
+                                                </Collapse>
+                                            )}
                                         </Box>
                                     ))}
                             </Box>
                         </AccordionDetails>
                     </Accordion>
+                </Box>
+                <Box sx={styles.footer}>
+                    <ActionButton
+                        label="Clear"
+                        color={styles.clearButton.color}
+                        onClick={clearFilters}
+                    />
+                    <ActionButton
+                        label="Apply"
+                        color={styles.applyButton.color}
+                        onClick={applyFilters}
+                    />
                 </Box>
             </Box>
         </Drawer>
