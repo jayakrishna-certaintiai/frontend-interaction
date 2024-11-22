@@ -48,7 +48,6 @@ export const CaseContextProvider = ({ children }) => {
     caseOwners: [],
   });
   const getCaseSortParams = ({ sortField, sortOrder }) => {
-
     setSortPrams({
       sortField,
       sortOrder
@@ -397,7 +396,6 @@ export const CaseContextProvider = ({ children }) => {
   const fetchSurveyList = async (filters = {}) => {
     setLoading(true);
     try {
-
       const queryParams = new URLSearchParams();
       if (filters.surveyProjectNames && filters.surveyProjectNames?.length > 0)
         queryParams.append("caseProjectNames", JSON.stringify(filters.surveyProjectNames));
@@ -421,7 +419,7 @@ export const CaseContextProvider = ({ children }) => {
       const response = await axios.get(
         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/surveylist${queryString ? `?${queryString}` : ""}`, Authorization_header()
       );
-
+      console.log(response?.data?.data.data);
       setCaseSurveysList(response?.data?.data.data);
       setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
       setLoading(false);

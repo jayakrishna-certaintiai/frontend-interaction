@@ -10,6 +10,7 @@ export const ProjectTeamContext = createContext();
 export const ProjectTeamProvider = ({ children }) => {
     const { pinnedObject } = usePinnedData();
     const [teamMembers, setTeamMembers] = useState([]);
+    const [filter, setFilter] = useState(null);
     const [projectTeamFilterState, setProjectTeamFilterState] = useState({
         contactId: [],
         companyId: [],
@@ -40,7 +41,6 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     function getProjectTeamSortParams({ sortField, sortOrder }) {
-        console.log(sortField)
         switch (sortField) {
             case "Employee ID":
                 sortField = "employeeId";
@@ -89,24 +89,35 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     useEffect(() => {
-        console.log(sortParams);
         getProjectsTeamMembers();
-    }, [sortParams])
+    }, [sortParams, filter])
 
     const getProjectsTeamMembers = async () => {
+        setLoading(true);
         try {
-            setLoading(true);
             const queryParams = new URLSearchParams();
+            if (filter?.teamMembers && filter?.teamMembers?.length) queryParams.append("teamMembers", JSON.stringify(filter?.teamMembers));
+            if (filter?.employeeIds && filter?.employeeIds?.length) queryParams.append("employeeIds", JSON.stringify(filter?.employeeIds));
+            if (filter?.employeeTitles && filter?.employeeTitles?.length) queryParams.append("employeeTitles", JSON.stringify(filter?.employeeTitles));
+            if (filter?.names && filter?.names?.length) queryParams.append("names", JSON.stringify(filter?.names));
+            if (filter?.employementTypes && filter?.employementTypes?.length) queryParams.append("employementTypes", JSON.stringify(filter?.employementTypes));
+            if (filter?.companyIds && filter?.companyIds?.length) queryParams.append("companyIds", JSON.stringify(filter?.companyIds));
+            if (filter?.projectIds && filter?.projectIds?.length) queryParams.append("projectIds", JSON.stringify(filter?.projectIds));
+            if (filter?.projectCodes && filter?.projectCodes?.length) queryParams.append("projectCodes", JSON.stringify(filter?.projectCodes));
+            if (filter?.projectNames && filter?.projectNames?.length) queryParams.append("projectNames", JSON.stringify(filter?.projectNames));
+            if (filter?.hourlyRate && filter?.hourlyRate?.length) queryParams.append("hourlyRate", JSON.stringify(filter?.hourlyRate));
+            if (filter?.totalHours && filter?.totalHours?.length) queryParams.append("totalHours", JSON.stringify(filter?.totalHours));
+            if (filter?.totalCosts && filter?.totalCosts?.length) queryParams.append("totalCosts", JSON.stringify(filter?.totalCosts));
+            if (filter?.qreCosts && filter?.qreCosts?.length) queryParams.append("qreCosts", JSON.stringify(filter?.qreCosts));
+            if (filter?.rndPotentials && filter?.rndPotentials?.length) queryParams.append("rndPotentials", JSON.stringify(filter?.rndPotentials));
+            
             if (sortParams?.sortField && sortParams?.sortOrder) {
                 queryParams.append("sortField", sortParams.sortField);
                 queryParams.append("sortOrder", sortParams.sortOrder);
             }
             const queryString = queryParams.toString();
-            console.log(queryString);
             const url = `${BaseURL}/api/v1/contacts/get-team-members?${queryString && queryString}`;
             const response = await axios.get(url, Authorization_header());
-            console.log(response?.data);
-            console.log(response?.data?.list);
             setTeamMembers(response?.data?.list);
         } catch (error) {
             console.error(error);
@@ -118,6 +129,11 @@ export const ProjectTeamProvider = ({ children }) => {
         }
     };
 
+    const getFilterstate = (filter) => {
+        console.log(filter);
+        setFilter(filter);
+    }
+
     return (
         <ProjectTeamContext.Provider
             value={{
@@ -126,7 +142,8 @@ export const ProjectTeamProvider = ({ children }) => {
                 currentState,
                 setCurrentState,
                 loading,
-                getProjectTeamSortParams
+                getProjectTeamSortParams,
+                getFilterstate
             }}
         >
             {children}

@@ -50,8 +50,8 @@ const ProjectsTeamTableBody = ({ data }) => {
         <TableBody>
             {data.map((row, index) => (
                 <TableRow id={index}>
-                    <ContactTableCell id={row?.teamMemberId} name={row?.employeeId} />
-                    <ContactTableCell id={row?.teamMemberId} name={row?.firstName || row?.lastName ? row?.firstName + " " + row?.lastName : ""} />
+                    <ContactTableCell id={row?.contactId} name={row?.employeeId} />
+                    <ContactTableCell id={row?.contactId} name={row?.firstName ? row?.firstName : "" + " " + row?.lastName? row?.lastName : ""} />
                     <TableCell sx={{ ...cellStyle, textAlign: "left" }} id={row?.teamMemberId} > {row?.employementType || ""} </TableCell>
                     <TableCell sx={{...cellStyle, textAlign: "left"}} id={row?.teamMemberId}>{row?.employeeTitle}</TableCell>
                     <CompanyTableCell id={row?.companyId} name={row?.companyName} />
