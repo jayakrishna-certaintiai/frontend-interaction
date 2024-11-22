@@ -119,7 +119,6 @@ function ProjectsInfo() {
   });
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
-  // queryParams.get('verifycode');
   const ProjectId = queryParams.get('projectId');
   const SelectedTab = queryParams.get('tabName');
   useEffect(() => {
