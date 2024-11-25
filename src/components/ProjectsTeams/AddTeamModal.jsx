@@ -1,7 +1,20 @@
 import { useContext, useEffect, useState } from "react";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { Box, Button, FormHelperText, InputLabel, MenuItem, Modal, Paper, Select, Typography } from "@mui/material";
+import {
+    Box,
+    Button,
+    FormHelperText,
+    InputLabel,
+    MenuItem,
+    Modal,
+    Paper,
+    Select,
+    Typography,
+} from "@mui/material";
 import { GoUpload } from "react-icons/go";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { BaseURL } from "../../constants/Baseurl";
 
 const styles = {
     flexBoxItem: {
@@ -84,11 +97,10 @@ const styles = {
     },
 };
 
-
-export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) => {
+export const AddTeamModal = ({ open, handleClose, type, data }) => {
     const [file, setFile] = useState(null);
     const [client, setClient] = useState(null);
-    const [fileError, setFileError] = useState('');
+    const [fileError, setFileError] = useState("");
     const { fetchClientList, clientList } = useContext(FilterListContext);
 
     useEffect(() => {
@@ -97,29 +109,29 @@ export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) =>
 
     const validateFileType = (file) => {
         const validTypes = [
-            'application/vnd.ms-excel',
-            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-            'text/csv'
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "text/csv",
         ];
         return validTypes.includes(file.type);
     };
 
     const handleFileChange = (e) => {
-        const selectFile = e.target.files[0];
-        if (selectFile) {
-            if (validateFileType(selectFile)) {
-                setFile(selectFile);
-                setFileError(''); // Clear file error
+        const selectedFile = e.target.files[0];
+        if (selectedFile) {
+            if (validateFileType(selectedFile)) {
+                setFile(selectedFile);
+                setFileError("");
             } else {
                 setFile(null);
-                setFileError('Please select a valid Excel or CSV file.');
+                setFileError("Please select a valid Excel or CSV file.");
             }
         }
     };
 
     const handleClearFile = () => {
         setFile(null);
-        setFileError(''); // Clear file error
+        setFileError("");
     };
 
     const handleFileDrop = (e) => {
@@ -128,11 +140,44 @@ export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) =>
         if (files && files[0]) {
             if (validateFileType(files[0])) {
                 setFile(files[0]);
-                setFileError(''); // Clear file error
+                setFileError("");
             } else {
                 setFile(null);
-                setFileError('Please select a valid Excel or CSV file.');
+                setFileError("Please select a valid Excel or CSV file.");
             }
+        }
+    };
+
+    const handleSubmit = async (payload) => {
+        const { file, companyId } = payload;
+
+        const userId = localStorage.getItem("userid");
+        const apiUrl = `${BaseURL}/api/v1/contacts/${userId}/${companyId}/upload-project-team-sheet`;
+
+        const formData = new FormData();
+        formData.append("projectTeam", file);
+        formData.append("companyId", companyId);
+
+        toast.loading("Uploading team sheet...");
+        try {
+            const tokens = localStorage.getItem("tokens");
+            const tokenObj = JSON.parse(tokens);
+
+            const response = await axios.post(apiUrl, formData, {
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                    Authorization: `Bearer ${tokenObj?.accessToken}`,
+                },
+            });
+
+            handleClose();
+            fetchClientList();
+            toast.dismiss();
+            toast.success(response?.data?.message || "Team sheet uploaded successfully!");
+        } catch (error) {
+            console.error("Error uploading team sheet:", error);
+            toast.dismiss();
+            toast.error(error?.response?.data?.message || "Failed to upload team sheet.");
         }
     };
 
@@ -140,25 +185,18 @@ export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) =>
         e.preventDefault();
         let isValid = true;
 
-        // if (!client) {
-        //   setClientError('Please select a client.');
-        //   isValid = false;
-        // } else {
-        //   setClientError('');
-        // }
-
         if (!file) {
-            setFileError('Please select a file to upload.');
+            setFileError("Please select a file to upload.");
             isValid = false;
         } else if (!validateFileType(file)) {
-            setFileError('Please select a valid Excel or CSV file.');
+            setFileError("Please select a valid Excel or CSV file.");
             isValid = false;
         } else {
-            setFileError('');
+            setFileError("");
         }
 
         if (isValid) {
-            const payload = { file, companyId: (type === "upload" ? client : data?.companyId) };
+            const payload = { file, companyId: type === "upload" ? client : data?.companyId };
             handleSubmit(payload);
         }
     };
@@ -166,43 +204,41 @@ export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) =>
     return (
         <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
             <Paper sx={styles.paperStyle}>
-                <Typography variant='h6' sx={styles.titleStyle}>
+                <Typography variant="h6" sx={styles.titleStyle}>
                     Upload Team Members
                 </Typography>
                 <Box sx={styles.flexBoxItem}>
                     <Box>
                         <InputLabel sx={styles.label}>Account</InputLabel>
                         <Select
-                            value={type === "reupload" ? data?.companyId : client || ''}
-                            onChange={(e) => {
-                                setClient(e.target.value);
-                                // setClientError(''); // Clear client error
-                            }}
+                            value={type === "reupload" ? data?.companyId : client || ""}
+                            onChange={(e) => setClient(e.target.value)}
                             sx={{ ...styles.inputBase, width: "650px", border: "none" }}
                             displayEmpty
-                            disabled={type === "reupload"}>
+                            disabled={type === "reupload"}
+                        >
                             <MenuItem value="" disabled>
                                 Please select a client
                             </MenuItem>
-                            {type === "upload" && clientList?.map(client => (
-                                <MenuItem value={client?.companyId} key={client?.companyId}>
-                                    {client?.companyName}
-                                </MenuItem>
-                            ))}
+                            {type === "upload" &&
+                                clientList?.map((client) => (
+                                    <MenuItem value={client?.companyId} key={client?.companyId}>
+                                        {client?.companyName}
+                                    </MenuItem>
+                                ))}
                             {type === "reupload" && (
                                 <MenuItem value={data?.companyId}>{data?.companyId}</MenuItem>
                             )}
                         </Select>
-                        {/* {clientError && (
-                            <FormHelperText error>{clientError}</FormHelperText>
-                        )} */}
                     </Box>
                 </Box>
-                <Typography sx={{ px: 2, mb: "-2", fontWeight: 600 }}>Upload Team File</Typography>
+                <Typography sx={{ px: 2, mb: "-2", fontWeight: 600 }}>
+                    Upload Team File
+                </Typography>
                 <Box
                     sx={styles.uploadBoxStyle}
-                    onDragOver={e => e.preventDefault()}
-                    onDragEnter={e => e.preventDefault()}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDragEnter={(e) => e.preventDefault()}
                     onDrop={handleFileDrop}
                 >
                     <Box
@@ -210,7 +246,7 @@ export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) =>
                         onClick={() => document.getElementById("filer-inputer").click()}
                     >
                         <input
-                            id='filer-inputer'
+                            id="filer-inputer"
                             type="file"
                             hidden
                             onChange={handleFileChange}
@@ -241,7 +277,9 @@ export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) =>
                         )}
                     </Box>
                     {fileError && (
-                        <FormHelperText error sx={{ textAlign: 'center' }}>{fileError}</FormHelperText>
+                        <FormHelperText error sx={{ textAlign: "center" }}>
+                            {fileError}
+                        </FormHelperText>
                     )}
                 </Box>
                 <Box sx={styles.buttonBox}>
@@ -251,7 +289,7 @@ export const AddTeamModal = ({ open, handleClose, handleSubmit, type, data }) =>
                         onClick={() => {
                             setClient("");
                             setFile(null);
-                            handleClose()
+                            handleClose();
                         }}
                     >
                         Cancel

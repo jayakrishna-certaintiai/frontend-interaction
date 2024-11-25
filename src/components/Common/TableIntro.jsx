@@ -1,7 +1,6 @@
-import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
-import { Drawer, Tooltip } from "@mui/material";
+import { Tooltip } from "@mui/material";
 import {
   Box,
   Button,
@@ -28,7 +27,7 @@ import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
 import { Add, Edit, FileUpload } from "@mui/icons-material";
-import { color } from "highcharts";
+import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
 
 function TableIntro({
   heading,
@@ -84,7 +83,9 @@ function TableIntro({
     isProjectFilterApplied,
     setIsProjectFilterApplied,
     projectsFilterFields,
-    projectsSortFields
+    projectsSortFields,
+    projectFilterState,
+    fetchProjects
   } = useContext(ProjectContext);
   const {
     setClientFilters,
@@ -131,13 +132,14 @@ function TableIntro({
     caseFilterFields,
     caseSortFields
   } = useContext(CaseContext);
-
-
+  
+  const { setTriggerClear, appliedTeamSortParams, appliedTeamFilterParams } = useContext(ProjectTeamContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [filterClicked, setFilterClicked] = useState(false); // New state for filter click
+  const [filterClicked, setFilterClicked] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [activeFilterCount, setActiveFilterCount] = useState(0);
 
   const styleConstants = {
     companyStyle: {
@@ -282,11 +284,6 @@ function TableIntro({
     },
   });
 
-  // const projectNavs = [
-  //   { name: "All Projects", isAuth: true },
-  //   { name: "Uploaded Projects", isAuth: true }
-  // ];
-
   const handlePinClick = () => {
     if (onPinClicked) {
       onPinClicked(heading);
@@ -353,17 +350,44 @@ function TableIntro({
       setIsPortfolioFilterApplied(false);
     }
     if (page === "project") {
+      localStorage.removeItem("projectFilters");
       setProjectFilterState({
+        ...projectFilterState,
         companyId: [],
-        portfolioId: [],
         accountingYear: [],
-        accYear: "",
-        company: "",
-        project: "",
-        totalExpense: [1, 100000],
-        rndExpense: [1, 100000],
-        rndPotential: [1, 100],
+        fiscalYear: [],
+        company: [],
+        project: [],
+        spocName: [],
+        spocEmail: [],
+        dataGathering: [],
+        projectStatus: [],
+        surveyStatus: [],
+        timesheetStatus: [],
+        fteCostStatus: [],
+        subconCostStatus: [],
+        technicalInterviewStatus: [],
+        technicalSummaryStatus: [],
+        financialSummaryStatus: [],
+        claimsFormstatus: [],
+        finalReviewStatus: [],
+        lastUpdateBy: [],
+        s_fte_cost: [0, null],
+        s_subcon_cost: [0, null],
+        s_total_project_cost: [0, null],
+        s_fte_qre_cost: [0, null],
+        s_subcon_qre_cost: [0, null],
+        s_qre_cost: [0, null],
+        s_fte_hours: [0, null],
+        s_subcon_hours: [0, null],
+        s_total_hours: [0, null],
+        rndPotential: [0, null],
+        s_rnd_adjustment: [0, null],
+        rndFinal: [0, null],
+        s_rd_credits: [0, null],
       });
+      setActiveFilterCount(0);
+      fetchProjects({});
       onApplyFilters({});
       triggerProjectClearFilters();
       setIsProjectFilterApplied(false);
@@ -450,11 +474,17 @@ function TableIntro({
     }
   };
 
+  useEffect(() => {
+    setActiveFilterCount(0);
+  }, [setProjectFilterState]);
+
 
   return (
     <>
 
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: page !== "projectTeam"? 5 : 0 }}>
+
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 5 }}>
+
         {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
           {!(page === "alerts") && (
             <HiFilter
@@ -581,15 +611,17 @@ function TableIntro({
               {/* {(page === "project") &&
                   (<> <Button variant="contained" sx={styleConstants.newCompanyButtonStyle} onClick={onUploadClick2}>{btnName2}</Button> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClick3}>{btnName3}</Button> </>)} */}
 
-              {/* {(page === "Employees") &&
-                (<> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
-                  <GoUpload style={styleConstants.iconStyle} />
-                )}{" "}{btnNameX}</Button> </>)} */}
+              {(page === "Employees") &&
+                (<>
+                  <Tooltip title="Upload Employees/Wages"> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 1, py: 1, my: -0.1 }} onClick={onUploadClickX}>{(page === "Employees") && (
+                    // <GoUpload style={styleConstants.iconStyle} />
+                    <FileUpload style={styleConstants.iconStyle} />
+                  )}</Button></Tooltip> </>)}
               {(page === "Employees") &&
                 (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnNameX}</Button>} </>)}
-              
+
               <Tooltip
                 title={
                   page === "company" ? "Create Account" :
@@ -598,8 +630,8 @@ function TableIntro({
                         page === "case" ? "Create Case" :
                           page === "timesheet" ? "Upload Timesheet" :
                             page === "document" ? "Upload Document" :
-                              page === "projectTeam"? "Upload Team Members" :
-                              "Perform action"
+                              page === "projectTeam" ? "Upload Team Members" :
+                                "Perform action"
                 }
               >
                 <Button
@@ -677,13 +709,23 @@ function TableIntro({
         {page === "project" && `Sorted by: ${projectsSortFields};`}
         {page === "company" && ` Filtered by: ${clientFilterFields}`}
         {page === "project" && ` Filtered by: ${projectsFilterFields}`}
-      
-        { page !== "projectTeam" && <span
+        {page === "projectTeam" && `Sorted by: ${appliedTeamSortParams};`}
+        {page === "projectTeam" && ` Filtered by: ${appliedTeamFilterParams}`}
+        <span
           style={styleConstants.clearFiltersStyle}
-          onClick={clearFilters}
+          onClick={() => {
+            if (page === "projectTeam") {
+              console.log("clicked `Clear Filter`");
+              setTriggerClear(true);
+            }
+            else clearFilters();
+          }}
         >
           Clear Filters
-        </span>}
+        </span>
+        {/* <span>
+          Active Filters: {countActiveFilters()}
+        </span> */}
         {/* {page === "document" &&
           areFiltersApplied(appliedFilters) &&
           isDocFilterApplied && (

@@ -192,7 +192,7 @@ function AccountFilters({ handleClose, open, onApplyFilters }) {
         { label: 'Primary Contacts' },
         { label: 'No. Of Projects' },
         { label: 'Total Expense' },
-        { label: 'R&D Expense' },
+        { label: 'QRE Expense' },
     ];
 
     const handleSearchInputChange = (event) => {
@@ -555,7 +555,7 @@ function AccountFilters({ handleClose, open, onApplyFilters }) {
                                                                                             ? showProjectsCount
                                                                                             : field.label === "Total Expense"
                                                                                                 ? showTotalProjectCost
-                                                                                                : field.label === "R&D Expense"
+                                                                                                : field.label === "QRE Expense"
                                                                                                     ? showRnDCost
                                                                                                     : false
                                                             }
@@ -622,7 +622,7 @@ function AccountFilters({ handleClose, open, onApplyFilters }) {
                                                                             totalProjectCost: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Expense") {
+                                                                } else if (field.label === "QRE Expense") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDCost(true);
                                                                     } else {
@@ -808,7 +808,7 @@ function AccountFilters({ handleClose, open, onApplyFilters }) {
                                                     )}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Expense' && (
+                                            {field.label === 'QRE Expense' && (
                                                 <Collapse in={showRnDCost}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField

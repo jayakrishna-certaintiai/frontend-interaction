@@ -289,7 +289,6 @@ function SignIn({ setIsLoginView }) {
       const isMfaRequired = response?.data?.data?.isMfaRequired;
       if (!isMfaRequired) {
         const { rolesInfo, userInfo, tokens } = response?.data?.data?.data;
-        console.log(rolesInfo, userInfo, tokens);
         login();
         localStorage.setItem(
           "userName",

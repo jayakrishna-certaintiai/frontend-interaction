@@ -653,7 +653,6 @@ function CompanyInfo() {
                     latestUpdateTime={latestProjectUpdateTime?.difference}
                     modifiedBy={latestContactUpdateTime?.modifiedBy}
                     comId={companyId}
-
                     callFetchFunction={callFetchProjectsFunction}
                     getProjectsFilterState={getProjectsFilterState}
                     getProjectsSortState={getProjectsSortState}
