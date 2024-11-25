@@ -125,7 +125,7 @@ const styles = {
     },
 };
 
-const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Designation" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Projects" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
+const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Designation" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Project Name" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
 
 export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [teamMemberIds, setTeamMemberIds] = useState([]);
@@ -193,30 +193,57 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     }, [companyNames, filterValues.accounts]);
 
     const clearFilters = () => {
-        console.log("clearing the filters");
+        // Reset all filter-related states
+        setShowTeamMemberIds(false);
         setTeamMemberIds([]);
+        setShowEmployeeIds(false);
         setEmployeeIds([]);
+        setShowDesignations(false);
         setDesignations([]);
-        setNames([]);
-        setEmployementTypes([]);
-        setEmployeeTitles([]);
+        setShowCompanyNames(false);
         setCompanyNames([]);
+        setShowNames(false);
+        setNames([]);
+        setShowEmployementTypes(false);
+        setEmployementTypes([]);
+        setShowEmployeeTitle(false);
+        setEmployeeTitles([]);
+        setShowProjectIds(false);
         setProjectIds([]);
+        setShowProjectCodes(false);
         setProjectCodes([]);
+        setShowProjectNames(false);
         setProjectNames([]);
+        setShowHourlyRate(false);
         setHourlyRate({ min: null, max: null });
+        setShowTotalHours(false);
         setTotalHours({ min: null, max: null });
+        setShowTotalCost(false);
         setTotalCost({ min: null, max: null });
+        setShowRnd(false);
         setRndPotential({ min: null, max: null });
+        setShowRndHours(false);
         setRndHours({ min: null, max: null });
+        setShowRndCost(false);
         setRndCost({ min: null, max: null });
-        setTotalHoursError("");
-        setRndPotentialError("");
-        setTotalCostError("");
+    
+        // Reset error messages (if any)
         setHourlyRateError("");
+        setTotalHoursError("");
+        setTotalCostError("");
+        setRndPotentialError("");
         setRndHoursError("");
+        setRndCostError("");
+    
+        // Clear search term (optional)
+        setSearchTerm("");
+    
+        // Make the network call
+        // setTimeout(() => {
+        //     applyFilters();
+        // }, 1000);
         setTriggerFilter(true);
-        
+         // Or invoke the appropriate network call function here
     };
 
     useEffect(() => {
@@ -245,6 +272,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
             ...((rndPotential?.min || rndPotential?.max) && { rndPotentials: [rndPotential.min, rndPotential.max] }),
         }
         getFilterstate(filters);
+        setTriggerFilter(false);
     };
 
     const fetchTeamMemberList = async () => {
@@ -427,7 +455,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                                         field.label === "Employee Titles" ? showEmployeeTitles :
                                                                                             field.label === "Project Ids" ? showProjectIds :
                                                                                                 field.label === "Project Codes" ? showProjectCodes :
-                                                                                                    field.label === "Projects" ? showProjectNames :
+                                                                                                    field.label === "Project Name" ? showProjectNames :
                                                                                                         field.label === "Hourly Rate" ? showHourlyRate :
                                                                                                             field.label === "Total Hours" ? showTotalHours :
                                                                                                                 field.label === "Total Expense" ? showTotalCost :
@@ -491,7 +519,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                         setShowProjectCodes(false);
                                                                         setProjectCodes([]);
                                                                     }
-                                                                } else if (field.label === "Projects") {
+                                                                } else if (field.label === "Project Name") {
                                                                     if (e.target.checked) setShowProjectNames(true);
                                                                     else {
                                                                         setShowProjectNames(false);
@@ -584,7 +612,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                 <Collapse in={showProjectCodes} >
                                                     {<PrimaryContactsFilter primaryContactsList={filterValues?.projectCodes} primaryContacts={projectCodes} setPrimaryContacts={setProjectCodes} />}
                                                 </Collapse>
-                                            )} {field.label === "Projects" && (
+                                            )} {field.label === "Project Name" && (
                                                 <Collapse in={showProjectNames}>
                                                     {<PrimaryContactsFilter primaryContactsList={filterValues?.projectNames} primaryContacts={projectNames} setPrimaryContacts={setProjectNames} />}
                                                 </Collapse>
