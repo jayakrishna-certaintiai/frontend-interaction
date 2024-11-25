@@ -11,6 +11,7 @@ export const ProjectTeamProvider = ({ children }) => {
     const { pinnedObject } = usePinnedData();
     const [teamMembers, setTeamMembers] = useState([]);
     const [filter, setFilter] = useState(null);
+    const [triggerClear, setTriggerClear] = useState(false);
     const [projectTeamFilterState, setProjectTeamFilterState] = useState({
         contactId: [],
         companyId: [],
@@ -18,12 +19,12 @@ export const ProjectTeamProvider = ({ children }) => {
         company: [],
         projectCode: [],
         projectName: [],
-        totalExpense: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, null],
-        totalHours: [0, null],
+        totalExpense: [null, null],
+        rndExpense: [null, null],
+        rndPotential: [null, null],
+        totalHours: [null, null],
         employementType: [],
-        hourlyRate: [0, null]
+        hourlyRate: [null, null]
     });
    
     const [sortParams, setSortParams] = useState({ sortField: null, sortOrder: null });
@@ -31,7 +32,8 @@ export const ProjectTeamProvider = ({ children }) => {
         pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Project Team Members"
     );
     const [loading, setLoading] = useState(false);
-    const [appliedSortParams, setAppliedSortParams] = useState("");
+    const [appliedTeamSortParams, setAppliedSortParams] = useState("");
+    const [appliedTeamFilterParams, setAppliedFilterParams] = useState("");
     const { logout } = useAuthContext();
 
     function getAccessToken() {
@@ -89,10 +91,18 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     useEffect(() => {
+        console.log("trigger clear :", triggerClear);
+        setFilter(null);
+    }, [triggerClear]);
+
+    
+
+    useEffect(() => {
         getProjectsTeamMembers();
     }, [sortParams, filter])
 
     const getProjectsTeamMembers = async () => {
+        setTriggerClear(false);
         setLoading(true);
         try {
             const queryParams = new URLSearchParams();
@@ -110,7 +120,7 @@ export const ProjectTeamProvider = ({ children }) => {
             if (filter?.totalCosts && filter?.totalCosts?.length) queryParams.append("totalCosts", JSON.stringify(filter?.totalCosts));
             if (filter?.qreCosts && filter?.qreCosts?.length) queryParams.append("qreCosts", JSON.stringify(filter?.qreCosts));
             if (filter?.rndPotentials && filter?.rndPotentials?.length) queryParams.append("rndPotentials", JSON.stringify(filter?.rndPotentials));
-            
+            setTriggerClear(false);
             if (sortParams?.sortField && sortParams?.sortOrder) {
                 queryParams.append("sortField", sortParams.sortField);
                 queryParams.append("sortOrder", sortParams.sortOrder);
@@ -119,6 +129,9 @@ export const ProjectTeamProvider = ({ children }) => {
             const url = `${BaseURL}/api/v1/contacts/get-team-members?${queryString && queryString}`;
             const response = await axios.get(url, Authorization_header());
             setTeamMembers(response?.data?.list);
+            setAppliedSortParams(response?.data?.appliedSort);
+            setAppliedFilterParams(response?.data?.appliedFilter);
+            console.log(response);
         } catch (error) {
             console.error(error);
             if (error.response?.status === 401) {
@@ -143,7 +156,11 @@ export const ProjectTeamProvider = ({ children }) => {
                 setCurrentState,
                 loading,
                 getProjectTeamSortParams,
-                getFilterstate
+                getFilterstate,
+                triggerClear,
+                setTriggerClear,
+                appliedTeamFilterParams,
+                appliedTeamSortParams
             }}
         >
             {children}
