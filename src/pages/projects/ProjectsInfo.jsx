@@ -303,13 +303,10 @@ function ProjectsInfo() {
 
       const response = await axios.get(url, { headers });
       setDetails(response?.data?.data);
-      // setTimeout(() => {
-      //   window.location.reload(); // Refresh the page after fetching the data
-      // }, 3000);
     } catch (error) {
       console.error("Error fetching project details:", error);
     } finally {
-      setLoading(false); // End loading
+      setLoading(false);
     }
   };
 
@@ -350,7 +347,6 @@ function ProjectsInfo() {
 
       const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
         "userid"
-        // )}/${companyId}/${projectId}/get-timesheets-by-project?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
       )}/${companyId}/timesheet-logs?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
 
       const response = await axios.get(url, timesheetPayload);
@@ -366,26 +362,25 @@ function ProjectsInfo() {
       case "Team":
         const teamData = await fetchTeamData(filters);
         break;
-      case "Financial":
-        try {
-          // Fetch data only if it has not been previously set or if it's changed
-          const [financialData, projectDetails] = await Promise.all([
-            fetchFinancialData(),
-            fetchProjectDetails(),
-          ]);
-          setFinancialData(financialData);
-          setDetails(projectDetails);
-        } catch (error) {
-          console.error("Error fetching financial or project details:", error);
-        }
-        break;
-      case "Details":
-        // Only fetch project details if the data hasn't been set yet
-        if (!details) {
-          const projectDetails = await fetchProjectDetails();
-          setDetails(projectDetails);
-        }
-        break;
+      // case "Financial":
+      //   try {
+      //     const [financialData, projectDetails] = await Promise.all([
+      //       fetchFinancialData(),
+      //       fetchProjectDetails(),
+      //     ]);
+      //     setFinancialData(financialData);
+      //     setDetails(projectDetails);
+      //   } catch (error) {
+      //     console.error("Error fetching financial or project details:", error);
+      //   }
+      //   break;
+      // case "Details":
+      //   // Only fetch project details if the data hasn't been set yet
+      //   if (!details) {
+      //     const projectDetails = await fetchProjectDetails();
+      //     setDetails(projectDetails);
+      //   }
+      //   break;
       case "Timesheets":
         const timesheetData = await fetchTimesheetData(filters);
         break;
@@ -394,8 +389,6 @@ function ProjectsInfo() {
         break;
     }
   };
-
-  // Adjust the useEffect to run only when the necessary values change
   useEffect(() => {
     handleApiCalls();
   }, [selectedTab, projectId, companyId, teamsSortParams, timeSheetSortParams]);
