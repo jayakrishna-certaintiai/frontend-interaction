@@ -27,6 +27,7 @@ import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
 import { Add, Edit, FileUpload } from "@mui/icons-material";
+import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
 
 function TableIntro({
   heading,
@@ -131,8 +132,8 @@ function TableIntro({
     caseFilterFields,
     caseSortFields
   } = useContext(CaseContext);
-
-
+  
+  const { setTriggerClear, appliedTeamSortParams, appliedTeamFilterParams } = useContext(ProjectTeamContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -612,10 +613,10 @@ function TableIntro({
 
               {(page === "Employees") &&
                 (<>
-                <Tooltip title="Upload Employees/Wages"> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 1, py: 1, my: -0.1  }} onClick={onUploadClickX}>{(page === "Employees") && (
-                  // <GoUpload style={styleConstants.iconStyle} />
-                  <FileUpload style={styleConstants.iconStyle} />
-                )}</Button></Tooltip> </>)}
+                  <Tooltip title="Upload Employees/Wages"> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 1, py: 1, my: -0.1 }} onClick={onUploadClickX}>{(page === "Employees") && (
+                    // <GoUpload style={styleConstants.iconStyle} />
+                    <FileUpload style={styleConstants.iconStyle} />
+                  )}</Button></Tooltip> </>)}
               {(page === "Employees") &&
                 (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
                   <GoUpload style={styleConstants.iconStyle} />
@@ -708,13 +709,20 @@ function TableIntro({
         {page === "project" && `Sorted by: ${projectsSortFields};`}
         {page === "company" && ` Filtered by: ${clientFilterFields}`}
         {page === "project" && ` Filtered by: ${projectsFilterFields}`}
-
-        {page !== "projectTeam" && <span
+        {page === "projectTeam" && `Sorted by: ${appliedTeamSortParams};`}
+        {page === "projectTeam" && ` Filtered by: ${appliedTeamFilterParams}`}
+        <span
           style={styleConstants.clearFiltersStyle}
-          onClick={clearFilters}
+          onClick={() => {
+            if (page === "projectTeam") {
+              console.log("clicked `Clear Filter`");
+              setTriggerClear(true);
+            }
+            else clearFilters();
+          }}
         >
           Clear Filters
-        </span>}
+        </span>
         {/* <span>
           Active Filters: {countActiveFilters()}
         </span> */}

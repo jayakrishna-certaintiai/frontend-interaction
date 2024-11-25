@@ -176,7 +176,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [clearTeamMemberFilterTrigger, setClearTeamMemberFilterTrigger] = useState(false);
     const [triggerFilter, setTriggerFilter] = useState(false);
-    const { getFilterstate } = useContext(ProjectTeamContext)
+    const { getFilterstate, triggerClear, setTriggerClear } = useContext(ProjectTeamContext)
 
     const handleSearchInputChange = (event) => {
         const value = event.target.value.toLowerCase();
@@ -191,6 +191,12 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
         // console.log(companyId);
         setCompanyIds(companyId);
     }, [companyNames, filterValues.accounts]);
+
+    useEffect(() => {
+        if (triggerClear) {
+            clearFilters();
+        }
+    }, [triggerClear])
 
     const clearFilters = () => {
         // Reset all filter-related states
@@ -243,6 +249,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
         //     applyFilters();
         // }, 1000);
         setTriggerFilter(true);
+        setTriggerClear(false);
          // Or invoke the appropriate network call function here
     };
 
