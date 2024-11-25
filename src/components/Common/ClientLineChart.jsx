@@ -78,7 +78,7 @@ const ClientLineChart = ({ totalExpense, rndExpenseCumulative, date, symbol }) =
 
             },
             {
-                name: "R&D Expense",
+                name: "QRE Expense",
                 data: rndExpenseCumulative,
                 type: 'spline',
                 color: "#FD5707",

@@ -177,8 +177,8 @@ const tableData = {
     "SPOC Name",
     "SPOC Email",
     `Total Expense`,
-    "R&D Expense",
-    "R&D Potential (%)"
+    "QRE Expense",
+    "QRE Potential (%)"
   ],
   rows: [
     {
@@ -244,10 +244,10 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "Total Expense":
         sortField = "TotalExpense";
         break;
-      case "R&D Expense":
+      case "QRE Expense":
         sortField = "rndExpense";
         break;
-      case "R&D Potential (%)":
+      case "QRE Potential (%)":
         sortField = "rndPotential";
         break;
       default:
@@ -717,7 +717,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Total R&D Efforts(Hrs)
+                    Total QRE Efforts(Hrs)
                   </TableCell> 
                   <TableCell
                     sx={{
@@ -726,7 +726,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    {`R&D Cost (${currencySymbol} ${currency})`}
+                    {`QRE Cost (${currencySymbol} ${currency})`}
                   </TableCell>
                   <TableCell
                     sx={{
@@ -735,7 +735,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    R&D Potential(%)
+                    QRE Potential(%)
                   </TableCell>
                 </TableRow>
               </TableHead> */}

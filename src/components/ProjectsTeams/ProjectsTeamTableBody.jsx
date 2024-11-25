@@ -39,9 +39,9 @@ const cellLinkStyle = {
 //         "Total Hours",
 //         "Hourly Rate",
 //         "Total Cost",
-//         "R&D Potential (%)",
-//         "R&D Hours",
-//         "R&D Cost",
+//         "QRE Potential (%)",
+//         "QRE Hours",
+//         "QRE Cost",
 //     ],
 // };
 
@@ -53,7 +53,7 @@ const ProjectsTeamTableBody = ({ data }) => {
                     <ContactTableCell id={row?.teamMemberId} name={row?.employeeId} />
                     <ContactTableCell id={row?.teamMemberId} name={row?.firstName || row?.lastName ? row?.firstName + " " + row?.lastName : ""} />
                     <TableCell sx={{ ...cellStyle, textAlign: "left" }} id={row?.teamMemberId} > {row?.employementType || ""} </TableCell>
-                    <TableCell sx={{...cellStyle, textAlign: "left"}} id={row?.teamMemberId}>{row?.employeeTitle}</TableCell>
+                    <TableCell sx={{ ...cellStyle, textAlign: "left" }} id={row?.teamMemberId}>{row?.employeeTitle}</TableCell>
                     <CompanyTableCell id={row?.companyId} name={row?.companyName} />
                     <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
                     <ProjectTableCell id={row?.projectId} name={row?.projectName} />

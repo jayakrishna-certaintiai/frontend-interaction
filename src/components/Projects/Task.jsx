@@ -49,7 +49,7 @@ const tableData = {
         "Hourly Rate",
         "Task Effort(Hrs)",
         "Total Expense",
-        "R&D Expense",
+        "QRE Expense",
 
     ],
     rows: [
@@ -89,9 +89,9 @@ function Task({
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
         return () => {
-          document.body.style.overflow = "";
+            document.body.style.overflow = "";
         };
-      }, [filterPanelOpen]);
+    }, [filterPanelOpen]);
 
     const getTaskSortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -119,7 +119,7 @@ function Task({
             case "Total Expense":
                 sortField = "taskTotalExpense";
                 break;
-            case "R&D Expense":
+            case "QRE Expense":
                 sortField = "RnDExpense";
                 break;
             default:

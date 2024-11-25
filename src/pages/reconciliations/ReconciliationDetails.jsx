@@ -28,9 +28,9 @@ const fieldMapping = {
 };
 
 const columnsTable1 = [
-  "Non R&D Hours",
-  "R&D Hours",
-  "R&D Expense",
+  "Non QRE Hours",
+  "QRE Hours",
+  "QRE Expense",
   "Uncertain Hours",
 ];
 
@@ -44,8 +44,8 @@ const columnsTable2 = [
 const columnsTable3 = [
   "Timestamp",
   "Modified By",
-  "R&D Hours",
-  "R&D Task Description",
+  "QRE Hours",
+  "QRE Task Description",
 ];
 
 const tableData2 = [
