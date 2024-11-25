@@ -20,6 +20,7 @@ import SheetsListing from "../Common/SheetsListing";
 import { SheetsContext } from "../../context/SheetsContext";
 import { HiFilter } from "react-icons/hi";
 import ProjectsFilters from "./ProjectsFilters";
+import DownloadModalForm from "../Common/DownloadModalForm";
 
 const tableData = {
   columns: [
@@ -139,7 +140,9 @@ function ProjectsTableStack({ onApplyFilters,
   const [updatePurpose, setUpdatePurpose] = useState("updates");
   const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
   const [updateData, setUpdateData] = useState([]);
+  const [downloadData, setDownloadData] = useState([]);
   const [showSendUpdates, setShowSendupdates] = useState(false);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
   const { fetchProjectsSheets } = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
@@ -387,9 +390,18 @@ function ProjectsTableStack({ onApplyFilters,
     setUpdatePurpose("updates");
   }
 
+  const handleDownloadClick = (val) => {
+    setDownloadData([]);
+    setShowDownloadModal(true);
+  }
+
   const handleShowSendUpdates = () => {
     setShowSendupdates(!showSendUpdates);
   }
+
+  const handleCloseDownloadModal = () => {
+    setShowDownloadModal(false);
+  };
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -703,14 +715,18 @@ function ProjectsTableStack({ onApplyFilters,
         }}
       >
         <Box>
+          <DownloadModalForm open={showDownloadModal} tableColumn={tableData} handleClose={handleCloseDownloadModal} projects={projects} fetchProjects={fetchProjects} />
+        </Box >
+        <Box>
           <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
         </Box >
         <TableIntro
           heading={
             pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
           }
-          btnName={"New Project"}
+          btnName={"Project"}
           btnName2={"SPOC"}
+          btnNameD={""}
           btnName3={"Upload"}
           page={"project"}
           data={projects}
@@ -720,6 +736,7 @@ function ProjectsTableStack({ onApplyFilters,
           onUploadClick={handleUploadClick}
           onUploadClick2={handleSendUpdatesClick}
           onUploadClick3={handleProjectsUploadClick}
+          onDownloadClick={handleDownloadClick}
           onSearch={handleSearch}
           items={["All Projects", "Recently Viewed"]}
           latestUpdateTime={latestUpdateTime}

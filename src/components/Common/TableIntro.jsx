@@ -27,7 +27,7 @@ import FilterPanel from "./FilterPanel";
 import TableHeaderDropdown from "./TableHeaderDropdown";
 import { Link } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
-import { Add, Edit, FileUpload } from "@mui/icons-material";
+import { Add, Download, Edit, FileUpload } from "@mui/icons-material";
 
 function TableIntro({
   heading,
@@ -49,10 +49,12 @@ function TableIntro({
   isPinnedState,
   onPinClicked,
   btnName2,
+  btnNameD,
   btnName3,
   btnNameX,
   onUploadClickX,
   onUploadClick2,
+  onDownloadClick,
   onUploadClick3,
   handleSelectedTab,
   selectedTab,
@@ -236,6 +238,16 @@ function TableIntro({
         backgroundColor: "#00A398",
       },
       width: "-6em",
+    },
+    downloadButtonStyle: {
+      borderRadius: "10px",
+      backgroundColor: "#00A398",
+      height: "2.2em",
+      mr: 2,
+      "&:hover": {
+        backgroundColor: "#00A398",
+      },
+      width: "5px",
     },
     iconStyle: { fontSize: "20px", color: "#FFFFFF" },
     addIconStyle: {
@@ -604,8 +616,20 @@ function TableIntro({
             <>
 
               {(page === "project") &&
-                (<> {selectedTab === "All Projects" && <Tooltip
-                  title={page === "project" ? "Update SPOC" : "Perform action"}> <Button variant="contained" sx={styleConstants.updateButtonStyle} onClick={onUploadClick2}> <Edit sx={{ mr: 0.2, height: 16 }} />{btnName2}</Button> </Tooltip>}
+                (<>
+                  {selectedTab === "All Projects" && <Tooltip
+                    title={page === "project" ? "Download Projects" : "Perform action"}> <Button variant="contained" sx={{
+                      ...styleConstants.downloadButtonStyle,
+                      minWidth: 45,
+                      padding: "4px 8px",
+                    }} onClick={onDownloadClick}> <Download sx={{ height: 20 }} />{btnNameD}</Button> </Tooltip>}
+                  {selectedTab === "All Projects" && <Tooltip
+                    title={page === "project" ? "Update SPOC" : "Perform action"}> <Button variant="contained" sx={
+                      {
+                        ...styleConstants.downloadButtonStyle,
+                        minWidth: 85,
+                        padding: "4px 8px"
+                      }} onClick={onUploadClick2}> <Edit sx={{ mr: 0.2, height: 16 }} />{btnName2}</Button> </Tooltip>}
                   {selectedTab === "Uploaded Sheets" && <Tooltip
                     title={page === "project" ? "Upload Project" : "Perform action"}><Button variation="contained" sx={{ ...styleConstants.updateButtonStyle, color: "white", px: 2, py: 0.8, my: -0.1 }} onClick={onUploadClick3}>{(page === "project") && (
                       <GoUpload style={styleConstants.iconStyle} />
@@ -616,10 +640,10 @@ function TableIntro({
 
               {(page === "Employees") &&
                 (<>
-                <Tooltip title="Upload Employees/Wages"> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 1, py: 1, my: -0.1  }} onClick={onUploadClickX}>{(page === "Employees") && (
-                  // <GoUpload style={styleConstants.iconStyle} />
-                  <FileUpload style={styleConstants.iconStyle} />
-                )}</Button></Tooltip> </>)}
+                  <Tooltip title="Upload Employees/Wages"> <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white", px: 1, py: 1, my: -0.1 }} onClick={onUploadClickX}>{(page === "Employees") && (
+                    // <GoUpload style={styleConstants.iconStyle} />
+                    <FileUpload style={styleConstants.iconStyle} />
+                  )}</Button></Tooltip> </>)}
               {(page === "Employees") &&
                 (<>  {selectedTab === "Uploaded Sheets" && <Button variation="contained" sx={{ ...styleConstants.newCompanyButtonStyle, color: "white" }} onClick={onUploadClickX}>{(page === "Employees") && (
                   <GoUpload style={styleConstants.iconStyle} />
