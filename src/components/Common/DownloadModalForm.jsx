@@ -11,12 +11,10 @@ import {
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import * as yup from "yup";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
-import SpocUpdateModal from "./SpocUpdateModal";
-import SpocAddProjectModal from "./SpocAddProjectModal";
+import DownloadAccountModal from "./DownloadAccountModal";
 
 const token = localStorage.getItem("tokens");
 const token_obj = JSON.parse(token);
@@ -29,7 +27,7 @@ const styles = {
         gap: 2,
         borderRadius: "20px",
         margin: "auto",
-        maxWidth: "80%",
+        maxWidth: "50%",
         width: 1200,
         height: "500",
         position: "absolute",
@@ -145,6 +143,7 @@ function DownloadModalForm({
     updateData,
     updatePurpose,
     projects,
+    company,
     fetchProjects
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
@@ -154,33 +153,33 @@ function DownloadModalForm({
     const [detailedSelectedUpdates, setDetailedSelectedUpdates] = React.useState([]);
     const [allUpdates, setAllUpdates] = React.useState([]);
     const [feedUpdates, setFeedUpdates] = useState([]);
-    const [selectedProjectIds, setSelectedProjectIds] = useState([]);
+    const [selectedCompanyIds, setSelectedCompanyIds] = useState([]);
 
-    const handleSelectedProjects = (projectId, checked) => {
+    const handleSelectedCompany = (company, checked) => {
         if (checked) {
-            setSelectedProjectIds([...selectedProjectIds, projectId]);
-
+            setSelectedCompanyIds(prevIds => [...prevIds, company.companyId]);
         } else {
-            const updatedProjects = selectedProjectIds.filter(pr => (pr !== projectId));
-            setSelectedProjectIds(updatedProjects);
-
+            setSelectedCompanyIds(prevIds => prevIds.filter(id => id !== company.companyId));
         }
     }
+
+
 
     const handleSelectAllProjects = (checked) => {
         const allProjectIds = [];
         if (checked) {
-            projects.forEach(project => {
-                allProjectIds.push(project.projectId);
+            company.forEach(project => {
+                allProjectIds.push(project.company);
             })
         }
-        setSelectedProjectIds(allProjectIds);
-
+        setSelectedCompanyIds(allProjectIds);
+        console.log("all comapny", company);
     }
 
-    const getAllSelectedProject = (selectedProjectIds, selectedSpocProjects) => {
-        setSelectedProjectIds(selectedProjectIds);
+    const getAllSelectedProject = (selectedCompanyIds, selectedSpocProjects) => {
+        setSelectedCompanyIds(selectedCompanyIds);
     }
+
     const handleExpandIconClick = () => {
         setIsVisible(!isVisible);
     };
@@ -213,11 +212,10 @@ function DownloadModalForm({
 
 
     useEffect(() => {
-        const UpdatesData = selectedUpdates.map((project) => ({ updateId: project.updateId, projectId: project.projectId }));
+        const UpdatesData = selectedUpdates.map((project) => ({ updateId: project.updateId, company: project.company }));
     }, [selectedUpdates])
-
     const handleDownload = async () => {
-        if (selectedProjectIds.length === 0) {
+        if (selectedCompanyIds.length === 0) {
             toast.error("Please select at least one project to download.");
             return;
         }
@@ -232,7 +230,7 @@ function DownloadModalForm({
                     headers: {
                         Authorization: `Bearer ${token_obj?.accessToken}`,
                     },
-                    params: { projectIds: JSON.stringify(selectedProjectIds) },
+                    params: { companyIds: JSON.stringify(selectedCompanyIds) },
                     responseType: "blob",
                 }
             );
@@ -246,11 +244,26 @@ function DownloadModalForm({
                 link.href = blobUrl;
 
                 const contentDisposition = response.headers["content-disposition"];
-                const fileName = contentDisposition
-                    ? contentDisposition.split("filename=")[1]?.replace(/"/g, "")
-                    : "projects-report.pdf";
+                let fileName = "projects-report";
 
-                link.download = fileName || "projects-report.pdf";
+                if (contentDisposition) {
+                    fileName = contentDisposition.split("filename=")[1]?.replace(/"/g, "");
+                }
+
+                // Get the file extension from the content-type header
+                const contentType = response.headers["content-type"];
+                let fileExtension = ".xlsx"; // Default extension
+                if (contentType) {
+                    if (contentType.includes("csv")) {
+                        fileExtension = ".csv";
+                    } else if (contentType.includes("pdf")) {
+                        fileExtension = ".pdf";
+                    } else if (contentType.includes("msword")) {
+                        fileExtension = ".docx";
+                    }
+                }
+
+                link.download = `${fileName}${fileExtension}`;
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
@@ -262,11 +275,9 @@ function DownloadModalForm({
                 toast.error("Failed to download. No data received.");
             }
         } catch (error) {
-            console.error("Download error:", error);
             toast.error(error.response?.data?.message || "Error downloading file.");
         }
     };
-
     return isVisible ? (
         <Modal
             open={open}
@@ -291,10 +302,10 @@ function DownloadModalForm({
                 </Box>
                 <form onSubmit={() => { console.success("submitted"); }}>
                     <Box sx={{ height: '90%' }}>
-                        <SpocAddProjectModal open={addUpdatesOpen} getSelectedUpdates={getSelectedUpdates} handleClose={handleClose} interactionData={feedUpdates} projects={projects} handleSelectAllProjects={handleSelectAllProjects} handleSelectedProjects={handleSelectedProjects} getAllSelectedProject={getAllSelectedProject} />
+                        <DownloadAccountModal open={addUpdatesOpen} getSelectedUpdates={getSelectedUpdates} handleClose={handleClose} interactionData={feedUpdates} projects={projects} handleSelectAllProjects={handleSelectAllProjects} handleSelectedCompany={handleSelectedCompany} getAllSelectedProject={getAllSelectedProject} />
                     </Box>
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                        <Box><Typography>Selected {selectedProjectIds?.length} projects out of {projects?.length}</Typography></Box>
+                        <Box><Typography>Selected {selectedCompanyIds?.length} comapany out of {projects?.length}</Typography></Box>
                         <Box sx={styles.buttonBox}>
                             <Button
                                 variant="contained"
