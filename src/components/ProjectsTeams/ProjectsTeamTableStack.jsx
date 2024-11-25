@@ -276,7 +276,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                 />
 
                 <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-                <Box sx={{ marginLeft: "9px", marginTop: "-80px", display: "flex", alignItems: "center" }}>
+                <Box sx={{ marginLeft: "9px", marginTop: "-130px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
