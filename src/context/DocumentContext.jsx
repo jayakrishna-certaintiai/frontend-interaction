@@ -56,7 +56,7 @@ export const DocumentProvider = ({ children }) => {
       case "Category":
         sortField = "documentType";
         break;
-      case "R&D Potential (%)":
+      case "QRE Potential (%)":
         sortField = "rd_score";
         break;
       case "Status":

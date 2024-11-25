@@ -36,13 +36,13 @@ const tableData = {
     "Project Hours - FTE",
     "Project Hours - Sub-Con",
     "Project Hours - Total",
-    "R&D (%) - Potential",
-    "R&D (%) - Adjustment",
-    "R&D (%) - Final",
+    "QRE (%) - Potential",
+    "QRE (%) - Adjustment",
+    "QRE (%) - Final",
     "QRE - FTE",
     "QRE - Sub-Con",
     "QRE - Total",
-    "R&D Credits",
+    "QRE Credits",
     "Data Gathering",
     "Pending Data",
     "Timesheet Status",
@@ -52,7 +52,7 @@ const tableData = {
     "Survey - Sent Date",
     "Survey - Reminder Sent Date",
     "Survey - Response Date",
-    // "Survey - Reponse",
+    "Interaction - Status",
     "Technical Interview Status",
     "Technical Summary Status",
     "Financial summary Status",
@@ -126,6 +126,7 @@ function ProjectsTableStack({ onApplyFilters,
     setCurrentState,
     currentState,
     loading,
+    setProjectFilterState,
   } = useContext(ProjectContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -140,21 +141,15 @@ function ProjectsTableStack({ onApplyFilters,
   const [updateData, setUpdateData] = useState([]);
   const [showSendUpdates, setShowSendupdates] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
-  const [selectedProjectIds, setSelectedProjectIds] = useState([]);
   const { fetchProjectsSheets } = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
   const [spockEmail, setSpockEmail] = useState("");
   const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
   const [filterClicked, setFilterClicked] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [editFields, setEditFields] = useState([]);
-  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
-  const [editedValues, setEditedValues] = useState({});
-  const [selectedMenuItem, setSelectedMenuItem] = useState(null);
-  const [selectedColumnName, setSelectedColumnName] = useState('');
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
-  const [editMode, setEditMode] = useState([]);
+  const [activeFilterCount, setActiveFilterCount] = useState(0);
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -218,6 +213,13 @@ function ProjectsTableStack({ onApplyFilters,
       };
     }
   }, [projectFilterState]);
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   useEffect(() => {
     if (projectsSheets && projectsSheets.length > 0) {
@@ -447,6 +449,7 @@ function ProjectsTableStack({ onApplyFilters,
             task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_interaction_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
         })
 
@@ -569,75 +572,136 @@ function ProjectsTableStack({ onApplyFilters,
 
   const handleFilterClick = () => {
     setFilterClicked(!filterClicked);
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
     setTimeout(() => {
-      setDrawerOpen(false);
+      setFilterPanelOpen(false);
       setFilterClicked(false);
     }, 0);
   };
-
-  const handleFilterClose = () => {
-    setFilterPanelOpen(false);
-  };
-
   const countActiveFilters = () => {
     let count = 0;
+    const storedFilters = JSON.parse(localStorage.getItem("projectFilters")) || projectFilterState;
+
+    // if (storedFilters?.company?.length > 0) count += 1;
+    // if (storedFilters?.accYear?.length > 0) count += 1;
+
     if (projectFilterState?.company?.length > 0) count += 1;
-    if (projectFilterState?.accYear?.length > 0) count += 1;
-    if (Array.isArray(projectFilterState?.spocName)) {
-      if (projectFilterState.spocName.some(spocName => spocName?.trim() !== "")) {
-        count += 1;
-      }
+    if (projectFilterState?.fiscalYear?.length > 0) count += 1;
+
+    if (Array.isArray(storedFilters?.spocName)) {
+      if (storedFilters.spocName.some(spocName => spocName?.trim() !== "")) { count += 1; }
     }
-    if (Array.isArray(projectFilterState?.spocEmail)) {
-      if (projectFilterState.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) {
-        count += 1;
-      }
-    }
-    if (Array.isArray(projectFilterState?.totalExpense)) {
-      if (projectFilterState.totalExpense.some(expense => expense > 0)) {
-        count += 1;
-      }
-    }
-    if (Array.isArray(projectFilterState?.rndExpense)) {
-      if (projectFilterState.rndExpense.some(expense => expense > 0)) {
-        count += 1;
-      }
-    }
-    if (Array.isArray(projectFilterState?.rndPotential)) {
-      if (projectFilterState.rndPotential.some(potential => potential > 0)) {
-        count += 1;
-      }
+    if (Array.isArray(storedFilters?.spocEmail)) {
+      if (storedFilters.spocEmail.some(spocEmail => spocEmail?.trim() !== "")) { count += 1; }
     }
 
+    if (Array.isArray(storedFilters?.dataGathering)) {
+      if (storedFilters.dataGathering.some(dataGathering => dataGathering?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.projectStatus)) {
+      if (storedFilters.projectStatus.some(projectStatus => projectStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.surveyStatus)) {
+      if (storedFilters.surveyStatus.some(surveyStatus => surveyStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.timesheetStatus)) {
+      if (storedFilters.timesheetStatus.some(timesheetStatus => timesheetStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.fteCostStatus)) {
+      if (storedFilters.fteCostStatus.some(fteCostStatus => fteCostStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.subconCostStatus)) {
+      if (storedFilters.subconCostStatus.some(subconCostStatus => subconCostStatus?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.technicalInterviewStatus)) {
+      if (storedFilters.technicalInterviewStatus.some(technicalInterviewStatus => technicalInterviewStatus?.trim() !== "")) { count += 1; }
+    }
+
+
+    if (Array.isArray(storedFilters?.technicalSummaryStatus)) {
+      if (storedFilters.technicalSummaryStatus.some(technicalSummaryStatus => technicalSummaryStatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.financialSummaryStatus)) {
+      if (storedFilters.financialSummaryStatus.some(financialSummaryStatus => financialSummaryStatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.claimsFormstatus)) {
+      if (storedFilters.claimsFormstatus.some(claimsFormstatus => claimsFormstatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.finalReviewStatus)) {
+      if (storedFilters.finalReviewStatus.some(finalReviewStatus => finalReviewStatus?.trim() !== "")) { count += 1; }
+    }
+
+    if (Array.isArray(storedFilters?.lastUpdateBy)) {
+      if (storedFilters.lastUpdateBy.some(lastUpdateBy => lastUpdateBy?.trim() !== "")) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_fte_cost)) {
+      if (storedFilters.s_fte_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_subcon_cost)) {
+      if (storedFilters.s_subcon_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_total_project_cost)) {
+      if (storedFilters.s_total_project_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_fte_qre_cost)) {
+      if (storedFilters.s_fte_qre_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_subcon_qre_cost)) {
+      if (storedFilters.s_subcon_qre_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_qre_cost)) {
+      if (storedFilters.s_qre_cost.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_fte_hours)) {
+      if (storedFilters.s_fte_hours.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_subcon_hours)) {
+      if (storedFilters.s_subcon_hours.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_total_hours)) {
+      if (storedFilters.s_total_hours.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_rnd_adjustment)) {
+      if (storedFilters.s_rnd_adjustment.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.rndFinal)) {
+      if (storedFilters.rndFinal.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.s_rd_credits)) {
+      if (storedFilters.s_rd_credits.some(expense => expense > 0)) { count += 1; }
+    }
+    if (Array.isArray(storedFilters?.rndPotential)) {
+      if (storedFilters.rndPotential.some(potential => potential > 0)) { count += 1; }
+    }
     return count;
+  };
+
+  const updateFilters = (newFilters) => {
+    setProjectFilterState(newFilters);
+    const count = countActiveFilters(newFilters);
+    setActiveFilterCount(count);
+
+    localStorage.setItem("projectFilters", JSON.stringify(newFilters));
   };
 
 
   return (
     <>
-      {drawerOpen && <div style={styleConstants.overlay} />}
+      {filterPanelOpen && <div style={styleConstants.overlay} />}
       <Box
         sx={{
-          opacity: drawerOpen ? 15 : 1,
+          opacity: filterPanelOpen ? 15 : 1,
           transition: 'opacity 0.3s ease-in-out',
         }}
       >
-        {/* {showSaveCancelButtons && (
-          <>
-            <Button variant="contained" color="primary" onClick={handleSave}>
-              Save
-            </Button>
-            <Button variant="outlined" color="secondary" onClick={handleCancel}>
-              Cancel
-            </Button>
-          </>
-        )} */}
         <Box>
           <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
         </Box >
@@ -670,6 +734,7 @@ function ProjectsTableStack({ onApplyFilters,
           handleSelectedTab={handleSelectedTab}
           selectedTab={selectedTab}
           totalSheetsNumber={projectsSheets?.length}
+          countActiveFilters={countActiveFilters}
         />
         <ProjectsAddModal
           open={showAddProjectsModal}
@@ -718,7 +783,7 @@ function ProjectsTableStack({ onApplyFilters,
           </Box>
           <Drawer
             anchor="left"
-            open={drawerOpen}
+            open={filterPanelOpen}
             onClose={handleFilterPanelClose}
             sx={{
               width: '300px',
@@ -733,6 +798,7 @@ function ProjectsTableStack({ onApplyFilters,
                 page={page}
                 documentType={documentType}
                 onApplyFilters={onApplyFilters}
+                countActiveFilters={countActiveFilters}
                 style={{ position: 'absolute', left: 0 }}
               />
             )}
@@ -742,7 +808,7 @@ function ProjectsTableStack({ onApplyFilters,
         <Box
           sx={{
             flexGrow: 1,
-            marginLeft: drawerOpen ? '300px' : '0',
+            marginLeft: filterPanelOpen ? '300px' : '0',
             // maxHeight: "82vh",
             // overflowY: "auto",
           }}
@@ -750,7 +816,7 @@ function ProjectsTableStack({ onApplyFilters,
           {selectedTab === "All Projects" && <TableContainer
             sx={{
               maxHeight: "72vh",
-              overflowY: "auto",
+              // overflowY: "auto",
               borderTopLeftRadius: "10px",
             }}>
 
@@ -796,7 +862,7 @@ function ProjectsTableStack({ onApplyFilters,
         <Box
           sx={{
             flexGrow: 1,
-            marginLeft: drawerOpen ? '300px' : '0',
+            marginLeft: filterPanelOpen ? '300px' : '0',
             // maxHeight: "82vh",
             // overflowY: "auto",
           }}

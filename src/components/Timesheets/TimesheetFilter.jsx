@@ -187,8 +187,6 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
   // const [uploadedOn, setUploadedOn] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
-  const [showStartDate, setShowStartDate] = useState(false);
-  const [showEndDate, setShowEndDate] = useState(false);
   const [showUploadedOn, setShowUploadedOn] = useState(false);
   const [showAccountingYear, setShowAccountingYear] = useState(false);
   const [showTotalHours, setShowTotalHours] = useState(false);
@@ -196,6 +194,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
   const [projectsCountError, setProjectsCountError] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
   const [accountingYearList, setAccountingYearList] = useState([]);
+  const [triggerFilter, setTriggerFilter] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
@@ -387,7 +386,14 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
     setProjectsCountError('');
     onApplyFilters({});
     triggerTimesheetClearFilters();
+    setTriggerFilter(true);
   };
+
+  useEffect(() => {
+    if (triggerFilter) {
+      applyFilters();
+    }
+  }, [triggerFilter])
 
 
   const applyFilters = () => {
@@ -408,6 +414,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
     };
 
     fetchTimesheets(filters);
+    setTriggerFilter(false);
   };
 
   const handleDateChange = (dateType) => (event) => {

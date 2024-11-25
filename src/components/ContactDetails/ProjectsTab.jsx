@@ -67,7 +67,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
   const [filteredRows, setFilteredRows] = useState([]);
   // const [sortField, setSortField] = useState("");
   // const [sortOrder, setSortOrder] = useState("");
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [selectedProjectNames, setSelectedProjectNames] = useState([]);
   const [selectedProjectId, setSelectedProjectId] = useState([]);
@@ -76,6 +76,12 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
   const [sortParams, setSortParams] = useState({});
   const [filterParams, setFilterParams] = useState([]);
 
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   useEffect(() => {
     const filteredData = data?.filter(task => (
@@ -107,7 +113,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
   }, [filterParams])
 
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
@@ -116,7 +122,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
   }
 
   const handleFilterClose = () => {
-    setDrawerOpen(false);
+    setFilterPanelOpen(false);
     setFilterPanelOpen(false);
   }
 
@@ -170,7 +176,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
           />
         </Box>
       </Box>
-      <Drawer anchor="left" open={drawerOpen} onClose={handleFilterClose}
+      <Drawer anchor="left" open={filterPanelOpen} onClose={handleFilterClose}
         sx={{
           width: '300px',
           flexShrink: 0,
@@ -182,12 +188,12 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
       <Box>
         <TableContainer
           sx={{
-            width: drawerOpen ? "calc(100% - 280px)" : "100%",
+            width: filterPanelOpen ? "calc(100% - 280px)" : "100%",
             overflowX: "auto",
             maxHeight: "50vh",
             flexGrow: 1,
-            marginLeft: drawerOpen ? '280px' : '0',
-            borderTopLeftRadius: drawerOpen ? "20px" : "0",
+            marginLeft: filterPanelOpen ? '280px' : '0',
+            borderTopLeftRadius: filterPanelOpen ? "20px" : "0",
             overflow: "hidden",
           }}
         >

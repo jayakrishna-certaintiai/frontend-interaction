@@ -85,6 +85,8 @@ const styles = {
             backgroundColor: "#00A398",
         },
         whiteSpace: "nowrap",
+        mt: 3,
+        mb: -0.5
     },
     goDownloadIcon: {
         color: "white",
@@ -202,11 +204,11 @@ function ProjectsInfoboxHeader({
         }
     }, [data, specificId, page]);
 
-    useEffect(() => {
-        if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
-            onItemSelected(data[selectedIndex]);
-        }
-    }, [selectedIndex, data, onItemSelected]);
+    // useEffect(() => {
+    //     if (data && data.length > 0 && selectedIndex >= 0 && onItemSelected) {
+    //         onItemSelected(data[selectedIndex]);
+    //     }
+    // }, [selectedIndex, data, onItemSelected]);
 
     useEffect(() => {
         if (selectedIndex >= 0 && itemRefs.current[selectedIndex]) {
@@ -266,6 +268,7 @@ function ProjectsInfoboxHeader({
         }
     }
 
+
     const fetchCompanyData = async () => {
         try {
             const response1 = await axios.get(
@@ -282,6 +285,23 @@ function ProjectsInfoboxHeader({
     useEffect(() => {
         fetchCompanyData();
     }, [localStorage?.getItem("keys")]);
+
+    // const fetchProjectDetailsw = async () => {
+    //     try {
+    //         const response1 = await axios.get(
+    //             `${BaseURL}/api/v1/company/${localStorage.getItem(
+    //                 "userid"
+    //             )}/${comId}/${projectId}/project-details`, Authorization_header()
+    //         );
+    //         setClientsData(response1?.data?.data?.list);
+    //     } catch (error) {
+    //         console.error(error);
+    //     }
+    // };
+
+    // useEffect(() => {
+    //     fetchProjectDetailsw();
+    // }, [localStorage?.getItem("keys")]);
 
     const addContact = async (contactInfo) => {
         const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem(
@@ -352,9 +372,7 @@ function ProjectsInfoboxHeader({
             <Box sx={styles.flexBox}>
                 <Box sx={styles.paddingLeftBox}>
                     <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
-                        {/* {page === "companies" ? "Accounts" : page}{" "} */}
-                        {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
-                        <span style={styles.appleSpan}>{head1} <ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /> </span>
+                        {/* <span style={styles.appleSpan}>{head1} <ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /> </span> */}
                         {projectId && (
                             <span style={{ ...styles.optionalIdentifierStyle }}>{projectId} - </span>
                         )}
@@ -378,7 +396,7 @@ function ProjectsInfoboxHeader({
                             </Button>
                         )}
                     {useHasAccessToFeature("F033", "P000000007") &&
-                        (page === "companies" || page === "projects") && (
+                        (page === "companies" || page === "project") && (
                             <Button
                                 variant="contained"
                                 sx={styles.buttonStyle}

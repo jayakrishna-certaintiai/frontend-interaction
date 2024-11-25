@@ -111,6 +111,7 @@ function ProjectsInfo() {
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const { fetchUserDetails } = useContext(FilterListContext);
+  const [loading, setLoading] = useState(true);
   const [projectId, setProjectId] = useState("");
   const [companyId, setCompanyId] = useState();
   const [pinStates, setPinStates] = useState({
@@ -118,17 +119,12 @@ function ProjectsInfo() {
     "Recently Viewed": false,
   });
   const location = useLocation();
-  const queryParams = new URLSearchParams(location.search);
-  // queryParams.get('verifycode');
-  const ProjectId = queryParams.get('projectId');
-  const SelectedTab = queryParams.get('tabName');
   useEffect(() => {
-    setProjectId(ProjectId);
-    setSelectedTab(SelectedTab || "Financial");
-  }, [localStorage?.getItem("keys")])
+    const queryParams = new URLSearchParams(location.search);
+    const ProjectId = queryParams.get("projectId");
 
-  console.log("details projectId", location);
-
+    if (ProjectId) setProjectId(ProjectId);
+  }, [location.search]);
 
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
@@ -185,6 +181,7 @@ function ProjectsInfo() {
     setSelectedProject(selectedItemData);
     setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
+    fetchProjectDetails();
   };
 
   const handleDocumentUploadSuccess = () => {
@@ -209,6 +206,15 @@ function ProjectsInfo() {
     });
     setShouldRefetch(false);
   }, [projectId, shouldRefetch]);
+
+  // useEffect(() => {
+  //   fetchProjectDetails({
+  //     companyIds: [companyId?.toString()],
+  //     relatedTo: "projects",
+  //     relationId: projectId?.toString(),
+  //   });
+  //   setShouldRefetch(false);
+  // }, [projectId, shouldRefetch]);
 
   // Fetch Team Data Function
   const fetchTeamData = async (filters = {}) => {
@@ -272,28 +278,41 @@ function ProjectsInfo() {
       )}/${companyId}/${projectId}/get-project-financials`;
 
       const response = await axios.get(url, { headers });
-      return response.data?.data;
+      // return response.data?.data;
+      setFinancialData(response?.data?.data);
     } catch (error) {
       console.error("Error fetching financial data:", error);
       return null;
     }
   };
 
+  useEffect(() => {
+    fetchFinancialData()
+  }, [companyId, projectId])
+
   // Fetch Project Details Data Function
   const fetchProjectDetails = async () => {
+    if (details) {
+      console.log("Project details already fetched.");
+      return;
+    }
     try {
+      setLoading(true); // Start loading
       const headers = Authorization_header().headers;
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${companyId}/${projectId}/project-details`;
+      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/project-details`;
 
       const response = await axios.get(url, { headers });
-      return response.data?.data;
+      setDetails(response?.data?.data);
     } catch (error) {
       console.error("Error fetching project details:", error);
-      return null;
+    } finally {
+      setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchProjectDetails();
+  }, [companyId, projectId]);
 
   // Fetch Timesheet Data Function
   const fetchTimesheetData = async (filters = {}) => {
@@ -328,7 +347,6 @@ function ProjectsInfo() {
 
       const url = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
         "userid"
-        // )}/${companyId}/${projectId}/get-timesheets-by-project?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
       )}/${companyId}/timesheet-logs?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
 
       const response = await axios.get(url, timesheetPayload);
@@ -340,37 +358,37 @@ function ProjectsInfo() {
   };
 
   const handleApiCalls = async (filters = {}) => {
-    if (projectId && companyId) {
-      switch (selectedTab) {
-        case "Team":
-          const teamData = await fetchTeamData(filters);
-          break;
-        case "Financial":
-          try {
-            const [financialData, projectDetails] = await Promise.all([
-              fetchFinancialData(projectId, companyId),
-              fetchProjectDetails(projectId, companyId),
-            ]);
-            setFinancialData(financialData);
-            setDetails(projectDetails);
-          } catch (error) {
-            console.error("Error fetching financial or project details:", error);
-          }
-          break;
-        case "Details":
-          const projectDetails = await fetchProjectDetails(projectId, companyId);
-          setDetails(projectDetails);
-          break;
-        case "Timesheets":
-          const timesheetData = await fetchTimesheetData(filters);
-          break;
-        default:
-          console.error("Invalid tab selected");
-          break;
-      }
+    switch (selectedTab) {
+      case "Team":
+        const teamData = await fetchTeamData(filters);
+        break;
+      // case "Financial":
+      //   try {
+      //     const [financialData, projectDetails] = await Promise.all([
+      //       fetchFinancialData(),
+      //       fetchProjectDetails(),
+      //     ]);
+      //     setFinancialData(financialData);
+      //     setDetails(projectDetails);
+      //   } catch (error) {
+      //     console.error("Error fetching financial or project details:", error);
+      //   }
+      //   break;
+      // case "Details":
+      //   // Only fetch project details if the data hasn't been set yet
+      //   if (!details) {
+      //     const projectDetails = await fetchProjectDetails();
+      //     setDetails(projectDetails);
+      //   }
+      //   break;
+      case "Timesheets":
+        const timesheetData = await fetchTimesheetData(filters);
+        break;
+      default:
+        console.error("Invalid tab selected");
+        break;
     }
   };
-
   useEffect(() => {
     handleApiCalls();
   }, [selectedTab, projectId, companyId, teamsSortParams, timeSheetSortParams]);
@@ -651,9 +669,12 @@ function ProjectsInfo() {
             }}
           >
             <ProjectsInfoboxHeader
-              head1={selectedProject?.projectCode}
-              head={selectedProject?.projectName}
-              projectId={selectedProject?.projectId}
+              // head1={details?.overview[0]?.projectCode}
+              // head={details?.overview[0]?.projectName}
+              // projectId={details?.overview[0]?.projectId}
+              head1={selectedTab?.projectCode}
+              head={selectedTab?.projectName}
+              projectId={selectedTab?.projectId}
               page={"project"}
               downloadPermission={isDownload}
               data={filteredRows}
@@ -702,7 +723,7 @@ function ProjectsInfo() {
                     data={details?.overview[0]}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
-                    fetchData={fetchProjectDetails}
+                    // fetchData={fetchProjectDetails}
                     milestones={details?.milestones}
                   />
                 )}

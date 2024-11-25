@@ -15,10 +15,8 @@ const AuthCallback = () => {
     const query = new URLSearchParams(window.location.search); // Extract query params
     const authorizationCode = query.get("code"); // Extract the authorization code
 
-    console.log("Authorization Code:", authorizationCode);
 
     if (authorizationCode) {
-      console.log("Authorization Code 2:", authorizationCode);
       const processAuthorizationCode = async () => {
         setLoading(true);
 
@@ -26,11 +24,8 @@ const AuthCallback = () => {
           const response = await axios.post(`${BaseURL}/api/v1/auth/callback`, {
             code: authorizationCode, // Send the authorization code to backend
           });
-          console.log("(response.data:", response.data);
           if (response.data.success) {
             const { rolesInfo, userInfo, tokens } = response?.data?.data?.data;
-            console.log(rolesInfo, userInfo, tokens);
-            // Store tokens and user info
             login();
             localStorage.setItem(
               "userName",

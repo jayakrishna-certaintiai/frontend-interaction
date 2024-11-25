@@ -82,8 +82,16 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const [loader, setLoader] = useState(false);
     const [technicalSummarySortParams, setTechnicalSummarySortParams] = useState({ sortField: null, sortOrder: null });
     const [filterClicked, setFilterClicked] = useState(false);
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+
+    useEffect(() => {
+        document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [filterPanelOpen]);
+
     const getTechnicalSummarySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
             case "Technical Summary ID":
@@ -132,11 +140,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             queryParams.append("sortOrder", technicalSummarySortParams.sortOrder);
         }
 
-        if (filters.projectCodes && filters.projectCodes.length > 0) {
-            queryParams.append("projectCodes", filters.projectCodes);
-        }
-        if (filters.projectCodes && filters.projectCodes.length > 0) {
-            queryParams.append("projectCodes", filters.projectCodes);
+        if (filters.caseProjectCodes && filters.caseProjectCodes.length > 0) {
+            queryParams.append("caseProjectCodes", JSON.stringify(filters.caseProjectCodes));
         }
 
         if (filters.summaryProjectNames && filters.summaryProjectNames.length > 0) {
@@ -158,6 +163,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         setLoader(true);
         try {
             const response = await axios.get(url, payload);
+            console.log(response?.data?.data);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
@@ -205,26 +211,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
         );
         const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        
-    }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
 
-    // useEffect(() => {
-    //     const filtered = projectSummaryData.filter((data) =>
-    //         data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.summaryStatus?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
-    //         data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
-    //         FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
-    //         data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
-    //     );
-    //     const newData = filtered.slice(currentPageNumber * rowsPerPage, (currentPageNumber * rowsPerPage) + rowsPerPage);
-    //     setFilteredData(newData);
-    //     // console.log(newData);
-    // }, [projectSummaryData, search, rowsPerPage, currentPageNumber]);
+    }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
@@ -351,14 +339,14 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
-        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
         setFilterPanelOpen(!filterPanelOpen);
     };
 
     const handleFilterPanelClose = () => {
         setFilterPanelOpen(false);
         setTimeout(() => {
-            setDrawerOpen(false);
+            setFilterPanelOpen(false);
             setFilterClicked(false);
         }, 0);
     };
@@ -442,7 +430,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     <InputLabel sx={styles.label}>Technical Summary</InputLabel>
                     <Drawer
                         anchor="left"
-                        open={drawerOpen}
+                        open={filterPanelOpen}
                         onClose={handleFilterPanelClose}
                         sx={{
                             width: '300px',
@@ -460,6 +448,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                                         page={page}
                                         documentType={documentType}
                                         onApplyFilters={applyFiltersAndFetch}
+                                        getSummaryListing={getSummaryListing}
                                         style={{ position: 'absolute', left: 0 }}
                                     />
                                 ) : (
@@ -484,7 +473,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             <Box
                 sx={{
                     flexGrow: 1,
-                    marginLeft: drawerOpen ? '300px' : '0',
+                    marginLeft: filterPanelOpen ? '300px' : '0',
                     px: 2,
                 }}
             >
