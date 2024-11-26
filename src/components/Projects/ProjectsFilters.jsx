@@ -1332,7 +1332,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                       )}
                       {field.label === 'Fiscal year' && (
                         <Collapse in={showAccountingYear}>
-                          <AccYearSelector fiscalYear={fiscalYear} setAccountingYear={setAccYear} accountingYearLis={accountingYearList} />
+                          <AccYearSelector fiscalYear={fiscalYear} setAccountingYear={setAccYear} accountingYearList={accountingYearList} />
                         </Collapse>
                       )}
                       {field.label === 'SPOC Name' && (
