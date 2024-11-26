@@ -88,13 +88,12 @@ function SummaryInfoboxTable({ summaryDetails }) {
                                     {summaryDetails?.projectName}
                                 </TableCell>
                                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                                    {summaryDetails?.projectId}
+                                    {summaryDetails?.projectCode}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
                                     {summaryDetails?.createdBy}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
-
                                     {FormatDatetime(summaryDetails?.createdTime)}
                                 </TableCell>
                             </TableRow>
