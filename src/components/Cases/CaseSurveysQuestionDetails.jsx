@@ -146,15 +146,15 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                         <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{projectIdentifier}</span></Typography>
                         <Typography sx={{ fontSize: "15px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
-                        <Typography sx={{ fontSize: "12px", color: "#29B1A8", fontWeight: "500" }}>{formattedReminderDate} <span style={{ color: "black" }}> - Last Reminder Sent On</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent Date - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography>
                     </Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                         <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent to - <span style={{ color: "#29B1A8" }}> {surveySentTo} </span></Typography>
-                        <Typography sx={{ fontSize: "12px", color: "#29B1A8", fontWeight: "500" }}>{formattedResponseDate}<span style={{ color: "black" }}> - Survey Responded Date</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Responded Date - <span style={{ color: "#29B1A8" }}>{formattedResponseDate}</span></Typography>
                     </Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                         <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey Status - <span style={{ color: "#29B1A8" }}>{surveyStatus}</span></Typography>
-                        <Typography sx={{ fontSize: "12px", color: "#29B1A8", fontWeight: "500" }}>{formattedSentDate}<span style={{ color: "black" }}> - Survey sent on</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Survey sent on - <span style={{ color: "#29B1A8" }}>{formattedSentDate}</span></Typography>
                     </Box>
                 </Box>
                 <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", maxHeight: "calc(100vh - 300px)", overflowY: "auto" }}>
