@@ -127,9 +127,29 @@ export const ContactProvider = ({ children }) => {
 
     if (options.employementTypes && options.employementTypes.length > 0)
       queryParams.append("employementTypes", JSON.stringify(options.employementTypes));
+
+    //sort
+    // if (sortParams?.sortField && sortParams?.sortOrder) {
+    //   queryParams.append("sortField", sortParams?.sortField);
+    //   queryParams.append("sortOrder", sortParams?.sortOrder);
+    // }
+
+    if (options?.sortField != null && options?.sortField) {
+      queryParams.append("sortField", options.sortField)
+    }
+    if (options?.sortOrder != null && options?.sortOrder) {
+      queryParams.append("sortOrder", options.sortOrder)
+    }
+    if (options?.timesheetId !== null && options?.timesheetId) {
+      queryParams.append("timesheetId", (options.timesheetId));
+    }
+    if (options?.projectId !== null && options?.projectId) {
+      queryParams.append("projectId", (options.projectId));
+    }
+
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
-      queryParams.append("sortOrder", sortParams?.sortOrder);
+      queryParams.append("sortOrder", sortParams.sortOrder);
     }
 
     if (currentState === "Recently Viewed")

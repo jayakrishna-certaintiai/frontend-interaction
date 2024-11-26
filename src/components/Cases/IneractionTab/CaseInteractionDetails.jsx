@@ -103,9 +103,9 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                     </Typography>
                     <Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
                             <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{projectCode}</span></Typography>
-                            <Typography sx={{ fontSize: "15px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
-                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent Date - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography>
+                            {/* <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent Date - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography> */}
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                             <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent to - <span style={{ color: "#29B1A8" }}> {InteractionSentTo} </span></Typography>

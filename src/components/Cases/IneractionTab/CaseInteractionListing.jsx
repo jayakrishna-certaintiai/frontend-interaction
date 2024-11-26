@@ -30,7 +30,7 @@ const columns = [
     "Status",
     "Sent Date",
     "Response Date",
-    "Reminder Sent Date",
+    // "Reminder Sent Date",
     "Sent To",
     "External Link"
 ]
