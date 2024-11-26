@@ -31,7 +31,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const [responseDate, setResponseDate] = useState(null);
     const [lastReminderDate, setLastReminderDate] = useState(null);
     const [projectName, setProjectName] = useState(null);
-    const [projectIdentifier, setProjectIdentifier] = useState(null);
+    const [projectCode, setProjectCode] = useState(null);
     const [interactionSentDate, setInteractionSentDate] = useState(null);
 
 
@@ -47,6 +47,10 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
             const status = interactionInformation.map(info => info.status);
             const sentDate = interactionInformation.map(info => info.sentDate);
             const responseDate = interactionInformation.map(info => info.responseDate);
+            const projectCode = interactionInformation.map(info => info.projectCode);
+            const projectName = interactionInformation.map(info => info.projectName);
+            setProjectName(projectName);
+            setProjectCode(projectCode);
             setResponseDate(responseDate);
             setInteractionSentTo(sentTo);
             setInteractionStatus(status);
@@ -55,25 +59,24 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
         } catch (error) {
             setLoading(false);
         }
-
-
     };
 
     useEffect(() => {
         getInteractionDetails();
     }, [interactionId]);
 
-    const formattedReminderDate = typeof lastReminderDate === "string"
-        ? lastReminderDate.replace(/Z$/, "")
-        : lastReminderDate;
+    const formatDate = (date) => {
+        if (typeof date === "string") {
+            return date.replace('T', ' ').replace('Z', '').split('.')[0];
+        }
+        return date;
+    };
 
-    const formattedResponseDate = typeof responseDate === "string"
-        ? responseDate.replace(/Z$/, "")
-        : responseDate;
+    const formattedReminderDate = formatDate(lastReminderDate);
+    const formattedResponseDate = formatDate(responseDate);
+    const formattedSentDate = formatDate(interactionSentDate);
 
-    const formattedSentDate = typeof interactionSentDate === "string"
-        ? interactionSentDate.replace(/Z$/, "")
-        : interactionSentDate;
+
 
 
     return (
@@ -100,17 +103,17 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                     </Typography>
                     <Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
-                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{projectIdentifier}</span></Typography>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{projectCode}</span></Typography>
                             <Typography sx={{ fontSize: "15px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
-                            <Typography sx={{ fontSize: "12px", color: "#29B1A8", fontWeight: "500" }}>{formattedReminderDate} <span style={{ color: "black" }}> - Last Reminder Sent On</span></Typography>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent Date - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                             <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent to - <span style={{ color: "#29B1A8" }}> {InteractionSentTo} </span></Typography>
-                            <Typography sx={{ fontSize: "12px", color: "#29B1A8", fontWeight: "500" }}>{formattedResponseDate}<span style={{ color: "black" }}> - Interaction Responded Date</span></Typography>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction Responded Date - <span style={{ color: "#29B1A8" }}>{formattedResponseDate}</span></Typography>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                             <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction Status - <span style={{ color: "#29B1A8" }}>{interactionStatus}</span></Typography>
-                            <Typography sx={{ fontSize: "12px", color: "#29B1A8", fontWeight: "500" }}>{formattedSentDate}<span style={{ color: "black" }}> - Interaction sent Date</span></Typography>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent Date - <span style={{ color: "#29B1A8" }}>{formattedSentDate}</span></Typography>
                         </Box>
                     </Box>
                     {loading ? <TypographyDemo /> :

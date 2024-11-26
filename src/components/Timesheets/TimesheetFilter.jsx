@@ -304,6 +304,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
       setCompany(data?.companyIds || []);
       setStatusList(data?.status || []);
       setUploadedByList(data?.uploadedBy || []);
+      setAccountingYearList(data?.fiscalYears || []);
     } catch (error) {
       console.error(error);
     }
@@ -594,7 +595,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
                       )}
                       {field.label === 'Fiscal Year' && (
                         <Collapse in={showAccountingYear}>
-                          <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+                          <AccYearSelector fiscalYear={accYear} setAccountingYear={setAccYear} accountingYearList={accountingYearList} />
                         </Collapse>
                       )}
                       {field.label === 'Status' && (
