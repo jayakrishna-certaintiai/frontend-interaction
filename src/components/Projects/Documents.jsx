@@ -91,9 +91,16 @@ function Documents({
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
   const [filterClicked, setFilterClicked] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const { projectFilterState } = useContext(ProjectContext);
+
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
 
   useEffect(() => {
     // Ensure comId and projId are not null or undefined
@@ -197,14 +204,14 @@ function Documents({
   };
   const handleFilterClick = () => {
     setFilterClicked(!filterClicked);
-    setDrawerOpen(!drawerOpen);
+    setFilterPanelOpen(!filterPanelOpen);
     setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
     setTimeout(() => {
-      setDrawerOpen(false);
+      setFilterPanelOpen(false);
       setFilterClicked(false);
     }, 0);
   };
@@ -269,7 +276,7 @@ function Documents({
               </Box>
               <Drawer
                 anchor="left"
-                open={drawerOpen}
+                open={filterPanelOpen}
                 onClose={handleFilterPanelClose}
                 sx={{
                   width: '300px',
@@ -387,7 +394,7 @@ function Documents({
       <Box
         sx={{
           flexGrow: 1,
-          marginLeft: drawerOpen ? '300px' : '0',
+          marginLeft: filterPanelOpen ? '300px' : '0',
           px: 2,
         }}
       >

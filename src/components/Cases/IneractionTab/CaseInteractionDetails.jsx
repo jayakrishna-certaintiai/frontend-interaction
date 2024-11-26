@@ -5,6 +5,7 @@ import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import TypographyDemo from '../../Common/TypographyDemo';
 import { Authorization_header } from '../../../utils/helper/Constant';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 const styles = {
     buttonStyle: {
@@ -25,30 +26,73 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const [message, setMessage] = useState("");
     const [questionAnswers, setQuestionAnswers] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [InteractionSentTo, setInteractionSentTo] = useState(null);
+    const [interactionStatus, setInteractionStatus] = useState(null);
+    const [responseDate, setResponseDate] = useState(null);
+    const [lastReminderDate, setLastReminderDate] = useState(null);
+    const [projectName, setProjectName] = useState(null);
+    const [projectCode, setProjectCode] = useState(null);
+    const [interactionSentDate, setInteractionSentDate] = useState(null);
+
 
     const getInteractionDetails = async () => {
         setLoading(true);
         try {
-            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/${interactionId}/interaction`,Authorization_header())
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage?.getItem("userid")}/${interactionId}/interaction`, Authorization_header())
+            // const inteactionDetails = res?.data?.data?.surveyDetails;
             setMessage(response?.data?.data?.message);
-            setQuestionAnswers(response?.data?.data?.interactionDetails)
+            setQuestionAnswers(response?.data?.data?.interactionDetails);
+            const interactionInformation = response?.data?.data?.interactionInformation || [];
+            const sentTo = interactionInformation.map(info => info.sentTo);
+            const status = interactionInformation.map(info => info.status);
+            const sentDate = interactionInformation.map(info => info.sentDate);
+            const responseDate = interactionInformation.map(info => info.responseDate);
+            const projectCode = interactionInformation.map(info => info.projectCode);
+            const projectName = interactionInformation.map(info => info.projectName);
+            setProjectName(projectName);
+            setProjectCode(projectCode);
+            setResponseDate(responseDate);
+            setInteractionSentTo(sentTo);
+            setInteractionStatus(status);
+            setInteractionSentDate(sentDate);
             setLoading(false);
         } catch (error) {
             setLoading(false);
         }
-
-
     };
 
     useEffect(() => {
         getInteractionDetails();
     }, [interactionId]);
 
+    const formatDate = (date) => {
+        if (typeof date === "string") {
+            return date.replace('T', ' ').replace('Z', '').split('.')[0];
+        }
+        return date;
+    };
+
+    const formattedReminderDate = formatDate(lastReminderDate);
+    const formattedResponseDate = formatDate(responseDate);
+    const formattedSentDate = formatDate(interactionSentDate);
+
+
+
+
     return (
         <>
             <Box sx={{ display: "flex", flexDirection: "row", }}>
                 <Box sx={{ width: "100%" }}>
                     <Typography sx={{ fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "0.5rem", cursor: "pointer" }} onClick={handleShowInteractionListing}>
+                        <ArrowBackIcon
+                            style={{
+                                verticalAlign: "middle",
+                                marginRight: "0rem",
+                                cursor: "pointer",
+                                color: "#29B1A8",
+                            }}
+                            onClick={handleShowInteractionListing}
+                        />
                         <span
                             style={{ color: "#29B1A8", cursor: "pointer", }}
                             onMouseEnter={(e) => e.target.style.textDecoration = 'underline'}
@@ -57,6 +101,21 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                         </span>
                         {intrIndentifier}
                     </Typography>
+                    <Box>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{projectCode}</span></Typography>
+                            {/* <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent Date - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography> */}
+                        </Box>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent to - <span style={{ color: "#29B1A8" }}> {InteractionSentTo} </span></Typography>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction Responded Date - <span style={{ color: "#29B1A8" }}>{formattedResponseDate}</span></Typography>
+                        </Box>
+                        <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction Status - <span style={{ color: "#29B1A8" }}>{interactionStatus}</span></Typography>
+                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent Date - <span style={{ color: "#29B1A8" }}>{formattedSentDate}</span></Typography>
+                        </Box>
+                    </Box>
                     {loading ? <TypographyDemo /> :
                         <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", overflowY: "auto" }}>
                             {questionAnswers?.map((qn, index) => (

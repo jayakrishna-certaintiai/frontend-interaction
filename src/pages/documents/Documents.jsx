@@ -27,7 +27,7 @@ const tableData = {
     "Document Name",
     "Account",
     "Category",
-    "R&D Potential (%)",
+    "QRE Potential (%)",
     "Status",
     "Projects",
     "Uploaded On",
@@ -95,7 +95,7 @@ function Documents(page, onApplyFilters) {
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [documentData, setDocumentdata] = useState(null);
   const { pinnedObject } = usePinnedData();
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [pinStates, setPinStates] = useState({
@@ -107,15 +107,22 @@ function Documents(page, onApplyFilters) {
     useContext(DocumentContext);
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
+  useEffect(() => {
+    document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [filterPanelOpen]);
+
   const handleFilterClick = () => {
-    setDrawerOpen(!drawerOpen);
-    if (!drawerOpen) {
+    setFilterPanelOpen(!filterPanelOpen);
+    if (!filterPanelOpen) {
       setFilterPanelOpen(true);
     }
   };
   const handleFilterPanelClose = () => {
     setFilterPanelOpen(false);
-    setDrawerOpen(false);
+    setFilterPanelOpen(false);
   };
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
@@ -368,7 +375,7 @@ function Documents(page, onApplyFilters) {
               </Box>
               <Drawer
                 anchor="left"
-                open={drawerOpen}
+                open={filterPanelOpen}
                 onClose={handleFilterPanelClose}
                 sx={{
                   width: '300px',
@@ -391,7 +398,7 @@ function Documents(page, onApplyFilters) {
             <Box
               sx={{
                 flexGrow: 1,
-                marginLeft: drawerOpen ? '300px' : '0',
+                marginLeft: filterPanelOpen ? '300px' : '0',
               }}
             >
               <TableContainer

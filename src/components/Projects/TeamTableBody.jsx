@@ -45,7 +45,7 @@ function TeamTableBody({ filledRows, rowsPerPage, symbol }) {
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={currencyCellStyle}>{`${symbol}${row?.hourlyRate?.toLocaleString('en-US') || ""} `}</TableCell>
             <TableCell sx={cellStyle}>{row?.totalHours?.toLocaleString('en-US') || ""}</TableCell>
-            <TableCell sx={cellStyle}>{row?.totalExpense?.toLocaleString('en-US') || ""}</TableCell>
+            <TableCell sx={currencyCellStyle}>{`${symbol}${row?.totalExpense?.toLocaleString('en-US') || ""}`}</TableCell>
             <TableCell sx={currencyCellStyle}>{`${symbol}${row?.rndCost?.toLocaleString('en-US') || ""}`}</TableCell>
           </TableRow>
         ))}

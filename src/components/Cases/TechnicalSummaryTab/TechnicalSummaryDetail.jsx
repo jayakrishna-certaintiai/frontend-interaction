@@ -6,6 +6,7 @@ import axios from 'axios';
 import { BaseURL } from '../../../constants/Baseurl';
 import TypographyDemo from '../../Common/TypographyDemo';
 import { Authorization_header } from '../../../utils/helper/Constant';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, usedfor, projectId, caseId }) => {
     const [isEditable, setIsEditable] = useState(false);
@@ -65,6 +66,15 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
                 <>
                     <Box sx={{ margin: "10px 0" }}>
                         <Typography sx={{ fontFamily: "Poppins", fontWeight: "500", fontSize: "1rem", lineHeight: "1.5px", marginLeft: "1.5rem", marginTop: "1.5rem", marginBottom: "1.5rem" }}>
+                            <ArrowBackIcon
+                                style={{
+                                    verticalAlign: "middle",
+                                    marginRight: "0rem",
+                                    cursor: "pointer",
+                                    color: "#29B1A8",
+                                }}
+                                onClick={handleShowSummaryListing}
+                            />
                             <span onClick={handleShowSummaryListing} style={{ color: "#29B1A8", cursor: "pointer" }} onMouseEnter={(e) => e.target.style.textDecoration = 'underline'} onMouseLeave={(e) => e.target.style.textDecoration = 'none'}>Technical Summary{" > "}</span>{summaryDetails?.TechnicalSummaryId}
                         </Typography>
                     </Box>

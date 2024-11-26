@@ -82,9 +82,16 @@ function Task({
     const [loading, setLoading] = useState(false);
     const [taskSortParams, setTaskSortParams] = useState({ sortField: null, sortOrder: null })
     const [filterClicked, setFilterClicked] = useState(false);
-    const [drawerOpen, setDrawerOpen] = useState(false);
+    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const { projectFilterState, currentState } = useContext(ProjectContext);
+
+    useEffect(() => {
+        document.body.style.overflow = filterPanelOpen ? "hidden" : "";
+        return () => {
+          document.body.style.overflow = "";
+        };
+      }, [filterPanelOpen]);
 
     const getTaskSortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -247,14 +254,14 @@ function Task({
     };
     const handleFilterClick = () => {
         setFilterClicked(!filterClicked);
-        setDrawerOpen(!drawerOpen);
+        setFilterPanelOpen(!filterPanelOpen);
         setFilterPanelOpen(!filterPanelOpen);
     };
 
     const handleFilterPanelClose = () => {
         setFilterPanelOpen(false);
         setTimeout(() => {
-            setDrawerOpen(false);
+            setFilterPanelOpen(false);
             setFilterClicked(false);
         }, 0);
     };
@@ -343,7 +350,7 @@ function Task({
                         </Box>
                         <Drawer
                             anchor="left"
-                            open={drawerOpen}
+                            open={filterPanelOpen}
                             onClose={handleFilterPanelClose}
                             sx={{
                                 width: '300px',
@@ -370,7 +377,7 @@ function Task({
             <Box
                 sx={{
                     flexGrow: 1,
-                    marginLeft: drawerOpen ? '300px' : '0',
+                    marginLeft: filterPanelOpen ? '300px' : '0',
                     px: 2,
                 }}
             >

@@ -111,7 +111,7 @@ function CasesTableBody({ data }) {
               {row?.countryName?.charAt(0).toUpperCase() +
                 row?.countryName?.slice(1) || ""}
             </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
+            <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.caseOwnerName}
             </TableCell>
             <TableCell sx={cellStyle}>{row?.createdOn}</TableCell>
