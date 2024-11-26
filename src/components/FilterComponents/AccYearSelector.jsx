@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Box, FormControl, MenuItem, Select, Chip } from '@mui/material';
 
-function AccYearSelector({ fiscalYear = [], accountingYearLis, setAccountingYear }) {
+function AccYearSelector({ fiscalYear = [], accountingYearList, setAccountingYear }) {
   const initialHeight = 30;
   const [selectHeight, setSelectHeight] = useState(initialHeight);
 
@@ -91,7 +91,7 @@ function AccYearSelector({ fiscalYear = [], accountingYearLis, setAccountingYear
           },
         }}
       >
-        {accountingYearLis?.map((name) => (
+        {accountingYearList?.map((name) => (
           <MenuItem key={name} value={name}>
             {name}
           </MenuItem>

@@ -182,10 +182,10 @@ export const TimesheetProvider = ({ children }) => {
     if (options.companyId && options.companyId.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 
-    if (options.accountingYear || timesheetFilterState.accountingYear.length > 0)
+    if (options.accYear || timesheetFilterState.accYear.length > 0)
       queryParams.append(
         "fiscalYears",
-        JSON.stringify(options.accountingYear || timesheetFilterState.accountingYear)
+        JSON.stringify(options.accYear || timesheetFilterState.accYear)
       );
     if (options.status || timesheetFilterState.status?.length > 0)
       queryParams.append(
