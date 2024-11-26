@@ -400,7 +400,7 @@ export const ProjectProvider = ({ children }) => {
   }
 
   const fetchProjects = async (options = {}) => {
-    // setProjectFilterState(options);
+    setProjectSortParams(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
 
