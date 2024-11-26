@@ -595,7 +595,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                             )}
                                             {field.label === "Designation" && (
                                                 <Collapse in={showDesignations}>
-                                                    {<PrimaryContactsFilter setPrimaryContacts={setDesignations} primaryContacts={designations} />}
+                                                    {<PrimaryContactsFilter setPrimaryContacts={setDesignations} primaryContacts={designations} primaryContactsList={filterValues?.employeeTitles} />}
                                                 </Collapse>
                                             )}
                                             {field.label === "Accounts" && (
