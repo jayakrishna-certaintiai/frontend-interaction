@@ -117,7 +117,7 @@ const styles = {
         py: 1,
     },
 };
-const DownloadAccountModal = ({ company, projects, getAllSelectedProject }) => {
+const DownloadAccountModal = ({ projects, getAllSelectedProject }) => {
     const [search, setSearch] = useState("");
     const [filteredInteractions, setFilteredInteractions] = useState([]);
     const [selected, setSelected] = React.useState([]);
@@ -143,11 +143,13 @@ const DownloadAccountModal = ({ company, projects, getAllSelectedProject }) => {
             setSelected(allCompanyIds);
             const allSpocProjects = filteredInteractions.map((row) => row.companyId);
             setSpockProjects(allSpocProjects);
-            setSelectedCompanies(allCompanyIds);
+            setSelectedCompanies(filteredInteractions);
 
             console.log("allCompanyIds", allCompanyIds);
         } else {
             setSelected([]);
+            setSpockProjects([]);
+            setSelectedCompanies([]);
         }
     };
 
@@ -167,34 +169,34 @@ const DownloadAccountModal = ({ company, projects, getAllSelectedProject }) => {
         }
     }, [search, projects]);
 
-    const handleClick = (event, companyId, id, row) => {
+    const handleClick = (event, companyId, row) => {
         const selectedIndex = selected.indexOf(companyId);
         let newSelected = [];
+
         if (selectedIndex === -1) {
-            newSelected = newSelected.concat(selected, id);
-        } else if (selectedIndex === 0) {
-            newSelected = newSelected.concat(selected.slice(1));
-        } else if (selectedIndex === selected.length - 1) {
-            newSelected = newSelected.concat(selected.slice(0, -1));
-        } else if (selectedIndex > 0) {
+            newSelected = newSelected.concat(selected, companyId);
+        } else {
             newSelected = newSelected.concat(
                 selected.slice(0, selectedIndex),
                 selected.slice(selectedIndex + 1)
             );
         }
         setSelected(newSelected);
+        // Update the SPOC Projects and Selected Companies
         if (event.target.checked) {
             setSpockProjects([...spocProjects, companyId]);
             setSelectedCompanies([...selectedCompanies, row]);
         } else {
-            const newSpocProject = spocProjects.filter((survey) => survey.companyId !== companyId);
-            const newSelectedSpocProject = selectedCompanies.filter(
-                (survey) => survey.companyId !== companyId
+            const newSpocProject = spocProjects.filter((project) => project !== companyId);
+            const newSelectedCompanies = selectedCompanies.filter(
+                (company) => company.companyId !== companyId
             );
             setSpockProjects(newSpocProject);
-            setSelectedCompanies(newSelectedSpocProject);
+            setSelectedCompanies(newSelectedCompanies);
         }
     };
+
+    const isSelected = (companyId) => selected.indexOf(companyId) !== -1;
 
     const handleChangePage = (event, newPage) => {
         setPage(newPage);
@@ -204,8 +206,6 @@ const DownloadAccountModal = ({ company, projects, getAllSelectedProject }) => {
         setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     };
-
-    const isSelected = (companyId) => selected.indexOf(companyId) !== -1;
 
     useEffect(() => {
         if (selected.length === 0) {
