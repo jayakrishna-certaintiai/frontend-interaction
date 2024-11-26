@@ -43,7 +43,7 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         <DataProjectTableCell id={row.projectId} name={row?.projectId} tabName={""} />
                         <ProjectTableCell id={row.projectId} name={row?.projectName || ""} />
                         <DataProjectTableCell id={row.projectId} name={row?.projectCode} tabName={""} />
-                        <TableCell sx={{...cellStyle, textAlign: "left"}}>
+                        <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
 
                             {row?.status
                                 ? row?.status
@@ -55,8 +55,8 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         </TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sentDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>
-                        <TableCell sx={cellStyle}>{FormatDatetime(row?.lastUpdated) || ""}</TableCell>
-                        <TableCell sx={{...cellStyle, textAlign: 'left'}}>{row?.spocEmail}</TableCell>
+                        {/* <TableCell sx={cellStyle}>{FormatDatetime(row?.lastUpdated) || ""}</TableCell> */}
+                        <TableCell sx={{ ...cellStyle, textAlign: 'left' }}>{row?.spocEmail}</TableCell>
                         <TableCell sx={cellLinkStyle}>
                             {row?.externalLink && <a href={row?.externalLink} target='blank'>Link</a>}
                         </TableCell>
