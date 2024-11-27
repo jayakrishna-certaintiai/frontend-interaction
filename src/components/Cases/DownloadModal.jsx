@@ -1,21 +1,10 @@
-import { Box, Button, IconButton, Modal, Paper, Typography } from '@mui/material';
-import React, { useContext, useEffect, useState } from 'react'
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import { CaseContext } from '../../context/CaseContext';
-import SpocSelectProjectModal from './SpocSelectProjectModal';
-import ProjectDownDataModal from "./ProjectDownDataModal"
-import AddSpocDetails from '../Common/AddSpocDetails';
+import { Box, Button, Modal, Paper, Typography } from '@mui/material';
+import React, { useEffect, useState } from 'react'
 import { BaseURL } from '../../constants/Baseurl';
 import toast from 'react-hot-toast';
 import axios from 'axios';
-import { Authorization_header } from '../../utils/helper/Constant';
 import DocumentFormatSelect from '../Documents/DocumentFormatSelect';
 import DownloadDataModal from './DownloadDataModal';
-
-
-const token = localStorage.getItem("tokens");
-const token_obj = JSON.parse(token);
-
 const styles = {
     paperStyle: {
         boxShadow: "none",
@@ -32,7 +21,6 @@ const styles = {
         borderBottom: "1px solid #E4E4E4",
     },
     titleStyle: {
-        // mx: -6,
         textAlign: "left",
         fontWeight: 600,
         fontSize: "110px",
@@ -62,18 +50,6 @@ const styles = {
         px: 2,
         mb: 2,
     },
-    flexBox: {
-        display: "flex",
-        flexDirection: "column",
-        borderBottom: "1px solid #E4E4E4",
-    },
-    flexBoxItem: {
-        display: "flex",
-        justifyContent: "space-between",
-        mt: 1,
-        gap: 2,
-        px: 2,
-    },
     label: {
         color: "#404040",
         fontSize: "14px",
@@ -82,22 +58,6 @@ const styles = {
         borderRadius: "20px",
         height: "40px",
         border: "1px solid #E4E4E4",
-        pl: 1,
-        mb: 0.5,
-    },
-    expandMoreIcon: {
-        borderRadius: "50%",
-        fontSize: "15px",
-        backgroundColor: "#404040",
-        color: "white",
-        mr: 1,
-        transition: "transform 0.3s ease",
-    },
-    sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
-    inputBase: {
-        borderRadius: "20px",
-        height: "40px",
-        border: "1px solid #c4c4c4",
         pl: 1,
         mb: 0.5,
         width: "600px",
@@ -110,40 +70,14 @@ const styles = {
         borderBottom: "1px solid #E4E4E4",
         alignItems: "center",
     },
-    radioStyle: {
-        "& .MuiSvgIcon-root": {
-            fontSize: 20,
-            color: "#00A398",
-        },
-    },
-    labelStyle: { fontSize: "13px", fontWeight: 600 },
-    divStyle: {
-        display: "flex",
-        padding: "0 20px",
-        alignItems: "center",
-        justifyContent: "space-between",
-        marginBottom: "20px",
-    },
-    divTitleStyle: { fontSize: "13px", fontWeight: "600" },
-    selStyle: {
-        border: "1px solid #E4E4E4",
-        px: 2,
-        py: 0.5,
-        borderRadius: "20px",
-        fontSize: "13px",
-        width: "180px",
-        textAlign: "center",
-    },
 };
 const documentType = ["pdf", "docx",];
 const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, postUpdate, }) => {
     const [selectedSummary, setSelectedSummary] = useState([]);
     const [summaryError, setSummaryError] = useState("");
-    const [isVisible, setIsVisible] = useState(true);
     const [filteredSummary, setFilteredSummary] = useState([]);
     const [docTypeError, setDocTypeError] = useState("");
     const [selectedDocumentType, setSelectedDocumentType] = useState(documentType[0]);
-
     useEffect(() => {
         setSelectedDocumentType([]);
         setSelectedSummary([]);
@@ -153,7 +87,6 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
             setSummaryError("");
         }
     }, [selectedSummary]);
-
     const handleSelectSummary = (projectId, checked) => {
         if (checked) {
             setSelectedSummary([...selectedSummary, projectId]);
@@ -163,11 +96,9 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
             setSelectedSummary(updateSummary);
         }
     }
-
     const getFilteredSummary = (filteredSummary) => {
         setFilteredSummary(filteredSummary);
     }
-
     const handleSelectAllSummary = (checked) => {
         if (checked) {
             const allSummary = filteredSummary.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Summary" ? pr.TechnicalSummaryId : ""))
@@ -177,9 +108,6 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
             setSelectedSummary([]);
         }
     }
-
-    console.log("documenterror", docTypeError);
-
     const handleDownload = async () => {
         let isValid = true;
         if (!selectedDocumentType || selectedDocumentType?.length === 0) {
@@ -195,7 +123,6 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
             setSummaryError("");
         }
         if (!isValid) return;
-
         try {
             const token = localStorage.getItem("tokens");
             const token_obj = JSON.parse(token);
@@ -248,7 +175,6 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
             setDocTypeError("");
         }
     };
-
     const handleCloseModal = () => {
         setDocTypeError("");
         setSummaryError("");
@@ -257,7 +183,7 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
         handleClose();
     };
 
-    return isVisible ? (
+    return (
         <Modal open={open} onClose={(event) => {
             handleCloseModal();
             setSelectedDocumentType(documentType[0]);
@@ -268,10 +194,7 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ ...styles.box1Style, py: 1, }}>
                     <Box sx={{ display: "flex", flexDirection: "column", py: 1, ml: 3, width: "96%", alignItems: "left", justifyContent: "flex-start", mb: -2, }}>
-                        <Typography
-                            variant="h6"
-                            sx={{ ...styles.titleStyle, fontSize: "15px", mb: 0, borderBottom: "1px solid #E4E4E4", width: "100%", }}
-                        >
+                        <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "15px", mb: 0, borderBottom: "1px solid #E4E4E4", width: "100%", }}>
                             Download Summary
                         </Typography>
                     </Box>
@@ -287,7 +210,6 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-
                             <DownloadDataModal
                                 projects={projects}
                                 handleSelectSummary={handleSelectSummary}
@@ -296,27 +218,19 @@ const DownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, po
                                 getFilteredSummary={getFilteredSummary}
                                 documentType={documentType}
                             />
-                            {summaryError && (
-                                <Typography color="error" sx={{ mt: 1 }}>
-                                    {summaryError}
-                                </Typography>
-                            )}
+                            {summaryError && (<Typography color="error" sx={{ mt: 1 }}>{summaryError}</Typography>)}
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
                             <Box><Typography>Selected {selectedSummary?.length || 0} {updatePurpose} out of {filteredSummary?.length || 0}</Typography></Box>
                             <Box sx={styles.buttonBox}>
                                 <Button variant='contained' sx={styles.buttonStyle} onClick={handleCloseModal}>Cancel</Button>
-                                <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => {
-                                    e.preventDefault();
-                                    handleDownload();
-                                }}>Download</Button>
+                                <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => { e.preventDefault(); handleDownload(); }}>Download</Button>
                             </Box>
                         </Box>
                     </form>
                 </Box>
             </Paper>
         </Modal>
-    ) : (null
     );
 }
 

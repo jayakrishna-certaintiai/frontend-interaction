@@ -1,16 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
-import { Box, Checkbox, CircularProgress, InputAdornment, InputBase, InputLabel, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow } from '@mui/material';
-import ProjectTableCell from '../Common/ProjectTableCell';
-import { Code } from '@mui/icons-material';
+import { Box, Checkbox, CircularProgress, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow } from '@mui/material';
 import DataProjectTableCell from '../Common/DataProjectTableCell';
 
 const styles = {
-    flexBoxItem: {
-        display: "flex",
-        justifyContent: "space-between",
-        px: 1,
-    },
     label: {
         color: "#404040",
         fontSize: "14px",
@@ -33,52 +26,6 @@ const styles = {
         height: "300px",
         marginTop: "10px",
     },
-    titleStyle: {
-        textAlign: "left",
-        fontWeight: 600,
-        fontSize: "13px",
-    },
-    uploadBoxStyle: {
-        border: "1px dashed #E4E4E4",
-        borderWidth: "2px",
-        ml: 2,
-        mr: 2,
-        borderRadius: "20px",
-        height: "300px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flexDirection: "column",
-    },
-    buttonStyle: {
-        mr: 1,
-        borderRadius: "20px",
-        textTransform: "capitalize",
-        backgroundColor: "#9F9F9F",
-        "&:hover": { backgroundColor: "#9F9F9F" },
-    },
-    uploadButtonStyle: {
-        borderRadius: "20px",
-        textTransform: "capitalize",
-        backgroundColor: "#00A398",
-        "&:hover": { backgroundColor: "#00A398" },
-    },
-    modalStyle: {
-        display: "flex",
-    },
-    innerBox: {
-        display: "flex",
-        alignItems: "center",
-        flexDirection: "column",
-        cursor: "pointer",
-    },
-    buttonBox: {
-        mt: 1,
-        display: "flex",
-        justifyContent: "flex-end",
-        px: 2,
-        mb: 2,
-    },
     searchIconStyle: {
         color: "#9F9F9F",
         ml: "3px",
@@ -98,47 +45,36 @@ const styles = {
         backgroundColor: "rgba(64, 64, 64, 0.1)",
         height: "10px"
     },
-    topBoxStyle: {
-        borderBottom: "1px solid #E4E4E4",
-        px: 2.5,
-        textAlign: "left",
-        py: 1,
-    },
 };
-
 const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSummary, updatePurpose, getFilteredSummary }) => {
     const [search, setSearch] = useState("");
     const [filteredSummary, setFilteredSummary] = useState([]);
     const [selected, setSelected] = useState([]);
-    const [selectedSpocSummary, setSelectedSpocSummary] = useState([]);
+    const [selectedAllSummary, setSelectedAllSummary] = useState([]);
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [loading, setLoading] = useState(false);
     const [newFilteredSummary, setNewFilteredSummary] = useState([]);
-
     useEffect(() => {
         getFilteredSummary(newFilteredSummary);
     }, [newFilteredSummary])
-
     useEffect(() => {
         if (filteredSummary && filteredSummary.length) {
             const newSummary = filteredSummary.filter(p => p?.status?.toLocaleLowerCase() != "response received");
             setNewFilteredSummary(newSummary);
         }
     }, [filteredSummary])
-
     const handleSummarySelectAllClick = (e) => {
         if (e.target.checked) {
             const allSelectedSummary = newFilteredSummary.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.TechnicalSummaryId);
-            setSelectedSpocSummary(allSelectedSummary);
+            setSelectedAllSummary(allSelectedSummary);
             setSelected(allSelectedSummary);
         } else {
-            setSelectedSpocSummary([]);
+            setSelectedAllSummary([]);
             setSelected([]);
         }
         handleSelectAllSummary(e.target.checked);
     }
-
     useEffect(() => {
         if (projects) {
             const trimmedSearch = search.trim();
@@ -165,7 +101,6 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
             newSelected = newSelected.concat(selected.slice(0, selectedIndex), selected.slice(selectedIndex + 1));
         }
         setSelected(newSelected);
-
         if (event.target.checked) {
             setSelected([...selected, id]);
             handleSelectSummary(id, event.target.checked);
@@ -174,19 +109,14 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
             handleSelectSummary(id, event.target.checked);
         }
     }
-
     const handlePageChange = (newPage) => {
         setPage(newPage);
     }
-
     const handleRowsPerPageChange = (event) => {
         setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     }
-
-    const isSelected = (id) => {
-        return selected.indexOf(id) !== -1
-    };
+    const isSelected = (id) => { return selected.indexOf(id) !== -1 };
 
     return (
         <Paper sx={styles.paperStyle}>
@@ -201,45 +131,15 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
                                 <TableCell padding='checkbox' sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC" }}>
                                     <Checkbox color='success' onChange={e => handleSummarySelectAllClick(e)} inputProps={{ "aria-label": "select all desserts" }} />
                                 </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
-                                    {updatePurpose.slice(0, -1)} Id
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
-                                    Project Name
-                                </TableCell>
-                                <TableCell
-                                    sx={{
-                                        ...styles?.cellStyle,
-                                        textAlign: "left",
-                                        backgroundColor: "#ECECEC",
-                                    }}
-                                >
-                                    Project Code
-                                </TableCell>
+                                <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", backgroundColor: "#ECECEC", }} >{updatePurpose.slice(0, -1)} Id</TableCell>
+                                <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", backgroundColor: "#ECECEC", }}>Project Name</TableCell>
+                                <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", backgroundColor: "#ECECEC", }}>Project Code</TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
                             {newFilteredSummary?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
                                 const newRow = {};
-                                if (updatePurpose === "Surveys") {
-                                    newRow.id = row?.caseProjectId;
-                                    newRow.Code = row?.surveyCode || "";
-                                    newRow.Status = row?.Status;
-                                    newRow.caseCode = row?.caseCode;
-                                    newRow.projectName = row?.projectName;
-                                } else if (updatePurpose === "Summary") {
+                                if (updatePurpose === "Summary") {
                                     newRow.id = row?.TechnicalSummaryId;
                                     newRow.Code = row?.TechnicalSummaryIdentifier;
                                     newRow.Status = row?.Status;
@@ -253,14 +153,11 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
                                         <TableCell padding='checkbox'>
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                 <Checkbox onClick={event => {
-
                                                     handleClick(event, newRow?.id)
                                                 }} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
                                             </div>
                                         </TableCell>
-                                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>
-                                            {(newRow?.Code || "")}
-                                        </TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{(newRow?.Code || "")}</TableCell>
                                         <DataProjectTableCell id={row?.projectId} name={`${row?.ProjectName}`} />
                                         <DataProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                     </TableRow>
