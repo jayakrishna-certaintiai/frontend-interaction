@@ -26,7 +26,7 @@ export const ProjectTeamProvider = ({ children }) => {
         employementType: [],
         hourlyRate: [null, null]
     });
-   
+
     const [sortParams, setSortParams] = useState({ sortField: null, sortOrder: null });
     const [currentState, setCurrentState] = useState(
         pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Project Team Members"
@@ -77,7 +77,7 @@ export const ProjectTeamProvider = ({ children }) => {
             case "QRE Potential (%)":
                 sortField = "rndPotential";
                 break;
-            case "R&D Credits":
+            case "QRE Credits":
                 sortField = "rndCredits";
                 break;
             case "QRE Cost":

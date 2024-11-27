@@ -57,11 +57,11 @@ function PanelHeader({ data, onSearchInput, searchPermission = true }) {
         }}
       >
         {/* <Typography sx={styles.typography}>
-          Non R&D Hours :{" "}
+          Non QRE Hours :{" "}
           <span style={styles.spanStyle}>{data?.timesheetNonRnDHours}</span>
         </Typography>
         <Typography sx={styles.typography}>
-          R&D Hours :{" "}
+          QRE Hours :{" "}
           <span style={styles.spanStyle}>{data?.timesheetRnDHours}</span>
         </Typography>
         <Typography sx={styles.typography}>

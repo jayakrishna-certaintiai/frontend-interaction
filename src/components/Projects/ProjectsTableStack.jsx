@@ -20,6 +20,8 @@ import SheetsListing from "../Common/SheetsListing";
 import { SheetsContext } from "../../context/SheetsContext";
 import { HiFilter } from "react-icons/hi";
 import ProjectsFilters from "./ProjectsFilters";
+import DownloadModalForm from "../Common/DownloadModalForm";
+import { ClientContext } from "../../context/ClientContext";
 
 const tableData = {
   columns: [
@@ -121,6 +123,7 @@ function ProjectsTableStack({ onApplyFilters,
   const {
     projects,
     projectId,
+    company,
     fetchProjects,
     projectFilterState,
     setCurrentState,
@@ -128,6 +131,7 @@ function ProjectsTableStack({ onApplyFilters,
     loading,
     setProjectFilterState,
   } = useContext(ProjectContext);
+  const { clientData } = useContext(ClientContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
@@ -139,7 +143,9 @@ function ProjectsTableStack({ onApplyFilters,
   const [updatePurpose, setUpdatePurpose] = useState("updates");
   const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
   const [updateData, setUpdateData] = useState([]);
+  const [downloadData, setDownloadData] = useState([]);
   const [showSendUpdates, setShowSendupdates] = useState(false);
+  const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [spocProjects, setSpocProjects] = useState([]);
   const { fetchProjectsSheets } = useContext(SheetsContext);
   const [spockName, setSpockName] = useState("");
@@ -159,6 +165,7 @@ function ProjectsTableStack({ onApplyFilters,
     "All Projects": false,
     "Recently Viewed": false,
   });
+  console.log("clientData", clientData);
 
 
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
@@ -387,9 +394,18 @@ function ProjectsTableStack({ onApplyFilters,
     setUpdatePurpose("updates");
   }
 
+  const handleDownloadClick = (val) => {
+    setDownloadData([]);
+    setShowDownloadModal(true);
+  }
+
   const handleShowSendUpdates = () => {
     setShowSendupdates(!showSendUpdates);
   }
+
+  const handleCloseDownloadModal = () => {
+    setShowDownloadModal(false);
+  };
 
   const handleModalClose = () => {
     setModalOpen(false);
@@ -703,14 +719,18 @@ function ProjectsTableStack({ onApplyFilters,
         }}
       >
         <Box>
+          <DownloadModalForm open={showDownloadModal} tableColumn={tableData} handleClose={handleCloseDownloadModal} projects={projects} company={clientData} fetchProjects={fetchProjects} />
+        </Box >
+        <Box>
           <SpocModalForm open={showSendUpdates} tableColumn={tableData} handleClose={handleShowSendUpdates} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendUpdates} handleConfirmationModalOpen={handleConfirmationModalOpen} updateData={updateData} updatePurpose={updatePurpose} projects={projects} handleUpdateSpockData={handleUpdateSpockData} fetchProjects={fetchProjects} />
         </Box >
         <TableIntro
           heading={
             pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
           }
-          btnName={"New Project"}
+          btnName={"Project"}
           btnName2={"SPOC"}
+          btnNameD={""}
           btnName3={"Upload"}
           page={"project"}
           data={projects}
@@ -720,6 +740,7 @@ function ProjectsTableStack({ onApplyFilters,
           onUploadClick={handleUploadClick}
           onUploadClick2={handleSendUpdatesClick}
           onUploadClick3={handleProjectsUploadClick}
+          onDownloadClick={handleDownloadClick}
           onSearch={handleSearch}
           items={["All Projects", "Recently Viewed"]}
           latestUpdateTime={latestUpdateTime}

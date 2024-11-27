@@ -131,7 +131,7 @@ const styles = {
     },
 };
 
-const projectFilterFields = ["Project Name", "Project ID", "Total Hours", "Hourly Rate", "R&D Expense"];
+const projectFilterFields = ["Project Name", "Project ID", "Total Hours", "Hourly Rate", "QRE Expense"];
 
 const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, setSelectedProjectNames, setSetelectedProjectId, setSelectedRnDExpense, setSelectedHourlyRate, setSelectedTotalHours, selectedProjectNames, selectedProjectId, selectedRnDExpense, selectedHourlyRate, selectedTotalHours, applyFilters, clearFilters }) => {
     const [filterFields, setFilterFields] = useState([]);
@@ -141,8 +141,8 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
     const [showTotalHours, setShowTotalHour] = useState(false);
     const [showHourlyRate, setShowHourlyRate] = useState(false);
     const [showRndExpense, setShowRndExpense] = useState(false);
-    const [positiveNumberError,setPositiveNumberError] = useState("");
-    const [rndPositiveNumberError,setRndPositiveNumberError] = useState("");
+    const [positiveNumberError, setPositiveNumberError] = useState("");
+    const [rndPositiveNumberError, setRndPositiveNumberError] = useState("");
     const [totalHoursPositiveNumberError, setTotalHoursPositiveNumberError] = useState("");
 
     const getProjectsFilterFields = async () => {
@@ -175,9 +175,9 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
             params.maxHourlyRate = selectedHourlyRate.max;
         } if (selectedRnDExpense.min) {
             params.minRnDExpense = selectedRnDExpense.min;
-        }  if (selectedRnDExpense.max) {
+        } if (selectedRnDExpense.max) {
             params.maxRnDExpense = selectedRnDExpense.max;
-        } 
+        }
         getFilterParams({ params });
     }, [selectedProjectNames, selectedProjectId, selectedRnDExpense, selectedHourlyRate]);
 
@@ -220,14 +220,14 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedRnDExpense({...selectedRnDExpense, max: numericValue});
+                    setSelectedRnDExpense({ ...selectedRnDExpense, max: numericValue });
                 } else if (scale === "min") {
                     if (selectedRnDExpense?.max && numericValue >= selectedRnDExpense.max) {
                         errorMessage = "The min value of RnD Expense should be less than the max value of RnD Expense"
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedRnDExpense({...selectedRnDExpense, min: numericValue});
+                    setSelectedRnDExpense({ ...selectedRnDExpense, min: numericValue });
                 }
             }
             setRndPositiveNumberError(errorMessage);
@@ -244,14 +244,14 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedTotalHours({...selectedTotalHours, max: numericValue});
+                    setSelectedTotalHours({ ...selectedTotalHours, max: numericValue });
                 } else if (scale === "min") {
                     if (selectedTotalHours?.max && numericValue >= selectedTotalHours.max) {
                         errorMessage = "Min must be less than Max"
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedTotalHours({...selectedTotalHours, min: numericValue});
+                    setSelectedTotalHours({ ...selectedTotalHours, min: numericValue });
                 }
             }
             setTotalHoursPositiveNumberError(errorMessage);
@@ -279,7 +279,7 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
                                                         field === "Project ID" ? showProjectId :
                                                             field === "Total Hours" ? showTotalHours :
                                                                 field === "Hourly Rate" ? showHourlyRate :
-                                                                    field === "R&D Expense" ? showRndExpense : false
+                                                                    field === "QRE Expense" ? showRndExpense : false
                                                 }
                                                     onChange={(e) => {
                                                         if (field === "Project Name") {
@@ -290,7 +290,7 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
                                                             setShowTotalHour(e.target.checked);
                                                         } else if (field === "Hourly Rate") {
                                                             setShowHourlyRate(e.target.checked);
-                                                        } else if (field === "R&D Expense") {
+                                                        } else if (field === "QRE Expense") {
                                                             setShowRndExpense(e.target.checked);
                                                         }
                                                     }}
@@ -319,17 +319,17 @@ const ContactRnDFilterModal = ({ open, handleClose, contactId, getFilterParams, 
                                             )}
                                             {field === "Total Hours" && (
                                                 <Collapse in={showTotalHours}>
-                                                     <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedTotalHours?.min} maxValue={selectedTotalHours?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalHoursPositiveNumberError} field={"totalHours"} />
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedTotalHours?.min} maxValue={selectedTotalHours?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalHoursPositiveNumberError} field={"totalHours"} />
                                                 </Collapse>
                                             )}
                                             {field === "Hourly Rate" && (
                                                 <Collapse in={showHourlyRate}>
-                                                     <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedHourlyRate?.min} maxValue={selectedHourlyRate?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={positiveNumberError} field={"hourlyRate"} />
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedHourlyRate?.min} maxValue={selectedHourlyRate?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={positiveNumberError} field={"hourlyRate"} />
                                                 </Collapse>
                                             )}
-                                            {field === "R&D Expense" && (
+                                            {field === "QRE Expense" && (
                                                 <Collapse in={showRndExpense}>
-                                                     <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedRnDExpense?.min} maxValue={selectedRnDExpense?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPositiveNumberError} field={"rndExpense"} />
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedRnDExpense?.min} maxValue={selectedRnDExpense?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPositiveNumberError} field={"rndExpense"} />
                                                 </Collapse>
                                             )}
                                         </Box>

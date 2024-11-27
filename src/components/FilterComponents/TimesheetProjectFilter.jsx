@@ -206,8 +206,8 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
         { label: 'Total Expense' },
-        { label: 'R&D Expense' },
-        { label: 'R&D Potential' },
+        { label: 'QRE Expense' },
+        { label: 'QRE Potential' },
     ];
     useEffect(() => {
         if (open) {
@@ -500,9 +500,9 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
                                                                                 ? showSpocEmail
                                                                                 : field.label === "Total Expense"
                                                                                     ? showTotalExpense
-                                                                                    : field.label === "R&D Expense"
+                                                                                    : field.label === "QRE Expense"
                                                                                         ? showRnDExpense
-                                                                                        : field.label === "R&D Potential"
+                                                                                        : field.label === "QRE Potential"
                                                                                             ? showRnDPotential
                                                                                             : false
                                                             }
@@ -545,7 +545,7 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
                                                                             totalExpense: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Expense") {
+                                                                } else if (field.label === "QRE Expense") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDExpense(true);
                                                                     } else {
@@ -555,7 +555,7 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
                                                                             rndExpense: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Potential") {
+                                                                } else if (field.label === "QRE Potential") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDPotential(true);
                                                                     } else {
@@ -659,7 +659,7 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Expense' && (
+                                            {field.label === 'QRE Expense' && (
                                                 <Collapse in={showRnDExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
@@ -702,7 +702,7 @@ function TimesheetProjectFilter({ open, handleClose, onApplyFilters, timesheetId
                                                     )}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Potential' && (
+                                            {field.label === 'QRE Potential' && (
                                                 <Collapse in={showRnDPotential}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField

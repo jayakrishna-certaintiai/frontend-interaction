@@ -190,7 +190,7 @@ function Home() {
         <Box sx={layoutBoxStyle}>
           <Paper sx={chartPaperStyle}>
             <BarChart
-              title={"R&D Expense By Account (% of Total Expense)"}
+              title={"QRE Expense By Account (% of Total Expense)"}
               data={rndExpenses}
               categories={companies}
               redirect={false}
@@ -198,7 +198,7 @@ function Home() {
               dataType={"percentage"}
               labels={companies}
               xaxis={"Accounts"}
-              yaxis={"Total R&D Expenses"}
+              yaxis={"Total QRE Expenses"}
             />
           </Paper>
           <Paper sx={chartPaperStyle}>

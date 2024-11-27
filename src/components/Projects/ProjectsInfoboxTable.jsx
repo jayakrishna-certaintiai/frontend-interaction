@@ -172,16 +172,12 @@ const theme = createTheme({
 
 
 
-function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
+function ProjectsInfoboxTable({ info, onSelectedChange,
   page,
   projectId,
-  head1,
   comId,
   fetchCompanyContacts,
-  relatedTo,
-  relationName,
-  relationId,
-  data, fieldMapping, onItemSelected }) {
+  data, onItemSelected }) {
   const handleClick = (tab) => {
     onSelectedChange(tab);
   };
@@ -197,14 +193,13 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
   const [interactionModal, setInteractionModal] = useState(false);
-  const [clientsData, setClientsData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { handleSelectedCase } = React.useContext(CaseContext);
   const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]);
 
-  const itemRefs = useRef([]); // Use ref to track list items
+  const itemRefs = useRef([]);
 
   const handleSelect = (index) => {
     const idKey =
@@ -275,12 +270,11 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
     if (selectedIndex >= 0 && itemRefs.current[selectedIndex]) {
       itemRefs.current[selectedIndex].scrollIntoView({
         behavior: "smooth",
-        block: "start", // Positions the selected item at the top of the container
+        block: "start",
       });
     }
   }, [selectedIndex]);
 
-  // Prevent scroll event from bubbling up
   const handleContainerScroll = (event) => {
     event.stopPropagation();
   };
@@ -370,8 +364,6 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
 
   const companyId = searchParams.get("companyId");
 
-  // Calculate the initial index with useMem
-
   useEffect(() => {
     setSelectedIndex(initialIndex);
   }, [initialIndex]);
@@ -411,8 +403,6 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                {/* <TableCell sx={{ ...styles.tableHeadCell, mt: "10px" }}>Project ID</TableCell> */}
-                {/* <TableCell sx={styles.tableHeadCell}>Project Name</TableCell> */}
                 <TableCell sx={styles.tableHeadCell}>Total hours</TableCell>
                 <TableCell sx={styles.tableHeadCell}>QRE Potential(%)</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
@@ -420,22 +410,10 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
                 <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
-                {/* <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
-                <TableCell sx={styles.tableHeadCell}>FTE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Subcon Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>FTE QRE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Subcon QRE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                {/* <TableCell sx={{ ...styles.tableCell, mt: "2em" }}>
-                  {`${info?.projectCode?.toLocaleString('en-US') || ""}`}
-                </TableCell> */}
-                {/* <TableCell sx={styles.tableCell}>
-                  {`${info?.projectName?.toLocaleString('en-US') || ""}`}
-                </TableCell> */}
                 <TableCell sx={styles.tableCell}>
                   {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
                 </TableCell>
@@ -455,78 +433,8 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.fiscalYear ? `FY ${+(info?.fiscalYear) - 1}-${info?.fiscalYear.slice(-2)}` : ""}
                 </TableCell>
-                {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.qrePercentage?.toFixed(2).toLocaleString('en-US') || ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.fteCost ? formatCurrency(info?.fteCost, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.subconCost ? formatCurrency(info?.subconCost, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.fteQRE ? formatCurrency(info?.fteQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.subconQRE ? formatCurrency(info?.subconQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.totalQRE ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell> */}
               </TableRow>
             </TableBody>
-            {/* <TableHead>
-              <TableRow>
-                <TableCell sx={styles.tableHeadCell}>R&D Credits</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Timesheet Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>FTE Expense Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Subcon Expense Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Last Updated By</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Last Updated Date</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Data Gathering</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Pending Data</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Notes</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
-                  {info?.rndCredits ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.projectStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.surveyStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.timesheetStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.FTEExpenseStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.subconExpenseStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.lastUpdatedBy}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.lastUpdatedDate}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.dataGathering}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.pendingData}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.notes}
-                </TableCell>
-              </TableRow>
-            </TableBody> */}
           </Table>
         </TableContainer>
       </Box>

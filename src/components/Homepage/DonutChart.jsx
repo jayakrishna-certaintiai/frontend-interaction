@@ -58,11 +58,11 @@ function DonutChart({ title }) {
         enabled: true,
         alpha: 45,
       },
-      height: 250, 
-    // width: 400,
+      height: 250,
+      // width: 400,
     },
     exporting: {
-      enabled: false 
+      enabled: false
     },
     title: {
       text: null, // Custom title handled by Material-UI Typography
@@ -78,7 +78,7 @@ function DonutChart({ title }) {
       },
     },
     series: [{
-      name: 'R&D Claims',
+      name: 'QRE Claims',
       data: [
         { name: 'In Progress', y: 11, color: '#FD5707' },
         { name: 'Completed', y: 5, color: '#00A398' },
