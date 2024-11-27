@@ -1,6 +1,5 @@
 import React from "react";
-import { InputLabel, Box, Typography } from "@mui/material";
-import CustomAutocomplete from "../Common/CustomAutocomplete";
+import { InputLabel, Box, Typography, Select, MenuItem, FormControl } from "@mui/material";
 
 const DocumentFormatSelect = ({
     docType,
@@ -13,31 +12,43 @@ const DocumentFormatSelect = ({
     const options = Array.isArray(docType) ? docType : [];
 
     return (
-        <Box>
+        <Box sx={{ ml: "-50px", width: "auto" }}> {/* Ensure width of the Box is auto */}
             <InputLabel
                 sx={{
                     color: "#404040",
                     fontSize: "14px",
-                    fontWeight: 600,
-                    mb: "5px",
+                    fontWeight: 500,
+                    mt: "10px",
                 }}
             >
-                Document Type
+                Document Format
             </InputLabel>
-            <CustomAutocomplete
-                label=""
-                placeholder="Select Document Type"
-                options={options}
-                value={selectedDocumentType}
-                onChange={(event, newValue) => {
-                    setSelectedDocumentType(newValue ?? "");
-                }}
-                inputValue={selectedDocumentType}
-                onInputChange={(event, newInputValue) => {
-                    setSelectedDocumentType(newInputValue ?? "");
-                }}
-                disabled={disabled}
-            />
+            <FormControl fullWidth sx={{ mt: "5px" }}>
+                <Select
+                    sx={{
+                        width: "450px",
+                        height: "35px",
+                        fontSize: "12px",
+                        padding: "2px 5px",
+                        borderRadius: "20px",
+                        mb: 1.5
+                    }}
+                    value={selectedDocumentType}
+                    onChange={(event) => setSelectedDocumentType(event.target.value)}
+                    displayEmpty
+                    disabled={disabled}
+                    inputProps={{
+                        "aria-label": "Select Document Type",
+                    }}
+                >
+                    <MenuItem value="" disabled>Select Document Format...</MenuItem>
+                    {options.map((option, index) => (
+                        <MenuItem key={index} value={option} sx={{ fontSize: "0.9rem", paddingLeft: 2.5, borderTop: "1px solid #E4E4E4" }}>
+                            {option}
+                        </MenuItem>
+                    ))}
+                </Select>
+            </FormControl>
             {error && <Typography color="error">{error}</Typography>}
         </Box>
     );

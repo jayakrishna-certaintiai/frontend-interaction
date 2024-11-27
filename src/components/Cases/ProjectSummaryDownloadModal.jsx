@@ -3,14 +3,12 @@ import React, { useContext, useEffect, useState } from 'react'
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { CaseContext } from '../../context/CaseContext';
 import SpocSelectProjectModal from './SpocSelectProjectModal';
+import ProjectDownDataModal from "./ProjectDownDataModal"
 import AddSpocDetails from '../Common/AddSpocDetails';
 import { BaseURL } from '../../constants/Baseurl';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 import { Authorization_header } from '../../utils/helper/Constant';
-import DownloadDataModal from './DownloadDataModal';
-import ProjectDownDataModal from './ProjectDownDataModal';
-import DocumentTypeSelect from '../Documents/ModalComponents/DocumentSelect';
 import DocumentFormatSelect from '../Documents/DocumentFormatSelect';
 
 
@@ -19,23 +17,23 @@ const token_obj = JSON.parse(token);
 
 const styles = {
     paperStyle: {
-        boxShadow: "0px 3px 6px #0000001F",
+        boxShadow: "none", // Remove any default box shadow
         display: "flex",
         flexDirection: "column",
         gap: 2,
         borderRadius: "20px",
         margin: "auto",
-        maxWidth: "50%",
-        width: 1200,
-        height: "500",
+        width: 550,
+        height: "800",
         position: "absolute",
         transform: "translate(-0%, -0%)",
+        border: "none", // Ensure no border is applied
     },
     titleStyle: {
-        mx: -6,
+        // mx: -6,
         textAlign: "left",
         fontWeight: 600,
-        fontSize: "13px",
+        fontSize: "110px",
     },
     buttonStyle: {
         mr: 1,
@@ -136,69 +134,71 @@ const styles = {
     },
 };
 const documentType = ["pdf", "docx",];
-const ProjectSummaryDownloadModal = ({ open, handleClose, updatePurpose, projects, postUpdate, TechnicalSummaryId }) => {
-    const [selectedTechnicalSummaryId, setSelectedTechnicalSummaryId] = useState([]);
+const ProjectSummaryDownloadModal = ({ open, handleClose, updatePurpose, projects, postUpdate, }) => {
+    const [selectedProjects, setSelectedProjects] = useState([]);
     const [spocDetails, setSpocDetails] = useState({ spocName: "", spocEmail: "" });
+    const [conformationModalOpen, setConformationModalOpen] = useState(false);
     const { detailedCase } = useContext(CaseContext);
     const [isVisible, setIsVisible] = useState(true);
-    const [filteredSummary, setFilteredSummary] = useState([]);
+    const [filteredProjects, setFilteredProjects] = useState([]);
     const [docTypeError, setDocTypeError] = useState("");
     const [doc, setDoc] = useState("");
     const [selectedDocumentType, setSelectedDocumentType] = useState(documentType[0]);
 
+
+
     useEffect(() => {
-        setSelectedTechnicalSummaryId([]); // Reset on modal open
-    }, [open]);
+        setSelectedDocumentType([]);
+        setSelectedProjects([]);
+    }, [open])
 
-    const handleSelectTechnicalSummaryId = (checked) => {
+    const handleSelectProjects = (projectId, checked) => {
         if (checked) {
-            setSelectedTechnicalSummaryId([...selectedTechnicalSummaryId, TechnicalSummaryId]);
+            setSelectedProjects([...selectedProjects, projectId]);
         } else {
-            const updatedSummaryIds = selectedTechnicalSummaryId.filter(id => id !== TechnicalSummaryId);
-            setSelectedTechnicalSummaryId(updatedSummaryIds);
+            const updateProjects = selectedProjects.filter(pr => pr !== projectId);
+            setSelectedProjects(updateProjects);
         }
-    };
+    }
+    const getSpocDetails = (name, email) => {
+        setSpocDetails({ spocName: name, spocEmail: email });
+    }
 
-    const getFilteredProjects = (filteredSummary) => {
-        setFilteredSummary(filteredSummary);
-    };
+    const getFilteredProjects = (filteredProjects) => {
+        setFilteredProjects(filteredProjects);
+    }
 
     const handleSelectAllProjects = (checked) => {
         if (checked) {
-            const allSummaries = filteredSummary.map(pr =>
-                updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Interactions" ? pr.interactionId : ""
-            );
-            setSelectedTechnicalSummaryId(allSummaries);
+            const allProjects = filteredProjects.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Summary" ? pr.TechnicalSummaryId : ""))
+            setSelectedProjects(allProjects);
         } else {
-            setSelectedTechnicalSummaryId([]);
+            setSelectedProjects([]);
         }
+    }
+
+    const handleConfirmationModalOpen = () => {
+        setConformationModalOpen(true);
+    }
+
+    const handleConfimationModalClose = () => {
+        setConformationModalOpen(false);
+    }
+
+    const handleExpandIconClick = () => {
+        setIsVisible(!isVisible);
     };
 
-    console.log("Filtered Projects:", filteredSummary);
-
-    useEffect(() => {
-        setSelectedTechnicalSummaryId([]); // Reset on modal open
-    }, [open]);
-
     const handleDownload = async () => {
-        if (filteredSummary.length === 0) {
-            toast.error("Please select at least one project to download.");
+        if (filteredProjects.length === 0) {
+            toast.error("Please select at least one summary to download.");
             return;
         }
 
         try {
             const token = localStorage.getItem("tokens");
             const token_obj = JSON.parse(token);
-
-            // Extract only the TechnicalSummaryId from the filteredSummary
-            const currentTechnicalSummaryId = filteredSummary.length > 0
-                ? filteredSummary.map(item => item.TechnicalSummaryId)
-                : (TechnicalSummaryId ? [TechnicalSummaryId] : []);
-
             const currentDocumentType = selectedDocumentType;
-
-            console.log("Selected Technical Summary IDs:", currentTechnicalSummaryId);
-
             const response = await axios.get(
                 `${BaseURL}/api/v1/projects/download-technicalSummary-report`,
                 {
@@ -206,51 +206,34 @@ const ProjectSummaryDownloadModal = ({ open, handleClose, updatePurpose, project
                         Authorization: `Bearer ${token_obj?.accessToken}`,
                     },
                     params: {
-                        technicalSummaryId: JSON.stringify(currentTechnicalSummaryId),
-                        documentType: currentDocumentType,
+                        technicalSummaryIds: JSON.stringify(selectedProjects),
+                        format: currentDocumentType,
                     },
                     responseType: "blob",
                 }
             );
-
             if (response.data) {
                 const blob = new Blob([response.data], {
-                    type: response.headers["content-type"],
+                    type: "application/zip",
                 });
                 const blobUrl = window.URL.createObjectURL(blob);
                 const link = document.createElement("a");
                 link.href = blobUrl;
 
                 const contentDisposition = response.headers["content-disposition"];
-                let fileName = "technical-summary-report";
-
+                let fileName = "technical-summary-report.zip";
                 if (contentDisposition) {
-                    fileName = contentDisposition.split("filename=")[1]?.replace(/"/g, "");
+                    fileName = contentDisposition
+                        .split("filename=")[1]?.replace(/"/g, "") || fileName;
                 }
-
-                // Get the file extension from the selected documentType
-                let fileExtension = "";
-                switch (currentDocumentType) {
-                    case "pdf":
-                        fileExtension = ".pdf";
-                        break;
-                    case "docx":
-                        fileExtension = ".docx";
-                        break;
-                    case "csv":
-                        fileExtension = ".csv";
-                        break;
-                    default:
-                        fileExtension = ".xlsx"; // Default to Excel if no match
-                }
-
-                link.download = `${fileName}${fileExtension}`;
+                link.download = fileName;
                 document.body.appendChild(link);
                 link.click();
                 link.remove();
 
                 toast.success("File downloaded successfully.");
                 handleClose();
+                postUpdate();
             } else {
                 toast.error("Failed to download. No data received.");
             }
@@ -260,87 +243,56 @@ const ProjectSummaryDownloadModal = ({ open, handleClose, updatePurpose, project
     };
 
     return isVisible ? (
-        <Modal
-            open={open}
-            onClose={handleClose}
+        <Modal open={open} onClose={(event) => {
+            handleClose();
+            setSelectedDocumentType(documentType[0]);
+        }}
             sx={styles.modalStyle}
             id="update-modal"
         >
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
-                    <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
-                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
-                            <Typography
-                                variant="h6"
-                                sx={{ ...styles.titleStyle, fontSize: "20px", ml: 0.3 }}
-                            >
-                                Download Summary
-                            </Typography>
-                            <DocumentFormatSelect
-                                docType={documentType}
-                                doc={doc}
-                                setDoc={setDoc}
-                                error={docTypeError}
-                                selectedDocumentType={selectedDocumentType}
-                                setSelectedDocumentType={setSelectedDocumentType}
-                            />
-                            {/* <Box sx={{ padding: "5px 10px" }}>
-                                <p>{detailedCase?.companyName}</p>
-                            </Box> */}
-                        </Box>
+                    <Box sx={{ display: "flex", flexDirection: "column", py: 1, width: "90%", alignItems: "left", justifyContent: "flex-start", mb: -2, }}>
+                        <Typography
+                            variant="h6"
+                            sx={{ ...styles.titleStyle, fontSize: "15px", mb: 0, borderBottom: "1px solid #E4E4E4", width: "100%", }}
+                        >
+                            Download Summary
+                        </Typography>
+                    </Box>
+                    <Box sx={{ display: "flex", alignItems: "center", ml: 6, mt: 1 }}>
+                        <DocumentFormatSelect
+                            docType={documentType}
+                            doc={doc}
+                            setDoc={setDoc}
+                            error={docTypeError}
+                            selectedDocumentType={selectedDocumentType}
+                            setSelectedDocumentType={setSelectedDocumentType}
+                            sx={{ marginBottom: 20 }}
+                        />
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-                            <ProjectDownDataModal
-                                projects={projects}
-                                handleSelectProjects={handleSelectTechnicalSummaryId}
-                                handleSelectAllProjects={handleSelectAllProjects}
-                                updatePurpose={updatePurpose}
-                                getFilteredProjects={getFilteredProjects}
-                                documentType={documentType}
-                                TechnicalSummaryId={TechnicalSummaryId}
-                            />
+
+                            <ProjectDownDataModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} getFilteredProjects={getFilteredProjects} documentType={documentType} />
                         </Box>
-                        <Box
-                            style={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                alignItems: "center",
-                                paddingLeft: "1rem",
-                            }}
-                        >
-                            <Box>
-                                <Typography>
-                                    Selected {selectedTechnicalSummaryId?.length || 0} {updatePurpose} out of {filteredSummary?.length || 0}
-                                </Typography>
-                            </Box>
+                        <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
+                            <Box><Typography>Selected {selectedProjects?.length || 0} {updatePurpose} out of {filteredProjects?.length || 0}</Typography></Box>
                             <Box sx={styles.buttonBox}>
-                                <Button
-                                    variant="contained"
-                                    sx={styles.buttonStyle}
-                                    onClick={handleClose}
-                                >
-                                    Cancel
-                                </Button>
-                                <Button
-                                    variant="contained"
-                                    sx={styles.uploadButtonStyle}
-                                    type="button"
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        handleDownload();
-                                        handleClose();
-                                    }}
-                                >
-                                    Download
-                                </Button>
+                                <Button variant='contained' sx={styles.buttonStyle} onClick={handleClose}>Cancel</Button>
+                                <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => {
+                                    e.preventDefault();
+                                    handleDownload();
+                                    handleClose();
+                                }}>Download</Button>
                             </Box>
                         </Box>
                     </form>
                 </Box>
             </Paper>
         </Modal>
-    ) : null;
-};
+    ) : (null
+    );
+}
 
-export default ProjectSummaryDownloadModal;
+export default ProjectSummaryDownloadModal

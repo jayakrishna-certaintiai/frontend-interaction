@@ -90,15 +90,11 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
 
-    console.log("summaryData", summaryDatas);
-    // console.log("summaryDatas[0].TechnicalSummaryId", summaryDatas[0].TechnicalSummaryId);
-
-
     const isCase = usedfor === "case";
     const isProject = usedfor === "project";
 
     const UpdatePurposeRef = useRef();
-    UpdatePurposeRef.current = "Summaryy"
+    UpdatePurposeRef.current = "Summary"
 
     const handleOpen = () => {
         setShowUpdateSpocModal(true);
