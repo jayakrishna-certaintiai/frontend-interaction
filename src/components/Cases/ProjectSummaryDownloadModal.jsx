@@ -135,65 +135,66 @@ const styles = {
 };
 const documentType = ["pdf", "docx",];
 const ProjectSummaryDownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, postUpdate, }) => {
-    const [selectedProjects, setSelectedProjects] = useState([]);
-    const [spocDetails, setSpocDetails] = useState({ spocName: "", spocEmail: "" });
-    const [conformationModalOpen, setConformationModalOpen] = useState(false);
-    const { detailedCase } = useContext(CaseContext);
+    const [selectedSummary, setSelectedSummary] = useState([]);
+    const [summaryError, setSummaryError] = useState("");
     const [isVisible, setIsVisible] = useState(true);
-    const [filteredProjects, setFilteredProjects] = useState([]);
+    const [filteredSummary, setFilteredSummary] = useState([]);
     const [docTypeError, setDocTypeError] = useState("");
-    const [doc, setDoc] = useState("");
     const [selectedDocumentType, setSelectedDocumentType] = useState(documentType[0]);
 
 
 
     useEffect(() => {
         setSelectedDocumentType([]);
-        setSelectedProjects([]);
-    }, [open])
+        setSelectedSummary([]);
+    }, [open]);
 
-    const handleSelectProjects = (projectId, checked) => {
-        if (checked) {
-            setSelectedProjects([...selectedProjects, projectId]);
-        } else {
-            const updateProjects = selectedProjects.filter(pr => pr !== projectId);
-            setSelectedProjects(updateProjects);
+    useEffect(() => {
+        if (selectedSummary.length > 0) {
+            setSummaryError("");
         }
-    }
-    const getSpocDetails = (name, email) => {
-        setSpocDetails({ spocName: name, spocEmail: email });
-    }
+    }, [selectedSummary]);
 
-    const getFilteredProjects = (filteredProjects) => {
-        setFilteredProjects(filteredProjects);
-    }
-
-    const handleSelectAllProjects = (checked) => {
+    const handleSelectSummary = (projectId, checked) => {
         if (checked) {
-            const allProjects = filteredProjects.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Summary" ? pr.TechnicalSummaryId : ""))
-            setSelectedProjects(allProjects);
+            setSelectedSummary([...selectedSummary, projectId]);
+            setSummaryError("");
         } else {
-            setSelectedProjects([]);
+            const updateSummary = selectedSummary.filter(pr => pr !== projectId);
+            setSelectedSummary(updateSummary);
         }
     }
 
-    const handleConfirmationModalOpen = () => {
-        setConformationModalOpen(true);
+    const getFilteredSummary = (filteredSummary) => {
+        setFilteredSummary(filteredSummary);
     }
 
-    const handleConfimationModalClose = () => {
-        setConformationModalOpen(false);
+    const handleSelectAllSummary = (checked) => {
+        if (checked) {
+            const allSummary = filteredSummary.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Summary" ? pr.TechnicalSummaryId : ""))
+            setSelectedSummary(allSummary);
+            setSummaryError("");
+        } else {
+            setSelectedSummary([]);
+        }
     }
-
-    const handleExpandIconClick = () => {
-        setIsVisible(!isVisible);
-    };
 
     const handleDownload = async () => {
-        if (filteredProjects.length === 0) {
-            toast.error("Please select at least one summary to download.");
-            return;
+
+        let isValid = true;
+        if (!selectedDocumentType || selectedDocumentType?.length === 0) {
+            setDocTypeError("Please select document format!");
+            isValid = false;
+        } else {
+            setDocTypeError("");
         }
+        if (selectedSummary?.length === 0) {
+            setSummaryError("Please select at least one summary to download.");
+            isValid = false;
+        } else {
+            setSummaryError("");
+        }
+        if (!isValid) return;
 
         try {
             const token = localStorage.getItem("tokens");
@@ -206,7 +207,7 @@ const ProjectSummaryDownloadModal = ({ open, usedfor, handleClose, updatePurpose
                         Authorization: `Bearer ${token_obj?.accessToken}`,
                     },
                     params: {
-                        technicalSummaryIds: JSON.stringify(selectedProjects),
+                        technicalSummaryIds: JSON.stringify(selectedSummary),
                         format: currentDocumentType,
                     },
                     responseType: "blob",
@@ -242,9 +243,24 @@ const ProjectSummaryDownloadModal = ({ open, usedfor, handleClose, updatePurpose
         }
     };
 
+    const handleDocumentTypeChange = (type) => {
+        setSelectedDocumentType(type);
+        if (type) {
+            setDocTypeError("");
+        }
+    };
+
+    const handleCloseModal = () => {
+        setDocTypeError("");
+        setSummaryError("");
+        setSelectedDocumentType(documentType[0]);
+        setSelectedSummary([]);
+        handleClose();
+    };
+
     return isVisible ? (
         <Modal open={open} onClose={(event) => {
-            handleClose();
+            handleCloseModal();
             setSelectedDocumentType(documentType[0]);
         }}
             sx={styles.modalStyle}
@@ -263,11 +279,9 @@ const ProjectSummaryDownloadModal = ({ open, usedfor, handleClose, updatePurpose
                     <Box sx={{ display: "flex", alignItems: "center", ml: 6, mt: 1 }}>
                         <DocumentFormatSelect
                             docType={documentType}
-                            doc={doc}
-                            setDoc={setDoc}
                             error={docTypeError}
                             selectedDocumentType={selectedDocumentType}
-                            setSelectedDocumentType={setSelectedDocumentType}
+                            setSelectedDocumentType={handleDocumentTypeChange}
                             sx={{ marginBottom: 20 }}
                             usedfor={usedfor}
                         />
@@ -275,16 +289,21 @@ const ProjectSummaryDownloadModal = ({ open, usedfor, handleClose, updatePurpose
                     <form>
                         <Box sx={{ height: "90%" }}>
 
-                            <ProjectDownDataModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} getFilteredProjects={getFilteredProjects} documentType={documentType} />
+                            <ProjectDownDataModal projects={projects} handleSelectSummary={handleSelectSummary} handleSelectAllSummary={handleSelectAllSummary} updatePurpose={updatePurpose} getFilteredSummary={getFilteredSummary} documentType={documentType} />
+                            {summaryError && (
+                                <Typography color="error" sx={{ mt: 1 }}>
+                                    {summaryError}
+                                </Typography>
+                            )}
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box><Typography>Selected {selectedProjects?.length || 0} {updatePurpose} out of {filteredProjects?.length || 0}</Typography></Box>
+                            <Box><Typography>Selected {selectedSummary?.length || 0} {updatePurpose} out of {filteredSummary?.length || 0}</Typography></Box>
                             <Box sx={styles.buttonBox}>
-                                <Button variant='contained' sx={styles.buttonStyle} onClick={handleClose}>Cancel</Button>
+                                <Button variant='contained' sx={styles.buttonStyle} onClick={handleCloseModal}>Cancel</Button>
                                 <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => {
                                     e.preventDefault();
                                     handleDownload();
-                                    handleClose();
+                                    // handleClose();
                                 }}>Download</Button>
                             </Box>
                         </Box>

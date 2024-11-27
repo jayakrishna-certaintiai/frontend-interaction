@@ -105,39 +105,37 @@ const styles = {
     },
 };
 
-const ProjectDownDataModal = ({ projects, handleSelectProjects, handleSelectAllProjects, updatePurpose, getFilteredProjects }) => {
+const ProjectDownDataModal = ({ projects, handleSelectSummary, handleSelectAllSummary, updatePurpose, getFilteredSummary }) => {
     const [search, setSearch] = useState("");
-    const [filteredProjects, setFilteredProjects] = useState([]);
+    const [filteredSummary, setFilteredSummary] = useState([]);
     const [selected, setSelected] = useState([]);
-    const [selectedSpocProjectes, setSelectedSpocProjects] = useState([]);
+    const [selectedSpocProjectes, setSelectedSpocSummary] = useState([]);
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [loading, setLoading] = useState(false);
-    const [newFilteredProjects, setNewFilteredProjects] = useState([]);
+    const [newFilteredSummary, setNewFilteredSummary] = useState([]);
 
     useEffect(() => {
-        getFilteredProjects(newFilteredProjects);
-    }, [newFilteredProjects])
+        getFilteredSummary(newFilteredSummary);
+    }, [newFilteredSummary])
 
     useEffect(() => {
-        if (filteredProjects && filteredProjects.length) {
-            const newProjects = filteredProjects.filter(p => p?.status?.toLocaleLowerCase() != "response received");
-            setNewFilteredProjects(newProjects);
+        if (filteredSummary && filteredSummary.length) {
+            const newSummary = filteredSummary.filter(p => p?.status?.toLocaleLowerCase() != "response received");
+            setNewFilteredSummary(newSummary);
         }
-    }, [filteredProjects])
+    }, [filteredSummary])
 
-    const handleProjectsSelectAllClick = (e) => {
+    const handleSummarySelectAllClick = (e) => {
         if (e.target.checked) {
-            const allSelectedProjects = newFilteredProjects.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.TechnicalSummaryId);
-            setSelectedSpocProjects(allSelectedProjects);
-            setSelected(allSelectedProjects);
-            console.log("allSelectedProjects", allSelectedProjects);
-
+            const allSelectedSummary = newFilteredSummary.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.TechnicalSummaryId);
+            setSelectedSpocSummary(allSelectedSummary);
+            setSelected(allSelectedSummary);
         } else {
-            setSelectedSpocProjects([]);
+            setSelectedSpocSummary([]);
             setSelected([]);
         }
-        handleSelectAllProjects(e.target.checked);
+        handleSelectAllSummary(e.target.checked);
     }
 
     useEffect(() => {
@@ -150,7 +148,7 @@ const ProjectDownDataModal = ({ projects, handleSelectProjects, handleSelectAllP
                 task.TechnicalSummaryIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.Status?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
-            setFilteredProjects(filteredData)
+            setFilteredSummary(filteredData)
         }
     }, [search])
     const handleClick = (event, id) => {
@@ -169,10 +167,10 @@ const ProjectDownDataModal = ({ projects, handleSelectProjects, handleSelectAllP
 
         if (event.target.checked) {
             setSelected([...selected, id]);
-            handleSelectProjects(id, event.target.checked);
+            handleSelectSummary(id, event.target.checked);
         } else {
             setSelected(selected.filter(p => p !== id));
-            handleSelectProjects(id, event.target.checked);
+            handleSelectSummary(id, event.target.checked);
         }
     }
 
@@ -200,7 +198,7 @@ const ProjectDownDataModal = ({ projects, handleSelectProjects, handleSelectAllP
                         <TableHead>
                             <TableRow sx={styles.headerRowStyle}>
                                 <TableCell padding='checkbox' sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC" }}>
-                                    <Checkbox color='success' onChange={e => handleProjectsSelectAllClick(e)} inputProps={{ "aria-label": "select all desserts" }} />
+                                    <Checkbox color='success' onChange={e => handleSummarySelectAllClick(e)} inputProps={{ "aria-label": "select all desserts" }} />
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -223,7 +221,7 @@ const ProjectDownDataModal = ({ projects, handleSelectProjects, handleSelectAllP
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {newFilteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
+                            {newFilteredSummary?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
                                 const newRow = {};
                                 if (updatePurpose === "Surveys") {
                                     newRow.id = row?.caseProjectId;
@@ -269,7 +267,7 @@ const ProjectDownDataModal = ({ projects, handleSelectProjects, handleSelectAllP
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                    {newFilteredProjects?.length === 0 && (
+                    {newFilteredSummary?.length === 0 && (
                         <div
                             style={{
                                 display: "flex",
@@ -283,7 +281,7 @@ const ProjectDownDataModal = ({ projects, handleSelectProjects, handleSelectAllP
                 <TablePagination
                     rowsPerPageOptions={[5, 10, 25]}
                     component="div"
-                    count={newFilteredProjects?.length}
+                    count={newFilteredSummary?.length}
                     rowsPerPage={rowsPerPage}
                     page={page}
                     onPageChange={handlePageChange}
