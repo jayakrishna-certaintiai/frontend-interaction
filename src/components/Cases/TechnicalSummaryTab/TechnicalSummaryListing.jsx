@@ -1,5 +1,5 @@
-import { Box, CircularProgress, InputAdornment, InputBase, InputLabel, Table, TableContainer, TablePagination, Drawer, Badge } from '@mui/material';
-import React, { useContext, useEffect, useState } from 'react';
+import { Box, CircularProgress, InputAdornment, InputBase, InputLabel, Table, TableContainer, TablePagination, Drawer, Badge, Tooltip, Button } from '@mui/material';
+import React, { useContext, useEffect, useRef, useState } from 'react';
 import SearchIcon from "@mui/icons-material/Search";
 import MiniTableHeader from '../../Common/MiniTableHeader';
 import CaseSummaryListing from './CaseSummaryListing';
@@ -13,6 +13,10 @@ import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import SummarySelector from '../../FilterComponents/SummarySelector';
 import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
 import { ProjectContext } from '../../../context/ProjectContext';
+import { Download, Edit } from '@mui/icons-material';
+import SpocIncludeProjectsModal from '../SpocIncludeProjectsModal';
+import DownloadModal from '../DownloadModal';
+import ProjectSummaryDownloadModal from '../ProjectSummaryDownloadModal';
 
 
 const columns = [
@@ -38,7 +42,7 @@ const styles = {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
-        marginLeft: -13,
+        marginLeft: -12,
     },
     searchIconStyle: {
         color: "#9F9F9F",
@@ -73,7 +77,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         setIsCaseFilterApplied,
         caseSummaryData,
     } = useContext(CaseContext);
-    const { projectSummaryData, projectFilterState } = useContext(ProjectContext);
+    const { projectSummaryData, projectFilterState, projects } = useContext(ProjectContext);
     const [search, setSearch] = useState("");
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [filteredData, setFilteredData] = useState([]);
@@ -84,6 +88,25 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const [filterClicked, setFilterClicked] = useState(false);
     // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+    const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
+
+    console.log("summaryData", summaryDatas);
+    // console.log("summaryDatas[0].TechnicalSummaryId", summaryDatas[0].TechnicalSummaryId);
+
+
+    const isCase = usedfor === "case";
+    const isProject = usedfor === "project";
+
+    const UpdatePurposeRef = useRef();
+    UpdatePurposeRef.current = "Summaryy"
+
+    const handleOpen = () => {
+        setShowUpdateSpocModal(true);
+    };
+
+    const handleClose = () => {
+        setShowUpdateSpocModal(false);
+    };
 
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
@@ -485,7 +508,27 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                             </>
                         )}
                     </Drawer>
-                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "40%", alignItems: "right" }} />
+                    <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "20%", marginRight: "-80px" }}>
+                        <Tooltip title="Download Summary">
+                            <Button
+                                variant="contained"
+                                sx={{
+                                    borderRadius: "10px",
+                                    backgroundColor: "#00A398",
+                                    height: "2.2em",
+                                    minWidth: "5px",
+                                    padding: "0 0.5em",
+                                    "&:hover": {
+                                        backgroundColor: "#00A398",
+                                    },
+                                }}
+                                onClick={handleOpen}
+                            >
+                                <Download sx={{ height: 20 }} />
+                            </Button>
+                        </Tooltip>
+                    </Box>
+                    <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "25%", alignItems: "right" }} />
                 </Box>
             </Box>
 
@@ -530,6 +573,25 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     onRowsPerPageChange={handleRowsPerPageChange}
                 />
             </Box>
+            {isCase && (
+                <DownloadModal
+                    open={showUpdateSpocModal}
+                    handleClose={handleClose}
+                    updatePurpose={UpdatePurposeRef.current}
+                    projects={caseSummaryData}
+                    postUpdate={getSummaryListing}
+                />
+            )}
+            {isProject && summaryDatas.length > 0 && (
+                <ProjectSummaryDownloadModal
+                    open={showUpdateSpocModal}
+                    handleClose={handleClose}
+                    updatePurpose={UpdatePurposeRef.current}
+                    projects={summaryDatas}
+                    TechnicalSummaryId={summaryDatas[0].TechnicalSummaryId}
+                    postUpdate={getSummaryListing}
+                />
+            )}
         </>
     );
 };
