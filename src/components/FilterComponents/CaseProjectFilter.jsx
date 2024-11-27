@@ -294,7 +294,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             const queryParams = new URLSearchParams();
             if (detailedCase?.caseId) queryParams.append("caseId", detailedCase.caseId);
             const queryString = queryParams.toString();
-            const url = `${BaseURL}/api/v1/projects/get-projects-filter-values${queryString ? `?${queryString}` : ""}`;
+            const url = `${BaseURL}/api/v1/projects/project-filter-values${queryString ? `?${queryString}` : ""}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
             setProjectNamesList(data?.projectNames || []);

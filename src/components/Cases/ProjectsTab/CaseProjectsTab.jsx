@@ -37,6 +37,10 @@ import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import CaseProjectFilters from "../../FilterComponents/CaseProjectFilter";
 import DataProjectTableCell from "../../Common/DataProjectTableCell";
 import { Add } from "@mui/icons-material";
+import CompanyTableCell from "../../Common/CompanyTableCell";
+import { formatFyscalYear } from "../../../utils/helper/FormatFiscalYear";
+
+
 
 const styles = {
   flexBoxItem: {
@@ -173,12 +177,43 @@ const tableData = {
   columns: [
     "Project ID",
     "Project Name",
-    "Project Code",
+    "Account",
+    "Fiscal Year",
     "SPOC Name",
     "SPOC Email",
-    `Total Expense`,
-    "R&D Expense",
-    "R&D Potential (%)"
+    "Project Status",
+    "Project Cost - FTE",
+    "Project Cost-Sub-Con",
+    "Project Cost - Total",
+    "Project Hours - FTE",
+    "Project Hours - Sub-Con",
+    "Project Hours - Total",
+    "QRE (%) - Potential",
+    "QRE (%) - Adjustment",
+    "QRE (%) - Final",
+    "QRE - FTE",
+    "QRE - Sub-Con",
+    "QRE - Total",
+    "QRE Credits",
+    "Data Gathering",
+    "Pending Data",
+    "Timesheet Status",
+    "Cost Status - Employee",
+    "Cost Status - Sub-Con",
+    "Survey - Status",
+    "Survey - Sent Date",
+    "Survey - Reminder Sent Date",
+    "Survey - Response Date",
+    "Interaction - Status",
+    "Technical Interview Status",
+    "Technical Summary Status",
+    "Financial summary Status",
+    "Claims Form Status",
+    "Final Review Status",
+    "Notes",
+    "Last Updated Date",
+    "Last Updated By",
+    "Project Identifer",
   ],
   rows: [
     {
@@ -307,7 +342,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         if (projectSortParams?.sortOrder) queryParams.append("sortOrder", projectSortParams.sortOrder);
 
         const queryString = queryParams.toString();
-        const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/get-projects${queryString ? `?${queryString}` : ""}`;
+        const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/projects${queryString ? `?${queryString}` : ""}`;
 
         const response = await axios.get(url, payload);
         setCaseProjects(response?.data?.data?.list || []);
@@ -515,6 +550,18 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
 
   const handleModalClose1 = () => {
     setModalOpen(false);
+  };
+
+  function formatCurrency(amount, locale, currency) {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+    let formattedAmount = formatter.format(amount);
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+
+    return formattedAmount;
   };
   return (
     <>
@@ -756,34 +803,32 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       >
                         <DataProjectTableCell
                           id={row?.projectId}
-                          name={`${row?.projectId || ""}`}
+                          name={`${row?.projectCode || ""}`}
                         />
                         <ProjectTableCell
                           id={row?.projectId}
                           name={`${row?.projectName}`}
                         />
-                        <DataProjectTableCell
-                          id={row?.projectId}
-                          name={`${row?.projectCode || ""}`}
-                        />
+                        <CompanyTableCell id={row?.companyId} name={row?.companyName} />
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.spocName || "")}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.spocEmail || "")}
                         </TableCell>
-                        {/* <TableCell sx={styles?.cellStyle}>
-                          {row?.totalefforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalefforts) : ""}
-                        </TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.totalCosts ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalCosts) : ""}
+                          {row?.s_project_status ? row?.s_project_status  : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_fte_cost ? formatCurrency(row?.s_fte_cost, "en-US", row?.currency || "USD") : "" }
                         </TableCell>
                         {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
                         </TableCell> */}
-                        <TableCell sx={styles?.cellCurrencyStyle}>
+                        {/* <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndExpense) : ""}
-                        </TableCell>
+                        </TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.rndPotential || ""}
                         </TableCell>
