@@ -576,6 +576,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     updatePurpose={UpdatePurposeRef.current}
                     projects={caseSummaryData}
                     postUpdate={getSummaryListing}
+                    usedfor="case"
                 />
             )}
             {isProject && summaryDatas.length > 0 && (
@@ -584,8 +585,8 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     handleClose={handleClose}
                     updatePurpose={UpdatePurposeRef.current}
                     projects={summaryDatas}
-                    TechnicalSummaryId={summaryDatas[0].TechnicalSummaryId}
                     postUpdate={getSummaryListing}
+                    usedfor="project"
                 />
             )}
         </>

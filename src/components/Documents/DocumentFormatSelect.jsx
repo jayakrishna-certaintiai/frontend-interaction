@@ -6,11 +6,12 @@ const DocumentFormatSelect = ({
     selectedDocumentType,
     setSelectedDocumentType,
     disabled,
-    error
+    error,
+    usedfor
 }) => {
     // Check if docType is an array; if not, default to an empty array
     const options = Array.isArray(docType) ? docType : [];
-
+    const selectWidth = usedfor === "project" ? "440px" : usedfor === "case" ? "530px" : "450px";
     return (
         <Box sx={{ ml: "-50px", width: "auto" }}> {/* Ensure width of the Box is auto */}
             <InputLabel
@@ -26,7 +27,7 @@ const DocumentFormatSelect = ({
             <FormControl fullWidth sx={{ mt: "5px" }}>
                 <Select
                     sx={{
-                        width: "450px",
+                        width: selectWidth,
                         height: "35px",
                         fontSize: "12px",
                         padding: "2px 5px",

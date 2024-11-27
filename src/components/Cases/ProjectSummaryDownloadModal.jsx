@@ -134,7 +134,7 @@ const styles = {
     },
 };
 const documentType = ["pdf", "docx",];
-const ProjectSummaryDownloadModal = ({ open, handleClose, updatePurpose, projects, postUpdate, }) => {
+const ProjectSummaryDownloadModal = ({ open, usedfor, handleClose, updatePurpose, projects, postUpdate, }) => {
     const [selectedProjects, setSelectedProjects] = useState([]);
     const [spocDetails, setSpocDetails] = useState({ spocName: "", spocEmail: "" });
     const [conformationModalOpen, setConformationModalOpen] = useState(false);
@@ -252,7 +252,7 @@ const ProjectSummaryDownloadModal = ({ open, handleClose, updatePurpose, project
         >
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
-                    <Box sx={{ display: "flex", flexDirection: "column", py: 1, width: "90%", alignItems: "left", justifyContent: "flex-start", mb: -2, }}>
+                    <Box sx={{ display: "flex", flexDirection: "column", py: 1, width: "100%", alignItems: "left", justifyContent: "flex-start", mb: -2, }}>
                         <Typography
                             variant="h6"
                             sx={{ ...styles.titleStyle, fontSize: "15px", mb: 0, borderBottom: "1px solid #E4E4E4", width: "100%", }}
@@ -269,6 +269,7 @@ const ProjectSummaryDownloadModal = ({ open, handleClose, updatePurpose, project
                             selectedDocumentType={selectedDocumentType}
                             setSelectedDocumentType={setSelectedDocumentType}
                             sx={{ marginBottom: 20 }}
+                            usedfor={usedfor}
                         />
                     </Box>
                     <form>

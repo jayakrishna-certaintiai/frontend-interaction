@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react'
 import SearchIcon from "@mui/icons-material/Search";
 import { Box, Checkbox, CircularProgress, InputAdornment, InputBase, InputLabel, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow } from '@mui/material';
 import ProjectTableCell from '../Common/ProjectTableCell';
-import CompanyTableCell from '../Common/CompanyTableCell';
+import { Code } from '@mui/icons-material';
+import DataProjectTableCell from '../Common/DataProjectTableCell';
 
 const styles = {
     flexBoxItem: {
         display: "flex",
         justifyContent: "space-between",
-        px: 2,
+        px: 1,
     },
     label: {
         color: "#404040",
@@ -28,8 +29,9 @@ const styles = {
         flexDirection: "column",
         gap: "0 2rem",
         margin: "auto",
-        width: "95%",
-        maxWidth: "1150px"
+        width: "100%",
+        height: "300px",
+        marginTop: "10px",
     },
     titleStyle: {
         textAlign: "left",
@@ -87,12 +89,14 @@ const styles = {
     cellStyle: {
         whiteSpace: "nowrap",
         borderRight: "1px solid #ddd",
+        // borderLeft: "1px solid #ddd",
         textAlign: "center",
         fontSize: "13px",
-        py: 1,
+        py: 0,
     },
     headerRowStyle: {
         backgroundColor: "rgba(64, 64, 64, 0.1)",
+        height: "10px"
     },
     topBoxStyle: {
         borderBottom: "1px solid #E4E4E4",
@@ -102,71 +106,52 @@ const styles = {
     },
 };
 
-const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProjects, updatePurpose, getFilteredProjects }) => {
+const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSummary, updatePurpose, getFilteredSummary }) => {
     const [search, setSearch] = useState("");
-    const [filteredProjects, setFilteredProjects] = useState([]);
+    const [filteredSummary, setFilteredSummary] = useState([]);
     const [selected, setSelected] = useState([]);
-    const [selectedSpocProjectes, setSelectedSpocProjects] = useState([]);
+    const [selectedSpocSummary, setSelectedSpocSummary] = useState([]);
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [loading, setLoading] = useState(false);
-    const [newFilteredProjects, setNewFilteredProjects] = useState([]);
+    const [newFilteredSummary, setNewFilteredSummary] = useState([]);
 
     useEffect(() => {
-        getFilteredProjects(newFilteredProjects);
-    }, [newFilteredProjects])
+        getFilteredSummary(newFilteredSummary);
+    }, [newFilteredSummary])
 
     useEffect(() => {
-        if (filteredProjects && filteredProjects.length) {
-            const newProjects = filteredProjects.filter(p => p?.status?.toLocaleLowerCase() != "response received");
-            setNewFilteredProjects(newProjects);
+        if (filteredSummary && filteredSummary.length) {
+            const newSummary = filteredSummary.filter(p => p?.status?.toLocaleLowerCase() != "response received");
+            setNewFilteredSummary(newSummary);
         }
-    }, [filteredProjects])
+    }, [filteredSummary])
 
-    const handleProjectsSelectAllClick = (e) => {
+    const handleSummarySelectAllClick = (e) => {
         if (e.target.checked) {
-            const allSelectedProjects = newFilteredProjects.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.interactionId);
-
-            setSelectedSpocProjects(allSelectedProjects);
-            setSelected(allSelectedProjects);
+            const allSelectedSummary = newFilteredSummary.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.TechnicalSummaryId);
+            setSelectedSpocSummary(allSelectedSummary);
+            setSelected(allSelectedSummary);
         } else {
-            setSelectedSpocProjects([]);
+            setSelectedSpocSummary([]);
             setSelected([]);
         }
-        handleSelectAllProjects(e.target.checked);
+        handleSelectAllSummary(e.target.checked);
     }
+
     useEffect(() => {
         if (projects) {
-            let filteredData = projects;
-
-            if (updatePurpose === "Project") {
-                // Filter only Technical Summary available projects
-                filteredData = projects.filter(p => p?.status?.toLowerCase() !== "response received");
-            }
-
             const trimmedSearch = search.trim();
 
-            const searchFilteredData = filteredData.filter((task) =>
+            const filteredData = projects.filter((task) =>
                 task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.Code?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
-                task.interactionsIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
-                task.surveyCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
-                task?.projectName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
-                task.spocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task.projectCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task.sendTo?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task.oldSpocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task.previousSpocName?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task.previousSpocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task.oldSpocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase()) ||
-                task.spocEmail?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
+                task.TechnicalSummaryIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.Status?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
-
-            setFilteredProjects(searchFilteredData);
+            setFilteredSummary(filteredData)
         }
-    }, [projects, search, updatePurpose]);
-
-
+    }, [search])
     const handleClick = (event, id) => {
         const selectedIndex = selected.indexOf(id);
         let newSelected = [];
@@ -183,14 +168,14 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
 
         if (event.target.checked) {
             setSelected([...selected, id]);
-            handleSelectProjects(id, event.target.checked);
+            handleSelectSummary(id, event.target.checked);
         } else {
             setSelected(selected.filter(p => p !== id));
-            handleSelectProjects(id, event.target.checked);
+            handleSelectSummary(id, event.target.checked);
         }
     }
 
-    const handlePageChange = (event, newPage) => {
+    const handlePageChange = (newPage) => {
         setPage(newPage);
     }
 
@@ -200,17 +185,13 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
     }
 
     const isSelected = (id) => {
-
         return selected.indexOf(id) !== -1
     };
 
     return (
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
-
-                {/* <InputLabel sx={styles.label}>
-                    Choose {updatePurpose}</InputLabel> */}
-                <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "90%", alignItems: "right" }} />
+                {/* <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "30%", alignItems: "right" }} /> */}
             </Box>
             <Box sx={{ px: 2 }}>
                 <TableContainer sx={{ height: 300 }} >
@@ -218,7 +199,7 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
                         <TableHead>
                             <TableRow sx={styles.headerRowStyle}>
                                 <TableCell padding='checkbox' sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC" }}>
-                                    <Checkbox color='success' onChange={e => handleProjectsSelectAllClick(e)} inputProps={{ "aria-label": "select all desserts" }} />
+                                    <Checkbox color='success' onChange={e => handleSummarySelectAllClick(e)} inputProps={{ "aria-label": "select all desserts" }} />
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -236,7 +217,7 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Project Code
+                                    Project Name
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -245,41 +226,30 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Status
+                                    Project Code
                                 </TableCell>
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {newFilteredProjects?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
-
+                            {newFilteredSummary?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
                                 const newRow = {};
-                                if (updatePurpose === "Technical Summary") {
+                                if (updatePurpose === "Surveys") {
                                     newRow.id = row?.caseProjectId;
                                     newRow.Code = row?.surveyCode || "";
-                                    newRow.projectId = row?.projectId;
+                                    newRow.Status = row?.Status;
                                     newRow.caseCode = row?.caseCode;
                                     newRow.projectName = row?.projectName;
-                                    newRow.spocName = row?.spocName;
-                                    newRow.spocEmail = row?.sendTo;
-                                    newRow.previousSpocName = row?.oldSpocName;
-                                    newRow.previousSpocEmail = row?.oldSpocEmail;
-                                } else if (updatePurpose === "Interactions") {
-                                    newRow.id = row?.interactionId;
-                                    newRow.Code = row?.interactionsIdentifier;
-                                    newRow.projectId = row?.projectId;
+                                } else if (updatePurpose === "Summary") {
+                                    newRow.id = row?.TechnicalSummaryId;
+                                    newRow.Code = row?.TechnicalSummaryIdentifier;
+                                    newRow.Status = row?.Status;
                                     newRow.caseCode = row?.caseCode;
                                     newRow.projectName = row?.projectName;
-                                    newRow.spocName = row?.spocName;
-                                    newRow.spocEmail = row?.sentTo;
-                                    newRow.previousSpocName = row?.previousSpocName;
-                                    newRow.previousSpocEmail = row?.previousSpocEmail;
                                 }
                                 const isItemSelected = isSelected(newRow.id);
                                 const labelId = `enhanced-table-checkbox-${index}`;
                                 return (
-
                                     <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={newRow?.id} selected={isItemSelected} sx={{ cursor: "pointer" }}>
-
                                         <TableCell padding='checkbox'>
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                 <Checkbox onClick={event => {
@@ -289,10 +259,10 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
                                             </div>
                                         </TableCell>
                                         <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>
-                                            {row?.TechnicalSummaryIdentifier || ""}
+                                            {(newRow?.Code || "")}
                                         </TableCell>
-                                        <ProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
-                                        <TableCell>{row?.Status}</TableCell>
+                                        <DataProjectTableCell id={row?.projectId} name={`${row?.ProjectName}`} />
+                                        <DataProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
                                     </TableRow>
                                 )
                             })}
@@ -310,7 +280,7 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                    {newFilteredProjects?.length === 0 && (
+                    {newFilteredSummary?.length === 0 && (
                         <div
                             style={{
                                 display: "flex",
@@ -324,11 +294,12 @@ const DownloadDataModal = ({ projects, handleSelectProjects, handleSelectAllProj
                 <TablePagination
                     rowsPerPageOptions={[5, 10, 25]}
                     component="div"
-                    count={newFilteredProjects?.length}
+                    count={newFilteredSummary?.length}
                     rowsPerPage={rowsPerPage}
                     page={page}
                     onPageChange={handlePageChange}
                     onRowsPerPageChange={handleRowsPerPageChange}
+                    sx={{ marginTop: "-70px" }}
                 />
             </Box>
         </Paper>
