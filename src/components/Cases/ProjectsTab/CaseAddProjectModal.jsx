@@ -156,7 +156,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/projects/${localStorage.getItem(
                         "userid"
-                    )}/${detailedCase?.companyId}/get-projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
+                    )}/projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
                 );
                 setCompanyProjects(response3?.data?.data?.list);
                 setSelected([]);

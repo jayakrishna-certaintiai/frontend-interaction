@@ -342,7 +342,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         if (projectSortParams?.sortOrder) queryParams.append("sortOrder", projectSortParams.sortOrder);
 
         const queryString = queryParams.toString();
-        const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${company}/projects${queryString ? `?${queryString}` : ""}`;
+        const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/projects${queryString ? `?${queryString}` : ""}`;
 
         const response = await axios.get(url, payload);
         setCaseProjects(response?.data?.data?.list || []);
@@ -818,10 +818,38 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           {(row?.spocEmail || "")}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_project_status ? row?.s_project_status  : ""}
+                          {row?.s_project_status ? row?.s_project_status : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_fte_cost ? formatCurrency(row?.s_fte_cost, "en-US", row?.currency || "USD") : "" }
+                          {row?.s_fte_cost ? formatCurrency(row?.s_fte_cost, "en-US", row?.currency || "USD") : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_subcon_cost ? formatCurrency(row?.s_subcon_cost, "en-US", row?.currency || "USD") : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_fte_hours ? row?.s_fte_hours : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_subcon_hours ? row?.s_subcon_hours : ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "right" }}>
+                          {(row?.s_total_hours || "")}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.currencyCellStyle, textAlign: "right" }}>
+                          {row?.rndPotential !== null & row?.rndPotential !== undefined
+                            ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                            : ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.currencyCellStyle, textAlign: "left" }}>
+                          {row?.rndFinal !== null & row?.rndFinal !== undefined
+                            ? parseFloat(row?.rndFinal).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+                            : ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "right" }}>
+                          {(row?.s_rnd_adjustment || "")}
                         </TableCell>
                         {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
