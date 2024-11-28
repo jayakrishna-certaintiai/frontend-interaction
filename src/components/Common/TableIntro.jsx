@@ -20,6 +20,7 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
+import { ProjectTeammemberContext } from "../../context/ProjectTeammemberContext"
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
@@ -134,7 +135,7 @@ function TableIntro({
     caseSortFields
   } = useContext(CaseContext);
 
-  const { setTriggerClear, appliedTeamSortParams, appliedTeamFilterParams } = useContext(ProjectTeamContext);
+  const { setTriggerClear, appliedTeamSortParams, appliedTeamFilterParams } = useContext(ProjectTeammemberContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);

@@ -5,7 +5,7 @@ import axios from "axios";
 import { Authorization_header } from "../utils/helper/Constant";
 import { BaseURL } from "../constants/Baseurl";
 
-export const ProjectTeamContext = createContext();
+export const ProjectTeammemberContext = createContext();
 
 export const ProjectTeamProvider = ({ children }) => {
     const { pinnedObject } = usePinnedData();
@@ -95,7 +95,7 @@ export const ProjectTeamProvider = ({ children }) => {
         setFilter(null);
     }, [triggerClear]);
 
-    
+
 
     useEffect(() => {
         getProjectsTeamMembers();
@@ -148,7 +148,7 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     return (
-        <ProjectTeamContext.Provider
+        <ProjectTeammemberContext.Provider
             value={{
                 teamMembers,
                 getProjectsTeamMembers,
@@ -164,6 +164,6 @@ export const ProjectTeamProvider = ({ children }) => {
             }}
         >
             {children}
-        </ProjectTeamContext.Provider>
+        </ProjectTeammemberContext.Provider>
     );
 };
