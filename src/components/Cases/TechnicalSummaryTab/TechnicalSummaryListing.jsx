@@ -12,9 +12,7 @@ import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import SummarySelector from '../../FilterComponents/SummarySelector';
 import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
-import { ProjectContext } from '../../../context/ProjectContext';
-import { Download, Edit } from '@mui/icons-material';
-import SpocIncludeProjectsModal from '../SpocIncludeProjectsModal';
+import { Download } from '@mui/icons-material';
 import DownloadModal from '../DownloadModal';
 import ProjectSummaryDownloadModal from '../ProjectSummaryDownloadModal';
 
@@ -71,13 +69,8 @@ const styleConstants = {
 const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", handleShowSummaryListing, getTechnicalSummaryId, usedfor, caseId, projectId }) => {
     const {
         caseFilterState,
-        currentState,
-        setCaseFilterState,
-        triggerCaseClearFilters,
-        setIsCaseFilterApplied,
         caseSummaryData,
     } = useContext(CaseContext);
-    const { projectSummaryData, projectFilterState, projects } = useContext(ProjectContext);
     const [search, setSearch] = useState("");
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [filteredData, setFilteredData] = useState([]);
@@ -230,7 +223,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
         );
         const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-
+        setFilteredData(newData);
     }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {
@@ -249,98 +242,79 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     const tableData = {
         columns: filteredColumns
     };
-    const clearFilters = () => {
-        if (page === "project") {
-            setCaseFilterState({
-                companyId: [],
-                spocName: [],
-                spockEmail: [],
-                accountingYear: [],
-                accYear: [],
-                company: [],
-                totalefforts: [0, null],
-                rndExpense: [0, null],
-                rndPotential: [0, null],
-            });
-            onApplyFilters({});
-            triggerCaseClearFilters();
-            setIsCaseFilterApplied(false);
-        }
-    };
+    // useEffect(() => {
+    //     if (usedfor === 'case') {
+    //         const shouldFetchWithFiltersProjects =
+    //             caseFilterState.projectId?.length > 0 ||
+    //             caseFilterState.caseId?.length > 0 ||
+    //             caseFilterState.summaryProjectNames?.length > 0 ||
+    //             caseFilterState.summaryStatus?.length > 0 ||
+    //             caseFilterState.createdOnStartDate?.length > 0 ||
+    //             caseFilterState.createdOnEndDate?.length > 0 ||
+    //             caseFilterState.projectCodes?.length > 0;
 
-    useEffect(() => {
-        if (usedfor === 'case') {
-            const shouldFetchWithFiltersProjects =
-                caseFilterState.projectId?.length > 0 ||
-                caseFilterState.caseId?.length > 0 ||
-                caseFilterState.summaryProjectNames?.length > 0 ||
-                caseFilterState.summaryStatus?.length > 0 ||
-                caseFilterState.createdOnStartDate?.length > 0 ||
-                caseFilterState.createdOnEndDate?.length > 0 ||
-                caseFilterState.projectCodes?.length > 0;
+    //         let options = {};
 
-            let options = {};
+    //         if (shouldFetchWithFiltersProjects) {
+    //             options = {
+    //                 ...(caseFilterState.caseId?.length > 0 && {
+    //                     caseId: caseFilterState.caseId,
+    //                 }),
+    //                 ...(caseFilterState.projectId?.length > 0 && {
+    //                     projectId: caseFilterState.projectId,
+    //                 }),
+    //                 ...(caseFilterState.summaryProjectNames?.length > 0 && {
+    //                     summaryProjectNames: caseFilterState.summaryProjectNames,
+    //                 }),
+    //                 ...(caseFilterState.createdOnStartDate?.length > 0 && {
+    //                     createdOnStartDate: caseFilterState.createdOnStartDate,
+    //                 }),
+    //                 ...(caseFilterState.createdOnEndDate?.length > 0 && {
+    //                     createdOnEndDate: caseFilterState.createdOnEndDate,
+    //                 }),
+    //                 ...(caseFilterState.summaryStatus?.length > 0 && {
+    //                     summaryStatus: caseFilterState.summaryStatus,
+    //                 }),
+    //                 ...(caseFilterState.projectCodes?.length > 0 && {
+    //                     projectCodes: caseFilterState.projectCodes,
+    //                 }),
+    //             };
+    //         }
+    //         // getSummaryListing(options);
+    //     }
 
-            if (shouldFetchWithFiltersProjects) {
-                options = {
-                    ...(caseFilterState.caseId?.length > 0 && {
-                        caseId: caseFilterState.caseId,
-                    }),
-                    ...(caseFilterState.projectId?.length > 0 && {
-                        projectId: caseFilterState.projectId,
-                    }),
-                    ...(caseFilterState.summaryProjectNames?.length > 0 && {
-                        summaryProjectNames: caseFilterState.summaryProjectNames,
-                    }),
-                    ...(caseFilterState.createdOnStartDate?.length > 0 && {
-                        createdOnStartDate: caseFilterState.createdOnStartDate,
-                    }),
-                    ...(caseFilterState.createdOnEndDate?.length > 0 && {
-                        createdOnEndDate: caseFilterState.createdOnEndDate,
-                    }),
-                    ...(caseFilterState.summaryStatus?.length > 0 && {
-                        summaryStatus: caseFilterState.summaryStatus,
-                    }),
-                    ...(caseFilterState.projectCodes?.length > 0 && {
-                        projectCodes: caseFilterState.projectCodes,
-                    }),
-                };
-            }
-            // getSummaryListing(options);
-        }
+    // }, [currentState, caseId, technicalSummarySortParams, caseFilterState]);
 
-    }, [currentState, caseId, technicalSummarySortParams, caseFilterState]);
+    // useEffect(() => {
+    //     if (usedfor === 'project') {
+    //         const shouldFetchWithFiltersProjects =
+    //             projectFilterState.projectId?.length > 0 ||
+    //             projectFilterState.summaryStatus?.length > 0 ||
+    //             projectFilterState.createdOnStartDate?.length > 0 ||
+    //             projectFilterState.createdOnEndDate?.length > 0;
 
-    useEffect(() => {
-        if (usedfor === 'project') {
-            const shouldFetchWithFiltersProjects =
-                projectFilterState.projectId?.length > 0 ||
-                projectFilterState.summaryStatus?.length > 0 ||
-                projectFilterState.createdOnStartDate?.length > 0 ||
-                projectFilterState.createdOnEndDate?.length > 0;
+    //         let options = {};
 
-            let options = {};
+    //         if (shouldFetchWithFiltersProjects) {
+    //             options = {
+    //                 ...(projectFilterState.projectId?.length > 0 && {
+    //                     projectId: projectFilterState.projectId,
+    //                 }),
+    //                 ...(projectFilterState.createdOnStartDate?.length > 0 && {
+    //                     createdOnStartDate: projectFilterState.createdOnStartDate,
+    //                 }),
+    //                 ...(projectFilterState.createdOnEndDate?.length > 0 && {
+    //                     createdOnEndDate: projectFilterState.createdOnEndDate,
+    //                 }),
+    //                 ...(projectFilterState.summaryStatus?.length > 0 && {
+    //                     summaryStatus: projectFilterState.summaryStatus,
+    //                 }),
+    //             };
+    //         }
+    //         getSummaryListing(options);
+    //     }
 
-            if (shouldFetchWithFiltersProjects) {
-                options = {
-                    ...(projectFilterState.projectId?.length > 0 && {
-                        projectId: projectFilterState.projectId,
-                    }),
-                    ...(projectFilterState.createdOnStartDate?.length > 0 && {
-                        createdOnStartDate: projectFilterState.createdOnStartDate,
-                    }),
-                    ...(projectFilterState.createdOnEndDate?.length > 0 && {
-                        createdOnEndDate: projectFilterState.createdOnEndDate,
-                    }),
-                    ...(projectFilterState.summaryStatus?.length > 0 && {
-                        summaryStatus: projectFilterState.summaryStatus,
-                    }),
-                };
-            }
-            getSummaryListing(options);
-        }
-
-    }, [currentState, projectId, technicalSummarySortParams, projectFilterState]);
+    // }, [currentState, projectId, technicalSummarySortParams, projectFilterState]);
 
 
     const applyFiltersAndFetch = (filters) => {
@@ -369,11 +343,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             setFilterClicked(false);
         }, 0);
     };
-
-    const handleFilterClose = () => {
-        setFilterPanelOpen(false);
-    };
-
     const countActiveFilters = () => {
         let count = 0;
         if (Array.isArray(caseFilterState?.summaryProjectNames)) {
@@ -560,7 +529,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     usedfor="case"
                 />
             )}
-            {isProject && summaryDatas.length > 0 && (
+            {isProject && (
                 <ProjectSummaryDownloadModal
                     open={showUpdateSpocModal}
                     handleClose={handleClose}

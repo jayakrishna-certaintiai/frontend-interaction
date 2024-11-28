@@ -1,23 +1,17 @@
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import MailIcon from "@mui/icons-material/Mail";
+
 import {
     Box,
     Button,
-    IconButton,
     Modal,
     Paper,
     Typography,
 } from "@mui/material";
 import axios from "axios";
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { ActivityContext } from "../../context/ActivityContext";
 import { BaseURL } from "../../constants/Baseurl";
-import { CaseContext } from "../../context/CaseContext";
 import DownloadAccountModal from "./DownloadAccountModal";
-
-const token = localStorage.getItem("tokens");
-const token_obj = JSON.parse(token);
 
 const styles = {
     paperStyle: {
@@ -96,14 +90,6 @@ const styles = {
         transition: "transform 0.3s ease",
     },
     sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
-    inputBase: {
-        borderRadius: "20px",
-        height: "40px",
-        border: "1px solid #c4c4c4",
-        pl: 1,
-        mb: 0.5,
-        width: "600px",
-    },
     box1Style: {
         display: "flex",
         justifyContent: "space-between",
@@ -147,8 +133,8 @@ function DownloadModalForm({
     fetchProjects
 }) {
     const { isVisible, setIsVisible } = useContext(ActivityContext);
-    const { detailedCase } = React.useContext(CaseContext);
     const [selectedUpdates, setSelectedUpdates] = React.useState([]);
+    const [summaryError, setSummaryError] = useState("");
     const [addUpdatesOpen, setAddupdatesOpen] = useState(open);
     const [detailedSelectedUpdates, setDetailedSelectedUpdates] = React.useState([]);
     const [allUpdates, setAllUpdates] = React.useState([]);
@@ -158,12 +144,11 @@ function DownloadModalForm({
     const handleSelectedCompany = (company, checked) => {
         if (checked) {
             setSelectedCompanyIds(prevIds => [...prevIds, company.companyId]);
+            setSummaryError("");
         } else {
             setSelectedCompanyIds(prevIds => prevIds.filter(id => id !== company.companyId));
         }
     }
-
-
 
     const handleSelectAllProjects = (checked) => {
         const allProjectIds = [];
@@ -173,48 +158,28 @@ function DownloadModalForm({
             })
         }
         setSelectedCompanyIds(allProjectIds);
-        console.log("all comapny", company);
+        setSummaryError("");
     }
 
     const getAllSelectedProject = (selectedCompanyIds, selectedSpocProjects) => {
         setSelectedCompanyIds(selectedCompanyIds);
+        setSummaryError("");
     }
-
-    const handleExpandIconClick = () => {
-        setIsVisible(!isVisible);
-    };
-
     const getSelectedUpdates = (selectedUpdates, detailedSelectedProject, updateData = "null") => {
         setSelectedUpdates(selectedUpdates);
         setDetailedSelectedUpdates(detailedSelectedProject);
         setAllUpdates(updateData);
     }
 
-    const getUnsentData = () => {
-        const newUpdates = updateData?.filter((i) => {
-            return (i.status.toLowerCase() === "not sent")
-        })
-        setFeedUpdates(newUpdates);
-    }
-
-    const getSentData = () => {
-        const newUpdates = updateData?.filter((i) => {
-
-            return (i.status.toLowerCase() === "sent")
-        })
-        setFeedUpdates(newUpdates);
-    }
-
-    useEffect(() => {
-        if (updatePurpose === "updates") { getUnsentData() }
-        else if (updatePurpose === "reminder") { getSentData() }
-    }, [updatePurpose]);
-
-
-    useEffect(() => {
-        const UpdatesData = selectedUpdates.map((project) => ({ updateId: project.updateId, company: project.company }));
-    }, [selectedUpdates])
-    const handleDownload = async () => {
+    const handleDownload = async (event) => {
+        let isValid = true;
+        if (selectedCompanyIds?.length === 0) {
+            setSummaryError("Please select at least one summary to download.");
+            isValid = false;
+        } else {
+            setSummaryError("");
+        }
+        if (!isValid) return;
         if (selectedCompanyIds.length === 0) {
             toast.error("Please select at least one project to download.");
             return;
@@ -303,6 +268,7 @@ function DownloadModalForm({
                 <form onSubmit={() => { console.success("submitted"); }}>
                     <Box sx={{ height: '90%' }}>
                         <DownloadAccountModal open={addUpdatesOpen} getSelectedUpdates={getSelectedUpdates} handleClose={handleClose} interactionData={feedUpdates} projects={projects} handleSelectAllProjects={handleSelectAllProjects} handleSelectedCompany={handleSelectedCompany} getAllSelectedProject={getAllSelectedProject} />
+                        {summaryError && (<Typography color="error" sx={{ mt: 1, ml: 2 }}>{summaryError}</Typography>)}
                     </Box>
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
                         <Box><Typography>Selected {selectedCompanyIds?.length} comapany out of {projects?.length}</Typography></Box>
