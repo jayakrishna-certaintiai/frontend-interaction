@@ -548,7 +548,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     usedfor="case"
                 />
             )}
-            {isProject && summaryDatas.length > 0 && (
+            {isProject && (
                 <ProjectSummaryDownloadModal
                     open={showUpdateSpocModal}
                     handleClose={handleClose}
