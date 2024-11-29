@@ -189,7 +189,7 @@ function ProjectsInfo() {
     setSelectedProject(selectedItemData);
     setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
-    fetchProjectDetails();
+    // fetchProjectDetails();
   };
 
   const handleDocumentUploadSuccess = () => {
