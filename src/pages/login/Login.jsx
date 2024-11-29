@@ -61,7 +61,7 @@ const Login = (page) => {
                 marginBottom: "1.2rem",
               }}
             >
-              QRE Credits
+              R&D Credits
             </p>
             <p
               style={{
