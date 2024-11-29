@@ -11,7 +11,7 @@ import { TimesheetContext } from "../../context/TimesheetContext";
 import { CaseContext } from "../../context/CaseContext";
 import StraightIcon from '@mui/icons-material/Straight';
 import { ContactContext } from "../../context/ContactContext";
-import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
+import { ProjectTeammemberContext } from "../../context/ProjectTeammemberContext";
 
 const headerCellStyle = {
   fontSize: "13px",
@@ -46,7 +46,7 @@ function TableHeader({ tableData, tableData2, page }) {
   const { getTimeSheetsortParams, selectedTimeSheetId } = useContext(TimesheetContext);
   const { getCaseSortParams } = useContext(CaseContext);
   const { getEmployeeSortParams } = useContext(ContactContext);
-  const { getProjectTeamSortParams } = useContext(ProjectTeamContext);
+  const { getProjectTeamSortParams } = useContext(ProjectTeammemberContext);
 
 
   useEffect(() => {

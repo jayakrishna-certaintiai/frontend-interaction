@@ -1,7 +1,6 @@
-import AddIcon from "@mui/icons-material/Add";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import SearchIcon from "@mui/icons-material/Search";
-import { Drawer, Tooltip } from "@mui/material";
+import { Tooltip } from "@mui/material";
 import {
   Box,
   Button,
@@ -21,6 +20,7 @@ import { PortfolioContext } from "../../context/PortfolioContext";
 import { ProjectContext } from "../../context/ProjectContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { WorkbenchContext } from "../../context/WorkbenchContext";
+import { ProjectTeammemberContext } from "../../context/ProjectTeammemberContext"
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { formatFilters } from "../../utils/helper/FormatFilters";
 import FilterPanel from "./FilterPanel";
@@ -135,7 +135,7 @@ function TableIntro({
     caseSortFields
   } = useContext(CaseContext);
 
-
+  const { setTriggerClear, appliedTeamSortParams, appliedTeamFilterParams } = useContext(ProjectTeammemberContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedItem, setSelectedItem] = useState(heading);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -295,11 +295,6 @@ function TableIntro({
       borderBottom: "3px solid #00A398",
     },
   });
-
-  // const projectNavs = [
-  //   { name: "All Projects", isAuth: true },
-  //   { name: "Uploaded Projects", isAuth: true }
-  // ];
 
   const handlePinClick = () => {
     if (onPinClicked) {
@@ -499,7 +494,9 @@ function TableIntro({
   return (
     <>
 
-      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: page !== "projectTeam" ? 5 : 0 }}>
+
+      <Box sx={{ display: "flex", pt: 1, pb: page === "activity" ? 1 : 0, pl: 5 }}>
+
         {/* <Box sx={{ marginLeft: "7px", marginTop: "4px", display: "flex", alignItems: "center" }}>
           {!(page === "alerts") && (
             <HiFilter
@@ -736,13 +733,20 @@ function TableIntro({
         {page === "project" && `Sorted by: ${projectsSortFields};`}
         {page === "company" && ` Filtered by: ${clientFilterFields}`}
         {page === "project" && ` Filtered by: ${projectsFilterFields}`}
-
-        {page !== "projectTeam" && <span
+        {page === "projectTeam" && `Sorted by: ${appliedTeamSortParams};`}
+        {page === "projectTeam" && ` Filtered by: ${appliedTeamFilterParams}`}
+        <span
           style={styleConstants.clearFiltersStyle}
-          onClick={clearFilters}
+          onClick={() => {
+            if (page === "projectTeam") {
+              console.log("clicked `Clear Filter`");
+              setTriggerClear(true);
+            }
+            else clearFilters();
+          }}
         >
           Clear Filters
-        </span>}
+        </span>
         {/* <span>
           Active Filters: {countActiveFilters()}
         </span> */}
