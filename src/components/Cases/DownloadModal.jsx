@@ -13,7 +13,7 @@ const styles = {
         gap: 2,
         borderRadius: "20px",
         margin: "auto",
-        width: 600,
+        width: 700,
         height: "800",
         position: "absolute",
         transform: "translate(-0%, -0%)",
