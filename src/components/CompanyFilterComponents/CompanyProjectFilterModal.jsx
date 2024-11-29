@@ -132,7 +132,7 @@ const styles = {
     },
 };
 
-const employeeFilterFields = ["Project Names", "Project ID", "SPOC Name", "Total Expense", "R&D Expense", "R&D Potential"];
+const employeeFilterFields = ["Project Names", "Project ID", "SPOC Name", "Total Expense", "QRE Expense", "QRE Potential"];
 
 const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterParams, setSelectedProjectNames, setSetelectedProjectId, setSelectedSpocName, setSelectedTotalExpense, setSelectedRnDExpense, setSelectedRnDPotential, selectedProjectNames, selectedProjectId, selectedFiscalYear, selectedSpocName, selectedTotalExpense, selectedRnDExpense, selectedRnDPotential, applyFilters, clearFilters }) => {
     const [filterFields, setFilterFields] = useState([]);
@@ -198,14 +198,14 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedRnDExpense({...selectedRnDExpense, max: numericValue});
+                    setSelectedRnDExpense({ ...selectedRnDExpense, max: numericValue });
                 } else if (scale === "min") {
                     if (selectedRnDExpense?.max && numericValue >= selectedRnDExpense.max) {
                         errorMessage = "The min value of RnD Expense should be less than the max value of RnD Expense"
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedRnDExpense({...selectedRnDExpense, min: numericValue});
+                    setSelectedRnDExpense({ ...selectedRnDExpense, min: numericValue });
                 }
             }
             setRndPositiveNumberError(errorMessage);
@@ -222,14 +222,14 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedRnDPotential({...selectedRnDPotential, max: numericValue});
+                    setSelectedRnDPotential({ ...selectedRnDPotential, max: numericValue });
                 } else if (scale === "min") {
                     if (selectedRnDExpense?.max && numericValue >= selectedRnDExpense.max) {
                         errorMessage = "The min value of RnD Potential should be less than the max value of RnD Potential"
                     } else {
                         errorMessage = "";
                     }
-                    setSelectedRnDPotential({...selectedRnDPotential, min: numericValue});
+                    setSelectedRnDPotential({ ...selectedRnDPotential, min: numericValue });
                 }
             }
             setRndPotentialPositiveNumberError(errorMessage);
@@ -265,7 +265,7 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
     useEffect(() => {
         setFilterFieldName(Object.values(filterFields));
     }, [filterFields])
-    
+
     return (
         <Drawer anchor="left" open={open} onClose={handleClose} variant="persistent" sx={styles.drawerPaper}>
             <Box sx={styles.drawerContainer}>
@@ -287,8 +287,8 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                                         field === "Project ID" ? showProjectId :
                                                             field === "SPOC Name" ? showSPOCName :
                                                                 field === "Total Expense" ? showTotalExpense :
-                                                                    field === "R&D Expense" ? showRnDExpense :
-                                                                        field === "R&D Potential" ? showRnDPotential : false
+                                                                    field === "QRE Expense" ? showRnDExpense :
+                                                                        field === "QRE Potential" ? showRnDPotential : false
                                                 }
                                                     onChange={(e) => {
                                                         if (field === "Project Names") {
@@ -299,9 +299,9 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                                             setShowSPOCName(e.target.checked);
                                                         } else if (field === "Total Expense") {
                                                             setShowTotalExpense(e.target.checked);
-                                                        } else if (field === "R&D Expense") {
+                                                        } else if (field === "QRE Expense") {
                                                             setShowRnDExpense(e.target.checked);
-                                                        } else if (field === "R&D Potential") {
+                                                        } else if (field === "QRE Potential") {
                                                             setShowRnDPotential(e.target.checked);
                                                         }
                                                     }}
@@ -318,7 +318,7 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                             }
                                                 label={field}
                                             />
-                                            
+
                                             {field === "Project Names" && (
                                                 <Collapse in={showProjectNames}>
                                                     {filterFields && filterFields?.projectNames && Array.isArray(filterFields?.projectNames) && <PrimaryContactsFilter primaryContactsList={filterFields?.projectNames} primaryContacts={selectedProjectNames} setPrimaryContacts={setSelectedProjectNames} />}
@@ -341,13 +341,13 @@ const CompanyProjectFilterModal = ({ open, handleClose, companyId, getFilterPara
                                                     {/* <PrimaryContactsFilter primaryContactsList={filterFields?.totalExpense} primaryContacts={selectedTotalExpense} setPrimaryContacts={setSelectedTotalExpense} /> */}
                                                 </Collapse>
                                             )}
-                                            {field === "R&D Expense" && (
+                                            {field === "QRE Expense" && (
                                                 <Collapse in={showRnDExpense}>
                                                     {/* <PrimaryContactsFilter primaryContactsList={filterFields?.emails} primaryContacts={selectedEmployeeEmail} setPrimaryContacts={setSelectedEmployeeEmail} /> */}
                                                     <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={selectedRnDExpense?.min} maxValue={selectedRnDExpense?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPositiveNumberError} field={"rndExpense"} />
                                                 </Collapse>
                                             )}
-                                            {field === "R&D Potential" && (
+                                            {field === "QRE Potential" && (
                                                 <Collapse in={showRnDPotential}>
                                                     {/* <PrimaryContactsFilter primaryContactsList={filterFields?.emails} primaryContacts={selectedEmployeeEmail} setPrimaryContacts={setSelectedEmployeeEmail} /> */}
                                                     <MinMaxFilter minName={"min"} maxName={"max"} type={"number"} minValue={selectedRnDPotential?.min} maxValue={selectedRnDPotential?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={rndPotentialPositiveNumberError} field={"rndPotential"} />

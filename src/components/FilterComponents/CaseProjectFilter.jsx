@@ -182,8 +182,8 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
         { label: 'Total Expense' },
-        { label: 'R&D Expense' },
-        { label: 'R&D Potential' },
+        { label: 'QRE Expense' },
+        { label: 'QRE Potential' },
     ];
 
     const handleSearchInputChange = (event) => {
@@ -480,9 +480,9 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                                 ? showSpocEmail
                                                                                 : field.label === "Total Expense"
                                                                                     ? showTotalExpense
-                                                                                    : field.label === "R&D Expense"
+                                                                                    : field.label === "QRE Expense"
                                                                                         ? showRnDExpense
-                                                                                        : field.label === "R&D Potential"
+                                                                                        : field.label === "QRE Potential"
                                                                                             ? showRnDPotential
                                                                                             : false
                                                             }
@@ -525,7 +525,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                             totalefforts: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Expense") {
+                                                                } else if (field.label === "QRE Expense") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDExpense(true);
                                                                     } else {
@@ -535,7 +535,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                             rndExpense: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Potential") {
+                                                                } else if (field.label === "QRE Potential") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDPotential(true);
                                                                     } else {
@@ -636,7 +636,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Expense' && (
+                                            {field.label === 'QRE Expense' && (
                                                 <Collapse in={showRnDExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
@@ -679,7 +679,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                     )}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Potential' && (
+                                            {field.label === 'QRE Potential' && (
                                                 <Collapse in={showRnDPotential}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField

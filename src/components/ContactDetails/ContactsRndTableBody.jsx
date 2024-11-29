@@ -23,9 +23,9 @@ const tableData = {
     "Project ID",
     "Timesheet",
     "Month",
-    "Total R&D Hours",
+    "Total QRE Hours",
     "Hourly Rate",
-    "R&D Expense",
+    "QRE Expense",
 
   ],
   rows: [

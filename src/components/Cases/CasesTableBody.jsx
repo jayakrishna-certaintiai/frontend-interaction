@@ -84,7 +84,7 @@ function CasesTableBody({ data }) {
                     <LightTooltip
                       title={
                         row?.caseTypeDescription ||
-                        "R&D Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their R&D claims effectively. You can now easily compile and organize the necessary documentation and information required for your R&D claims in a simple process, guiding you. This ensures that your R&D claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from R&D investments while minimizing the administrative burden of claim preparation."
+                        "QRE Claims Cases in Certainti.Ai  process a streamlined platform to assist businesses in preparing their QRE claims effectively. You can now easily compile and organize the necessary documentation and information required for your QRE claims in a simple process, guiding you. This ensures that your QRE claims are thorough and well-supported, increasing your chances of qualifying for valuable tax credits and other financial incentives offered by the government. Certainti.Ai  empowers businesses to maximize their potential benefits from QRE investments while minimizing the administrative burden of claim preparation."
                       }
                     >
                       <InfoOutlinedIcon

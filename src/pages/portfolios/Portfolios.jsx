@@ -22,7 +22,7 @@ const tableData = {
     "Account",
     "Created On",
     "Created By",
-    "R&D Expense",
+    "QRE Expense",
     // "",
   ],
   rows: [
