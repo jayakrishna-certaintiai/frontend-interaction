@@ -75,7 +75,7 @@ export const ProjectTeamProvider = ({ children }) => {
             case "QRE Potential (%)":
                 sortField = "rndPotential";
                 break;
-            case "QRE Credits":
+            case "R&D Credits":
                 sortField = "rndCredits";
                 break;
             case "QRE Cost":

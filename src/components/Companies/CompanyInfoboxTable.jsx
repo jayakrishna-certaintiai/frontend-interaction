@@ -124,7 +124,7 @@ function CompanyInfoboxTable({ info }) {
             </TableBody>
             {/* <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>QRE Credits</TableCell>
+                <TableCell sx={styles.tableHeadCell}>R&D Credits</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Project Status</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Timesheet Status</TableCell>

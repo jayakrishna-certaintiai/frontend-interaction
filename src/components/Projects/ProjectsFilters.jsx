@@ -249,7 +249,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     { label: 'Interaction Status' },
     { label: 'Timesheet Status' },
     { label: 'Cost Status - Employee' },
-    { label: 'Cost Status - Sub-Con' },
+    { label: 'Cost Status - Subcon' },
     { label: 'Technical Interview Status' },
     { label: 'Technical Summary Status' },
     { label: 'Financial Summary Status' },
@@ -263,12 +263,12 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     { label: 'QRE Subcon' },
     { label: 'Total QRE' },
     { label: 'Project Hours - FTE' },
-    { label: 'Project Hours - Sub-Con' },
+    { label: 'Project Hours - Subcon' },
     { label: 'Project Hours - Total' },
     { label: 'QRE (%) - Potential' },
     { label: 'QRE (%) - Adjustment' },
     { label: 'QRE (%) - Final' },
-    { label: 'QRE Credits' },
+    { label: 'R&D Credits' },
     // { label: 'Project Identifiers' },
     { label: "Survey-Sent Date" },
     { label: "Survey-Reminder Sent Date" },
@@ -948,7 +948,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                                   ? showTimesheetStatus
                                                   : field.label === "Cost Status - Employee"
                                                     ? showFteCostStatus
-                                                    : field.label === "Cost Status - Sub-Con"
+                                                    : field.label === "Cost Status - Subcon"
                                                       ? showSubconCostStatus
                                                       : field.label === "Technical Interview Status"
                                                         ? showTechnicalInterviewStatus
@@ -976,7 +976,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                                                               ? showQreTotal
                                                                               : field.label === "Project Hours - FTE"
                                                                                 ? showFteHours
-                                                                                : field.label === "Project Hours - Sub-Con"
+                                                                                : field.label === "Project Hours - Subcon"
                                                                                   ? showSubconHours
                                                                                   : field.label === "Project Hours - Total"
                                                                                     ? showTotalHours
@@ -986,7 +986,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                                                                         ? showRndAdjustment
                                                                                         : field.label === "QRE (%) - Final"
                                                                                           ? showRndFinal
-                                                                                          : field.label === "QRE Credits"
+                                                                                          : field.label === "R&D Credits"
                                                                                             ? showRndCredits
                                                                                             : field.label === "Survey-Sent Date"
                                                                                               ? showSurveySentDate
@@ -1073,7 +1073,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                     setFteCostStatus([]);
                                   }
                                 }
-                                else if (field.label === "Cost Status - Sub-Con") {
+                                else if (field.label === "Cost Status - Subcon") {
                                   if (e.target.checked) {
                                     setShowSubconCostStatus(true);
                                   } else {
@@ -1208,7 +1208,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                     }));
                                   }
                                 }
-                                else if (field.label === "Project Hours - Sub-Con") {
+                                else if (field.label === "Project Hours - Subcon") {
                                   if (e.target.checked) {
                                     setShowSubconHours(true);
                                   } else {
@@ -1264,7 +1264,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                     }));
                                   }
                                 }
-                                else if (field.label === "QRE Credits") {
+                                else if (field.label === "R&D Credits") {
                                   if (e.target.checked) {
                                     setShowRndCredits(true);
                                   } else {
@@ -1394,7 +1394,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                           />
                         </Collapse>
                       )}
-                      {field.label === 'Cost Status - Sub-Con' && (
+                      {field.label === 'Cost Status - Subcon' && (
                         <Collapse in={showSubconCostStatus}>
                           <AllStatusSelect
                             status={subconCostStatus}
@@ -1772,7 +1772,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                           {/* </Box> */}
                         </Collapse>
                       )}
-                      {field.label === 'Project Hours - Sub-Con' && (
+                      {field.label === 'Project Hours - Subcon' && (
                         <Collapse in={showSubconHours}>
                           <Box display="flex" gap={3}>
                             <TextField
@@ -1993,7 +1993,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                           {/* </Box> */}
                         </Collapse>
                       )}
-                      {field.label === 'QRE Credits' && (
+                      {field.label === 'R&D Credits' && (
                         <Collapse in={showRndCredits}>
                           <Box display="flex" gap={3}>
                             <TextField

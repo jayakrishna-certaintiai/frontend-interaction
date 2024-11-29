@@ -46,7 +46,7 @@ const tableData = {
         "Hourly Rate",
         "Total Cost",
         "QRE Potential (%)",
-        "QRE Credits",
+        "R&D Credits",
         "QRE Cost",
     ],
 };

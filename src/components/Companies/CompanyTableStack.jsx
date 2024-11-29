@@ -34,7 +34,7 @@ const tableData = {
     // "FTE QRE Expense",
     // "Subcon QRE Expense",
     // "Total QRE Expense",
-    // "QRE Credits",
+    // "R&D Credits",
     // "Project Status",
     // "Data Gethering",
     // "Pending Data",
