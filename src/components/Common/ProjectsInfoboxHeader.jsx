@@ -85,8 +85,9 @@ const styles = {
             backgroundColor: "#00A398",
         },
         whiteSpace: "nowrap",
-        mt: 3,
-        mb: -0.5
+        mt: 2.2,
+        mb: -0.5,
+        height: "30px"
     },
     goDownloadIcon: {
         color: "white",

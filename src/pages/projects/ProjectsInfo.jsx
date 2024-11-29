@@ -40,11 +40,11 @@ const tableData = {
     "Project ID",
     "Task Description",
     "Employee",
-    "R&D Classification",
+    "QRE Classification",
     "Hourly Rate",
     "Task Effort(Hrs)",
     "Total Expense",
-    "R&D Expense",
+    "QRE Expense",
     "Created By",
     "Created Time",
     "Modified By",
@@ -58,7 +58,7 @@ const tableData = {
       taskID: "43568",
       taskDesc: "Task Description",
       employee: "Ezra Romero",
-      rndClassification: "R&D",
+      rndClassification: "QRE",
       hourlyRate: "$ 70.00",
       taskEffort: "8.00",
       totalExpense: "$ 560.00",
@@ -143,7 +143,7 @@ function ProjectsInfo() {
       case "Total Expense":
         sortField = "totalExpense";
         break;
-      case "R&D Expense":
+      case "QRE Expense":
         sortField = "rndCost";
         break;
       default:
@@ -181,7 +181,7 @@ function ProjectsInfo() {
     setSelectedProject(selectedItemData);
     setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
-    fetchProjectDetails();
+    // fetchProjectDetails();
   };
 
   const handleDocumentUploadSuccess = () => {

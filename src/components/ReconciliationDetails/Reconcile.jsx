@@ -92,7 +92,7 @@ function Reconcile({ data, handleSubmit }) {
         sx={{ display: "flex", px: 3, mt: 1, justifyContent: "space-between" }}
       >
         <Box>
-          <InputLabel sx={styles.label}>No. of R&D Hours</InputLabel>
+          <InputLabel sx={styles.label}>No. of QRE Hours</InputLabel>
           <InputBase
             type="number"
             value={rndHours}
@@ -101,7 +101,7 @@ function Reconcile({ data, handleSubmit }) {
           />
         </Box>
         <Box>
-          <InputLabel sx={styles.label}>No. of Non R&D Hours</InputLabel>
+          <InputLabel sx={styles.label}>No. of Non QRE Hours</InputLabel>
           <InputBase
             type="number"
             value={nonRndHours}
@@ -111,7 +111,7 @@ function Reconcile({ data, handleSubmit }) {
         </Box>
       </Box>
       <Box sx={{ px: 3, mt: 1 }}>
-        <InputLabel sx={styles.label}>R&D Task Description</InputLabel>
+        <InputLabel sx={styles.label}>QRE Task Description</InputLabel>
         <textarea
           name="task-description"
           id="rnd-task-desc"
@@ -136,7 +136,7 @@ function Reconcile({ data, handleSubmit }) {
         >
           Reconcile
         </Button>
-        <Toaster/>
+        <Toaster />
       </Box>
     </Box>
   );
