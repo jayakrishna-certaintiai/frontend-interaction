@@ -24,7 +24,8 @@ const styles = {
         margin: "auto",
         width: "100%",
         height: "300px",
-        marginTop: "10px",
+        marginTop: "2px",
+        marginBottom: "10px",
     },
     searchIconStyle: {
         color: "#9F9F9F",
@@ -109,13 +110,18 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
             handleSelectSummary(id, event.target.checked);
         }
     }
-    const handlePageChange = (newPage) => {
-        setPage(newPage);
+    const handlePageChange = (event, newPage) => {
+        // Ensure newPage is a valid number and does not exceed the number of pages
+        setPage(newPage >= 0 ? newPage : 0);
     }
+    const itemsToDisplay = Array.isArray(newFilteredSummary) ? newFilteredSummary.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) : [];
+
     const handleRowsPerPageChange = (event) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
+        const newRowsPerPage = parseInt(event.target.value, 10);
+        setRowsPerPage(isNaN(newRowsPerPage) ? 5 : newRowsPerPage); // Default to 5 if invalid
         setPage(0);
     }
+
     const isSelected = (id) => { return selected.indexOf(id) !== -1 };
 
     return (
@@ -123,7 +129,7 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
             <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
                 {/* <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "30%", alignItems: "right" }} /> */}
             </Box>
-            <Box sx={{ px: 2 }}>
+            <Box sx={{ px: 2, pb: 4 }}>
                 <TableContainer sx={{ height: 300 }} >
                     <Table stickyHeader aria-label="simple table">
                         <TableHead>
@@ -137,7 +143,7 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {newFilteredSummary?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
+                            {itemsToDisplay.map((row, index) => {
                                 const newRow = {};
                                 if (updatePurpose === "Summary") {
                                     newRow.id = row?.TechnicalSummaryId;
@@ -196,7 +202,7 @@ const DownloadDataModal = ({ projects, handleSelectSummary, handleSelectAllSumma
                     page={page}
                     onPageChange={handlePageChange}
                     onRowsPerPageChange={handleRowsPerPageChange}
-                    sx={{ marginTop: "-70px" }}
+                    sx={{ marginTop: "-50px" }}
                 />
             </Box>
         </Paper>
