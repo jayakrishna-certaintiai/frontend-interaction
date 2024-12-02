@@ -262,13 +262,13 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         sortField = "projectName";
         break;
       case "Project ID":
-        sortField = "projectId";
-        break;
-      case "Project Code":
         sortField = "projectCode";
         break;
+      case "Account":
+        sortField = "companyName";
+        break;
       case "Fiscal Year":
-        sortField = "accountingYear";
+        sortField = "fiscalYear";
         break;
       case "SPOC Name":
         sortField = "spocName";
@@ -276,14 +276,113 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "SPOC Email":
         sortField = "spocEmail";
         break;
-      case "Total Expense":
-        sortField = "TotalExpense";
+      case "Data Gathering":
+        sortField = "s_data_gathering";
         break;
-      case "R&D Expense":
-        sortField = "rndExpense";
+      case "Pending Data":
+        sortField = "s_pending_data";
         break;
-      case "R&D Potential (%)":
+      case "Project Status":
+        sortField = "s_project_status";
+        break;
+      case "Survey - Status":
+        sortField = "surveyStatus";
+        break;
+      case "interaction - Status":
+        sortField = "s_interaction_status";
+        break;
+      case "Project Cost - FTE":
+        sortField = "s_fte_cost";
+        break;
+      case "Project Cost - Sub-Con":
+        sortField = "s_subcon_cost";
+        break;
+      case "Project Cost - Total":
+        sortField = "s_total_project_cost";
+        break;
+      case "QRE (%) - Potential":
         sortField = "rndPotential";
+        break;
+      case "QRE (%) - Adjustment":
+        sortField = "s_rnd_adjustment";
+        break;
+      case "QRE (%) - Final":
+        sortField = "rndFinal";
+        break;
+      case "QRE - FTE":
+        sortField = "s_fte_qre_cost";
+        break;
+      case "QRE - Sub-Con":
+        sortField = "s_subcon_qre_cost";
+        break;
+      case "QRE - Final":
+        sortField = "s_qre_cost";
+        break;
+      case "QRE - Total":
+        sortField = "s_qre_cost";
+        break;
+      case "QRE Credits":
+        sortField = "s_rd_credits";
+        break;
+      case "Timesheet Status":
+        sortField = "s_timesheet_status";
+        break;
+      case "Cost Status - Employee":
+        sortField = "s_fte_cost_status";
+        break;
+      case "Cost Status - Sub-Con":
+        sortField = "s_subcon_cost_status";
+        break;
+      case "Survey - Sent Date":
+        sortField = "surveySentDate";
+        break;
+      case "Survey - Reminder Sent Date":
+        sortField = "reminderSentDate";
+        break;
+      case "Survey - Response Date":
+        sortField = "surveyResponseDate";
+        break;
+      case "Interaction - Status":
+        sortField = "s_interaction_status";
+        break;
+      case "Technical Interview Status":
+        sortField = "s_technical_interview_status";
+        break;
+      case "Technical Summary Status":
+        sortField = "s_technical_summary_status";
+        break;
+      case "Financial summary Status":
+        sortField = "s_financial_summary_status";
+        break;
+      case "Claims Form Status":
+        sortField = "s_claims_form_status";
+        break;
+      case "Final Review Status":
+        sortField = "s_final_review_status";
+        break;
+      case "Last Updated Date":
+        sortField = "s_last_updated_timestamp";
+        break;
+      case "Last Updated By":
+        sortField = "s_last_updated_by";
+        break;
+      case "Project Hours - FTE":
+        sortField = "s_fte_hours";
+        break;
+      case "Project Hours - Sub-Con":
+        sortField = "s_subcon_hours";
+        break;
+      case "Project Hours - Total":
+        sortField = "s_total_hours";
+        break;
+      case "Pending Data":
+        sortField = "s_pending_data";
+        break;
+      case "Notes":
+        sortField = "s_notes";
+        break;
+      case "Project Identifer":
+        sortField = "projectIdentifier";
         break;
       default:
         sortField = null;
@@ -497,18 +596,56 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
     if (caseProjects) {
       const searchText = search?.trim();
       const filteredData = caseProjects?.filter(
-        (task) =>
-          task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          (task?.projectId + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          (task?.projectCode + "")?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.projectManager?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          task?.totalEfforts?.toString()?.includes(search?.toLowerCase()) ||
-          task?.totalCosts?.toString()?.includes(search?.toLowerCase()) ||
-          task?.totalRnDEfforts?.toString()?.includes(search?.toLowerCase()) ||
-          task?.totalRnDCosts?.toString()?.includes(search?.toLowerCase())
-      );
+        (task) => {
+          return task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_project_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyStatus?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_fte_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_total_project_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_rnd_adjustment?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.rndFinal?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_fte_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_subcon_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.s_rd_credits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_timesheet_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_fte_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.surveySentDate?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.reminderSentDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyResponseDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.surveyResponse?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_technical_interview_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_technical_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_financial_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_claims_form_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task?.s_final_review_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_last_updated_timestamp?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+            task.s_last_updated_by?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_fte_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task.s_subcon_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+            task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.s_interaction_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+            task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
+        })
       setFilteredProject(filteredData);
       setPage(0);
     }
@@ -838,28 +975,95 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "right" }}>
                           {(row?.s_total_hours || "")}
                         </TableCell>
-                        <TableCell sx={{ ...styles?.currencyCellStyle, textAlign: "right" }}>
+                        <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "right" }}>
                           {row?.rndPotential !== null & row?.rndPotential !== undefined
                             ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                             : ""}
                         </TableCell>
-                        <TableCell sx={{ ...styles?.currencyCellStyle, textAlign: "left" }}>
+                        {/* <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "left" }}>
                           {row?.rndFinal !== null & row?.rndFinal !== undefined
                             ? parseFloat(row?.rndFinal).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
                             : ""}
-                        </TableCell>
+                        </TableCell> */}
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "right" }}>
                           {(row?.s_rnd_adjustment || "")}
                         </TableCell>
+                        <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "right" }}>
+                          {(row?.rndFinal !== null & row?.rndFinal !== undefined) ? parseFloat(row?.rndFinal).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""}
+                        </TableCell>
+
+
+                        {/* <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "left" }}>
+                        {row?.rndFinal ? formatCurrency(row?.rndFinal, "en-US", row?.currency || "USD") : ""}
+                        </TableCell> */}
+                        <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "left" }}>
+                          {row?.s_fte_qre_cost ? formatCurrency(row?.s_fte_qre_cost, "en-US", row?.currency || "USD") : ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "left" }}>
+                          {row?.s_subcon_qre_cost ? formatCurrency(row?.s_subcon_qre_cost, "en-US", row?.currency || "USD") : ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_qre_cost ? formatCurrency(row?.s_qre_cost, "en-US", row?.currency || "USD") : ""}</TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.s_rd_credits ? formatCurrency(row?.s_rd_credits, "en-US", row?.currency || "USD") : ""}</TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {(row?.s_data_gathering || "")}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_pending_data || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_timesheet_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_fte_cost_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_subcon_cost_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.surveyStatus
+                            ? row?.surveyStatus
+                              .toLowerCase()
+                              .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
+                              .trim()
+                            : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>{row?.surveySentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>{row?.reminderSentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>{row?.surveyResponseDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
+                        {/* <TableCell sx={styles?.cellCurrencyStyle}>{row?.s_interaction_status}</TableCell> */}
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_interaction_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_technical_interview_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_technical_summary_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_financial_summary_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_claims_form_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_final_review_status || ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {row?.s_notes || ""} 
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>{row?.s_last_updated_timestamp?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>{row?.s_last_updated_by}</TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.projectIdentifier}</TableCell>
                         {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
                         </TableCell> */}
                         {/* <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.rndExpense ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndExpense) : ""}
                         </TableCell> */}
-                        <TableCell sx={styles?.cellCurrencyStyle}>
+                        {/* <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.rndPotential || ""}
-                        </TableCell>
+                        </TableCell> */}
                         {/* <TableCell sx={styles?.cellStyle}>
                           <MoreVertIcon
                             sx={{
