@@ -270,7 +270,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     { label: 'QRE (%) - Adjustment' },
     { label: 'QRE (%) - Final' },
     { label: 'QRE Credits' },
-    // { label: 'Project Identifiers' },
     { label: "Survey-Sent Date" },
     { label: "Survey-Reminder Sent Date" },
     { label: "Survey-Response Date" },

@@ -21,6 +21,7 @@ import SpocNameFilters from "../FilterComponents/SpocNameFilters";
 import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 import { CaseContext } from "../../context/CaseContext";
 import ProjectSelector from "./ProjectSelector";
+import PrimaryContactsFilter from "./PrimaryContactsFilter";
 
 const styles = {
     drawerPaper: {
@@ -149,6 +150,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const {
         caseFilterState, detailedCase, fetchFilterProjectsList,
     } = useContext(CaseContext);
+    const [filterList, setFilterList] = useState([]);
     const [company, setCompany] = useState(projectFilterState.company);
     const [caseId, setCaseId] = useState(caseFilterState.caseId);
     const [caseIdList, setCaseIdList] = useState([]);
@@ -156,6 +158,20 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
     const [showCompany, setShowCompany] = useState(false);
+    const [fiscalYear, setFiscalYear] = useState([]);
+    const [showFiscalYear, setShowFiscalYear] = useState(false);
+    const [dataGathering, setDataGathering] = useState([]);
+    const [showDataGathering, setShowDataGathering] = useState(false);
+    const [projectStatus, setProjectStatus] = useState([]);
+    const [showProjectStatus, setShowProjectStatus] = useState(false);
+    const [surveyStatus, setSurveyStatus] = useState([]);
+    const [showSurveyStatus, setShowSurveyStatus] = useState(false);
+    const [interactionStatus, setInteractionStatus] = useState([]);
+    const [showInteractionStatus, setShowInteractionStatus] = useState(false);
+    const [timesheetStatus, setTimesheetStatus] = useState([]);
+    const [showTimesheetStatus, setShowTimesheetStatus] = useState(false);
+    const [FTECostStatus, setFTECostStatus] = useState([]);
+    const [showFteCostStatus, setShowFteCostStatus] = useState(false);
     const [projectNames, setProjectNames] = useState(projectFilterState.projectNames);
     const [projectNamesList, setProjectNamesList] = useState([]);
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
@@ -178,12 +194,40 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [showRnDPotential, setShowRnDPotential] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
-        { label: 'Project Name' },
+        { label: 'Account' },
+        { label: 'Fiscal year' },
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
-        { label: 'Total Expense' },
-        { label: 'R&D Expense' },
-        { label: 'R&D Potential' },
+        { label: 'Data Gathering' },
+        { label: 'Project Status' },
+        { label: 'Survey Status' },
+        { label: 'Interaction Status' },
+        { label: 'Timesheet Status' },
+        { label: 'Cost Status - Employee' },
+        { label: 'Cost Status - Sub-Con' },
+        { label: 'Technical Interview Status' },
+        { label: 'Technical Summary Status' },
+        { label: 'Financial Summary Status' },
+        { label: 'Claims Form Status' },
+        { label: 'Final Review Status' },
+        { label: 'Last Updated By' },
+        { label: 'FTE Cost' },
+        { label: 'Subcon Cost' },
+        { label: 'Total Project Cost' },
+        { label: 'QRE FTE' },
+        { label: 'QRE Subcon' },
+        { label: 'Total QRE' },
+        { label: 'Project Hours - FTE' },
+        { label: 'Project Hours - Sub-Con' },
+        { label: 'Project Hours - Total' },
+        { label: 'QRE (%) - Potential' },
+        { label: 'QRE (%) - Adjustment' },
+        { label: 'QRE (%) - Final' },
+        { label: 'QRE Credits' },
+        { label: "Survey-Sent Date" },
+        { label: "Survey-Reminder Sent Date" },
+        { label: "Survey-Response Date" },
+        { label: "Last Updated Date" },
     ];
 
     const handleSearchInputChange = (event) => {
@@ -289,6 +333,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
         }));
     }, [company, caseId, clientList, projectNames, projectNamesList, spocName, spocEmail, spocNameList, spocEmailList]);
 
+
     const fetchProjectsList = async () => {
         try {
             const queryParams = new URLSearchParams();
@@ -297,6 +342,8 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             const url = `${BaseURL}/api/v1/projects/project-filter-values${queryString ? `?${queryString}` : ""}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
+
+            setFilterList(data);
             setProjectNamesList(data?.projectNames || []);
             setSpocNameList(data?.spocNames || []);
             setSpocEmailList(data?.spocEmails || []);
@@ -315,6 +362,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             setProjectNames([]);
             setSpocName([]);
             setSpocEmail([]);
+            setFiscalYear([]);
             setProjectFilterState({
                 companyId: [],
                 caseId: [],
@@ -322,11 +370,14 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                 projectNames: [],
                 spocName: [],
                 spocEmail: [],
+                dataGathering: [],
+                fiscalYear: [],
                 totalefforts: [0, null],
                 rndExpense: [0, null],
                 rndPotential: [0, null],
             });
             setShowCompany(false);
+            setShowFiscalYear(false);
             setShowSpocName(false);
             setShowSpocEmail(false);
             setShowTotalExpense(false);
@@ -396,6 +447,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             projectNames: [],
             spocName: [],
             spocEmail: [],
+            dataGathering: [],
             totalefforts: [0, null],
             rndExpense: [0, null],
             rndPotential: [0, null],
@@ -472,27 +524,48 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                             checked={
                                                                 field.label === "Account"
                                                                     ? showCompany
-                                                                    : field.label === "Project Name"
-                                                                        ? showCaseProjectName
+                                                                    : field.label === 'Fiscal year'
+                                                                        ? showFiscalYear
                                                                         : field.label === "SPOC Name"
                                                                             ? showSpocName
                                                                             : field.label === "SPOC Email"
                                                                                 ? showSpocEmail
-                                                                                : field.label === "Total Expense"
-                                                                                    ? showTotalExpense
-                                                                                    : field.label === "R&D Expense"
-                                                                                        ? showRnDExpense
-                                                                                        : field.label === "R&D Potential"
-                                                                                            ? showRnDPotential
-                                                                                            : false
+                                                                                : field.label === 'Data Gathering'
+                                                                                    ? showDataGathering
+                                                                                    : field.label === 'Project Status'
+                                                                                        ? showProjectStatus
+                                                                                        : field.label === 'Survey Status'
+                                                                                            ? showSurveyStatus
+                                                                                            : field.label === 'Interaction Status'
+                                                                                            ? showInteractionStatus
+                                                                                            : field.label === 'Timesheet Status'
+                                                                                            ? showTimesheetStatus
+                                                                                            : field.label === "Cost Status - Employee"
+                                                                                            ? showFteCostStatus
+                                                                                            : field.label === "Total Expense"
+                                                                                                ? showTotalExpense
+                                                                                                : field.label === "R&D Expense"
+                                                                                                    ? showRnDExpense
+                                                                                                    : field.label === "R&D Potential"
+                                                                                                        ? showRnDPotential
+                                                                                                        : false
                                                             }
                                                             onChange={(e) => {
+
                                                                 if (field.label === "Account") {
                                                                     if (e.target.checked) {
                                                                         setShowCompany(true);
                                                                     } else {
                                                                         setShowCompany(false);
                                                                         setCompany([]);
+                                                                    }
+                                                                } else if (field.label === 'Fiscal year') {
+
+                                                                    if (e.target.checked) {
+                                                                        setShowFiscalYear(true);
+                                                                    } else {
+                                                                        setShowFiscalYear(false);
+                                                                        setFiscalYear([]);
                                                                     }
                                                                 } else if (field.label === "Project Name") {
                                                                     if (e.target.checked) {
@@ -514,6 +587,48 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                     } else {
                                                                         setShowSpocEmail(false);
                                                                         setSpocEmail([]);
+                                                                    }
+                                                                } else if (field.label === 'Data Gathering') {
+                                                                    if (e.target.checked) {
+                                                                        setShowDataGathering(true);
+                                                                    } else {
+                                                                        setShowDataGathering(false);
+                                                                        setDataGathering([]);
+                                                                    }
+                                                                } else if (field.label === 'Project Status') {
+                                                                    if (e.target.checked) {
+                                                                        setShowProjectStatus(true);
+                                                                    } else {
+                                                                        setShowProjectStatus(false);
+                                                                        setProjectStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Survey Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowSurveyStatus(true);
+                                                                    } else {
+                                                                        setShowSurveyStatus(false);
+                                                                        setSurveyStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Interaction Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowInteractionStatus(true);
+                                                                    } else {
+                                                                        setShowInteractionStatus(false);
+                                                                        setInteractionStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Timesheet Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowTimesheetStatus(true);
+                                                                    } else {
+                                                                        setShowTimesheetStatus(false);
+                                                                        setTimesheetStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Cost Status - Employee") {
+                                                                    if (e.target.checked) {
+                                                                        setShowFteCostStatus(true);
+                                                                    } else {
+                                                                        setShowFteCostStatus(false);
+                                                                        setFTECostStatus([]);
                                                                     }
                                                                 } else if (field.label === "Total Expense") {
                                                                     if (e.target.checked) {
@@ -573,6 +688,13 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                         setProjectNames={setProjectNames} />
                                                 </Collapse>
                                             )}
+                                            {field.label === 'Fiscal year' && (
+                                                <>
+                                                    <Collapse in={showFiscalYear}>
+                                                        <PrimaryContactsFilter primaryContactsList={filterList?.fiscalYears} primaryContacts={fiscalYear} setPrimaryContacts={setFiscalYear} />
+                                                    </Collapse>
+                                                </>
+                                            )}
                                             {field.label === 'SPOC Name' && (
                                                 <Collapse in={showSpocName}>
                                                     <SpocNameFilters
@@ -589,6 +711,36 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                         spocEmailList={spocEmailList}
                                                         setSpocEmail={setSpocEmail}
                                                     />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Data Gathering' && (
+                                                <Collapse in={showDataGathering}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_data_gathering} primaryContacts={dataGathering} setPrimaryContacts={setDataGathering} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Project Status' && (
+                                                <Collapse in={showProjectStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_project_status} primaryContacts={projectStatus} setPrimaryContacts={setProjectStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Survey Status" && (
+                                                <Collapse in={showSurveyStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.surveyStatuses} primaryContacts={surveyStatus} setPrimaryContacts={setSurveyStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Interaction Status" && (
+                                                <Collapse in={showInteractionStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_interaction_status} primaryContacts={interactionStatus} setPrimaryContacts={setInteractionStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Timesheet Status" && (
+                                                <Collapse in={showTimesheetStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_timesheet_status} primaryContacts={timesheetStatus} setPrimaryContacts={setTimesheetStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Cost Status - Employee" && (
+                                                <Collapse in={showFteCostStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_fte_cost_status} primaryContacts={FTECostStatus} setPrimaryContacts={setFTECostStatus} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Total Expense' && (
