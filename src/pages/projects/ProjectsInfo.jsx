@@ -68,8 +68,8 @@ const tableData = {
 };
 function ProjectsInfo() {
   const arr = [
-    { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
-    { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
+    // { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    { name: "Project Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Task", isAuth: useHasAccessToFeature("F024", "P000000003") },
@@ -85,10 +85,9 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [selectedTab, setSelectedTab] = useState("Financial");
+  const [selectedTab, setSelectedTab] = useState("Project Details");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
-
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -96,11 +95,7 @@ function ProjectsInfo() {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [totalBudget, setTotalBudget] = useState([0]);
-  const [totalExpense, setTotalExpense] = useState([0]);
-  const [rndExpense, setRndExpense] = useState([0]);
   const [financialData, setFinancialData] = useState(null);
-  const [date, setDate] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] = useState("Just now");
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
@@ -436,7 +431,6 @@ function ProjectsInfo() {
     // setLatestFinancialUpdateTime(timeDifference1);
     const timeDifference2 = updateTimeDiff(details);
     setDetailLatestUpdateTime(timeDifference2);
-
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
@@ -445,7 +439,6 @@ function ProjectsInfo() {
     setDocumentLatestUpdateTime(timeDifference5);
   }, [projects, details, financialData, teamData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
-
   useEffect(() => {
     const pageName = "projects";
     const relationId = projectId;
@@ -718,7 +711,7 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-              {useHasAccessToFeature("F014", "P000000003") &&
+              {/* {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial
                     symbol={symbol}
@@ -733,14 +726,14 @@ function ProjectsInfo() {
                     modifiedBy={details?.modifiedBy}
                     fetchData={fetchProjectDetails}
                   />
-                )}
+                )} */}
               {useHasAccessToFeature("F015", "P000000003") &&
-                selectedTab === "Details" && (
+                selectedTab === "Project Details" && (
                   <Details
                     data={details?.overview[0]}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
-                    // fetchData={fetchProjectDetails}
+                    fetchData={fetchProjectDetails}
                     milestones={details?.milestones}
                   />
                 )}

@@ -11,6 +11,8 @@ import Milestones from "./Details/Milestones";
 import ProjectTimeline from "./Details/ProjectTimeline";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import ProjectValues from "./Details/ProjectValues";
+import ProjectStatus from "./Details/ProjectStatus";
 
 const styles = {
   mainBox: {
@@ -75,58 +77,136 @@ function Details({
   latestUpdateTime,
   modifiedBy,
   fetchData,
-  milestones,
 }) {
   const [editMode, setEditMode] = useState(false);
   const { clientList } = useContext(FilterListContext);
   const [errors, setErrors] = useState({});
+  const [editFields, setEditFields] = useState({});
+  const [highlightedFields, setHighlightedFields] = useState({
+    s_fte_cost: false,
+    s_subcon_cost: false,
+    s_total_project_cost: false,
+    s_fte_hours: false,
+    s_subcon_hours: false,
+    s_total_hours: false,
+    s_fte_qre_cost: false,
+    s_subcon_qre_cost: false,
+    s_qre_cost: false,
+    rndPotential: false,
+    s_rnd_adjustment: false,
+    s_project_status: false,
+    s_fte_cost_status: false,
+    s_subcon_cost_status: false,
+    surveyStatus: false,
+    s_interaction_status: false,
+    s_technical_interview_status: false,
+    s_technical_summary_status: false,
+    s_financial_summary_status: false,
+    s_claims_form_status: false,
+    s_final_review_status: false,
+    s_timesheet_status: false,
+    s_pending_data: false,
+    s_data_gathering: false,
+    notes: false,
+    description: false,
+  });
 
   const [editedValues, setEditedValues] = useState({
+
+    //details
     companyId: null,
     projectName: null,
+    companyName: null,
+    fiscalYear: null,
     projectCode: null,
-    projectManagerId: null,
-    projectType: null,
-    projectPortfolio: null,
+
+    //numeric values
+    s_fte_cost: null,
+    s_subcon_cost: null,
+    s_total_project_cost: null,
+    s_fte_hours: null,
+    s_subcon_hours: null,
+    s_total_hours: null,
+    s_fte_qre_cost: null,
+    s_subcon_qre_cost: null,
+    s_qre_cost: null,
+    rndPotential: null,
+    s_rnd_adjustment: null,
+    // rndFinal: null,
+
+    //status
+    s_project_status: null,
+    s_fte_cost_status: null,
+    s_subcon_cost_status: null,
+    surveyStatus: null,
+    s_interaction_status: null,
+    s_technical_interview_status: null,
+    s_technical_summary_status: null,
+    s_financial_summary_status: null,
+    s_claims_form_status: null,
+    s_final_review_status: null,
+    s_timesheet_status: null,
+
+    //date
+    // surveySentDate: null,
+    // reminderSentDate: null,
+    // surveyResponseDate: null,
+    // s_last_updated_timestamp: null,
+
+    //text
+    s_pending_data: null,
+    s_data_gathering: null,
     notes: null,
-    accountingYear: null,
-    startDate: null,
-    endDate: null,
-    plannedDuration: null,
-    actualStartDate: null,
-    actualEndDate: null,
-    actualDuration: null,
-    projectsIndustry: null,
-    natureofProject: null,
-    EmpBlendedRatePerHour: null,
-    successCriteria: null,
-    techStack: null,
-    projectStatus: null,
     description: null,
   });
 
   useEffect(() => {
     setEditedValues({
+
+      //details
       companyId: data?.companyId || null,
+      companyName: data?.companyName || null,
       projectName: data?.projectName || null,
+      fiscalYear: data?.fiscalYear || null,
       projectCode: data?.projectCode || null,
-      projectManagerId: data?.projectManagerId || null,
-      projectType: data?.projectType || null,
-      projectPortfolio: data?.projectPortfolio || null,
+
+      //values
+      s_fte_cost: data?.s_fte_cost || null,
+      s_subcon_cost: data?.s_subcon_cost || null,
+      s_total_project_cost: data?.s_total_project_cost || null,
+      s_fte_hours: data?.s_fte_hours || null,
+      s_subcon_hours: data?.s_subcon_hours || null,
+      s_total_hours: data?.s_total_hours || null,
+      s_fte_qre_cost: data?.s_fte_qre_cost || null,
+      s_subcon_qre_cost: data?.s_subcon_qre_cost || null,
+      s_qre_cost: data?.s_qre_cost || null,
+      rndPotential: data?.rndPotential || null,
+      s_rnd_adjustment: data?.s_rnd_adjustment || null,
+      // rndFinal: data?.rndFinal || null,
+
+      //status
+      s_project_status: data?.s_project_status || null,
+      s_fte_cost_status: data?.s_fte_cost_status || null,
+      s_subcon_cost_status: data?.s_subcon_cost_status || null,
+      surveyStatus: data?.surveyStatus || null,
+      s_interaction_status: data?.s_interaction_status || null,
+      s_technical_interview_status: data?.s_technical_interview_status || null,
+      s_technical_summary_status: data?.s_technical_summary_status || null,
+      s_financial_summary_status: data?.s_financial_summary_status || null,
+      s_claims_form_status: data?.s_claims_form_status || null,
+      s_final_review_status: data?.s_final_review_status || null,
+      s_timesheet_status: data?.s_timesheet_status || null,
+
+      //date
+      // surveySentDate: data?.surveySentDate || null,
+      // reminderSentDate: data?.reminderSentDate || null,
+      // surveyResponseDate: data?.surveyResponseDate || null,
+      // s_last_updated_timestamp: data?.s_last_updated_timestamp || null,
+
+      //text
+      s_pending_data: data?.s_pending_data || null,
+      s_data_gathering: data?.s_data_gathering || null,
       notes: data?.notes || null,
-      accountingYear: data?.accountingYear || null,
-      startDate: data?.startDate || null,
-      endDate: data?.endDate || null,
-      plannedDuration: data?.plannedDuration || null,
-      actualStartDate: data?.actualStartDate || null,
-      actualEndDate: data?.actualEndDate || null,
-      actualDuration: data?.actualDuration || null,
-      projectsIndustry: data?.projectsIndustry || null,
-      natureofProject: data?.natureofProject || null,
-      EmpBlendedRatePerHour: data?.EmpBlendedRatePerHour || null,
-      successCriteria: data?.successCriteria || null,
-      techStack: data?.techStack || null,
-      projectStatus: data?.projectStatus || null,
       description: data?.description || null,
     });
   }, [data]);
@@ -136,69 +216,112 @@ function Details({
       ...prevValues,
       [field]: value,
     }));
+
+    console.log("Highlighting field:", field);
+
+    setHighlightedFields((prev) => ({
+      ...prev,
+      [field]: true,  // Highlight the field when edited
+    }));
   };
+
+
+
+  const getFieldStyles = (field) => {
+    const isHighlighted = highlightedFields[field];
+    console.log("Field:", field, "isHighlighted:", isHighlighted); // Debugging output
+    return isHighlighted
+      ? { border: "2px solid red !important", backgroundColor: "lightyellow !important" }
+      : {};
+  };
+
+
+
+
+  console.log("hightlifhj", highlightedFields);
+
 
   const handleEditClick = async () => {
     let newErrors = {};
 
     // Validate required fields
-    if (!editedValues.projectName.trim())
+    if (!editedValues.projectName?.trim()) {
       newErrors.projectName = "Project Name is required";
-    if (!editedValues.companyId.trim())
+    }
+    if (!editedValues.companyId?.trim()) {
       newErrors.companyId = "Account is required";
-
-    // If there are errors, set them and return
+    }
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
 
-    // If editMode is true, perform the edit operation
     if (editMode) {
-      const tokens = localStorage.getItem('tokens');
+      const tokens = localStorage.getItem("tokens");
       const token_obj = JSON.parse(tokens);
-      toast.promise(
-        (async () => {
-          const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${data?.companyId}/${data?.projectId}/edit-project`;
-          const tokens = localStorage.getItem('tokens');
-          const token_obj = JSON.parse(tokens);
+      const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${data?.projectId}/edit-project`;
 
-          try {
-            const response = await axios.get(url, {
-              headers: {
-                'Authorization': `Bearer ${token_obj?.accessToken}`,
-                // Add any other necessary headers here
-              },
-              params: editedValues, // Assuming editedValues are query params or data to be sent with the request
-            });
-
-            if (response.data.success) {
-              setErrors({});
-              fetchData();
-            }
-            return response;
-          } catch (error) {
-            console.error("Error updating data:", error);
-            throw error.response
-              ? error.response.data
-              : new Error("Network or server error");
-          } finally {
-            setErrors({});
-            setEditMode(false);
-          }
-        })(),
-        {
-          // loading: "Editing project details...",
-          success: (response) =>
-            response.data.message || "Project details edited successfully",
-          error: (response) =>
-            response.data.error?.message || "Failed to edit project details.",
+      // Construct editFields payload
+      const editFields = Object.keys(editedValues).reduce((acc, key) => {
+        if (editedValues[key] !== data[key]) {
+          const projectId = data?.projectId; // Adjust based on your unique identifier
+          if (!acc[projectId]) acc[projectId] = {};
+          acc[projectId][key] = editedValues[key];
         }
-      );
+        return acc;
+      }, {});
+
+      if (Object.keys(editFields).length === 0) {
+        toast.info("No changes made to save.");
+        setEditMode(false);
+        return;
+      }
+
+      try {
+        const response = await toast.promise(
+          axios.post(
+            apiUrl,
+            { editFields }, // Send the payload in the desired format
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token_obj?.accessToken}`,
+              },
+            }
+          ),
+          {
+            success: "Project details edited successfully",
+            error: "Failed to edit project details.",
+          }
+        );
+
+        if (response?.data?.success) {
+          setErrors({});
+          fetchData();
+        } else {
+          console.error("API call unsuccessful:", response?.data);
+        }
+      } catch (error) {
+        console.error("Error updating data:", error);
+        setErrors({
+          apiError: error.response?.data?.message || "An unexpected error occurred.",
+        });
+      } finally {
+        setEditMode(false);
+        setHighlightedFields((prev) => {
+          const reset = {};
+          Object.keys(prev).forEach((key) => {
+            reset[key] = false; // Reset highlight on entering edit mode
+          });
+          return reset;
+        });
+      }
     } else {
       setEditMode(true);
     }
   };
+
+
   const handleSaveMilestones = async (newMilestones) => {
     for (const milestone of newMilestones) {
       try {
@@ -271,6 +394,23 @@ function Details({
         clientData={clientList}
         errors={errors}
       />
+      <ProjectValues
+        data={data}
+        editMode={editMode}
+        editedValues={editedValues}
+        handleEditChange={handleEditChange}
+        clientData={clientList}
+        errors={errors}
+        getFieldStyles={getFieldStyles}
+      />
+      <ProjectStatus
+        data={data}
+        editMode={editMode}
+        editedValues={editedValues}
+        handleEditChange={handleEditChange}
+        clientData={clientList}
+        errors={errors}
+      />
       <ProjectTimeline
         data={data}
         editMode={editMode}
@@ -279,12 +419,12 @@ function Details({
       />
 
       {/* Additional Details */}
-      {/* <AdditionalDetails
+      <AdditionalDetails
         data={data}
         editMode={editMode}
         editedValues={editedValues}
         handleEditChange={handleEditChange}
-      /> */}
+      />
       {/* <Milestones
         milestones={milestones}
         onSaveMilestones={handleSaveMilestones}

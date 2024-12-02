@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   InputBase,
@@ -11,20 +11,48 @@ import {
 
 const styles = {
   inputBase: {
+    border: "1px solid #E4E4E4",
     borderRadius: "20px",
     height: "32px",
-    border: "1px solid #E4E4E4",
     pl: 1,
     mb: 0.5,
-    width: "200px"
+    width: "200px",
+    transition: "background-color 0.3s ease",
+  },
+  inputBaseHighlighted: {
+    border: "1px solid #E4E4E4",
+    backgroundColor: "#ffead4",
+    "&:hover": {
+      backgroundColor: "#ffead4",
+    },
+    "& .edit-icon": {
+      opacity: 0,
+      transition: "opacity 0.3s ease",
+    },
+    "&:hover .edit-icon": {
+      opacity: 1,
+    },
   },
   inputBase2: {
     borderRadius: "20px",
     height: "32px",
-    // border: "1px solid #E4E4E4",
-    // pl: 1,
     mb: 0.5,
-    width: "200px"
+    width: "200px",
+    transition: "background-color 0.3s ease",
+  },
+  inputBase2Highlighted: {
+    border: "1px solid #E4E4E4",
+    backgroundColor: "#ffead4",
+    "&:hover": {
+      backgroundColor: "transparent",
+    },
+    "& .edit-icon": {
+      opacity: 0,
+      transition: "opacity 0.3s ease",
+    },
+    "&:hover .edit-icon": {
+      opacity: 1,
+    },
   },
   label: {
     color: "#404040",
@@ -47,29 +75,48 @@ function EditableInput({
   type = "text",
   errors,
   required = false,
-  selectOptions = [], // Add this for dropdown options
+  selectOptions = [],
 }) {
-  // const style = (value ? styles.inputBase : styles.inputBase2)
-  // Conditionally render the Select component for dropdowns
+  const [isHighlighted, setIsHighlighted] = useState(false);
+
+  // Handle focus and blur to highlight the input
+  const handleFocus = () => {
+    setIsHighlighted(true);
+  };
+
+  const handleBlur = () => {
+    setIsHighlighted(false);
+  };
+
   const renderInput = () => {
+    const inputStyles = isHighlighted
+      ? styles.inputBaseHighlighted
+      : styles.inputBase;
+
+    const inputStyles2 = isHighlighted
+      ? styles.inputBase2Highlighted
+      : styles.inputBase2;
+
     if (type === "select") {
       return (
         <Select
           value={value}
           onChange={onChange}
           disabled={disabled}
-          sx={value ? styles.inputBase : styles.inputBase2}
+          sx={inputStyles}
           displayEmpty
           MenuProps={{
             PaperProps: {
               sx: styles.menuPaper,
             },
           }}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
         >
           <MenuItem disabled value={null || ""}>
             <span style={{ color: "#00A398" }}>Select {label}</span>
           </MenuItem>
-          {selectOptions?.map((option) => (
+          {selectOptions.map((option) => (
             <MenuItem key={option?.id} value={option?.id}>
               {option?.name}
             </MenuItem>
@@ -80,10 +127,12 @@ function EditableInput({
       return (
         <InputBase
           type={type}
-          sx={value ? styles.inputBase2 : styles.inputBase}
+          sx={inputStyles}
           value={value}
           disabled={disabled}
           onChange={onChange}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
         />
       );
     }

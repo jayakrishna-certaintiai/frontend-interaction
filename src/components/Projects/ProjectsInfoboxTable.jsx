@@ -364,7 +364,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange,
                 <TableCell sx={styles.tableHeadCell}>Total hours</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
                 <TableCell sx={styles.tableHeadCell}>QRE Expense</TableCell>
-                {/* <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell> */}
+                <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Interaction Status</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
@@ -394,9 +394,9 @@ function ProjectsInfoboxTable({ info, onSelectedChange,
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.s_qre_cost !== undefined ? formatCurrency(info?.s_qre_cost, 'en-US') : ""}
                 </TableCell> */}
-                {/* <TableCell sx={styles.tableCell}>
+                <TableCell sx={styles.tableCell}>
                   {info?.surveyStatus || ""}
-                </TableCell> */}
+                </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.s_interaction_status || ""}
                 </TableCell>
