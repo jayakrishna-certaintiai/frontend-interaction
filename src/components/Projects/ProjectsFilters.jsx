@@ -238,6 +238,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
   const [lastUpdatedStartDate, setLastUpdatedStartDate] = useState("");
   const [lastUpdatedEndDate, setLastUpdatedEndDate] = useState("");
   const [activeFilterCount, setActiveFilterCount] = useState(0);
+  const [triggerFilter, setTriggerFilter] = useState(false);
   const filterFields = [
     { label: 'Account' },
     { label: 'Fiscal year' },
@@ -751,7 +752,14 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
     setShowSurveyResponseDate(false);
     setShowLastUpdatedDate(false);
     setShowInteractionStatus(false);
+    setTriggerFilter(true);
   };
+
+  useEffect(() => {
+    if (triggerFilter) {
+      applyFilters();
+    }
+  }, [triggerFilter])
 
   const applyFilters = () => {
     const filters = {
@@ -836,7 +844,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
 
     // localStorage.setItem("projectFilters", JSON.stringify(filters));
     fetchProjects(filters);
-    console.log("ffffff", filters);
+    setTriggerFilter(false);
   };
 
   const handleDateChange = (type, field) => (event) => {
@@ -1324,7 +1332,7 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                       )}
                       {field.label === 'Fiscal year' && (
                         <Collapse in={showAccountingYear}>
-                          <AccYearSelector fiscalYear={fiscalYear} setAccountingYear={setAccYear} accountingYearLis={accountingYearList} />
+                          <AccYearSelector fiscalYear={fiscalYear} setAccountingYear={setAccYear} accountingYearList={accountingYearList} />
                         </Collapse>
                       )}
                       {field.label === 'SPOC Name' && (

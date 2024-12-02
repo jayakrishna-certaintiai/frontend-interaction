@@ -94,7 +94,6 @@ function SummaryInfoboxTable({ summaryDetails }) {
                                     {summaryDetails?.createdBy}
                                 </TableCell>
                                 <TableCell sx={styles.tableCell}>
-
                                     {FormatDatetime(summaryDetails?.createdTime)}
                                 </TableCell>
                             </TableRow>

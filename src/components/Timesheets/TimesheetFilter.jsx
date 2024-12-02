@@ -194,6 +194,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
   const [projectsCountError, setProjectsCountError] = useState('');
   const [positiveNumberError, setPositiveNumberError] = useState('');
   const [accountingYearList, setAccountingYearList] = useState([]);
+  const [triggerFilter, setTriggerFilter] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState('');
   const filterFields = [
@@ -303,6 +304,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
       setCompany(data?.companyIds || []);
       setStatusList(data?.status || []);
       setUploadedByList(data?.uploadedBy || []);
+      setAccountingYearList(data?.fiscalYears || []);
     } catch (error) {
       console.error(error);
     }
@@ -385,7 +387,14 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
     setProjectsCountError('');
     onApplyFilters({});
     triggerTimesheetClearFilters();
+    setTriggerFilter(true);
   };
+
+  useEffect(() => {
+    if (triggerFilter) {
+      applyFilters();
+    }
+  }, [triggerFilter])
 
 
   const applyFilters = () => {
@@ -406,6 +415,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
     };
 
     fetchTimesheets(filters);
+    setTriggerFilter(false);
   };
 
   const handleDateChange = (dateType) => (event) => {
@@ -585,7 +595,7 @@ function TimesheetFilters({ open, handleClose, clientData, onApplyFilters }) {
                       )}
                       {field.label === 'Fiscal Year' && (
                         <Collapse in={showAccountingYear}>
-                          <AccYearSelector accountingYear={accYear} setAccountingYear={setAccYear} />
+                          <AccYearSelector fiscalYear={accYear} setAccountingYear={setAccYear} accountingYearList={accountingYearList} />
                         </Collapse>
                       )}
                       {field.label === 'Status' && (

@@ -149,7 +149,7 @@ const styles = {
     },
 };
 
-function SummarySelector({ open, handleClose, onApplyFilters }) {
+function SummarySelector({ open, handleClose, onApplyFilters, getSummaryListing }) {
     const {
         caseFilterState,
         setCaseFilterState,
@@ -157,7 +157,7 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
         setIsCaseFilterApplied,
         triggerCaseClearFilters,
         detailedCase,
-        getSummaryListing,
+        // getSummaryListing,
     } = useContext(CaseContext);
     const [summaryProjectNames, setProjectNames] = useState(caseFilterState.summaryProjectNames);
     const [createdOn, setCreatedON] = useState(caseFilterState.createdOn);
@@ -319,10 +319,12 @@ function SummarySelector({ open, handleClose, onApplyFilters }) {
     };
 
     const applyFilters = () => {
+        console.log(projectCodes);
+        console.log(summaryProjectNames);
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
-            ...(summaryProjectNames?.length > 0 && { summaryProjectNames }),
-            ...(projectCodes?.length > 0 && { projectCodes }),
+            ...(summaryProjectNames?.length > 0 && { summaryProjectNames: summaryProjectNames }),
+            ...(projectCodes?.length > 0 && { caseProjectCodes: projectCodes }),
             ...(createdOnStartDate && { createdOnStartDate }),
             ...(createdOnEndDate && { createdOnEndDate }),
         };

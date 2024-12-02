@@ -63,19 +63,16 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     const { fetchClientList, clientList } = useContext(FilterListContext);
     const [formData, setFormData] = useState({
         client: '',
-        uploadFor: '',
         file: null,
     });
+
+    useEffect(() => { fetchClientList(); }, []);
 
     // Form validation rules
     const validationRules = useMemo(() => ({
         client: {
             required: type === 'upload',
             message: 'Please select a client.',
-        },
-        uploadFor: {
-            required: true,
-            message: 'Please select a related field.',
         },
         file: {
             required: true,
@@ -85,8 +82,6 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     }), [type]);
 
     const { errors, validateField, validateAll, setErrors } = useFormValidation(validationRules);
-
-    useEffect(() => { fetchClientList(); }, []);
 
     const handleChange = (field, value) => {
         setFormData(prev => ({ ...prev, [field]: value }));
@@ -112,11 +107,10 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     const onFormSubmit = (e) => {
         e.preventDefault();
         const isValid = validateAll(formData);
-
         if (isValid) {
+            console.log("Everything validated");
             const payload = {
                 file: formData.file,
-                uploadFor: formData.uploadFor,
                 companyId: type === "upload" ? formData.client : data?.companyId,
             };
             handleSubmit(payload);
@@ -133,7 +127,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                         <Select
                             value={type === "reupload" ? data?.companyId : formData.client}
                             onChange={(e) => handleChange('client', e.target.value)}
-                            sx={{ ...styles.inputBase, width: "300px", border: "none" }}
+                            sx={{ ...styles.inputBase, width: "660px", border: "none" }}
                             displayEmpty
                             disabled={type === "reupload"}
                         >
@@ -148,20 +142,6 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                             )}
                         </Select>
                         {errors.client && <FormHelperText error>{errors.client}</FormHelperText>}
-                    </Box>
-                    <Box>
-                        <InputLabel sx={styles.label}>Related To</InputLabel>
-                        <Select
-                            value={formData.uploadFor}
-                            onChange={(e) => handleChange('uploadFor', e.target.value)}
-                            sx={{ ...styles.inputBase, width: "300px", border: "none" }}
-                            displayEmpty
-                        >
-                            <MenuItem value="" disabled>Please select one</MenuItem>
-                            <MenuItem value="Employee">Employee</MenuItem>
-                            <MenuItem value="Wages">Wages</MenuItem>
-                        </Select>
-                        {errors.uploadFor && <FormHelperText error>{errors.uploadFor}</FormHelperText>}
                     </Box>
                 </Box>
                 <Typography sx={{ px: 2, mb: "-2", fontWeight: 600 }}>Upload Employees sheet</Typography>
@@ -191,7 +171,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                         variant="contained"
                         sx={styles.buttonStyle}
                         onClick={() => {
-                            setFormData({ client: '', uploadFor: '', file: null });
+                            setFormData({ client: '', file: null });
                             setErrors({});
                             handleClose();
                         }}

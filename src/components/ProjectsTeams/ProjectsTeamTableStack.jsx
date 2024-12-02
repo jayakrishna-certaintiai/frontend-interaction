@@ -7,11 +7,12 @@ import { Toaster } from "react-hot-toast";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CustomPagination from "../Common/CustomPagination";
 import usePinnedData from "../CustomHooks/usePinnedData";
-import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
+import { ProjectTeammemberContext } from "../../context/ProjectTeammemberContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { AddTeamModal } from "./AddTeamModal";
+import TeamFilter from "./TeamFilterModal";
 
 const styleConstants = {
     filterDownloadStyle: {
@@ -40,11 +41,11 @@ const tableData = {
         "Employement Type",
         "Designation",
         "Company Name",
-        "Project Code",
+        "Project Ids",
         "Project Name",
         "Total Hours",
         "Hourly Rate",
-        "Total Cost",
+        "Total Expense",
         "QRE Potential (%)",
         "R&D Credits",
         "QRE Cost",
@@ -67,11 +68,15 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
         "Recently Viewed": false,
     });
 
-    const { teamMembers, getProjectsTeamMembers, currentState, setCurrentState, loading } = useContext(ProjectTeamContext)
+    const { teamMembers, getProjectsTeamMembers, currentState, setCurrentState, loading } = useContext(ProjectTeammemberContext)
 
     useEffect(() => {
         getProjectsTeamMembers();
-    }, [])
+    }, []);
+
+    const onApplyFilters = (filters) => {
+
+    };
 
     const updatePinState = async (newState) => {
         const newPinnedObject = {
@@ -94,7 +99,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
         try {
             const response = await axios.request(config);
-            // fetchUserDetails();
         } catch (error) {
             console.error(error);
         }
@@ -108,8 +112,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
     const handleUploadClick = () => {
         setModalOpen(true);
     };
-
-
 
     const handleModalClose = () => {
         setModalOpen(false);
@@ -201,7 +203,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task.employementType?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task?.teamMemberId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        // task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.totalCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.totalHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndCredits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
@@ -254,7 +255,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     itemsPerPage={itemsPerPage}
                     onSearch={handleSearch}
                     items={["All Project Team", "Recently Viewed"]}
-                    // onApplyFilters={applyFiltersAndFetch}
+                    onApplyFilters={handleFilterClick}
                     appliedFilters={appliedFilters}
                     onUploadClick={handleUploadClick}
                     createPermission={useHasAccessToFeature("F013", "P000000007")}
@@ -263,7 +264,8 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     isPinnedState={pinStates[currentState]}
                     onPinClicked={() => togglePinState(currentState)}
                 />
-                <AddTeamModal open={modalOpen} handleClose={handleModalClose} />
+
+                <AddTeamModal open={modalOpen} handleClose={handleModalClose} type="upload" />
                 <CustomPagination
                     currentPage={currentPage}
                     totalPages={totalPages}
@@ -273,8 +275,8 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     sx={{ mt: "-20px" }}
                 />
 
-                {/* <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-                    <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
+                <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
+                    <Box sx={{ marginLeft: "9px", marginTop: "-130px", display: "flex", alignItems: "center" }}>
                         {!(page === "alerts") && (
                             <Badge
                                 badgeContent={countActiveFilters()}
@@ -283,6 +285,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                                 sx={{
                                     zIndex: 2,
                                     marginRight: "0px",
+                                    //   marginTop: "5px",
                                     '& .MuiBadge-badge': {
                                         minWidth: '10px',
                                         height: '16px',
@@ -296,11 +299,12 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                                 <HiFilter
                                     style={styleConstants.filterDownloadStyle}
                                     onClick={handleFilterClick}
+
                                 />
                             </Badge>
                         )}
                     </Box>
-                    
+
                     <Drawer
                         anchor="left"
                         open={drawerOpen}
@@ -308,21 +312,21 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         sx={{
                             width: '300px',
                             flexShrink: 0,
+                            marginTop: "-10px"
                         }}
                         variant="persistent"
                     >
-              {filterPanelOpen && (
-              <ProjectsFilters
-                handleClose={handleFilterPanelClose}
-                open={filterPanelOpen}
-                page={page}
-                onApplyFilters={onApplyFilters}
-                style={{ position: 'absolute', left: 0 }}
-              />
-            )} 
+                        {filterPanelOpen && (
+                            <TeamFilter
+                                open={filterPanelOpen}
+                                handleClose={handleFilterPanelClose}
+                                onApplyFilters={onApplyFilters}
+                            />
+
+                        )}
                     </Drawer>
                 </Box>
-                */}
+
 
             </Box>
             <Box
