@@ -115,7 +115,7 @@ function ProjectValues({
                         transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
                     }}
                 />
-                Project Values
+                Values
             </Typography>
             {visibility && (
                 <>

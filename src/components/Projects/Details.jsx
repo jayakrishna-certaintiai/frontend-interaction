@@ -72,11 +72,7 @@ const styles = {
 
 function Details({
   data,
-  latestUpdateTime,
-  modifiedBy,
   fetchData,
-  s_last_updated_by,
-  s_last_updated_timestamp,
 }) {
   const [editMode, setEditMode] = useState(false);
   const { clientList } = useContext(FilterListContext);
@@ -148,10 +144,10 @@ function Details({
     s_timesheet_status: null,
 
     //date
-    // surveySentDate: null,
-    // reminderSentDate: null,
-    // surveyResponseDate: null,
-    // s_last_updated_timestamp: null,
+    surveySentDate: null,
+    reminderSentDate: null,
+    surveyResponseDate: null,
+    s_last_updated_timestamp: null,
 
     //text
     s_pending_data: null,
@@ -198,10 +194,10 @@ function Details({
       s_timesheet_status: data?.s_timesheet_status || null,
 
       //date
-      // surveySentDate: data?.surveySentDate || null,
-      // reminderSentDate: data?.reminderSentDate || null,
-      // surveyResponseDate: data?.surveyResponseDate || null,
-      // s_last_updated_timestamp: data?.s_last_updated_timestamp || null,
+      surveySentDate: data?.surveySentDate || null,
+      reminderSentDate: data?.reminderSentDate || null,
+      surveyResponseDate: data?.surveyResponseDate || null,
+      s_last_updated_timestamp: data?.s_last_updated_timestamp || null,
 
       //text
       s_pending_data: data?.s_pending_data || null,
@@ -421,12 +417,12 @@ function Details({
         clientData={clientList}
         errors={errors}
       />
-      <ProjectTimeline
+      {/* <ProjectTimeline
         data={data}
         editMode={editMode}
         editedValues={editedValues}
         handleEditChange={handleEditChange}
-      />
+      /> */}
 
       {/* Additional Details */}
       <AdditionalDetails

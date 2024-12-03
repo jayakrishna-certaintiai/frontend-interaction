@@ -3,6 +3,7 @@ import { Box, InputLabel, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
 import EditableInput from "../../Common/EditableInput";
+import NonEditableInput from "../../Common/NonEditableInput";
 
 const styles = {
   flexBox: {
@@ -58,6 +59,10 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
   const toggleVisibility = () => {
     setVisibility((prevVisibility) => !prevVisibility);
   };
+  useEffect(() => {
+    console.log("data object:", data); // Logs the whole data object
+  }, [data]);
+
 
 
   return (
@@ -69,12 +74,28 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
             transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
           }}
         />
-        Project Timeline
+        Timelines
       </Typography>
       {visibility && (
         <>
           <Box sx={styles.flexBoxItem}>
-            <EditableInput
+            <div>
+              <InputLabel sx={styles.label}>Survey - Response Date</InputLabel>
+              <span style={styles.inputBase}>
+                {formattedDateOnly(editedValues.surveyResponseDate)}
+              </span>
+            </div>
+            {/* <NonEditableInput
+              label="Survey - Response Date"
+              value={formattedDateOnly(data?.surveyResponseDate)}
+              disabled={!editMode}
+            /> */}
+            <NonEditableInput
+              label="Survey - Sent Date"
+              value={formattedDateOnly(data?.surveySentDate)}
+              disabled={!editMode}
+            />
+            {/* <EditableInput
               label="Survey - Sent Date"
               value={editedValues.surveySentDate}
               onChange={(e) =>
@@ -82,7 +103,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
               }
               disabled={!editMode}
               type="date"
-            />
+            /> */}
             <EditableInput
               label="Survey - Reminder Sent Date"
               value={editedValues.reminderSentDate}
@@ -97,15 +118,6 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
               value={editedValues.surveyResponseDate}
               onChange={(e) =>
                 handleEditChange("surveyResponseDate", e.target.value)
-              }
-              disabled={!editMode}
-              type="date"
-            />
-            <EditableInput
-              label="Last Update Date"
-              value={editedValues.s_last_updated_timestamp}
-              onChange={(e) =>
-                handleEditChange("s_last_updated_timestamp", e.target.value)
               }
               disabled={!editMode}
               type="date"

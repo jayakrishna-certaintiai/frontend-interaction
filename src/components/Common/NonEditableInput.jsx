@@ -16,7 +16,7 @@ const styles = {
         height: "32px",
         pl: 0,
         mb: 1,
-        width: "250px",
+        width: "350px",
         transition: "background-color 0.3s ease",
 
     },

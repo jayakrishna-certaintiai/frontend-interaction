@@ -193,7 +193,7 @@ function ProjectStatus({
                         transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
                     }}
                 />
-                Project Status
+                Status
             </Typography>
             {visibility && (
                 <><Box sx={{ display: "flex", flexDirection: "column" }}>
