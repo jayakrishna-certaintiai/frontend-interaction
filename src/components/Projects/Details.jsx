@@ -35,10 +35,6 @@ const styles = {
     gap: 2,
     px: 2,
   },
-  label: {
-    color: "#404040",
-    fontSize: "14px",
-  },
   inputBase: {
     borderRadius: "20px",
     height: "40px",
@@ -226,19 +222,28 @@ function Details({
   };
 
 
-
   const getFieldStyles = (field) => {
     const isHighlighted = highlightedFields[field];
-    console.log("Field:", field, "isHighlighted:", isHighlighted); // Debugging output
+    console.log("Field:", field, "isHighlighted:", isHighlighted);
     return isHighlighted
-      ? { border: "2px solid red !important", backgroundColor: "lightyellow !important" }
-      : {};
+      ? {
+        // border: "2px solid red !important",
+        // backgroundColor: "lightyellow !important",
+        // width: "200px",
+        // height: "40px",
+        // boxSizing: "border-box",
+        // border: "1px solid #E4E4E4",
+        // borderRadius: "20px",
+        // height: "32px",
+        // pl: 1,
+        // mb: 0.5,
+        // width: "200px",
+        // transition: "background-color 0.3s ease",
+      }
+      : {
+
+      };
   };
-
-
-
-
-  console.log("hightlifhj", highlightedFields);
 
 
   const handleEditClick = async () => {

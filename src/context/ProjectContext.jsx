@@ -626,6 +626,8 @@ export const ProjectProvider = ({ children }) => {
     try {
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
+      console.log("response", response?.data?.s_claims_form_status);
+
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
       setProjectsSortFields(response?.data?.data?.appliedSort);
       if (options?.timesheetId) {

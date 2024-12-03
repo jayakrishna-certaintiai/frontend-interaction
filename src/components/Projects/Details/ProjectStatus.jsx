@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Box, Typography, TextField, InputLabel, TableCell } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
 import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import { Authorization_header } from "../../../utils/helper/Constant";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import { ProjectContext } from "../../../context/ProjectContext"
 
 const AccYears = [
     "2010",
@@ -78,6 +79,7 @@ const styles = {
         mb: 1,
         color: "#404040",
         fontSize: "14px",
+        ml: 6
     },
     inputStyle: {
         mb: 2,
@@ -96,32 +98,92 @@ function ProjectStatus({
     clientData,
     errors,
 }) {
+    const { fetchDropdown } = useContext(ProjectContext)
     const [Contacts, setContacts] = useState([]);
     const [Portfolios, setPortfolios] = useState([]);
     const [visibility, setVisibility] = useState(false);
+    const [dataGatheringOptions, setDataGatheringOptions] = useState([]);
+    const [projectStatusOptions, setProjectStatusOptions] = useState([]);
+    const [timesheetStatusOptions, setTimesheetStatusOptions] = useState([]);
+    const [fteSalaryStatusOptions, setFTESalaryStatusOptions] = useState([]);
+    const [subconSalaryStatusOptions, setSubconSalaryStatusOptions] = useState([]);
+    const [technicalInterviewStatusOptions, setTechnicalInterviewStatusOptions] = useState([]);
+    const [technicalSummaryStatusOptions, setTechnicalSummaryStatusOptions] = useState([]);
+    const [financialSummaryStatusOptions, setFinancialSummaryStatusOptions] = useState([]);
+    const [claimsFormStatusOptions, setClaimsFormStatusOptions] = useState([]);
+    const [finalReviewStatusOptions, setFinalReviewStatusOptions] = useState([]);
+    const [interactionStatusOptions, setInteractionStatusOptions] = useState([]);
     const toggleVisibility = () => {
         setVisibility((prevVisibility) => !prevVisibility);
     };
+    // useEffect(() => {
+    //     const fetchData = async () => {
+    //         try {
+    //             const url = `${BaseURL}/api/v1/projects/get-project-field-options`;
+    //             const response = await axios.get(url, Authorization_header());
+    //             if (response?.data?.success) {
+    //                 const data = response.data.data;
+    //                 setClaimsFormStatusOptions(data?.s_claims_form_status || []);
+    //                 setFinalReviewStatusOptions(data?.s_final_review_status || []);
+    //                 setFinancialSummaryStatusOptions(data?.s_financial_summary_status || []);
+    //                 setTechnicalSummaryStatusOptions(data?.s_technical_summary_status || []);
+    //                 setDataGatheringOptions(data?.s_data_gathering || []);
+    //                 setProjectStatusOptions(data?.s_project_status || []);
+    //                 setTimesheetStatusOptions(data?.s_timesheet_status || []);
+    //                 setFTESalaryStatusOptions(data?.s_fte_cost_status || []);
+    //                 setSubconSalaryStatusOptions(data?.s_subcon_cost_status || []);
+    //                 setTechnicalInterviewStatusOptions(data?.s_technical_interview_status || []);
+    //                 setInteractionStatusOptions(data?.s_interaction_status || []);
+    //                 console.log("s_project_status", data?.s_project_status);
+    //             } else {
+    //                 console.error('Failed to fetch project field options:', response?.data?.message || 'Unknown error');
+    //             }
+    //         } catch (error) {
+    //             console.error('Error fetching project field options:', error);
+    //         }
+    //     };
+
+    //     fetchData();
+    // }, []);
+
     useEffect(() => {
         const fetchData = async () => {
-
-            try {
-                const response = await axios.get(
-                    `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`, Authorization_header()
-                );
-                const response1 = await axios.get(
-                    `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`, Authorization_header()
-                );
-
-
-                setContacts(response?.data?.data?.list);
-                setPortfolios(response1?.data?.data);
-            } catch (error) {
-                console.error(error);
+            const response = {
+                success: true,
+                "message": "Projects field options fetched successfully.",
+                "data": {
+                    "s_claims_form_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
+                    "s_data_gathering": ["Complete", "Not Complete", "Not Applicable"],
+                    "s_final_review_status": ["Not started", "In-Progress", "Complete", "Not Applicable", "To be determined"],
+                    "s_financial_summary_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
+                    "s_fte_cost_status": ["Not received", "Received", "Review Complete", "Not Applicable", "To be Reviewed"],
+                    "s_project_status": ["Received", "SPOC pending", "Not qualified-Low Cost", "Not qualified-Duplicate", "Not qualified-Merged", "Not qualified-Ineligible", "Not qualified-Insufficient Data", "Loaded to system",
+                        "Survey - In Progress", "Not qualified-Survey Response", "Not qualified-Technical Deep Dive", "Technical Deep Dive - In Progress", "Documentation - In Progress", "Review - In Progress", "Complete", "HVT-Re-Engage SPOC", "LVT-Re-Engage SPOC Optional", "Base Data Pending"],
+                    "s_subcon_cost_status": ["Not received", "Received", "Review Complete", "Not Applicable", "To be Reviewed"],
+                    "s_technical_interview_status": ["To be Scheduled", "Scheduled", "Completed", "Not Applicable", "To be determined"],
+                    "s_technical_summary_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
+                    "s_timesheet_status": ["Not received", "Received", "Review complete", "Not Applicable", "To be Reviewed"],
+                    "s_interaction_status": ["Not Sent", "Sent", "Response Received", "Review Complete", "Not Applicable", "To Be Determined"],
+                }
+            }
+            if (response?.success) {
+                setClaimsFormStatusOptions(response?.data?.s_claims_form_status);
+                setFinalReviewStatusOptions(response?.data?.s_final_review_status);
+                setFinancialSummaryStatusOptions(response?.data?.s_financial_summary_status);
+                setTechnicalSummaryStatusOptions(response?.data?.s_technical_summary_status);
+                setDataGatheringOptions(response?.data?.s_data_gathering);
+                setProjectStatusOptions(response?.data?.s_project_status);
+                setTimesheetStatusOptions(response?.data?.s_timesheet_status);
+                setFTESalaryStatusOptions(response?.data?.s_fte_cost_status);
+                setSubconSalaryStatusOptions(response?.data?.s_subcon_cost_status);
+                setTechnicalInterviewStatusOptions(response?.data?.s_technical_interview_status);
+                setInteractionStatusOptions(response?.data?.s_interaction_status);
             }
         };
         fetchData();
-    }, [localStorage?.getItem("keys")]);
+    }, []);
+
+
     return (
         <Box sx={styles.flexBox}>
             <Typography sx={styles.textStyle} onClick={toggleVisibility}>
@@ -141,7 +203,18 @@ function ProjectStatus({
                             value={editedValues.s_project_status}
                             onChange={(e) => handleEditChange("s_project_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={projectStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
+                            sx={{
+                                width: '10%',
+                                '& .MuiInputBase-root': {
+                                    height: '10px',
+                                    borderRadius: '50px',
+                                },
+                            }}
                             errors={errors.s_project_status}
                         />
                         <EditableInput
@@ -149,7 +222,11 @@ function ProjectStatus({
                             value={editedValues.s_fte_cost_status}
                             onChange={(e) => handleEditChange("s_fte_cost_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={fteSalaryStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_fte_cost_status}
                         />
                         <EditableInput
@@ -157,7 +234,11 @@ function ProjectStatus({
                             value={editedValues.s_subcon_cost_status}
                             onChange={(e) => handleEditChange("s_subcon_cost_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={subconSalaryStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_subcon_cost_status}
                         />
                     </Box>
@@ -168,7 +249,6 @@ function ProjectStatus({
                             value={editedValues.surveyStatus}
                             onChange={(e) => handleEditChange("surveyStatus", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
                             errors={errors.surveyStatus}
                         />
                         <EditableInput
@@ -176,7 +256,11 @@ function ProjectStatus({
                             value={editedValues.s_interaction_status}
                             onChange={(e) => handleEditChange("s_interaction_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={interactionStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_interaction_status}
                         />
                         <EditableInput
@@ -184,7 +268,11 @@ function ProjectStatus({
                             value={editedValues.s_technical_interview_status}
                             onChange={(e) => handleEditChange("s_technical_interview_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={technicalInterviewStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_technical_interview_status}
                         />
                     </Box>
@@ -194,14 +282,23 @@ function ProjectStatus({
                             value={editedValues.s_technical_summary_status}
                             onChange={(e) => handleEditChange("s_technical_summary_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={technicalSummaryStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_technical_summary_status}
-                        />  <EditableInput
+                        />
+                        <EditableInput
                             label="Financial Summary Status"
                             value={editedValues.s_financial_summary_status}
                             onChange={(e) => handleEditChange("s_financial_summary_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={financialSummaryStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_financial_summary_status}
                         />
                         <EditableInput
@@ -209,7 +306,11 @@ function ProjectStatus({
                             value={editedValues.s_claims_form_status}
                             onChange={(e) => handleEditChange("s_claims_form_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={claimsFormStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_claims_form_status}
                         />
                     </Box>
@@ -220,139 +321,27 @@ function ProjectStatus({
                             value={editedValues.s_final_review_status}
                             onChange={(e) => handleEditChange("s_final_review_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
-                            errors={errors.s_final_review_status}
+                            type="select"
+                            selectOptions={finalReviewStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
+                            errors={errors.s_fte_hours}
                         />
                         <EditableInput
                             label="Timesheet Status"
                             value={editedValues.s_timesheet_status}
                             onChange={(e) => handleEditChange("s_timesheet_status", e.target.value)}
                             disabled={!editMode}
-                            // required={true}
+                            type="select"
+                            selectOptions={timesheetStatusOptions.map((status) => ({
+                                id: status,
+                                name: status,
+                            }))}
                             errors={errors.s_timesheet_status}
                         />
                     </Box>
-                    <Box sx={styles.flexBoxItem}>
 
-
-
-
-
-                        {/* <EditableInput
-            label="Employee Blended Rate Per Hour"
-            value={editedValues.EmpBlendedRatePerHour}
-            onChange={(e) =>
-              handleEditChange("EmpBlendedRatePerHour", e.target.value)
-            }
-            disabled={!editMode}
-            type="number"
-          />
-          <EditableInput
-            label="Status"
-            value={editedValues.projectStatus}
-            onChange={(e) => handleEditChange("projectStatus", e.target.value)}
-            disabled={!editMode}
-            type="select"
-            selectOptions={["Active", "Inactive"]?.map((client) => ({
-              id: client,
-              name: client,
-            }))}
-          />
-        </Box>
-        <Box sx={styles.flexBoxItem}>
-          <EditableInput
-            label="Account"
-            value={editedValues.companyId}
-            onChange={(e) => handleEditChange("companyId", e.target.value)}
-            disabled={!editMode}
-            type="select"
-            selectOptions={clientData?.map((client) => ({
-              id: client?.companyId,
-              name: client?.companyName,
-            }))}
-            required={true}
-            errors={errors.companyId}
-          />
-          <EditableInput
-            label="Portfolio"
-            value={editedValues.projectPortfolio}
-            onChange={(e) =>
-              handleEditChange("projectPortfolio", e.target.value)
-            }
-            disabled={!editMode}
-            type="select"
-            selectOptions={Portfolios?.map((item) => ({
-              id: item.portfolioId,
-              name: item.name,
-            }))}
-          />
-          <EditableInput
-            label="SPOC Name"
-            value={editedValues.spocName}
-            onChange={(e) =>
-              handleEditChange("projectManagerId", e.target.value)
-            }
-            disabled={!editMode}
-            type="select"
-            selectOptions={Contacts?.map((item) => ({
-              id: item.contactId,
-              name: item.firstName + " " + item.lastName,
-            }))}
-          />
-        </Box>
-        <Box sx={styles.flexBoxItem}>
-          <EditableInput
-            label="Project Type"
-            value={editedValues.projectType || ""}
-            onChange={(e) => handleEditChange("projectType", e.target.value)}
-            disabled={!editMode}
-            type="select"
-            selectOptions={["Software Development", "Software Testing"]?.map(
-              (item) => ({
-                id: item,
-                name: item,
-              })
-            )}
-          />
-          <EditableInput
-            label="Industry"
-            value={editedValues.projectsIndustry}
-            onChange={(e) =>
-              handleEditChange("projectsIndustry", e.target.value)
-            }
-            disabled={!editMode}
-            type="select"
-            selectOptions={["Software", "Telecom"]?.map((item) => ({
-              id: item,
-              name: item,
-            }))}
-          />
-          <EditableInput
-            label="Fiscal Year"
-            value={editedValues.accountingYear}
-            onChange={(e) => handleEditChange("accountingYear", e.target.value)}
-            disabled={!editMode}
-            type="select"
-            selectOptions={AccYears?.map((item) => ({
-              id: item,
-              name: item,
-            }))}
-          /> */}
-                    </Box>
-                    {/* <Box sx={styles.flexBoxItem2}>
-          <div>
-            <InputLabel sx={styles.label}>Description</InputLabel>
-          </div>
-          <TextField
-            multiline
-            rows={1}
-            variant="outlined"
-            sx={styles.inputStyle}
-            value={editedValues.description}
-            onChange={(e) => handleEditChange("description", e.target.value)}
-            disabled={!editMode}
-          />
-        </Box> */}
                 </Box>
                 </>
             )}

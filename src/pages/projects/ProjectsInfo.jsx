@@ -265,24 +265,24 @@ function ProjectsInfo() {
   };
 
   // Fetch Financial Data Function
-  const fetchFinancialData = async () => {
-    try {
-      const headers = Authorization_header().headers;
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${companyId}/${projectId}/get-project-financials`;
+  // const fetchFinancialData = async () => {
+  //   try {
+  //     const headers = Authorization_header().headers;
+  //     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+  //       "userid"
+  //     )}/${companyId}/${projectId}/get-project-financials`;
 
-      const response = await axios.get(url, { headers });
-      // return response.data?.data;
-      setFinancialData(response?.data?.data);
-    } catch (error) {
-      console.error("Error fetching financial data:", error);
-      return null;
-    }
-  };
+  //     const response = await axios.get(url, { headers });
+  //     // return response.data?.data;
+  //     setFinancialData(response?.data?.data);
+  //   } catch (error) {
+  //     console.error("Error fetching financial data:", error);
+  //     return null;
+  //   }
+  // };
 
   useEffect(() => {
-    fetchFinancialData()
+    // fetchFinancialData()
   }, [companyId, projectId])
 
   // Fetch Project Details Data Function

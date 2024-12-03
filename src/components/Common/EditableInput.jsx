@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import {
   Box,
   InputBase,
@@ -15,12 +15,16 @@ const styles = {
     borderRadius: "20px",
     height: "32px",
     pl: 1,
-    mb: 0.5,
-    width: "200px",
+    mb: 2,
+    width: "250px",
     transition: "background-color 0.3s ease",
+
   },
   inputBaseHighlighted: {
     border: "1px solid #E4E4E4",
+    borderRadius: "20px",
+    width: "250px",
+    height: "32px",
     backgroundColor: "#ffead4",
     "&:hover": {
       backgroundColor: "#ffead4",
@@ -32,27 +36,8 @@ const styles = {
     "&:hover .edit-icon": {
       opacity: 1,
     },
-  },
-  inputBase2: {
-    borderRadius: "20px",
-    height: "32px",
-    mb: 0.5,
-    width: "200px",
-    transition: "background-color 0.3s ease",
-  },
-  inputBase2Highlighted: {
-    border: "1px solid #E4E4E4",
-    backgroundColor: "#ffead4",
-    "&:hover": {
-      backgroundColor: "transparent",
-    },
-    "& .edit-icon": {
-      opacity: 0,
-      transition: "opacity 0.3s ease",
-    },
-    "&:hover .edit-icon": {
-      opacity: 1,
-    },
+    textAlign: "left",
+    paddingLeft: "calc(10% - 10px)",
   },
   label: {
     color: "#404040",
@@ -61,7 +46,6 @@ const styles = {
   boxStyle: { display: "flex", flexDirection: "column" },
   menuPaper: {
     maxHeight: "250px",
-    width: "200px",
     overflow: "auto",
   },
 };
@@ -78,6 +62,15 @@ function EditableInput({
   selectOptions = [],
 }) {
   const [isHighlighted, setIsHighlighted] = useState(false);
+  const inputRef = useRef(null);
+  const [inputWidth, setInputWidth] = useState(0);
+
+  // Update input width on render
+  useEffect(() => {
+    if (inputRef.current) {
+      setInputWidth(inputRef.current.offsetWidth);
+    }
+  }, [inputRef.current]);
 
   // Handle focus and blur to highlight the input
   const handleFocus = () => {
@@ -93,10 +86,6 @@ function EditableInput({
       ? styles.inputBaseHighlighted
       : styles.inputBase;
 
-    const inputStyles2 = isHighlighted
-      ? styles.inputBase2Highlighted
-      : styles.inputBase2;
-
     if (type === "select") {
       return (
         <Select
@@ -107,17 +96,21 @@ function EditableInput({
           displayEmpty
           MenuProps={{
             PaperProps: {
-              sx: styles.menuPaper,
+              sx: {
+                ...styles.menuPaper,
+                width: `${inputWidth}px`, // Dynamically set the dropdown width
+              },
             },
           }}
           onFocus={handleFocus}
           onBlur={handleBlur}
+          inputRef={inputRef} // Attach ref to Select component
         >
           <MenuItem disabled value={null || ""}>
             <span style={{ color: "#00A398" }}>Select {label}</span>
           </MenuItem>
           {selectOptions.map((option) => (
-            <MenuItem key={option?.id} value={option?.id}>
+            <MenuItem key={option?.id} value={option?.id} sx={{ borderTop: "1px solid #E4E4E4" }}>
               {option?.name}
             </MenuItem>
           ))}
@@ -133,6 +126,7 @@ function EditableInput({
           onChange={onChange}
           onFocus={handleFocus}
           onBlur={handleBlur}
+          inputRef={inputRef} // Attach ref to InputBase component
         />
       );
     }
@@ -141,9 +135,9 @@ function EditableInput({
   return (
     <Box sx={{ ...styles.boxStyle, display: display || "auto" }}>
       <InputLabel sx={styles.label}>
-        {label.length > 20 ? (
+        {label.length > 50 ? (
           <Tooltip title={label}>
-            <span>{label.substring(0, 20)}...</span>
+            <span>{label.substring(0, 50)}...</span>
           </Tooltip>
         ) : (
           label
