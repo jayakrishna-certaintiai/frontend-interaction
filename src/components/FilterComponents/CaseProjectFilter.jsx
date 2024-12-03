@@ -172,6 +172,18 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [showTimesheetStatus, setShowTimesheetStatus] = useState(false);
     const [FTECostStatus, setFTECostStatus] = useState([]);
     const [showFteCostStatus, setShowFteCostStatus] = useState(false);
+    const [SubconCostStatus, setSubconCostStatus] = useState([]);
+    const [showSubconCostStatus, setShowSubconCostStatus] = useState(false);
+    const [interviewStatus, setInterviewStatus] = useState([]);
+    const [showInterviewStatus, setShowInterviewStatus] = useState(false);
+    const [techSummaryStatus, setTechSummaryStatus] = useState([]);
+    const [showTechSummaryStatus, setShowTechSummaryStatus] = useState(false);
+    const [finSummaryStatus, setFinSummaryStatus] = useState([]);
+    const [showFinSummaryStatus, setShowFinSummaryStatus] = useState(false);
+    const [cFormStatus, setCFormStatus] = useState([]);
+    const [showCFormStatus, setShowCFormStatus] = useState(false);
+    const [reviewStatus, setReviewStatus] = useState([]);
+    const [showReviewStatus, setShowReviewStatus] = useState(false);
     const [projectNames, setProjectNames] = useState(projectFilterState.projectNames);
     const [projectNamesList, setProjectNamesList] = useState([]);
     const [showCaseProjectName, setShowCaseProjectName] = useState(false);
@@ -181,6 +193,14 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [spocEmail, setSpocEmail] = useState(projectFilterState.spocEmail);
     const [spocEmailList, setSpocEmailList] = useState([]);
     const [showSpocEmail, setShowSpocEmail] = useState(false);
+    const [lastUpdateBy, setLastUpdateBy] = useState([]);
+    const [showLastUpdateBy, setShowLastUpdateBy] = useState(false);
+    const [fteCost, setfteCost] = useState({ min: null, max: null });
+    const [showFteCost, setShowFteCost] = useState(false);
+    const [subCost, setSubCost] = useState({ min: null, max: null });
+    const [showSubCost, setShowSubCost] = useState(false);
+    const [totalCost, setTotalCost] = useState({ min: null, max: null });
+    const [showTotalCost, setShowTotalCost] = useState(false);
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
     const [projectsCountError, setProjectsCountError] = useState('');
     const [projectsCountError2, setProjectsCountError2] = useState('');
@@ -537,18 +557,34 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                                         : field.label === 'Survey Status'
                                                                                             ? showSurveyStatus
                                                                                             : field.label === 'Interaction Status'
-                                                                                            ? showInteractionStatus
-                                                                                            : field.label === 'Timesheet Status'
-                                                                                            ? showTimesheetStatus
-                                                                                            : field.label === "Cost Status - Employee"
-                                                                                            ? showFteCostStatus
-                                                                                            : field.label === "Total Expense"
-                                                                                                ? showTotalExpense
-                                                                                                : field.label === "R&D Expense"
-                                                                                                    ? showRnDExpense
-                                                                                                    : field.label === "R&D Potential"
-                                                                                                        ? showRnDPotential
-                                                                                                        : false
+                                                                                                ? showInteractionStatus
+                                                                                                : field.label === 'Timesheet Status'
+                                                                                                    ? showTimesheetStatus
+                                                                                                    : field.label === "Cost Status - Employee"
+                                                                                                        ? showFteCostStatus
+                                                                                                        : field.label === "Cost Status - Sub-Con"
+                                                                                                            ? showSubconCostStatus
+                                                                                                            : field.label === "Technical Interview Status"
+                                                                                                                ? showInterviewStatus
+                                                                                                                : field.label === "Technical Summary Status"
+                                                                                                                    ? showTechSummaryStatus
+                                                                                                                    : field.label === "Financial Summary Status"
+                                                                                                                        ? showFinSummaryStatus
+                                                                                                                        : field.label === "Claims Form Status"
+                                                                                                                            ? showCFormStatus
+                                                                                                                            : field.label === "Final Review Status"
+                                                                                                                                ? showReviewStatus
+                                                                                                                                : field.label === "Last Updated By"
+                                                                                                                                    ? showLastUpdateBy
+                                                                                                                                    : field.label === "FTE Cost"
+                                                                                                                                        ? showFteCost
+                                                                                                                                        : field.label === "Total Expense"
+                                                                                                                                            ? showTotalExpense
+                                                                                                                                            : field.label === "R&D Expense"
+                                                                                                                                                ? showRnDExpense
+                                                                                                                                                : field.label === "R&D Potential"
+                                                                                                                                                    ? showRnDPotential
+                                                                                                                                                    : false
                                                             }
                                                             onChange={(e) => {
 
@@ -629,6 +665,62 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                     } else {
                                                                         setShowFteCostStatus(false);
                                                                         setFTECostStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Cost Status - Sub-Con") {
+                                                                    if (e.target.checked) {
+                                                                        setShowSubconCostStatus(true);
+                                                                    } else {
+                                                                        setShowSubconCostStatus(false);
+                                                                        setSubconCostStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Technical Interview Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowInterviewStatus(true);
+                                                                    } else {
+                                                                        setShowInterviewStatus(false);
+                                                                        setInterviewStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Technical Summary Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowTechSummaryStatus(true);
+                                                                    } else {
+                                                                        setShowTechSummaryStatus(false);
+                                                                        setTechSummaryStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Financial Summary Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowFinSummaryStatus(true);
+                                                                    } else {
+                                                                        setShowFinSummaryStatus(false);
+                                                                        setFinSummaryStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Claims Form Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowCFormStatus(true);
+                                                                    } else {
+                                                                        setShowCFormStatus(false);
+                                                                        setCFormStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Final Review Status") {
+                                                                    if (e.target.checked) {
+                                                                        setShowReviewStatus(true);
+                                                                    } else {
+                                                                        setShowReviewStatus(false);
+                                                                        setReviewStatus([]);
+                                                                    }
+                                                                } else if (field.label === "Last Updated By") {
+                                                                    if (e.target.checked) {
+                                                                        setShowLastUpdateBy(true);
+                                                                    } else {
+                                                                        setShowLastUpdateBy(false);
+                                                                        setLastUpdateBy([]);
+                                                                    }
+                                                                } else if (field.label === "FTE Cost") {
+                                                                    if (e.target.checked) {
+                                                                        setShowFteCost(true);
+                                                                    } else {
+                                                                        setShowFteCost(false);
+                                                                        setfteCost([]);
                                                                     }
                                                                 } else if (field.label === "Total Expense") {
                                                                     if (e.target.checked) {
@@ -741,6 +833,46 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                             {field.label === "Cost Status - Employee" && (
                                                 <Collapse in={showFteCostStatus}>
                                                     <PrimaryContactsFilter primaryContactsList={filterList?.s_fte_cost_status} primaryContacts={FTECostStatus} setPrimaryContacts={setFTECostStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Cost Status - Sub-Con" && (
+                                                <Collapse in={showSubconCostStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_subcon_cost_status} primaryContacts={SubconCostStatus} setPrimaryContacts={setSubconCostStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Technical Interview Status" && (
+                                                <Collapse in={showInterviewStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_technical_interview_status} primaryContacts={interviewStatus} setPrimaryContacts={setInterviewStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Technical Summary Status" && (
+                                                <Collapse in={showTechSummaryStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_technical_summary_status} primaryContacts={techSummaryStatus} setPrimaryContacts={setTechSummaryStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Financial Summary Status" && (
+                                                <Collapse in={showFinSummaryStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_financial_summary_status} primaryContacts={finSummaryStatus} setPrimaryContacts={setFinSummaryStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Claims Form Status" && (
+                                                <Collapse in={showCFormStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_claims_form_status} primaryContacts={cFormStatus} setPrimaryContacts={setCFormStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Final Review Status" && (
+                                                <Collapse in={showReviewStatus}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.s_final_review_status} primaryContacts={reviewStatus} setPrimaryContacts={setReviewStatus} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Last Updated By" && (
+                                                <Collapse in={showLastUpdateBy}>
+                                                    <PrimaryContactsFilter primaryContactsList={filterList?.lastUpdatedBys} primaryContacts={lastUpdateBy} setPrimaryContacts={setLastUpdateBy} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "FTE Cost" && (
+                                                <Collapse in={showFteCostStatus}>
+
                                                 </Collapse>
                                             )}
                                             {field.label === 'Total Expense' && (
