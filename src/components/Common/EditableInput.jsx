@@ -15,7 +15,7 @@ const styles = {
     borderRadius: "20px",
     height: "32px",
     pl: 1,
-    mb: 2,
+    mb: 0.5,
     width: "250px",
     transition: "background-color 0.3s ease",
 

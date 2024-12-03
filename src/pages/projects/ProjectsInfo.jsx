@@ -357,6 +357,9 @@ function ProjectsInfo() {
       case "Team":
         const teamData = await fetchTeamData(filters);
         break;
+      case "Project Details":
+        const details = await fetchProjectDetails(filters);
+        break;
       // case "Financial":
       //   try {
       //     const [financialData, projectDetails] = await Promise.all([
@@ -412,7 +415,7 @@ function ProjectsInfo() {
     setLatestUpdateTime(timeDifference);
     // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
     // setLatestFinancialUpdateTime(timeDifference1);
-    const timeDifference2 = updateTimeDiff(details);
+    const timeDifference2 = updateTimeDiff(details, "modifiedTime");
     setDetailLatestUpdateTime(timeDifference2);
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
@@ -716,6 +719,8 @@ function ProjectsInfo() {
                     data={details?.overview[0]}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
+                    s_last_updated_by={details?.s_last_updated_by}
+                    s_last_updated_timestamp={details?.s_last_updated_timestamp}
                     fetchData={fetchProjectDetails}
                     milestones={details?.milestones}
                   />

@@ -5,6 +5,7 @@ import axios from "axios";
 import { BaseURL } from "../../../constants/Baseurl";
 import { Authorization_header } from "../../../utils/helper/Constant";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import NonEditableInput from "../../Common/NonEditableInput";
 
 const styles = {
   flexBox: {
@@ -44,27 +45,7 @@ function BasicDetails({ data }) {
     setVisibility((prevVisibility) => !prevVisibility);
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get(
-          `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`,
-          Authorization_header()
-        );
-        const response1 = await axios.get(
-          `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`,
-          Authorization_header()
-        );
 
-        setContacts(response?.data?.data?.list);
-        setPortfolios(response1?.data?.data);
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchData();
-  }, []);
 
   return (
     <Box sx={styles.flexBox}>
@@ -80,24 +61,36 @@ function BasicDetails({ data }) {
       {visibility && (
         <Box sx={{ display: "flex", flexDirection: "column" }}>
           <Box sx={styles.flexBoxItem}>
-            <EditableInput
+            <NonEditableInput
               label="Project ID"
               value={data.projectCode}
               disabled={true}
             />
-            <EditableInput
+            <NonEditableInput
               label="Project Name"
               value={data.projectName}
               disabled={true}
             />
-            <EditableInput
+            <NonEditableInput
               label="Account"
               value={data.companyName}
               disabled={true}
             />
-            <EditableInput
+          </Box>
+          <Box sx={styles.flexBoxItem}>
+            <NonEditableInput
               label="Fiscal Year"
               value={data.fiscalYear}
+              disabled={true}
+            />
+            <NonEditableInput
+              label="Survey Status"
+              value={data.surveyStatus}
+              disabled={true}
+            />
+            <NonEditableInput
+              label="ProjectIdentifier"
+              value={data.projectIdentifier}
               disabled={true}
             />
           </Box>

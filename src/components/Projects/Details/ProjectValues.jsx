@@ -105,26 +105,7 @@ function ProjectValues({
         setVisibility((prevVisibility) => !prevVisibility);
     };
 
-    useEffect(() => {
-        const fetchData = async () => {
 
-            try {
-                const response = await axios.get(
-                    `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts`, Authorization_header()
-                );
-                const response1 = await axios.get(
-                    `${BaseURL}/api/v1/portfolios/${localStorage.getItem("userid")}/get-portfolios`, Authorization_header()
-                );
-
-
-                setContacts(response?.data?.data?.list);
-                setPortfolios(response1?.data?.data);
-            } catch (error) {
-                console.error(error);
-            }
-        };
-        fetchData();
-    }, [localStorage?.getItem("keys")]);
     return (
         <Box sx={styles.flexBox}>
             <Typography sx={styles.textStyle} onClick={toggleVisibility}>

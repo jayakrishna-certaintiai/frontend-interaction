@@ -51,7 +51,7 @@ const styles = {
     transition: "transform 0.3s ease",
   },
   updateInfo: {
-    color: "#9F9F9F",
+    color: "#00A398",
     fontSize: "12px",
   },
   editButton: {
@@ -61,6 +61,8 @@ const styles = {
     textTransform: "capitalize",
     height: "30px",
     "&:hover": { backgroundColor: "#00A398" },
+    mr: 2,
+    mt: 1
   },
   editIcon: {
     fontSize: "20px",
@@ -73,6 +75,8 @@ function Details({
   latestUpdateTime,
   modifiedBy,
   fetchData,
+  s_last_updated_by,
+  s_last_updated_timestamp,
 }) {
   const [editMode, setEditMode] = useState(false);
   const { clientList } = useContext(FilterListContext);
@@ -353,12 +357,13 @@ function Details({
       <Box sx={styles.mainBox}>
         <Box>
           <Typography sx={styles.updateInfo}>
-            Updated {latestUpdateTime}
+            Last Updated Date: <span style={{ color: '#FD5707' }}> {data?.s_last_updated_timestamp?.split('T')[0]}</span>
           </Typography>
           <Typography sx={styles.updateInfo}>
-            Updated by: {modifiedBy}
+            Last Updated by: <span style={{ color: '#FD5707' }}>{data?.s_last_updated_by}</span>
           </Typography>
         </Box>
+
         {useHasAccessToFeature("F015", "P000000001") && (
           <>
             {editMode ? (
