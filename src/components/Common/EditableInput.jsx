@@ -135,7 +135,7 @@ function EditableInput({
   return (
     <Box sx={{ ...styles.boxStyle, display: display || "auto" }}>
       <InputLabel sx={styles.label}>
-        {label.length > 50 ? (
+        {label?.length > 50 ? (
           <Tooltip title={label}>
             <span>{label.substring(0, 50)}...</span>
           </Tooltip>

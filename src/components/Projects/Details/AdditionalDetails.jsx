@@ -12,7 +12,8 @@ const styles = {
   textStyle: {
     fontWeight: 600,
     mt: 1,
-    mb: 1
+    mb: 1,
+    cursor: "pointer",
   },
   inputStyle: {
     mb: 2,

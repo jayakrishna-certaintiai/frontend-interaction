@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from "react";
-import { Box, InputLabel, Typography } from "@mui/material";
+import React, { useState } from "react";
+import { Box, Typography } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import NonEditableInput from "../../Common/NonEditableInput";
-import { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
 
 const styles = {
   flexBox: {
@@ -22,6 +21,7 @@ const styles = {
     fontWeight: 600,
     mt: 1,
     mb: 1,
+    cursor: "pointer",
   },
   expandMoreIcon: {
     borderRadius: "50%",
@@ -31,39 +31,18 @@ const styles = {
     mr: 1,
     transition: "transform 0.3s ease",
   },
-  inputBase: {
-    borderRadius: "20px",
-    // height: "32px",
-    // border: "1px solid #E4E4E4",
-    // width: "200px",
-    fontSize: "1rem",
-    color: "#00A398",
-    mb: 1,
-    display: "flex",
-    justifyContent: "space-between",
-    gap: 2,
-    mt: 2,
-    display: "flex",
-    flexDirection: "column",
-    borderBottom: "1px solid #E4E4E4",
-    px: 2,
-  },
   label: {
     color: "#404040",
     fontSize: "14px",
   },
 };
 
-function BasicDetails({ data, editedValues }) {
-  const [Contacts, setContacts] = useState([]);
-  const [Portfolios, setPortfolios] = useState([]);
+function BasicDetails({ data }) {
   const [visibility, setVisibility] = useState(false);
 
   const toggleVisibility = () => {
     setVisibility((prevVisibility) => !prevVisibility);
   };
-
-
 
   return (
     <Box sx={styles.flexBox}>
@@ -89,23 +68,6 @@ function BasicDetails({ data, editedValues }) {
             <NonEditableInput
               label="Project Identifier"
               value={data.projectIdentifier}
-              disabled
-            />
-          </Box>
-          <Box sx={styles.flexBoxItem}>
-            <NonEditableInput
-              label="Survey - Sent Date"
-              value={formattedDateOnly(editedValues.surveySentDate)}
-              disabled
-            />
-            <NonEditableInput
-              label="Survey - Response Date"
-              value={formattedDateOnly(editedValues.surveyResponseDate)}
-              disabled
-            />
-            <NonEditableInput
-              label="Survey - Reminder Sent Date"
-              value={formattedDateOnly(editedValues.reminderSentDate)}
               disabled
             />
           </Box>

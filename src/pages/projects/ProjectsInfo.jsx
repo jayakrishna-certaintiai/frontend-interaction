@@ -120,6 +120,8 @@ function ProjectsInfo() {
 
     if (ProjectId) setProjectId(ProjectId);
   }, [location.search]);
+  console.log("detaisl", details?.survey?.surveyDetails);
+  console.log("details?.survey?.surveyDetails?.sentToEmail", details?.survey?.surveyDetails?.sentToEmail);
 
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
@@ -717,6 +719,9 @@ function ProjectsInfo() {
                 selectedTab === "Project Details" && (
                   <Details
                     data={details?.overview[0]}
+                    surveyDetails={details?.survey?.surveyDetails}
+                    sureveyQuestions={details?.survey?.questionAnswer}
+                    sentToEmail={details?.survey?.surveyDetails?.sentToEmail}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
                     s_last_updated_by={details?.s_last_updated_by}

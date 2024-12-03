@@ -1,44 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { Box, Typography, TextField, InputLabel, TableCell, Button } from "@mui/material";
+import React, { useState } from "react";
+import { Box, Typography } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
-import axios from "axios";
-import { BaseURL } from "../../../constants/Baseurl";
-import { Authorization_header } from "../../../utils/helper/Constant";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-
-const AccYears = [
-    "2010",
-    "2011",
-    "2012",
-    "2013",
-    "2014",
-    "2015",
-    "2016",
-    "2017",
-    "2018",
-    "2019",
-    "2020",
-    "2021",
-    "2022",
-    "2023",
-    "2024",
-    "2025",
-    "2026",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "2032",
-    "2033",
-    "2034",
-    "2035",
-    "2036",
-    "2037",
-    "2038",
-    "2039",
-    "2040",
-];
+import NonEditableInput from "../../Common/NonEditableInput";
 
 const styles = {
     flexBox: {
@@ -57,14 +21,13 @@ const styles = {
     flexBoxItem2: {
         display: "flex",
         flexDirection: "column",
-        // justifyContent: "space-between",
-        // gap: 2,
         mt: 2,
     },
     textStyle: {
         fontWeight: 600,
         mt: 1,
-        mb: 1
+        mb: 1,
+        cursor: "pointer",
     },
     expandMoreIcon: {
         borderRadius: "50%",
@@ -79,13 +42,6 @@ const styles = {
         color: "#404040",
         fontSize: "14px",
     },
-    inputStyle: {
-        mb: 2,
-        "& .MuiInputBase-root": {
-            borderRadius: "20px",
-        },
-        width: "100%"
-    },
 };
 
 function ProjectValues({
@@ -94,11 +50,8 @@ function ProjectValues({
     editMode,
     editedValues,
     handleEditChange,
-    clientData,
     errors,
 }) {
-    const [Contacts, setContacts] = useState([]);
-    const [Portfolios, setPortfolios] = useState([]);
     const [visibility, setVisibility] = useState(false);
 
     const toggleVisibility = () => {
@@ -126,7 +79,7 @@ function ProjectValues({
                                 label="Project Cost - FTE"
                                 value={editedValues.s_fte_cost}
                                 onChange={(e) => handleEditChange("s_fte_cost", e.target.value)}
-                                sx={getFieldStyles("s_fte_cost")}  // Pass the field name here
+                                sx={getFieldStyles("s_fte_cost")}
                                 disabled={!editMode}
                                 errors={errors.s_fte_cost}
                             />
@@ -139,21 +92,9 @@ function ProjectValues({
                                     ...getFieldStyles("s_subcon_cost"),
                                 }}
                                 disabled={!editMode}
-                                // required={true}
                                 errors={errors.s_subcon_cost}
                             />
-                            <EditableInput
-                                label="Project Cost - Total"
-                                value={editedValues.s_total_project_cost}
-                                onChange={(e) => handleEditChange("s_total_project_cost", e.target.value)}
-                                sx={{
-                                    ...styles.inputField,
-                                    ...getFieldStyles("s_total_project_cost"),
-                                }}
-                                disabled={!editMode}
-                                // required={true}
-                                errors={errors.s_total_project_cost}
-                            />
+                            <NonEditableInput label="Project Cost - Total" value={data.s_total_project_cost} disabled />
                         </Box>
                         <Box sx={styles.flexBoxItem}>
                             <EditableInput
@@ -165,7 +106,6 @@ function ProjectValues({
                                     ...getFieldStyles("projectName"),
                                 }}
                                 disabled={!editMode}
-                                // required={true}
                                 errors={errors.s_fte_hours}
                             />
                             <EditableInput
@@ -180,14 +120,7 @@ function ProjectValues({
                                 // required={true}
                                 errors={errors.s_subcon_hours}
                             />
-                            <EditableInput
-                                label="Project Hours - Total"
-                                value={editedValues.s_total_hours}
-                                onChange={(e) => handleEditChange("s_total_hours", e.target.value)}
-                                disabled={!editMode}
-                                // required={true}
-                                errors={errors.s_total_hours}
-                            />
+                            <NonEditableInput label="Project Hours - Total" value={data.s_total_hours} disabled />
                         </Box>
                         <Box sx={styles.flexBoxItem}>
                             <EditableInput
@@ -195,7 +128,6 @@ function ProjectValues({
                                 value={editedValues.s_fte_qre_cost}
                                 onChange={(e) => handleEditChange("s_fte_qre_cost", e.target.value)}
                                 disabled={!editMode}
-                                // required={true}
                                 errors={errors.s_fte_qre_cost}
                             />
                             <EditableInput
@@ -206,14 +138,7 @@ function ProjectValues({
                                 // required={true}
                                 errors={errors.s_subcon_qre_cost}
                             />
-                            <EditableInput
-                                label="QRE - Total"
-                                value={editedValues.s_qre_cost}
-                                onChange={(e) => handleEditChange("s_qre_cost", e.target.value)}
-                                disabled={!editMode}
-                                // required={true}
-                                errors={errors.s_qre_cost}
-                            />
+                            <NonEditableInput label="QRE - Total" value={data.s_qre_cost} disabled />
                         </Box>
                         <Box sx={styles.flexBoxItem}>
                             <EditableInput
@@ -224,6 +149,7 @@ function ProjectValues({
                                 // required={true}
                                 errors={errors.rndPotential}
                             />
+                            {/* <NonEditableInput label="QRE (%) - Potential" value={data.rndPotential} disabled /> */}
                             <EditableInput
                                 label="QRE (%) - Adjustment"
                                 value={editedValues.s_rnd_adjustment}
@@ -231,15 +157,9 @@ function ProjectValues({
                                 disabled={!editMode}
                                 // required={true}
                                 errors={errors.s_rnd_adjustment}
+                                sx={{ pl: 10 }}
                             />
-                            <EditableInput
-                                label="QRE (%) - Final"
-                                value={editedValues.rndFinal}
-                                onChange={(e) => handleEditChange("rndFinal", e.target.value)}
-                                disabled={!editMode}
-                                // required={true}
-                                errors={errors.rndFinal}
-                            />
+                            <NonEditableInput label="QRE (%) - Final" value={data.rndFinal} disabled />
                         </Box>
                     </Box>
                 </>

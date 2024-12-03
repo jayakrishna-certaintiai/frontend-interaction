@@ -1,45 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, Typography, TextField, InputLabel, TableCell } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import EditableInput from "../../Common/EditableInput";
-import axios from "axios";
-import { BaseURL } from "../../../constants/Baseurl";
-import { Authorization_header } from "../../../utils/helper/Constant";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { ProjectContext } from "../../../context/ProjectContext"
-
-const AccYears = [
-    "2010",
-    "2011",
-    "2012",
-    "2013",
-    "2014",
-    "2015",
-    "2016",
-    "2017",
-    "2018",
-    "2019",
-    "2020",
-    "2021",
-    "2022",
-    "2023",
-    "2024",
-    "2025",
-    "2026",
-    "2027",
-    "2028",
-    "2029",
-    "2030",
-    "2031",
-    "2032",
-    "2033",
-    "2034",
-    "2035",
-    "2036",
-    "2037",
-    "2038",
-    "2039",
-    "2040",
-];
 
 const styles = {
     flexBox: {
@@ -58,14 +21,13 @@ const styles = {
     flexBoxItem2: {
         display: "flex",
         flexDirection: "column",
-        // justifyContent: "space-between",
-        // gap: 2,
         mt: 2,
     },
     textStyle: {
         fontWeight: 600,
         mt: 1,
-        mb: 1
+        mb: 1,
+        cursor: "pointer",
     },
     expandMoreIcon: {
         borderRadius: "50%",
@@ -95,12 +57,8 @@ function ProjectStatus({
     editMode,
     editedValues,
     handleEditChange,
-    clientData,
     errors,
 }) {
-    const { fetchDropdown } = useContext(ProjectContext)
-    const [Contacts, setContacts] = useState([]);
-    const [Portfolios, setPortfolios] = useState([]);
     const [visibility, setVisibility] = useState(false);
     const [dataGatheringOptions, setDataGatheringOptions] = useState([]);
     const [projectStatusOptions, setProjectStatusOptions] = useState([]);

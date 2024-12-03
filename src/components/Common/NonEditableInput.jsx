@@ -37,7 +37,7 @@ const styles = {
             opacity: 1,
         },
         textAlign: "left",
-        paddingLeft: "calc(10% - 10px)",
+        // paddingLeft: "calc(10% - 10px)",
     },
     label: {
         color: "#404040",
@@ -98,13 +98,13 @@ function NonEditableInput({
                         PaperProps: {
                             sx: {
                                 ...styles.menuPaper,
-                                width: `${inputWidth}px`, // Dynamically set the dropdown width
+                                width: `${inputWidth}px`,
                             },
                         },
                     }}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
-                    inputRef={inputRef} // Attach ref to Select component
+                    inputRef={inputRef}
                 >
                     <MenuItem disabled value={null || ""}>
                         <span style={{ color: "#00A398" }}>Select {label}</span>
@@ -126,7 +126,7 @@ function NonEditableInput({
                     onChange={onChange}
                     onFocus={handleFocus}
                     onBlur={handleBlur}
-                    inputRef={inputRef} // Attach ref to InputBase component
+                    inputRef={inputRef}
                 />
             );
         }

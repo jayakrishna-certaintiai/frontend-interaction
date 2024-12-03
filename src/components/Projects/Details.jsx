@@ -7,12 +7,11 @@ import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
 import AdditionalDetails from "./Details/AdditionalDetails";
 import BasicDetails from "./Details/BasicDetails";
-import Milestones from "./Details/Milestones";
-import ProjectTimeline from "./Details/ProjectTimeline";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import { token_obj } from "../../utils/helper/Constant";
 import ProjectValues from "./Details/ProjectValues";
 import ProjectStatus from "./Details/ProjectStatus";
+import SurveyStatus from "./Details/SurveyStatus";
 
 const styles = {
   mainBox: {
@@ -21,34 +20,6 @@ const styles = {
     px: 2,
     py: 1,
     borderTop: "1px solid #E4E4E4",
-  },
-  textStyle: { fontWeight: 600, px: 2, mt: 1 },
-  flexBox: {
-    display: "flex",
-    flexDirection: "column",
-    borderBottom: "1px solid #E4E4E4",
-  },
-  flexBoxItem: {
-    display: "flex",
-    justifyContent: "space-between",
-    mt: 1,
-    gap: 2,
-    px: 2,
-  },
-  inputBase: {
-    borderRadius: "20px",
-    height: "40px",
-    border: "1px solid #E4E4E4",
-    pl: 1,
-    mb: 0.5,
-  },
-  expandMoreIcon: {
-    borderRadius: "50%",
-    fontSize: "15px",
-    backgroundColor: "#404040",
-    color: "white",
-    mr: 1,
-    transition: "transform 0.3s ease",
   },
   updateInfo: {
     color: "#00A398",
@@ -64,6 +35,15 @@ const styles = {
     mr: 2,
     mt: 1
   },
+  cancelButton: {
+    borderRadius: "20px",
+    backgroundColor: "#9F9F9F",
+    color: "white",
+    textTransform: "capitalize",
+    height: "30px",
+    "&:hover": { backgroundColor: "#9F9F9F" },
+    mt: 1
+  },
   editIcon: {
     fontSize: "20px",
     mr: 1,
@@ -73,11 +53,13 @@ const styles = {
 function Details({
   data,
   fetchData,
+  surveyDetails,
+  sureveyQuestions,
+  sentToEmail,
 }) {
   const [editMode, setEditMode] = useState(false);
   const { clientList } = useContext(FilterListContext);
   const [errors, setErrors] = useState({});
-  const [editFields, setEditFields] = useState({});
   const [highlightedFields, setHighlightedFields] = useState({
     s_fte_cost: false,
     s_subcon_cost: false,
@@ -108,7 +90,6 @@ function Details({
   });
 
   const [editedValues, setEditedValues] = useState({
-
     //details
     companyId: null,
     projectName: null,
@@ -119,16 +100,15 @@ function Details({
     //numeric values
     s_fte_cost: null,
     s_subcon_cost: null,
-    s_total_project_cost: null,
+    // s_total_project_cost: null,
     s_fte_hours: null,
     s_subcon_hours: null,
-    s_total_hours: null,
+    // s_total_hours: null,
     s_fte_qre_cost: null,
     s_subcon_qre_cost: null,
     s_qre_cost: null,
     rndPotential: null,
     s_rnd_adjustment: null,
-    // rndFinal: null,
 
     //status
     s_project_status: null,
@@ -169,16 +149,15 @@ function Details({
       //values
       s_fte_cost: data?.s_fte_cost || null,
       s_subcon_cost: data?.s_subcon_cost || null,
-      s_total_project_cost: data?.s_total_project_cost || null,
+      // s_total_project_cost: data?.s_total_project_cost || null,
       s_fte_hours: data?.s_fte_hours || null,
       s_subcon_hours: data?.s_subcon_hours || null,
-      s_total_hours: data?.s_total_hours || null,
+      // s_total_hours: data?.s_total_hours || null,
       s_fte_qre_cost: data?.s_fte_qre_cost || null,
       s_subcon_qre_cost: data?.s_subcon_qre_cost || null,
       s_qre_cost: data?.s_qre_cost || null,
       rndPotential: data?.rndPotential || null,
       s_rnd_adjustment: data?.s_rnd_adjustment || null,
-      // rndFinal: data?.rndFinal || null,
 
       //status
       s_project_status: data?.s_project_status || null,
@@ -206,6 +185,9 @@ function Details({
       description: data?.description || null,
     });
   }, [data]);
+  console.log("surveyDetails", data?.survey?.surveyDetails?.sentToEmail);
+  console.log("sentToEmail", sentToEmail);
+
 
   const handleEditChange = (field, value) => {
     setEditedValues((prevValues) => ({
@@ -366,7 +348,7 @@ function Details({
               <div style={{ display: "flex", gap: "20px" }}>
                 <Button
                   variant="contained"
-                  sx={styles.editButton}
+                  sx={styles.cancelButton}
                   onClick={() => setEditMode(false)}
                 >
                   Cancel
@@ -417,24 +399,23 @@ function Details({
         clientData={clientList}
         errors={errors}
       />
-      {/* <ProjectTimeline
-        data={data}
+      <SurveyStatus
+        surveyDetails={surveyDetails}
+        sureveyQuestions={sureveyQuestions}
+        sentToEmail={sentToEmail}
         editMode={editMode}
         editedValues={editedValues}
         handleEditChange={handleEditChange}
-      /> */}
-
-      {/* Additional Details */}
+        clientData={clientList}
+        errors={errors}
+        getFieldStyles={getFieldStyles}
+      />
       <AdditionalDetails
         data={data}
         editMode={editMode}
         editedValues={editedValues}
         handleEditChange={handleEditChange}
       />
-      {/* <Milestones
-        milestones={milestones}
-        onSaveMilestones={handleSaveMilestones}
-      /> */}
       <Toaster />
     </>
   );
