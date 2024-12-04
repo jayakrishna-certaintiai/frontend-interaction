@@ -261,7 +261,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
         // { label: 'Account' },
-        { label: 'Fiscal year' },
+        // { label: 'Fiscal year' },
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
         { label: 'Data Gathering' },
