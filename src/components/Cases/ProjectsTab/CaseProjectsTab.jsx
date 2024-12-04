@@ -177,29 +177,29 @@ const tableData = {
   columns: [
     "Project ID",
     "Project Name",
-    // "Account",
     "Project Code",
     "Fiscal Year",
     "SPOC Name",
     "SPOC Email",
     "Project Status",
     "Project Cost - FTE",
-    "Project Cost-Sub-Con",
+    "Project Cost - Subcon",
     "Project Cost - Total",
     "Project Hours - FTE",
-    "Project Hours - Sub-Con",
+    "Project Hours - Subcon",
     "Project Hours - Total",
+    "QRE (%) - Potential",
     "QRE (%) - Adjustment",
     "QRE (%) - Final",
     "QRE - FTE",
-    "QRE - Sub-Con",
+    "QRE - Subcon",
     "QRE - Total",
-    "QRE Credits",
+    "R&D Credits",
     "Data Gathering",
     "Pending Data",
     "Timesheet Status",
     "Cost Status - Employee",
-    "Cost Status - Sub-Con",
+    "Cost Status - Subcon",
     "Survey - Status",
     "Survey - Sent Date",
     "Survey - Reminder Sent Date",
@@ -214,9 +214,6 @@ const tableData = {
     "Last Updated Date",
     "Last Updated By",
     "Project Identifer",
-    `Total Expense`,
-    "QRE Expense",
-    "QRE (%) - Potential",
   ],
   rows: [
     {
@@ -265,6 +262,9 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         sortField = "projectName";
         break;
       case "Project ID":
+        sortField = "projectId";
+        break;
+      case "Project Code":
         sortField = "projectCode";
         break;
       case "Account":

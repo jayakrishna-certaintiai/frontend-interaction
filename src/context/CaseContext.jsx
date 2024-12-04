@@ -211,13 +211,6 @@ export const CaseContextProvider = ({ children }) => {
 
   const getAllCases = async (options = {}) => {
     setCaseFilterOptions(options);
-    // setLoading(true);
-    // if (params) {
-    //   setCasefilterParams(params);
-    // }
-    // if (options) {
-    //   setCaseFilterOptions(options);
-    // }
     try {
       // Build query string from params
       const queryParams = new URLSearchParams();
