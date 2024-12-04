@@ -178,7 +178,7 @@ const tableData = {
     "Project ID",
     "Project Name",
     "Project Code",
-    "Fiscal Year",
+    // "Fiscal Year",
     "SPOC Name",
     "SPOC Email",
     "Project Status",
@@ -1070,7 +1070,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           // name={`${row?.projectId || ""}`}
                         />
                         {/* <CompanyTableCell id={row?.companyId} name={row?.companyName} /> */}
-                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell>
+                        {/* <TableCell sx={{ ...styles?.cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell> */}
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {(row?.spocName || "")}
                         </TableCell>
