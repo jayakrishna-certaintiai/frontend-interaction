@@ -408,7 +408,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total R&D Efforts(Hrs)
+                                    Total QRE Efforts(Hrs)
                                 </TableCell> */}
                                 <TableCell
                                     sx={{
@@ -417,7 +417,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    {`R&D Cost (${currencySymbol} ${currency})`}
+                                    {`QRE Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -426,7 +426,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    R&D Potential(%)
+                                    QRE Potential(%)
                                 </TableCell>
                             </TableRow>
                         </TableHead>

@@ -20,7 +20,7 @@ const rows = [
     nonRnDCumulative: 6532,
     rndAdjustment: 1440,
     rndCumulative: 1440,
-    source: "R&D Override",
+    source: "QRE Override",
   },
   {
     timestamp: "14/12/2023 12:35:57",
@@ -28,7 +28,7 @@ const rows = [
     nonRnDCumulative: 0,
     rndAdjustment: -754,
     rndCumulative: 0,
-    source: "R&D Override",
+    source: "QRE Override",
   },
   {
     timestamp: "09/11/2023 12:47:21",
@@ -87,7 +87,7 @@ export default function RnDHistory() {
         <UpdationDetails2 />
       </Box>
       <TableContainer component={Paper}>
-        <Table sx={{ minWidth: 650 }} aria-label="R&D table">
+        <Table sx={{ minWidth: 650 }} aria-label="QRE table">
           <RnDHistoryTableHead />
           <TableBody>
             {rows.map((row, index) => (

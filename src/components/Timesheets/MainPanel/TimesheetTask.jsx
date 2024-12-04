@@ -18,11 +18,11 @@ const tableData = {
         "Task Description",
         "Task Date",
         "Employee",
-        // "R&D Classification",
+        // "QRE Classification",
         "Hourly Rate",
         "Task Effort(Hrs)",
         "Total Expense",
-        "R&D Expense",
+        "QRE Expense",
         // "Created By",
         // "Created Time",
         // "Modified By",
@@ -36,7 +36,7 @@ const tableData = {
             taskID: "43568",
             taskDesc: "Task Description",
             employee: "Ezra Romero",
-            rndClassification: "R&D",
+            rndClassification: "QRE",
             hourlyRate: "$ 70.00",
             taskEffort: "8.00",
             totalExpense: "$ 560.00",
@@ -81,9 +81,9 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
         return () => {
-          document.body.style.overflow = "";
+            document.body.style.overflow = "";
         };
-      }, [filterPanelOpen]);
+    }, [filterPanelOpen]);
 
 
     const getTaskSortParams = ({ sortField, sortOrder }) => {
@@ -112,7 +112,7 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
             case "Total Expense":
                 sortField = "taskTotalExpense";
                 break;
-            case "R&D Expense":
+            case "QRE Expense":
                 sortField = "RnDExpense";
                 break;
             default:

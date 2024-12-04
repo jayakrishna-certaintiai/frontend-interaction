@@ -111,7 +111,7 @@ const styles = {
         borderRight: "1px solid #ddd",
         textAlign: "center",
         fontSize: "13px",
-        py: 1,
+        py: 0,
     },
     headerRowStyle: {
         backgroundColor: "rgba(64, 64, 64, 0.1)",
@@ -294,7 +294,7 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Client Name
+                                    Account Name
                                 </TableCell>
                                 {/* <TableCell
                                     sx={{
@@ -396,7 +396,7 @@ const SpocAddProjectModal = ({ projects, handleSelectAllProjects, handleSelected
                                                 {(row?.companyName || "")}
                                             </TableCell>
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                                                {row?.accountingYear ? `FY ${+(row?.accountingYear) - 1}-${row?.accountingYear.slice(-2)}` : ""}
+                                                {row?.fiscalYear ? `FY ${+(row?.fiscalYear) - 1}-${row?.fiscalYear.slice(-2)}` : ""}
                                             </TableCell>
                                             <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
 

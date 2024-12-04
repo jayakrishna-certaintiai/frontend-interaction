@@ -183,7 +183,7 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
         { label: 'Task Date' },
         { label: 'Hourly Rate' },
         { label: 'Total Expense' },
-        { label: 'R&D Expense' },
+        { label: 'QRE Expense' },
     ];
 
     const handleSearchInputChange = (event) => {
@@ -465,7 +465,7 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
                                                                             ? showUploadedOn
                                                                             : field.label === "Total Expense"
                                                                                 ? showTotalExpense
-                                                                                : field.label === "R&D Expense"
+                                                                                : field.label === "QRE Expense"
                                                                                     ? showRnDExpense
                                                                                     : false
                                                             }
@@ -499,7 +499,7 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
                                                                             totalExpense: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Expense") {
+                                                                } else if (field.label === "QRE Expense") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDExpense(true);
                                                                     } else {
@@ -658,7 +658,7 @@ function ProjectTaskFilters({ open, handleClose, projectId, onApplyFilters, proj
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Expense' && (
+                                            {field.label === 'QRE Expense' && (
                                                 <Collapse in={showRnDExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField

@@ -441,7 +441,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, caseSurveysList,
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total R&D Efforts(Hrs)
+                                    Total QRE Efforts(Hrs)
                                 </TableCell> */}
                                 <TableCell
                                     sx={{
@@ -450,7 +450,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, caseSurveysList,
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total R&D Cost
+                                    Total QRE Cost
                                 </TableCell>
                             </TableRow>
                         </TableHead>

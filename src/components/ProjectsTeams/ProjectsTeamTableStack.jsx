@@ -7,7 +7,7 @@ import { Toaster } from "react-hot-toast";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CustomPagination from "../Common/CustomPagination";
 import usePinnedData from "../CustomHooks/usePinnedData";
-import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
+import { ProjectTeammemberContext } from "../../context/ProjectTeammemberContext";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { HiFilter } from "react-icons/hi";
@@ -68,9 +68,9 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
         "Recently Viewed": false,
     });
 
-    const { teamMembers, getProjectsTeamMembers, currentState, setCurrentState, loading } = useContext(ProjectTeamContext)
+    const { teamMembers, getProjectsTeamMembers, currentState, setCurrentState, loading } = useContext(ProjectTeammemberContext)
 
-  useEffect(() => {
+    useEffect(() => {
         getProjectsTeamMembers();
     }, []);
 
@@ -276,34 +276,34 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                 />
 
                 <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-                <Box sx={{ marginLeft: "9px", marginTop: "-130px", display: "flex", alignItems: "center" }}>
-                {!(page === "alerts") && (
-                  <Badge
-                    badgeContent={countActiveFilters()}
-                    color="error"
-                    overlap="circular"
-                    sx={{
-                      zIndex: 2,
-                      marginRight: "0px",
-                    //   marginTop: "5px",
-                      '& .MuiBadge-badge': {
-                        minWidth: '10px',
-                        height: '16px',
-                        fontSize: '10px',
-                        paddingLeft: '5',
-                        transform: 'translate(25%, -25%)',
-                        backgroundColor: '#FD5707',
-                      },
-                    }}
-                  >
-                    <HiFilter
-                      style={styleConstants.filterDownloadStyle}
-                      onClick={handleFilterClick}
-                     
-                    />
-                  </Badge>
-                )}
-              </Box>
+                    <Box sx={{ marginLeft: "9px", marginTop: "-130px", display: "flex", alignItems: "center" }}>
+                        {!(page === "alerts") && (
+                            <Badge
+                                badgeContent={countActiveFilters()}
+                                color="error"
+                                overlap="circular"
+                                sx={{
+                                    zIndex: 2,
+                                    marginRight: "0px",
+                                    //   marginTop: "5px",
+                                    '& .MuiBadge-badge': {
+                                        minWidth: '10px',
+                                        height: '16px',
+                                        fontSize: '10px',
+                                        paddingLeft: '5',
+                                        transform: 'translate(25%, -25%)',
+                                        backgroundColor: '#FD5707',
+                                    },
+                                }}
+                            >
+                                <HiFilter
+                                    style={styleConstants.filterDownloadStyle}
+                                    onClick={handleFilterClick}
+
+                                />
+                            </Badge>
+                        )}
+                    </Box>
 
                     <Drawer
                         anchor="left"
@@ -322,7 +322,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                                 handleClose={handleFilterPanelClose}
                                 onApplyFilters={onApplyFilters}
                             />
-                           
+
                         )}
                     </Drawer>
                 </Box>

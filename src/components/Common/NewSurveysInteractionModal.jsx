@@ -353,7 +353,7 @@ function NewSurveysInteractionModal({
                     </Box>
 
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                        <Box><Typography>Selected {selectedProjects.length} projects out of { purpose === "Survey" ? allProjects.length : purpose === "Reminder" ? allReminderSurveys.length : 0 }</Typography></Box>
+                        <Box><Typography>Selected {selectedProjects.length} projects out of {purpose === "Survey" ? allProjects.length : purpose === "Reminder" ? allReminderSurveys.length : 0}</Typography></Box>
                         <Box sx={styles.buttonBox}>
                             <Button
                                 variant="contained"

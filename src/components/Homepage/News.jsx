@@ -24,18 +24,18 @@ function News() {
     {
       datetime: "December 10, 2022 10:35 AM",
       content:
-        "A cornerstone of U.S. tax policy (and for many other countries) has been to encourage and support research and development (R&D) in this country. Policymakers on bothsides of the aisle have long recognized the importance of incentivizing companies to engage in R&D. Innovation and improved productivity are the hallmarks of a growing economy, job creation and higher wages. The tax code has supported R&D primarily through two policies: 1) allow forcompanies to elect to expense R&D costs (i.e. deduct in the first year); and, 2) …Read More",
+        "A cornerstone of U.S. tax policy (and for many other countries) has been to encourage and support research and development (QRE) in this country. Policymakers on bothsides of the aisle have long recognized the importance of incentivizing companies to engage in QRE. Innovation and improved productivity are the hallmarks of a growing economy, job creation and higher wages. The tax code has supported QRE primarily through two policies: 1) allow forcompanies to elect to expense QRE costs (i.e. deduct in the first year); and, 2) …Read More",
       headline:
-        "R&D Tax Credit — An Update On A Lifeline For Small And Medium Business",
+        "QRE Tax Credit — An Update On A Lifeline For Small And Medium Business",
       image: "assets/news.png",
       magazine: "Forbes",
     },
     {
       datetime: "December 10, 2022 10:35 AM",
       content:
-        "A cornerstone of U.S. tax policy (and for many other countries) has been to encourage and support research and development (R&D) in this country. Policymakers on bothsides of the aisle have long recognized the importance of incentivizing companies to engage in R&D. Innovation and improved productivity are the hallmarks of a growing economy, job creation and higher wages. The tax code has supported R&D primarily through two policies: 1) allow forcompanies to elect to expense R&D costs (i.e. deduct in the first year); and, 2) …Read More",
+        "A cornerstone of U.S. tax policy (and for many other countries) has been to encourage and support research and development (QRE) in this country. Policymakers on bothsides of the aisle have long recognized the importance of incentivizing companies to engage in QRE. Innovation and improved productivity are the hallmarks of a growing economy, job creation and higher wages. The tax code has supported QRE primarily through two policies: 1) allow forcompanies to elect to expense QRE costs (i.e. deduct in the first year); and, 2) …Read More",
       headline:
-        "R&D Tax Credit — An Update On A Lifeline For Small And Medium Business",
+        "QRE Tax Credit — An Update On A Lifeline For Small And Medium Business",
       image: "assets/news.png",
       magazine: "Forbes",
     },

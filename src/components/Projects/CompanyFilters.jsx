@@ -147,8 +147,8 @@ function CompanyFilters({ clientData, getCompanySortParams, companySort }) {
               {/* <MenuItem value="fiscalYear">Fiscal Year</MenuItem>
               <MenuItem value="accountingYear">Accounting Year</MenuItem> */}
               <MenuItem value="totalExpense">Total Expense</MenuItem>
-              <MenuItem value="rndExpense">R&D Expense</MenuItem>
-              <MenuItem value="rndPotential">R&D Potential</MenuItem>
+              <MenuItem value="rndExpense">QRE Expense</MenuItem>
+              <MenuItem value="rndPotential">QRE Potential</MenuItem>
               <MenuItem value="totalProjects">Total Projects</MenuItem>
             </Select>
           </FormControl>
