@@ -69,7 +69,7 @@ export const ClientProvider = ({ children }) => {
       case "Total Expense":
         sortField = "totalExpense";
         break;
-      case "Total R&D Expense":
+      case "Total QRE Expense":
         sortField = "totalRnDExpense";
         break;
       case "Primary Contact":

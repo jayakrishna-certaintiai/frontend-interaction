@@ -51,8 +51,8 @@ const tableData = {
     // "Fiscal Year",
     "SPOC Name",
     "Total Expense",
-    "R&D Expense",
-    "R&D Potential (%)",
+    "QRE Expense",
+    "QRE Potential (%)",
   ],
   rows: [
     {
@@ -145,8 +145,8 @@ function CompanyProjects({
     if (sortField === "Fiscal Year") setSortField("fiscalYear");
     if (sortField === "SPOC Name") setSortField("spocName");
     if (sortField === "Total Expense") setSortField("TotalExpense");
-    if (sortField === "R&D Expense") setSortField("rndExpense");
-    if (sortField === "R&D Potential (%)") setSortField("rndPotential");
+    if (sortField === "QRE Expense") setSortField("rndExpense");
+    if (sortField === "QRE Potential (%)") setSortField("rndPotential");
     setSortOrder(sortOrder);
   };
 

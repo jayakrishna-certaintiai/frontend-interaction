@@ -8,27 +8,17 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
-import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import ContactTableCell from "../Common/ContactTableCell";
 import CompanyTableCell from "../Common/CompanyTableCell";
-import AddIcon from "@mui/icons-material/Add";
-import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
-// import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import { Button, Tooltip, Typography } from "@mui/material";
-import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { Typography } from "@mui/material";
+import { createTheme } from "@mui/material/styles";
 import axios from "axios";
 import React, { useContext, useEffect, useMemo, useRef, useState } from "react";
-import toast, { Toaster } from "react-hot-toast";
-import { GoDownload } from "react-icons/go";
+import toast from "react-hot-toast";
 import { BaseURL } from "../../constants/Baseurl";
 import { PortfolioContext } from "../../context/PortfolioContext";
-import ContactModal from "../Contacts/ContactModal";
-import AddNoteModal from "../Projects/AddNoteModal";
 import { useNavigate, useSearchParams } from "react-router-dom";
-// import NewInteractionModal from "./NewInteractionModal";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { CaseContext } from "../../context/CaseContext";
-
 const styles = {
   boxStyle: {
     p: 1,
@@ -82,6 +72,7 @@ const styles = {
     alignItems: "center",
     fontSize: "13px",
     textTransform: "capitalize",
+    fontWeight: 600,
   },
   appleSpan: {
     fontSize: "17px",
@@ -144,9 +135,6 @@ const styles = {
     // borderBottom: "1px solid #E4E4E4",
     // cursor: "pointer",
   }),
-  companyTypography: {
-    fontWeight: 600,
-  },
   detailBox: {
     justifyContent: "space-between",
     display: "flex",
@@ -156,35 +144,12 @@ const styles = {
   },
 };
 
-const theme = createTheme({
-  components: {
-    MuiTooltip: {
-      styleOverrides: {
-        tooltip: {
-          backgroundColor: "white",
-          color: "black",
-          border: "1px solid black",
-        },
-      },
-    },
-  },
-});
-
-
-
-function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
+function ProjectsInfoboxTable({ info, onSelectedChange,
   page,
   projectId,
-  head1,
   comId,
   fetchCompanyContacts,
-  relatedTo,
-  relationName,
-  relationId,
-  data, fieldMapping, onItemSelected }) {
-  const handleClick = (tab) => {
-    onSelectedChange(tab);
-  };
+  data, onItemSelected }) {
 
   const formatCurrency = (amount, locale = 'en-US', currencySymbol = 'USD') => {
     return new Intl.NumberFormat(locale, {
@@ -197,14 +162,13 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
   const [modalOpen, setModalOpen] = useState(false);
   const [noteModal, setNoteModal] = useState(false);
   const [interactionModal, setInteractionModal] = useState(false);
-  const [clientsData, setClientsData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { handleSelectedCase } = React.useContext(CaseContext);
   const specificId = useMemo(() => searchParams.get(page + "Id"), [searchParams, page]);
 
-  const itemRefs = useRef([]); // Use ref to track list items
+  const itemRefs = useRef([]);
 
   const handleSelect = (index) => {
     const idKey =
@@ -275,29 +239,28 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
     if (selectedIndex >= 0 && itemRefs.current[selectedIndex]) {
       itemRefs.current[selectedIndex].scrollIntoView({
         behavior: "smooth",
-        block: "start", // Positions the selected item at the top of the container
+        block: "start",
       });
     }
   }, [selectedIndex]);
 
-  // Prevent scroll event from bubbling up
   const handleContainerScroll = (event) => {
     event.stopPropagation();
   };
   const { portfolioFilters, setPortfolioFilters, setIsPortfolioFilterApplied } =
     useContext(PortfolioContext);
 
-  const handleModalClose = () => {
-    setModalOpen(false);
-  };
+  // const handleModalClose = () => {
+  //   setModalOpen(false);
+  // };
 
-  const handleNoteModalClose = () => {
-    setNoteModal(false);
-  };
+  // const handleNoteModalClose = () => {
+  //   setNoteModal(false);
+  // };
 
-  const handleInteractionModalClose = () => {
-    setInteractionModal(false);
-  };
+  // const handleInteractionModalClose = () => {
+  //   setInteractionModal(false);
+  // };
 
   const handleTriggerAi = async () => {
     try {
@@ -342,35 +305,21 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
     }
   };
 
-  const handleAddContact = async (contactInfo) => {
-    toast
-      .promise(addContact(contactInfo), {
-        loading: "Adding New Employee...",
-        success: (data) => data?.message || "Employee added successfully",
-        error: (error) =>
-          error.response?.data?.error?.message || "Failed to add Employee.",
-      })
-      .then(() => {
-        fetchCompanyContacts();
-      })
-      .catch((error) => {
-        console.error("Employee addition failed:", error);
-      });
-  };
-
-  const RedirectToPortfolio = async (val) => {
-    setPortfolioFilters({
-      ...portfolioFilters,
-      companyId: [val?.companyId],
-      company: val?.companyName,
-    });
-    setIsPortfolioFilterApplied(true);
-    navigate(`/portfolios`);
-  };
-
-  const companyId = searchParams.get("companyId");
-
-  // Calculate the initial index with useMem
+  // const handleAddContact = async (contactInfo) => {
+  //   toast
+  //     .promise(addContact(contactInfo), {
+  //       loading: "Adding New Employee...",
+  //       success: (data) => data?.message || "Employee added successfully",
+  //       error: (error) =>
+  //         error.response?.data?.error?.message || "Failed to add Employee.",
+  //     })
+  //     .then(() => {
+  //       fetchCompanyContacts();
+  //     })
+  //     .catch((error) => {
+  //       console.error("Employee addition failed:", error);
+  //     });
+  // };
 
   useEffect(() => {
     setSelectedIndex(initialIndex);
@@ -411,122 +360,65 @@ function ProjectsInfoboxTable({ info, onSelectedChange, symbol, head,
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                {/* <TableCell sx={{ ...styles.tableHeadCell, mt: "10px" }}>Project ID</TableCell> */}
-                {/* <TableCell sx={styles.tableHeadCell}>Project Name</TableCell> */}
-                <TableCell sx={styles.tableHeadCell}>Total hours</TableCell>
-                <TableCell sx={styles.tableHeadCell}>QRE Potential(%)</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>QRE Potential(%)</TableCell> */}
+                <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
+                <TableCell sx={styles.tableHeadCell}>QRE (%) - Final</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>Total hours</TableCell> */}
                 <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
                 <TableCell sx={styles.tableHeadCell}>QRE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
+                <TableCell sx={styles.tableHeadCell}>Interaction Status</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
-                {/* <TableCell sx={styles.tableHeadCell}>Total QRE (%)</TableCell>
-                <TableCell sx={styles.tableHeadCell}>FTE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Subcon Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>FTE QRE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Subcon QRE Expense</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total QRE Expense</TableCell> */}
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                {/* <TableCell sx={{ ...styles.tableCell, mt: "2em" }}>
-                  {`${info?.projectCode?.toLocaleString('en-US') || ""}`}
+                <CompanyTableCell id={info?.companyId} name={info?.companyName} />
+                {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell> */}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.rndFinal?.toFixed(2).toLocaleString('en-US') || ""}
+                </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
-                  {`${info?.projectName?.toLocaleString('en-US') || ""}`}
+                  {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
+                </TableCell> */}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.s_total_project_cost !== undefined ? formatCurrency(info?.s_total_project_cost, 'en-US') : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.s_qre_cost !== undefined ? formatCurrency(info?.s_qre_cost, 'en-US') : ""}
+                </TableCell>
+                {/* <TableCell sx={styles.tableCell}>
+                  {`${info?.s_total_hours?.toLocaleString('en-US') || ""}`}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.s_total_project_cost !== undefined ? formatCurrency(info?.s_total_project_cost, 'en-US') : ""}
+                </TableCell>
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.s_qre_cost !== undefined ? formatCurrency(info?.s_qre_cost, 'en-US') : ""}
                 </TableCell> */}
                 <TableCell sx={styles.tableCell}>
-                  {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
+                  {info?.surveyStatus
+                    ? info.surveyStatus
+                      .toLowerCase()
+                      .split(' ')
+                      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                      .join(' ')
+                    : ""}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
+                <TableCell sx={styles.tableCell}>
+                  {info?.s_interaction_status || ""}
                 </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.totalCosts !== undefined ? formatCurrency(info?.totalCosts, 'en-US') : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.totalRnDCosts !== undefined ? formatCurrency(info?.totalRnDCosts, 'en-US') : ""}
-                </TableCell>
-                <CompanyTableCell id={info?.companyId} name={info?.companyName} />
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.fiscalYear ? `FY ${+(info?.fiscalYear) - 1}-${info?.fiscalYear.slice(-2)}` : ""}
                 </TableCell>
-                {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.qrePercentage?.toFixed(2).toLocaleString('en-US') || ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.fteCost ? formatCurrency(info?.fteCost, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.subconCost ? formatCurrency(info?.subconCost, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.fteQRE ? formatCurrency(info?.fteQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#00A398", textAlign: "left" }}>
-                  {info?.subconQRE ? formatCurrency(info?.subconQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.totalQRE ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell> */}
               </TableRow>
             </TableBody>
-            {/* <TableHead>
-              <TableRow>
-                <TableCell sx={styles.tableHeadCell}>R&D Credits</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Project Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Timesheet Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>FTE Expense Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Subcon Expense Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Last Updated By</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Last Updated Date</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Data Gathering</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Pending Data</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Notes</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              <TableRow sx={styles.tableRow}>
-                <TableCell sx={styles.tableCell}>
-                  {info?.rndCredits ? formatCurrency(info?.totalQRE, "en-US", info?.currency || "USD") : ""}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.projectStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.surveyStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.timesheetStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.FTEExpenseStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.subconExpenseStatus}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.lastUpdatedBy}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.lastUpdatedDate}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.dataGathering}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.pendingData}
-                </TableCell>
-                <TableCell sx={styles.tableCell}>
-                  {info?.notes}
-                </TableCell>
-              </TableRow>
-            </TableBody> */}
           </Table>
         </TableContainer>
       </Box>

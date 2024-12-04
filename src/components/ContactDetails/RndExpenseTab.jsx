@@ -14,7 +14,7 @@ const tableData = {
     "Project Name",
     "Total Hours",
     "Hourly Rate",
-    "R&D Expense",
+    "QRE Expense",
   ],
   rows: [
     {
@@ -96,11 +96,11 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
   };
 
   useEffect(() => {
-    if (sortParams?.sortField === "Project Name")  getrndSortParams({...sortParams, sortField: "projectName"});
-    else if (sortParams?.sortField === "Project ID") getrndSortParams({...sortParams, sortField: "projectId"});
-    else if (sortParams?.sortField === "Total Hours") getrndSortParams({...sortParams, sortField: "totalHours"});
-    else if (sortParams?.sortField === "Hourly Rate") getrndSortParams({...sortParams, sortField: "hourlyRate"});
-    else if (sortParams?.sortField === "R&D Expense") getrndSortParams({...sortParams, sortField: "rndExpense"});
+    if (sortParams?.sortField === "Project Name") getrndSortParams({ ...sortParams, sortField: "projectName" });
+    else if (sortParams?.sortField === "Project ID") getrndSortParams({ ...sortParams, sortField: "projectId" });
+    else if (sortParams?.sortField === "Total Hours") getrndSortParams({ ...sortParams, sortField: "totalHours" });
+    else if (sortParams?.sortField === "Hourly Rate") getrndSortParams({ ...sortParams, sortField: "hourlyRate" });
+    else if (sortParams?.sortField === "QRE Expense") getrndSortParams({ ...sortParams, sortField: "rndExpense" });
     else getrndSortParams({});
     callRnd();
   }, [sortParams])
@@ -120,7 +120,7 @@ const RndExpenseTab = ({ data, modifiedBy, latestUpdateTime, getrndSortParams, c
     if (selectedTotalHours?.min) params.minTotalHours = selectedTotalHours?.min;
     if (selectedTotalHours?.max) params.maxTotalHours = selectedTotalHours?.max;
     getRndFilterParams(params);
-  }, [selectedProjectNames, selectedProjectId, selectedRnDExpense, selectedHourlyRate, selectedTotalHours, ])
+  }, [selectedProjectNames, selectedProjectId, selectedRnDExpense, selectedHourlyRate, selectedTotalHours,])
 
   useEffect(() => {
     const filteredData = data?.filter(task => (

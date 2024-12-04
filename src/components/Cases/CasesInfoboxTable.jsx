@@ -107,8 +107,8 @@ function CaseInfoboxTable({ currencySymbol, currency }) {
               <TableRow>
                 <TableCell sx={styles.tableHeadCell}>Total Project</TableCell>
                 <TableCell sx={styles.tableHeadCell}>{`Total Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Total R&D Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
-                <TableCell sx={styles.tableHeadCell}>{`Average R&D Potential (${(("%")[0]).toUpperCase() + ("%").slice(1)})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Total QRE Cost (${currencySymbol} ${currency?.toLocaleString('en-US')})`}</TableCell>
+                <TableCell sx={styles.tableHeadCell}>{`Average QRE Potential (${(("%")[0]).toUpperCase() + ("%").slice(1)})`}</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>

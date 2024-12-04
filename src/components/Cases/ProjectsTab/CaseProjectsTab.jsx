@@ -188,7 +188,6 @@ const tableData = {
     "Project Hours - FTE",
     "Project Hours - Sub-Con",
     "Project Hours - Total",
-    "QRE (%) - Potential",
     "QRE (%) - Adjustment",
     "QRE (%) - Final",
     "QRE - FTE",
@@ -214,6 +213,9 @@ const tableData = {
     "Last Updated Date",
     "Last Updated By",
     "Project Identifer",
+    `Total Expense`,
+    "QRE Expense",
+    "QRE (%) - Potential",
   ],
   rows: [
     {
@@ -299,6 +301,9 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         break;
       case "Project Cost - Total":
         sortField = "s_total_project_cost";
+        break;
+      case "QRE Expense":
+        sortField = "rndExpense";
         break;
       case "QRE (%) - Potential":
         sortField = "rndPotential";
@@ -1012,7 +1017,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    Total R&D Efforts(Hrs)
+                    Total QRE Efforts(Hrs)
                   </TableCell> 
                   <TableCell
                     sx={{
@@ -1021,7 +1026,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    {`R&D Cost (${currencySymbol} ${currency})`}
+                    {`QRE Cost (${currencySymbol} ${currency})`}
                   </TableCell>
                   <TableCell
                     sx={{
@@ -1030,7 +1035,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       backgroundColor: "#ECECEC",
                     }}
                   >
-                    R&D Potential(%)
+                    QRE Potential(%)
                   </TableCell>
                 </TableRow>
               </TableHead> */}

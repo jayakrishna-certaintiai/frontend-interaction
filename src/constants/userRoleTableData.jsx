@@ -931,7 +931,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Project R&D Override",
+      feature: "Project QRE Override",
       featureId: "F019",
       permissions: [
         {
@@ -1084,7 +1084,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Project R&D History",
+      feature: "Project QRE History",
       featureId: "F022",
       permissions: [
         {
@@ -1798,7 +1798,7 @@ export const userRoleTableData = {
       ],
     },
     {
-      feature: "Contacts R&D Expense",
+      feature: "Contacts QRE Expense",
       featureId: "F036",
       permissions: [
         {
