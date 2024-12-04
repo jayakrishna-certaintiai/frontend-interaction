@@ -36,7 +36,7 @@ export const ContactProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   useEffect(() => {
-    fetchContactData();
+    getContactData();
   }, [sortParams]);
 
   const triggerContactClearFilters = () => {
