@@ -1178,7 +1178,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         <TableCell sx={styles?.cellCurrencyStyle}>{row?.s_last_updated_timestamp?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>{row?.s_last_updated_by}</TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", textAlign: "left", position: "relative", }}>{row?.projectIdentifier}</TableCell>
-                        {/* <TableCell sx={styles?.cellStyle}>
+                    {/* <TableCell sx={styles?.cellStyle}>
                           {row?.totalRnDEfforts ? new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.totalRnDEfforts) : ""}
                         </TableCell> */}
                         {/* <TableCell sx={styles?.cellCurrencyStyle}>
