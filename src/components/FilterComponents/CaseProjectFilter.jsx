@@ -260,7 +260,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [showRnDPotential, setShowRnDPotential] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const filterFields = [
-        { label: 'Account' },
+        // { label: 'Account' },
         { label: 'Fiscal year' },
         { label: 'SPOC Name' },
         { label: 'SPOC Email' },
