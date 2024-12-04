@@ -68,7 +68,7 @@ const tableData = {
 };
 function ProjectsInfo() {
   const arr = [
-    { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    // { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
@@ -85,7 +85,7 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [selectedTab, setSelectedTab] = useState("Financial");
+  const [selectedTab, setSelectedTab] = useState("Details");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
 

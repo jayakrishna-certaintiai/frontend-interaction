@@ -486,6 +486,7 @@ function Timesheets(page, documentType = "") {
               sx={{
                 flexGrow: 1,
                 marginLeft: filterPanelOpen ? '300px' : '0',
+                mt: "20px"
               }}
             >
               <TableContainer
@@ -493,6 +494,7 @@ function Timesheets(page, documentType = "") {
                   maxHeight: "82vh",
                   overflowY: "auto",
                   borderTopLeftRadius: "20px",
+
                 }}>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHeader tableData={tableData} page="timeSheet" />

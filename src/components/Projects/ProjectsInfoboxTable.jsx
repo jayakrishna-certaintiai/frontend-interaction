@@ -360,30 +360,35 @@ function ProjectsInfoboxTable({ info, onSelectedChange,
           <Table sx={styles.tableStyle} aria-label="simple table">
             <TableHead>
               <TableRow>
-                <TableCell sx={styles.tableHeadCell}>QRE Potential(%)</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Total hours</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>QRE Potential(%)</TableCell> */}
+                <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
+                <TableCell sx={styles.tableHeadCell}>QRE (%) - Final</TableCell>
+                {/* <TableCell sx={styles.tableHeadCell}>Total hours</TableCell> */}
                 <TableCell sx={styles.tableHeadCell}>Total Cost</TableCell>
                 <TableCell sx={styles.tableHeadCell}>QRE Expense</TableCell>
-                {/* <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell> */}
+                <TableCell sx={styles.tableHeadCell}>Survey Status</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Interaction Status</TableCell>
-                <TableCell sx={styles.tableHeadCell}>Accounts</TableCell>
                 <TableCell sx={styles.tableHeadCell}>SPOC Name</TableCell>
                 <TableCell sx={styles.tableHeadCell}>Fiscal Year</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
               <TableRow sx={styles.tableRow}>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                <CompanyTableCell id={info?.companyId} name={info?.companyName} />
+                {/* <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
+                </TableCell> */}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.rndFinal?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
-                <TableCell sx={styles.tableCell}>
+                {/* <TableCell sx={styles.tableCell}>
                   {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}
+                </TableCell> */}
+                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
+                  {info?.s_total_project_cost !== undefined ? formatCurrency(info?.s_total_project_cost, 'en-US') : ""}
                 </TableCell>
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.totalCosts !== undefined ? formatCurrency(info?.totalCosts, 'en-US') : ""}
-                </TableCell>
-                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.totalRnDCosts !== undefined ? formatCurrency(info?.totalRnDCosts, 'en-US') : ""}
+                  {info?.s_qre_cost !== undefined ? formatCurrency(info?.s_qre_cost, 'en-US') : ""}
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {`${info?.s_total_hours?.toLocaleString('en-US') || ""}`}
@@ -394,13 +399,18 @@ function ProjectsInfoboxTable({ info, onSelectedChange,
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                   {info?.s_qre_cost !== undefined ? formatCurrency(info?.s_qre_cost, 'en-US') : ""}
                 </TableCell> */}
-                {/* <TableCell sx={styles.tableCell}>
-                  {info?.surveyStatus || ""}
-                </TableCell> */}
+                <TableCell sx={styles.tableCell}>
+                  {info?.surveyStatus
+                    ? info.surveyStatus
+                      .toLowerCase()
+                      .split(' ')
+                      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                      .join(' ')
+                    : ""}
+                </TableCell>
                 <TableCell sx={styles.tableCell}>
                   {info?.s_interaction_status || ""}
                 </TableCell>
-                <CompanyTableCell id={info?.companyId} name={info?.companyName} />
                 <TableCell sx={styles.tableCell}>
                   {info?.spocName || ""}
                 </TableCell>

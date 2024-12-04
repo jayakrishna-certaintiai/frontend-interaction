@@ -41,7 +41,7 @@ export const ClientProvider = ({ children }) => {
 
 
   useEffect(() => {
-
+  
     getClientData();
   }, [sortParams])
 
