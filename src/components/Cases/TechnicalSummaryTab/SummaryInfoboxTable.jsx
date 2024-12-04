@@ -85,7 +85,7 @@ function SummaryInfoboxTable({ summaryDetails }) {
                                     {summaryDetails?.TechnicalSummaryId}
                                 </TableCell>
                                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                                    {summaryDetails?.ProjectName}
+                                    {summaryDetails?.projectName}
                                 </TableCell>
                                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
                                     {summaryDetails?.projectCode}
