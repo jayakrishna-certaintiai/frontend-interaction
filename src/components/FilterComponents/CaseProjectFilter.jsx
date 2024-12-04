@@ -22,7 +22,8 @@ import SpocEmailFilters from "../FilterComponents/SpocEmailFilters";
 import { CaseContext } from "../../context/CaseContext";
 import ProjectSelector from "./ProjectSelector";
 import PrimaryContactsFilter from "./PrimaryContactsFilter";
-
+import MinMaxFilter from "./MinMaxFilter"
+import DateFilterComponent from "./DateFilterComponent";
 const styles = {
     drawerPaper: {
         "& .MuiDrawer-paper": {
@@ -195,15 +196,60 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     const [showSpocEmail, setShowSpocEmail] = useState(false);
     const [lastUpdateBy, setLastUpdateBy] = useState([]);
     const [showLastUpdateBy, setShowLastUpdateBy] = useState(false);
-    const [fteCost, setfteCost] = useState({ min: null, max: null });
+    const [selectedFteCost, setSelectedFteCost] = useState({ min: "", max: "" });
     const [showFteCost, setShowFteCost] = useState(false);
-    const [subCost, setSubCost] = useState({ min: null, max: null });
+    const [selectedSubconCost, setSelectedSubconCost] = useState({ min: "", max: "" });
     const [showSubCost, setShowSubCost] = useState(false);
-    const [totalCost, setTotalCost] = useState({ min: null, max: null });
+    const [selectedTotalProjectCost, setSelectedTotalProjectCost] = useState({ min: "", max: "" });
     const [showTotalCost, setShowTotalCost] = useState(false);
+    const [selectedQreFte, setSelectedQreFte] = useState({ min: "", max: "" });
+    const [showQreFte, setShowQreFte] = useState(false);
+    const [selectedQreSubcon, setSelectedQreSubcon] = useState({ min: "", max: "" });
+    const [showQreSub, setShowQreSub] = useState(false);
+    const [selectedTotalQre, setSelectedTotalQre] = useState({ min: "", max: "" });
+    const [showQreTotal, setShowQreTotal] = useState(false);
+    const [selectedProjectHoursFte, setSelectedProjectHoursFte] = useState({ min: "", max: "" });
+    const [showFteHours, setShowFteHours] = useState(false);
+    const [selectedProjectHoursSubcon, setSelectedProjectHoursSubcon] = useState({ min: "", max: "" });
+    const [showSubHours, setShowSubHours] = useState(false);
+    const [selectedProjectHoursTotal, setSelectedProjectHoursTotal] = useState({ min: "", max: "" });
+    const [showTotalHours, setShowTotalHours] = useState(false);
+    const [selectedQrePotential, setSelectedQrePotential] = useState({ min: "", max: "" });
+    const [showQrePotential, setShowQrePotential] = useState(false);
+    const [selectedQreAdjustment, setSelectedQreAdjustment] = useState({ min: "", max: "" });
+    const [showQreAdjust, setShowQreAdjust] = useState(false);
+    const [selectedQreFinal, setSelectedQreFinal] = useState({ min: "", max: "" });
+    const [showQreFinal, setShowQreFinal] = useState(false);
+    const [selectedQreCredits, setSelectedQreCredits] = useState({ min: "", max: "" });
+    const [showQreCredits, setShowQreCredits] = useState(false);
+    const [selectedDates, setSelectedDates] = useState({
+        "Survey-Sent Date": { min: "", max: "", error: "" },
+        "Survey-Reminder Sent Date": { min: "", max: "", error: "" },
+        "Survey-Response Date": { min: "", max: "", error: "" },
+        "Last Updated Date": { min: "", max: "", error: "" },
+    });
+    const [showSurveySentDate, setShowSurveySentDate] = useState(false);
+    const [showSurveyReminderDate, setShowSurveyReminderDate] = useState(false);
+    const [showSurveyResponseDate, setShowSurveyResponseDate] = useState(false);
+    const [showLastUpdateDate, setShowLastUpdateDate] = useState(false);
+    const [fteCostError, setFteCostError] = useState("");
+    const [subconCostError, setSubconCostError] = useState("");
+    const [totalProjectCostError, setTotalProjectCostError] = useState("");
+    const [qreFteError, setQreFteError] = useState("");
+    const [qreSubconError, setQreSubconError] = useState("");
+    const [totalQreError, setTotalQreError] = useState("");
+    const [projectHoursFteError, setProjectHoursFteError] = useState("");
+    const [projectHoursSubconError, setProjectHoursSubconError] = useState("");
+    const [projectHoursTotalError, setProjectHoursTotalError] = useState("");
+    const [qrePotentialError, setQrePotentialError] = useState("");
+    const [qreAdjustmentError, setQreAdjustmentError] = useState("");
+    const [qreFinalError, setQreFinalError] = useState("");
+    const [qreCreditsError, setQreCreditsError] = useState("");
     const [isAccordionOpen, setIsAccordionOpen] = useState(false);
-    const [projectsCountError, setProjectsCountError] = useState('');
-    const [projectsCountError2, setProjectsCountError2] = useState('');
+    const [SurveySendDateError, setSurveySendDateError] = useState('');
+    const [ReminderError, setReminderError] = useState('');
+    const [responseError, setResponseError] = useState("");
+    const [updateError, setUpdateError] = useState("");
     const [projectsCountError3, setProjectsCountError3] = useState('');
     const [positiveNumberError, setPositiveNumberError] = useState('');
     const [positiveNumberError2, setPositiveNumberError2] = useState('');
@@ -262,66 +308,170 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
             document.body.style.overflow = "auto";
         }
     }, [open]);
-    const handleFilterChange = ({ field, scale }) => (event, newValue) => {
-        const value = newValue ?? event.target.value;
+    const handleFilterChange = ({ field, scale, value }) => {
+        const numericValue = Number(value);
+        let errorMessage = "";
 
-        setProjectFilterState((prev) => {
-            if (scale === "min" || scale === "max") {
-                const updatedField = Array.isArray(prev[field]) ? [...prev[field]] : [];
-                updatedField[scale === "min" ? 0 : 1] = value;
+        const validateDate = (dateString) => {
+            const date = new Date(dateString);
+            return !isNaN(date.getTime()); // Ensures the date is valid
+        };
 
-                const minValue = parseFloat(updatedField[0]);
-                const maxValue = parseFloat(updatedField[1]);
-
-                if (field === "totalefforts") {
-                    setProjectsCountError('');
-                    setPositiveNumberError('');
-                }
-                if (field === "rndExpense") {
-                    setProjectsCountError2('');
-                    setPositiveNumberError2('');
-                }
-                if (field === "rndPotential") {
-                    setProjectsCountError3('');
-                    setPositiveNumberError3('');
-                }
-
-                if (value < 0) {
-                    if (field === "totalefforts") {
-                        setPositiveNumberError("Only positive num");
-                    }
-                    if (field === "rndExpense") {
-                        setPositiveNumberError2("Only positive num");
-                    }
-                    if (field === "rndPotential") {
-                        setPositiveNumberError3("Only positive num");
-                    }
-                } else {
-                    if (minValue && maxValue && minValue > maxValue) {
-                        if (field === "totalefforts") {
-                            setProjectsCountError("Max should be greater than Min");
-                        }
-                        if (field === "rndExpense") {
-                            setProjectsCountError2("Max should be greater than Min");
-                        }
-                        if (field === "rndPotential") {
-                            setProjectsCountError3("Max should be greater than Min");
-                        }
-                    }
-                }
-
-                return {
-                    ...prev,
-                    [field]: updatedField
-                };
+        const updateNumericField = (fieldState, setFieldState) => {
+            if (numericValue < 0) {
+                errorMessage = "The input value should be positive";
             } else {
-                return {
+                if (scale === "max") {
+                    if (fieldState?.min && numericValue <= fieldState.min) {
+                        errorMessage = `The max value of ${field} should be greater than the min value of ${field}`;
+                    } else {
+                        errorMessage = "";
+                    }
+                    setFieldState({ ...fieldState, max: numericValue });
+                } else if (scale === "min") {
+                    if (fieldState?.max && numericValue >= fieldState.max) {
+                        errorMessage = `The min value of ${field} should be less than the max value of ${field}`;
+                    } else {
+                        errorMessage = "";
+                    }
+                    setFieldState({ ...fieldState, min: numericValue });
+                }
+            }
+        };
+
+        const updateDateField = (field, scale, value) => {
+            const isValidDate = validateDate(value);
+            if (!isValidDate) {
+                errorMessage = `Please enter a valid date for ${field}`;
+            } else {
+                setSelectedDates((prev) => ({
                     ...prev,
-                    [field]: value
+                    [field]: {
+                        ...prev[field],
+                        [scale]: value,
+                    },
+                }));
+            }
+        };
+
+        switch (field) {
+            case "FTE Cost":
+                updateNumericField(selectedFteCost, setSelectedFteCost);
+                setFteCostError(errorMessage);
+                break;
+            case "Subcon Cost":
+                updateNumericField(selectedSubconCost, setSelectedSubconCost);
+                setSubconCostError(errorMessage);
+                break;
+            case "Total Project Cost":
+                updateNumericField(selectedTotalProjectCost, setSelectedTotalProjectCost);
+                setTotalProjectCostError(errorMessage);
+                break;
+            case "QRE FTE":
+                updateNumericField(selectedQreFte, setSelectedQreFte);
+                setQreFteError(errorMessage);
+                break;
+            case "QRE Subcon":
+                updateNumericField(selectedQreSubcon, setSelectedQreSubcon);
+                setQreSubconError(errorMessage);
+                break;
+            case "Total QRE":
+                updateNumericField(selectedTotalQre, setSelectedTotalQre);
+                setTotalQreError(errorMessage);
+                break;
+            case "Project Hours - FTE":
+                updateNumericField(selectedProjectHoursFte, setSelectedProjectHoursFte);
+                setProjectHoursFteError(errorMessage);
+                break;
+            case "Project Hours - Sub-Con":
+                updateNumericField(selectedProjectHoursSubcon, setSelectedProjectHoursSubcon);
+                setProjectHoursSubconError(errorMessage);
+                break;
+            case "Project Hours - Total":
+                updateNumericField(selectedProjectHoursTotal, setSelectedProjectHoursTotal);
+                setProjectHoursTotalError(errorMessage);
+                break;
+            case "QRE (%) - Potential":
+                updateNumericField(selectedQrePotential, setSelectedQrePotential);
+                setQrePotentialError(errorMessage);
+                break;
+            case "QRE (%) - Adjustment":
+                updateNumericField(selectedQreAdjustment, setSelectedQreAdjustment);
+                setQreAdjustmentError(errorMessage);
+                break;
+            case "QRE (%) - Final":
+                updateNumericField(selectedQreFinal, setSelectedQreFinal);
+                setQreFinalError(errorMessage);
+                break;
+            case "QRE Credits":
+                updateNumericField(selectedQreCredits, setSelectedQreCredits);
+                setQreCreditsError(errorMessage);
+                break;
+            case "Survey-Sent Date":
+                updateDateField(field, scale, value);
+                setSurveySendDateError(errorMessage);
+                break;
+            case "Survey-Reminder Sent Date":
+                updateDateField(field, scale, value);
+                setReminderError(errorMessage);
+                break;
+            case "Survey-Response Date":
+                updateDateField(field, scale, value);
+                setResponseError(errorMessage);
+                break;
+            case "Last Updated Date":
+                updateDateField(field, scale, value);
+                setUpdateError(errorMessage);
+                break;
+            default:
+                console.warn(`Unhandled field: ${field}`);
+        }
+    };
+
+    const handleDateChange = (type, range) => (event) => {
+        const value = event.target.value;
+
+        // Validate that the value is a valid date
+        const isValidDate = (date) => !isNaN(Date.parse(date));
+        if (!isValidDate(value)) {
+            setSelectedDates((prevSelectedDates) => ({
+                ...prevSelectedDates,
+                [`${type}Error`]: 'Invalid date format.',
+            }));
+            return;
+        }
+
+        setSelectedDates((prevSelectedDates) => {
+            const currentTypeDates = prevSelectedDates[type];
+            const newDates = { ...currentTypeDates, [range]: value };
+            let errorMessage = '';
+
+            // Validation: Ensure `min` is not greater than `max`
+            if (range === 'min' && newDates.max && new Date(value) > new Date(newDates.max)) {
+                errorMessage = `${type}: Start date cannot be greater than End date.`;
+                return {
+                    ...prevSelectedDates,
+                    [`${type}Error`]: errorMessage,
                 };
             }
+
+            if (range === 'max' && newDates.min && new Date(value) < new Date(newDates.min)) {
+                errorMessage = `${type}: End date cannot be earlier than Start date.`;
+                return {
+                    ...prevSelectedDates,
+                    [`${type}Error`]: errorMessage,
+                };
+            }
+
+            // Clear error if validation passes
+            return {
+                ...prevSelectedDates,
+                [type]: newDates,
+                [`${type}Error`]: '', // Clear any previous error
+            };
         });
     };
+
     const currentData = filteredRows?.slice(
         (currentPageProjects - 1) * itemsPerPage,
         currentPageProjects * itemsPerPage
@@ -453,42 +603,205 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     }, [projectFilterState]);
 
     const clearFilters = () => {
+        console.log("Clearing filters");
         setCompany([]);
+        setFiscalYear([]);
         setSpocName([]);
         setSpocEmail([]);
+        setDataGathering([]);
+        setProjectStatus([]);
+        setSurveyStatus([]);
+        setInteractionStatus([]);
+        setTimesheetStatus([]);
+        setFTECostStatus([]);
+        setSubconCostStatus([]);
+        setInterviewStatus([]);
+        setTechSummaryStatus([]);
+        setFinSummaryStatus([]);
+        setReviewStatus([]);
+        setLastUpdateBy([]);
+        setCFormStatus([]);
         setSearchTerm('');
-        setProjectNames([]);
+        setSelectedQrePotential({min: null, max: null});
+        setSelectedFteCost({min: null, max: null});
+        setSelectedProjectHoursFte({ min:null, max: null });
+        setSelectedProjectHoursSubcon({ min:null, max: null });
+        setSelectedProjectHoursTotal({ min: null, max: null });
+        setSelectedQreAdjustment({ min: null, max: null });
+        setSelectedQreCredits({ min: null, max: null });
+        setSelectedQreFinal({ min: null, max: null });
+        setSelectedQreFte({ min: null, max: null });
+        setSelectedQreSubcon({ min: null, max: null });
+        setSelectedSubconCost({ min: null, max: null });
+        setSelectedTotalProjectCost({ min: null, max: null });
+        setSelectedTotalQre({ min: null, max: null });
+        // setSurveySentStartDate('');
+        // setSurveySentEndDate('');
+        // setSurveyReminderStartDate('');
+        // setSurveyReminderEndDate('');
+        // setSurveyResponseStartDate('');
+        // setSurveyResponseEndDate('');
+        // setLastUpdatedStartDate('');
+        // setLastUpdatedEndDate('');
+        setSelectedDates({
+            "Survey-Sent Date": { min: "", max: "", error: "" },
+            "Survey-Reminder Sent Date": { min: "", max: "", error: "" },
+            "Survey-Response Date": { min: "", max: "", error: "" },
+            "Last Updated Date": { min: "", max: "", error: "" },
+        })
         setProjectFilterState({
+            ...projectFilterState,
             companyId: [],
             portfolioId: [],
             accountingYear: [],
-            accYear: [],
+            fiscalYear: [],
             company: [],
-            projectNames: [],
+            project: [],
             spocName: [],
             spocEmail: [],
             dataGathering: [],
-            totalefforts: [0, null],
-            rndExpense: [0, null],
+            projectStatus: [],
+            surveyStatus: [],
+            interactionStatus: [],
+            timesheetStatus: [],
+            fteCostStatus: [],
+            subconCostStatus: [],
+            technicalInterviewStatus: [],
+            technicalSummaryStatus: [],
+            financialSummaryStatus: [],
+            claimsFormstatus: [],
+            finalReviewStatus: [],
+            lastUpdateBy: [],
+            s_fte_cost: [0, null],
+            s_subcon_cost: [0, null],
+            s_total_project_cost: [0, null],
+            s_fte_qre_cost: [0, null],
+            s_subcon_qre_cost: [0, null],
+            s_qre_cost: [0, null],
+            s_fte_hours: [0, null],
+            s_subcon_hours: [0, null],
+            s_total_hours: [0, null],
             rndPotential: [0, null],
+            s_rnd_adjustment: [0, null],
+            rndFinal: [0, null],
+            s_rd_credits: [0, null],
+            surveySentStartDate: '',
+            surveySentEndDate: '',
+            surveyReminderStartDate: '',
+            surveyReminderEndDate: '',
+            surveyResponseStartDate: '',
+            surveyResponseEndDate: '',
+            lastUpdatedStartDate: '',
+            lastUpdatedEndDate: '',
         });
+        // setActiveFilterCount(0);
+
+        // fetchProjects({});
         setPositiveNumberError('');
         setPositiveNumberError2('');
         setPositiveNumberError3('');
-        setProjectsCountError('');
-        setProjectsCountError2('');
+        // setRndPotentialCountError('');
+        setQreFteError("");
+        setUpdateError("");
+        setReminderError("");
+        setResponseError("");
+        setFteCostError("");
+        setQreFinalError("");
+        setTotalQreError("");
+        setQreSubconError("");
+        setQreCreditsError("");
+        setSubconCostError("");
+        setQrePotentialError("");
+        setQreAdjustmentError("");
+        setSurveySendDateError("");
+        setProjectHoursFteError("");
+        setTotalProjectCostError("");
+        setProjectHoursTotalError("");
+        setProjectHoursSubconError("");
+        // setProjectsCountError2('');
         setProjectsCountError3('');
-        onApplyFilters({});
+        
         triggerProjectClearFilters();
         setIsProjectFilterApplied(false);
+        // setShowAccountingYear(false);
+        setShowFiscalYear(false);
+        setShowFteCost(false);
+        // setShowSubconCost(false);
+        setShowSubCost(false);
+        // setShowTotalProjectCost(false);
+        setShowTotalCost(false);
+        setShowQreFte(false);
+        // setShowQreSubcon(false);
+        setShowQreSub(false);
+        setShowQreTotal(false);
+        setShowFteHours(false);
+        // setShowSubconHours(false);
+        setShowSubHours(false);
+        setShowTotalHours(false);
+        // setShowRndAdjustment(false);
+        setShowQreAdjust(false);
+        // setShowRndFinal(false);
+        setShowQreFinal(false);
+        // setShowRndCredits(false);
+        setShowQreCredits(false);
+        setShowRnDPotential(false);
+        setShowSurveySentDate(false);
+        setShowSurveyReminderDate(false);
+        setShowSurveyResponseDate(false);
+        // setShowLastUpdatedDate(false);
+        setShowLastUpdateDate(false);
+        setShowInteractionStatus(false);
+        setShowDataGathering(false);
+        setShowProjectStatus(false);
+        setShowSurveyStatus(false);
+        setShowTimesheetStatus(false);
+        setShowFteCost(false);
+        setShowSubCost(false);
+        setShowInterviewStatus(false);
+        setShowInteractionStatus(false);
+        setShowFinSummaryStatus(false);
+        setShowTechSummaryStatus(false);
+        setShowCFormStatus(false);
+        setShowReviewStatus(false);
+        setShowLastUpdateBy(false);
+        setShowLastUpdateDate(false);
+        setShowQrePotential(false);
+        // setTriggerFilter(true);
+        // onApplyFilters({});
+        fetchFilterProjectsList({
+            ...(detailedCase?.caseId && { caseId: detailedCase?.caseId })
+        });
     };
 
     const applyFilters = () => {
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
+            ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
+            ...(fiscalYear?.length > 0 && { fiscalYear }),
             ...(projectNames?.length > 0 && { projectNames }),
             ...(spocName?.length > 0 && { spocName }),
             ...(spocEmail?.length > 0 && { spocEmail }),
+            ...(dataGathering?.length > 0 && { dataGathering }),
+            ...(projectStatus?.length > 0 && { projectStatus }),
+            ...(surveyStatus?.length > 0 && { surveyStatus }),
+            ...(interactionStatus?.length > 0 && { interactionStatus }),
+            ...(timesheetStatus?.length > 0 && { timesheetStatus }),
+            ...(FTECostStatus?.length > 0 && { fteCostStatus: FTECostStatus }),
+            ...(SubconCostStatus?.length > 0 && { subconCostStatus: SubconCostStatus }),
+            ...(interviewStatus?.length > 0 && { technicalInterviewStatus: interviewStatus }),
+            ...(techSummaryStatus?.length > 0 && { technicalSummaryStatus: techSummaryStatus }),
+            ...(finSummaryStatus?.length > 0 && { financialSummaryStatus: finSummaryStatus }),
+            ...(cFormStatus?.length > 0 && { claimsFormstatus: cFormStatus }),
+            ...(reviewStatus?.length > 0 && { finalReviewStatus: reviewStatus }),
+            ...(lastUpdateBy?.length > 0 && { lastUpdateBy: lastUpdateBy }),
+            ...(selectedDates["Survey-Sent Date"]?.min && { surveySentStartDate: selectedDates["Survey-Sent Date"]?.min }),
+            ...(selectedDates["Survey-Reminder Sent Date"]?.max && { surveyReminderEndDate: selectedDates["Survey-Reminder Sent Date"]?.max }),
+            ...(selectedDates["Survey-Reminder Sent Date"]?.min && { surveyReminderStartDate: selectedDates["Survey-Reminder Sent Date"]?.min }),
+            ...(selectedDates["Survey-Sent Date"]?.max && { surveySentEndDate: selectedDates["Survey-Sent Date"]?.max }),
+            ...(selectedDates["Survey-Response Date"]?.min && { surveyResponseStartDate: selectedDates["Survey-Response Date"]?.min }),
+            ...(selectedDates["Survey-Response Date"]?.max && { surveyResponseEndDate: selectedDates["Survey-Response Date"]?.max }),
+            ...(selectedDates["Last Updated Date"]?.min && { lastUpdatedStartDate: selectedDates["Last Updated Date"]?.min }),
+            ...(selectedDates["Last Updated Date"]?.max && { lastUpdatedEndDate: selectedDates["Last Updated Date"]?.max }),
             ...(projectFilterState.totalefforts && {
                 minTotalExpense: projectFilterState.totalefforts[0],
                 maxTotalExpense: projectFilterState.totalefforts[1],
@@ -497,11 +810,60 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                 minRnDExpense: projectFilterState.rndExpense[0],
                 maxRnDExpense: projectFilterState.rndExpense[1],
             }),
-            ...(projectFilterState.rndPotential && {
-                minRnDPotential: projectFilterState.rndPotential[0],
-                maxRnDPotential: projectFilterState.rndPotential[1],
+            ...((selectedQrePotential?.min || selectedQrePotential?.max) && {
+                minRnDPotential: selectedQrePotential?.min,
+                maxRnDPotential: selectedQrePotential?.max,
             }),
+            ...((selectedFteCost?.min || selectedFteCost?.max) && {
+                minFteCost: selectedFteCost?.min,
+                maxFteCost: selectedFteCost?.max
+            }),
+            ...((selectedSubconCost?.min || selectedSubconCost?.max) && {
+                minSubconCost: selectedSubconCost?.min,
+                maxSubconCost: selectedSubconCost?.max
+            }),
+            ...((selectedTotalProjectCost?.min || selectedTotalProjectCost?.max) && {
+                minminTotalProjectCost: selectedTotalProjectCost?.min,
+                maxTotalProjectCost: selectedTotalProjectCost?.max
+            }),
+            ...((selectedQreFte?.min || selectedQreFte?.max) && {
+                minQreFte: selectedTotalProjectCost?.min,
+                maxQreFte: selectedTotalProjectCost?.max
+            }),
+            ...((selectedQreSubcon?.min || selectedQreSubcon?.max) && {
+                minQreSubcon: selectedQreSubcon?.min,
+                maxQreSubcon: selectedQreSubcon?.max
+            }),
+            ...((selectedQreFinal?.min || selectedQreFinal?.max) && {
+                minQreTotal: selectedQreFinal?.min,
+                maxQreTotal: selectedQreFinal?.max
+            }),
+            ...((selectedProjectHoursFte?.min || selectedProjectHoursFte?.max) && {
+                minFteHours: selectedProjectHoursFte?.min,
+                maxFteHours: selectedProjectHoursFte?.max
+            }),
+            ...((selectedProjectHoursSubcon?.min || selectedProjectHoursSubcon?.max) && {
+                minSubconHours: selectedProjectHoursSubcon?.min,
+                maxSubconHours: selectedProjectHoursSubcon?.max
+            }),
+            ...((selectedProjectHoursTotal?.min || selectedProjectHoursTotal?.max) && {
+                minTotalHours: selectedProjectHoursTotal?.min,
+                maxTotalHours: selectedProjectHoursTotal?.max
+            }),
+            ...((selectedQreAdjustment?.min || selectedQreAdjustment?.max) && {
+                minRndAdjustment: selectedQreAdjustment?.min,
+                maxRndAdjustment: selectedQreAdjustment?.max
+            }),
+            ...((selectedQreFinal?.min || selectedQreFinal?.max) && {
+                minRndFinal: selectedQreFinal?.min,
+                maxRndFinal: selectedQreFinal?.max
+            }),
+            ...((selectedQreCredits?.min || selectedQreCredits?.max) && {
+                minRndCredits: selectedQreCredits?.min,
+                maxRndCredits: selectedQreCredits?.max
+            })
         };
+        // console.log("filters, case-projects-filters :", filters);
         fetchFilterProjectsList(filters);
     };
 
@@ -578,13 +940,45 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                                                                                     ? showLastUpdateBy
                                                                                                                                     : field.label === "FTE Cost"
                                                                                                                                         ? showFteCost
-                                                                                                                                        : field.label === "Total Expense"
-                                                                                                                                            ? showTotalExpense
-                                                                                                                                            : field.label === "R&D Expense"
-                                                                                                                                                ? showRnDExpense
-                                                                                                                                                : field.label === "R&D Potential"
-                                                                                                                                                    ? showRnDPotential
-                                                                                                                                                    : false
+                                                                                                                                        : field.label === "Subcon Cost"
+                                                                                                                                            ? showSubCost
+                                                                                                                                            : field.label === "Total Project Cost"
+                                                                                                                                                ? showTotalCost
+                                                                                                                                                : field.label === "QRE FTE"
+                                                                                                                                                    ? showQreFte
+                                                                                                                                                    : field.label === "QRE Subcon"
+                                                                                                                                                        ? showQreSub
+                                                                                                                                                        : field.label === "Total QRE"
+                                                                                                                                                            ? showQreTotal
+                                                                                                                                                            : field.label === "Project Hours - FTE"
+                                                                                                                                                                ? showFteHours
+                                                                                                                                                                : field.label === "Project Hours - Sub-Con"
+                                                                                                                                                                    ? showSubHours
+                                                                                                                                                                    : field.label === "Project Hours - Total"
+                                                                                                                                                                        ? showTotalHours
+                                                                                                                                                                        : field.label === "QRE (%) - Potential"
+                                                                                                                                                                            ? showQrePotential
+                                                                                                                                                                            : field.label === "QRE (%) - Adjustment"
+                                                                                                                                                                                ? showQreAdjust
+                                                                                                                                                                                : field.label === "QRE (%) - Final"
+                                                                                                                                                                                    ? showQreFinal
+                                                                                                                                                                                    : field.label === "QRE Credits"
+                                                                                                                                                                                        ? showQreCredits
+                                                                                                                                                                                        : field.label === "Survey-Sent Date"
+                                                                                                                                                                                            ? showSurveySentDate
+                                                                                                                                                                                            : field.label === "Survey-Reminder Sent Date"
+                                                                                                                                                                                                ? showSurveyReminderDate
+                                                                                                                                                                                                : field.label === "Survey-Response Date"
+                                                                                                                                                                                                    ? showSurveyResponseDate
+                                                                                                                                                                                                    : field.label === "Last Updated Date"
+                                                                                                                                                                                                        ? showLastUpdateDate
+                                                                                                                                                                                                        : field.label === "Total Expense"
+                                                                                                                                                                                                            ? showTotalExpense
+                                                                                                                                                                                                            : field.label === "R&D Expense"
+                                                                                                                                                                                                                ? showRnDExpense
+                                                                                                                                                                                                                : field.label === "R&D Potential"
+                                                                                                                                                                                                                    ? showRnDPotential
+                                                                                                                                                                                                                    : false
                                                             }
                                                             onChange={(e) => {
 
@@ -720,7 +1114,139 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                                         setShowFteCost(true);
                                                                     } else {
                                                                         setShowFteCost(false);
-                                                                        setfteCost([]);
+                                                                        setSelectedFteCost({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Subcon Cost") {
+                                                                    if (e.target.checked) {
+                                                                        setShowSubCost(true);
+                                                                    } else {
+                                                                        setShowSubCost(false);
+                                                                        setSelectedSubconCost({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Total Project Cost") {
+                                                                    if (e.target.checked) {
+                                                                        setShowTotalCost(true);
+                                                                    } else {
+                                                                        setShowTotalCost(false);
+                                                                        setSelectedTotalProjectCost({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "QRE FTE") {
+                                                                    if (e.target.checked) {
+                                                                        setShowQreFte(true);
+                                                                    } else {
+                                                                        setShowQreFte(false);
+                                                                        setSelectedQreFte({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "QRE Subcon") {
+                                                                    if (e.target.checked) {
+                                                                        setShowQreSub(true);
+                                                                    } else {
+                                                                        setShowQreSub(false);
+                                                                        setSelectedQreSubcon({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Total QRE") {
+                                                                    if (e.target.checked) {
+                                                                        setShowQreTotal(true);
+                                                                    } else {
+                                                                        setShowQreTotal(false);
+                                                                        setSelectedTotalQre({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Project Hours - FTE") {
+                                                                    if (e.target.checked) {
+                                                                        setShowFteHours(true);
+                                                                    } else {
+                                                                        setShowFteHours(false);
+                                                                        setSelectedProjectHoursFte({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Project Hours - Sub-Con") {
+                                                                    if (e.target.checked) {
+                                                                        setShowSubHours(true);
+                                                                    } else {
+                                                                        setShowSubHours(false);
+                                                                        setSelectedProjectHoursSubcon({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Project Hours - Total") {
+                                                                    if (e.target.checked) {
+                                                                        setShowTotalHours(true);
+                                                                    } else {
+                                                                        setShowTotalHours(false);
+                                                                        setSelectedProjectHoursTotal({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "QRE (%) - Potential") {
+                                                                    if (e.target.checked) {
+                                                                        setShowQrePotential(true);
+                                                                    } else {
+                                                                        setShowQrePotential(false);
+                                                                        setSelectedQrePotential({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "QRE (%) - Adjustment") {
+                                                                    if (e.target.checked) {
+                                                                        setShowQreAdjust(true);
+                                                                    } else {
+                                                                        setShowQreAdjust(false);
+                                                                        setSelectedQreAdjustment({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "QRE (%) - Final") {
+                                                                    if (e.target.checked) {
+                                                                        setShowQreFinal(true);
+                                                                    } else {
+                                                                        setShowQreFinal(false);
+                                                                        setSelectedQreFinal({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "QRE Credits") {
+                                                                    if (e.target.checked) {
+                                                                        setShowQreCredits(true);
+                                                                    } else {
+                                                                        setShowQreCredits(false);
+                                                                        setSelectedQreCredits({ min: null, max: null });
+                                                                    }
+                                                                } else if (field.label === "Survey-Sent Date") {
+                                                                    if (e.target.checked) {
+                                                                        setShowSurveySentDate(true);
+                                                                    } else {
+                                                                        setShowSurveySentDate(false);
+                                                                        setSelectedDates({
+                                                                            "Survey-Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Reminder Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Response Date": { min: "", max: "", error: "" },
+                                                                            "Last Updated Date": { min: "", max: "", error: "" },
+                                                                        });
+                                                                    }
+                                                                } else if (field.label === "Survey-Reminder Sent Date") {
+                                                                    if (e.target.checked) {
+                                                                        setShowSurveyReminderDate(true);
+                                                                    } else {
+                                                                        setShowSurveyReminderDate(false);
+                                                                        setSelectedDates({
+                                                                            "Survey-Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Reminder Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Response Date": { min: "", max: "", error: "" },
+                                                                            "Last Updated Date": { min: "", max: "", error: "" },
+                                                                        });
+                                                                    }
+                                                                } else if (field.label === "Survey-Response Date") {
+                                                                    if (e.target.checked) {
+                                                                        setShowSurveyResponseDate(true);
+                                                                    } else {
+                                                                        setShowSurveyResponseDate(false);
+                                                                        setSelectedDates({
+                                                                            "Survey-Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Reminder Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Response Date": { min: "", max: "", error: "" },
+                                                                            "Last Updated Date": { min: "", max: "", error: "" },
+                                                                        });
+                                                                    }
+                                                                } else if (field.label === "Last Updated Date") {
+                                                                    if (e.target.checked) {
+                                                                        setShowLastUpdateDate(true);
+                                                                    } else {
+                                                                        setShowLastUpdateDate(false);
+                                                                        setSelectedDates({
+                                                                            "Survey-Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Reminder Sent Date": { min: "", max: "", error: "" },
+                                                                            "Survey-Response Date": { min: "", max: "", error: "" },
+                                                                            "Last Updated Date": { min: "", max: "", error: "" },
+                                                                        });
                                                                     }
                                                                 } else if (field.label === "Total Expense") {
                                                                     if (e.target.checked) {
@@ -871,8 +1397,88 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                 </Collapse>
                                             )}
                                             {field.label === "FTE Cost" && (
-                                                <Collapse in={showFteCostStatus}>
-
+                                                <Collapse in={showFteCost}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedFteCost.min} maxValue={selectedFteCost.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={fteCostError} field={"FTE Cost"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Subcon Cost" && (
+                                                <Collapse in={showSubCost}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedSubconCost.min} maxValue={selectedSubconCost.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={subconCostError} field={"Subcon Cost"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Total Project Cost" && (
+                                                <Collapse in={showTotalCost}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedTotalProjectCost?.min} maxValue={selectedTotalProjectCost?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalProjectCostError} field={"Total Project Cost"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "QRE FTE" && (
+                                                <Collapse in={showQreFte}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedQreFte?.min} maxValue={selectedQreFte?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={qreFteError} field={"QRE FTE"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "QRE Subcon" && (
+                                                <Collapse in={showQreSub}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedQreSubcon?.min} maxValue={selectedQreSubcon?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={qreSubconError} field={"QRE Subcon"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Total QRE" && (
+                                                <Collapse in={showQreTotal}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedTotalQre?.min} maxValue={selectedTotalQre?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={totalQreError} field={"Total QRE"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Project Hours - FTE" && (
+                                                <Collapse in={showFteHours}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedProjectHoursFte?.min} maxValue={selectedProjectHoursTotal?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={projectHoursFteError} field={"Project Hours - FTE"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Project Hours - Sub-Con" && (
+                                                <Collapse in={showSubHours}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedProjectHoursSubcon?.min} maxValue={selectedProjectHoursSubcon?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={projectHoursSubconError} field={"Project Hours - Sub-Con"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Project Hours - Total" && (
+                                                <Collapse in={showTotalHours}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedProjectHoursTotal?.min} maxValue={selectedProjectHoursTotal?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={projectHoursTotalError} field={"Project Hours - Total"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "QRE (%) - Potential" && (
+                                                <Collapse in={showQrePotential}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedQrePotential?.min} maxValue={selectedQrePotential?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={qrePotentialError} field={"QRE (%) - Potential"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "QRE (%) - Adjustment" && (
+                                                <Collapse in={showQreAdjust}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedQreAdjustment?.min} maxValue={selectedQreAdjustment?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={qreAdjustmentError} field={"QRE (%) - Adjustment"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "QRE (%) - Final" && (
+                                                <Collapse in={showQreFinal}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedQreFinal?.min} maxValue={selectedQreFinal?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={qreFinalError} field={"QRE (%) - Final"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "QRE Credits" && (
+                                                <Collapse in={showQreCredits}>
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedQreCredits?.min} maxValue={selectedQreCredits?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={qreCreditsError} field={"QRE Credits"} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Survey-Sent Date" && (
+                                                <Collapse in={showSurveySentDate}>
+                                                    <DateFilterComponent sentStartDate={selectedDates["Survey-Sent Date"]?.min} sentEndDate={selectedDates["Survey-Sent Date"]?.max} handleDateChange={handleDateChange} startLabel="Survey-Sent Date" endLabel="Survey-Sent Date" dateError={SurveySendDateError} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Survey-Reminder Sent Date" && (
+                                                <Collapse in={showSurveyReminderDate}>
+                                                    <DateFilterComponent sentStartDate={selectedDates["Survey-Reminder Sent Date"]?.min} sentEndDate={selectedDates["Survey-Reminder Sent Date"]?.max} handleDateChange={handleDateChange} startLabel="Survey-Reminder Sent Date" endLabel={"Survey-Reminder Sent Date"} dateError={selectedDates["Survey-Reminder Sent Date"].error} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Survey-Response Date" && (
+                                                <Collapse in={showSurveyResponseDate}>
+                                                    <DateFilterComponent sentStartDate={selectedDates["Survey-Response Date"]?.min} sentEndDate={selectedDates["Survey-Response Date"]?.max} handleDateChange={handleDateChange} startLabel={"Survey-Response Date"} endLabel={"Survey-Response Date"} dateError={selectedDates["Survey-Response Date"]?.error} />
+                                                </Collapse>
+                                            )}
+                                            {field.label === "Last Updated Date" && (
+                                                <Collapse in={showLastUpdateDate}>
+                                                    <DateFilterComponent sentStartDate={selectedDates["Last Updated Date"]?.min} sentEndDate={selectedDates["Last Updated Date"]?.max} handleDateChange={handleDateChange} startLabel={"Last Updated Date"} endLabel={"Last Updated Date"} dateError={selectedDates["Last Updated Date"]?.error} />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Total Expense' && (
@@ -912,11 +1518,11 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                         />
                                                     </Box>
 
-                                                    {projectsCountError && (
+                                                    {/* {projectsCountError && (
                                                         <Typography color="error" variant="body2">
                                                             {projectsCountError}
                                                         </Typography>
-                                                    )}
+                                                    )} */}
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
@@ -956,11 +1562,11 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                                             }}
                                                         />
                                                     </Box>
-                                                    {projectsCountError2 && (
+                                                    {/* {projectsCountError2 && (
                                                         <Typography color="error" variant="body2">
                                                             {projectsCountError2}
                                                         </Typography>
-                                                    )}
+                                                    )} */}
                                                 </Collapse>
                                             )}
                                             {field.label === 'R&D Potential' && (

@@ -177,7 +177,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     };
 
     useEffect(() => {
-        fetchData();
+        // fetchData();
     }, [fetchCompanyProjects]);
 
     useEffect(() => {

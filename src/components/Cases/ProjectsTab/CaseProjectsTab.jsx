@@ -236,7 +236,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   const [rowsPerPage, setRowsPerPage] = React.useState(5);
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(true);
-  const { detailedCase, caseProjects } = useContext(CaseContext);
+  const { detailedCase, caseProjects, getSortParams, caseFilterState } = useContext(CaseContext);
   const [anchorEl, setAnchorEl] = useState(null);
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [modalOpen, setModalOpen] = useState(false);
@@ -388,6 +388,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         sortField = null;
     }
     setProjectSortParams({ sortField: sortField, sortOrder: sortOrder });
+    getSortParams({sortField, sortOrder});
   }
 
   const handleFlagModalClose = () => {
@@ -411,7 +412,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   const fetchAddedCaseProjects = async (filters = {}) => {
     setLoading(true);
     setCaseProjects([]);
-
+    const options = caseFilterState;
     const payload = { headers: Authorization_header().headers };
 
     try {
@@ -419,23 +420,132 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         const queryParams = new URLSearchParams();
 
         if (detailedCase?.caseId) queryParams.append("caseId", `${detailedCase.caseId}`);
-        if (filters.projectNames && filters.projectNames.length > 0) {
-          queryParams.append("projectNames", JSON.stringify(filters.projectNames));
+        // if (options.caseId && options.caseId.length > 0) {
+        //   queryParams.append("caseId", (options.caseId));
+        // }
+        // dropdown filter values
+        if (options.companyId && options.companyId?.length > 0)
+          queryParams.append("companyIds", JSON.stringify(options.companyId));
+        if (options.spocName ) { queryParams.append("spocNames", JSON.stringify(options.spocName )); }
+        if (options.fiscalYear ) { queryParams.append("fiscalYears", JSON.stringify(options.fiscalYear )); }
+        if (options.spocEmail ) { queryParams.append("spocEmails", JSON.stringify(options.spocEmail )); }
+        if (options.dataGathering ) { queryParams.append("dataGatherings", JSON.stringify(options.dataGathering )); }
+        if (options.projectStatus ) { queryParams.append("projectStatuses", JSON.stringify(options.projectStatus )); }
+        if (options.surveyStatus ) { queryParams.append("surveyStatuses", JSON.stringify(options.surveyStatus )); }
+        if (options.interactionStatus ) { queryParams.append("interactionStatuses", JSON.stringify(options.interactionStatus )); }
+        if (options.timesheetStatus ) { queryParams.append("timesheetStatuses", JSON.stringify(options.timesheetStatus )); }
+        if (options.fteCostStatus ) { queryParams.append("fteCostStatuses", JSON.stringify(options.fteCostStatus )); }
+        if (options.subconCostStatus ) { queryParams.append("subconCostStatuses", JSON.stringify(options.subconCostStatus )); }
+        if (options.technicalInterviewStatus ) { queryParams.append("technicalInterviewStatuses", JSON.stringify(options.technicalInterviewStatus )); }
+        if (options.technicalSummaryStatus ) { queryParams.append("technicalSummaryStatuses", JSON.stringify(options.technicalSummaryStatus )); }
+        if (options.financialSummaryStatus ) { queryParams.append("financialSummaryStatuses", JSON.stringify(options.financialSummaryStatus )); }
+        if (options.claimsFormstatus ) { queryParams.append("claimsFormStatuses", JSON.stringify(options.claimsFormstatus )); }
+        if (options.finalReviewStatus ) { queryParams.append("finalReviewStatuses", JSON.stringify(options.finalReviewStatus )); }
+        if (options.lastUpdateBy ) { queryParams.append("lastUpdatedBys", JSON.stringify(options.lastUpdateBy )); }
+    
+        //numeric value filter filed
+        let rndPotential = [null, null];
+        if (options.minRnDPotential != null && options.minRnDPotential !== 0) { rndPotential[0] = Number(options.minRnDPotential); }
+        if (options.maxRnDPotential != null) { rndPotential[1] = Number(options.maxRnDPotential); }
+        if (rndPotential[0] || rndPotential[1]) { queryParams.append("rndPotentials", JSON.stringify(rndPotential)); }
+    
+        let s_fte_cost = [null, null];
+        if (options.minFteCost != null && options.minFteCost !== 0) { s_fte_cost[0] = (Number(options.minFteCost)); }
+        if (options.maxFteCost != null) { s_fte_cost[1] = (Number(options.maxFteCost)); }
+        if (s_fte_cost[0] || s_fte_cost[1]) { queryParams.append("fteCosts", JSON.stringify(s_fte_cost)); }
+    
+        let s_subcon_cost = [null, null];
+        if (options.minSubconCost != null && options.minSubconCost !== 0) { s_subcon_cost[0] = Number(options.minSubconCost); }
+        if (options.maxSubconCost != null) { s_subcon_cost[1] = Number(options.maxSubconCost); }
+        if (s_subcon_cost[0] || s_subcon_cost[1]) { queryParams.append("subconCosts", JSON.stringify(s_subcon_cost)); }
+    
+        let s_total_project_cost = [null, null];
+        if (options.minTotalProjectCost != null && options.minTotalProjectCost !== 0) { s_total_project_cost[0] = Number(options.minTotalProjectCost); }
+        if (options.maxTotalProjectCost != null) { s_total_project_cost[1] = Number(options.maxTotalProjectCost); }
+        if (s_total_project_cost[0] || s_total_project_cost[1]) { queryParams.append("totalProjectCosts", JSON.stringify(s_total_project_cost)); }
+    
+        let s_fte_qre_cost = [null, null];
+        if (options.minQreFte != null && options.minQreFte !== 0) { s_fte_qre_cost[0] = Number(options.minQreFte); }
+        if (options.maxQreFte != null) { s_fte_qre_cost[1] = Number(options.maxQreFte); }
+        if (s_fte_qre_cost[0] || s_fte_qre_cost[1]) { queryParams.append("fteQreCosts", JSON.stringify(s_fte_qre_cost)); }
+    
+        let s_subcon_qre_cost = [null, null];
+        if (options.minQreSubcon != null && options.minQreSubcon !== 0) { s_subcon_qre_cost[0] = Number(options.minQreSubcon); }
+        if (options.maxQreSubcon != null) { s_subcon_qre_cost[1] = Number(options.maxQreSubcon); }
+        if (s_subcon_qre_cost[0] || s_subcon_qre_cost[1]) { queryParams.append("subconQreCosts", JSON.stringify(s_subcon_qre_cost)); }
+    
+        let s_qre_cost = [null, null];
+        if (options.minQreTotal != null && options.minQreTotal !== 0) { s_qre_cost[0] = Number(options.minQreTotal); }
+        if (options.maxQreTotal != null) { s_qre_cost[1] = Number(options.maxQreTotal); }
+        if (s_qre_cost[0] || s_qre_cost[1]) { queryParams.append("qreCosts", JSON.stringify(s_qre_cost)); }
+    
+        let s_fte_hours = [null, null];
+        if (options.minFteHours != null && options.minFteHours !== 0) { s_fte_hours[0] = Number(options.minFteHours); }
+        if (options.maxFteHours != null) { s_fte_hours[1] = Number(options.maxFteHours); }
+        if (s_fte_hours[0] || s_fte_hours[1]) { queryParams.append("FTEhours", JSON.stringify(s_fte_hours)); }
+    
+        let s_subcon_hours = [null, null];
+        if (options.minSubconHours != null && options.minSubconHours !== 0) { s_subcon_hours[0] = Number(options.minSubconHours); }
+        if (options.maxSubconHours != null) { s_subcon_hours[1] = Number(options.maxSubconHours); }
+        if (s_subcon_hours[0] || s_subcon_hours[1]) { queryParams.append("SubconHours", JSON.stringify(s_subcon_hours)); }
+    
+        let s_total_hours = [null, null];
+        if (options.minTotalHours != null && options.minTotalHours !== 0) { s_total_hours[0] = Number(options.minTotalHours); }
+        if (options.maxTotalHours != null) { s_total_hours[1] = Number(options.maxTotalHours); }
+        if (s_total_hours[0] || s_total_hours[1]) { queryParams.append("TotalHours", JSON.stringify(s_total_hours)); }
+    
+        let s_rnd_adjustment = [null, null];
+        if (options.minRndAdjustment != null && options.minRndAdjustment !== 0) { s_rnd_adjustment[0] = Number(options.minRndAdjustment); }
+        if (options.maxRndAdjustment != null) { s_rnd_adjustment[1] = Number(options.maxRndAdjustment); }
+        if (s_rnd_adjustment[0] || s_rnd_adjustment[1]) { queryParams.append("rndAdjustments", JSON.stringify(s_rnd_adjustment)); }
+    
+        let rndFinal = [null, null];
+        if (options.minRndFinal != null && options.minRndFinal !== 0) { rndFinal[0] = Number(options.minRndFinal); }
+        if (options.maxRndFinal != null) { rndFinal[1] = Number(options.maxRndFinal); }
+        if (rndFinal[0] || rndFinal[1]) { queryParams.append("rndFinals", JSON.stringify(rndFinal)); }
+    
+        let s_rd_credits = [null, null];
+        if (options.minRndCredits != null && options.minRndCredits !== 0) { s_rd_credits[0] = Number(options.minRndCredits); }
+        if (options.maxRndCredits != null) { s_rd_credits[1] = Number(options.maxRndCredits); }
+        if (s_rd_credits[0] || s_rd_credits[1]) { queryParams.append("rndCredits", JSON.stringify(s_rd_credits)); }
+    
+        //date filters
+    
+        const surveySentDates = [null, null];
+        if (options.surveySentStartDate ) { surveySentDates[0] = options.surveySentStartDate ; }
+        if (options.surveySentEndDate ) { surveySentDates[1] = options.surveySentEndDate ; }
+        if (surveySentDates[0] || surveySentDates[1]) { queryParams.append("surveySentDates", JSON.stringify(surveySentDates)); }
+    
+    
+        const reminderSentDates = [null, null];
+        if (options.surveyReminderStartDate ) { reminderSentDates[0] = (options.surveyReminderStartDate ); }
+        if (options.surveyReminderEndDate ) { reminderSentDates[1] = options.surveyReminderEndDate ; }
+        if (reminderSentDates[0] || reminderSentDates[1]) { queryParams.append("reminderSentDates", JSON.stringify(reminderSentDates)); }
+    
+        const surveyResponseDates = [null, null];
+        if (options.surveyResponseStartDate ) { surveyResponseDates[0] = (options.surveyResponseStartDate ); }
+        if (options.surveyResponseEndDate ) { surveyResponseDates[1] = options.surveyResponseEndDate  ; }
+        if (surveyResponseDates[0] || surveyResponseDates[1]) { queryParams.append("surveyResponseDates", JSON.stringify(surveyResponseDates)); }
+    
+        const lastUpdatedDates = [null, null];
+        if (options.lastUpdatedStartDate ) { lastUpdatedDates[0] = (options.lastUpdatedStartDate ); }
+        if (options.lastUpdatedEndDate ) { lastUpdatedDates[1] = options.lastUpdatedEndDate ; }
+        if (lastUpdatedDates[0] || lastUpdatedDates[1]) { queryParams.append("lastUpdatedTimestamps", JSON.stringify(lastUpdatedDates)); }
+  
+        if (options?.timesheetId !== null && options?.timesheetId) {
+          queryParams.append("timesheetId", (options.timesheetId));
         }
-        if (filters.spocName?.length) queryParams.append("caseSpocNames", JSON.stringify(filters.spocName));
-        if (filters.spocEmail?.length) queryParams.append("caseSpocEmails", JSON.stringify(filters.spocEmail));
-        if (filters.minTotalExpense != null && filters.minTotalExpense > 0)
-          queryParams.append("minTotalExpense", filters.minTotalExpense);
-        if (filters.maxTotalExpense != null && filters.maxTotalExpense < 2000000)
-          queryParams.append("maxTotalExpense", filters.maxTotalExpense);
-        if (filters.minRnDExpense != null && filters.minRnDExpense > 0)
-          queryParams.append("minRnDExpense", filters.minRnDExpense);
-        if (filters.maxRnDExpense != null && filters.maxRnDExpense < 2000000)
-          queryParams.append("maxRnDExpense", filters.maxRnDExpense);
-        if (filters.minRnDPotential != null && filters.minRnDPotential > 0)
-          queryParams.append("minRnDPotential", filters.minRnDPotential);
-        if (filters.maxRnDPotential != null && filters.maxRnDPotential < 100)
-          queryParams.append("maxRnDPotential", filters.maxRnDPotential);
+        if (options?.projectId !== null && options?.projectId) {
+          queryParams.append("projectId", (options.projectId));
+        }
+  
+        if (options?.sortField != null && options?.sortField) {
+          queryParams.append("sortField", options.sortField)
+        }
+        if (options?.sortOrder != null && options?.sortOrder) {
+          queryParams.append("sortOrder", options.sortOrder)
+        }
+  
 
         if (projectSortParams?.sortField) queryParams.append("sortField", projectSortParams.sortField);
         if (projectSortParams?.sortOrder) queryParams.append("sortOrder", projectSortParams.sortOrder);
@@ -486,6 +596,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   }, [currentState, projectSortParams]);
 
   const applyFiltersAndFetch = (filters) => {
+    console.log("filters applied :", filters);
     if (areFiltersApplied(appliedFilters)) {
       fetchAddedCaseProjects(filters);
     } else {
