@@ -114,11 +114,14 @@ function Documents({
 
 
   useEffect(() => {
+    console.log(data);
     const filteredData = data?.filter(task => (
       task?.documentName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       formattedDate(task?.createdTime)?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.createdBy?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+      task?.createdBy?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.documentType?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+     
       // task?.spocName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
@@ -158,6 +161,7 @@ function Documents({
   };
 
   const handleFormSubmit = async (formData) => {
+
     const apiUrl = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/upload-doc`;
 
     const formDataToSubmit = new FormData();
