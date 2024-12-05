@@ -28,40 +28,38 @@ function CompanyDetailsTableBody({ filledRows = [] }) {
         ? filledRows
         : Array.from({ length: 10 }, (_, index) => filledRows?.[index] || null);
     setRows(rowms);
-   
+
     return (() => {
       setRows([]);
     })
   }, [filledRows]);
   return (
-    <>
-      <TableBody>
-        { Array.isArray(filledRows) && filledRows?.map((row, rowIndex) => (
-          <TableRow key={row?.companyId}>
-           
-            <ContactTableCell
-              id={row?.contactId}
-              name={row?.employeeId}
-              nameLength={10}
-            />
-            <ContactTableCell
-              id={row?.contactId}
-              name={
-                row?.firstName || row?.lastName
-                  ? (row?.firstName && row.firstName) + " " + (row?.lastName ? row.lastName : "")
-                  : ""
-              }
-              nameLength={25}
-            />
-            <TableCell sx={{...cellStyle, textAlign: "left"}}>{row?.employeeTitle || ""}</TableCell>
-            <TableCell sx={{...cellStyle, textAlign: "left"}}>{row?.employementType || ""}</TableCell>
-            <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-              {row?.email || ""}
-            </TableCell>
-          </TableRow>
-        ))}
-      </TableBody>
-    </>
+    <TableBody>
+      {Array.isArray(filledRows) && filledRows?.map((row, rowIndex) => (
+        <TableRow key={row?.companyId}>
+
+          <ContactTableCell
+            id={row?.contactId}
+            name={row?.employeeId}
+            nameLength={10}
+          />
+          <ContactTableCell
+            id={row?.contactId}
+            name={
+              row?.firstName || row?.lastName
+                ? (row?.firstName && row.firstName) + " " + (row?.lastName ? row.lastName : "")
+                : ""
+            }
+            nameLength={25}
+          />
+          <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.employeeTitle || ""}</TableCell>
+          <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.employementType || ""}</TableCell>
+          <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+            {row?.email || ""}
+          </TableCell>
+        </TableRow>
+      ))}
+    </TableBody>
   );
 }
 

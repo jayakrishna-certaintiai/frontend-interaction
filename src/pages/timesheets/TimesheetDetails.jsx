@@ -394,6 +394,7 @@ function TimesheetDetails() {
           >
             <TimesheetInfoboxHeader
               head1={data?.timesheetIdentifier}
+              timesheetId={data?.timesheetId}
               head={data?.originalFileName}
               downloadPermission={isDownload}
               uploadPermission={isReUpload}

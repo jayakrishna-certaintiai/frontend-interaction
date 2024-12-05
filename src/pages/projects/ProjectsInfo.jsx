@@ -27,6 +27,7 @@ import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
 import { Authorization_header } from "../../utils/helper/Constant";
 import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
+import InfoboxHeader from "../../components/Common/InfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -668,19 +669,25 @@ function ProjectsInfo() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <ProjectsInfoboxHeader
+            <InfoboxHeader
+              head={selectedProject?.projectName}
+              projectId={details?.overview[0]?.projectId}
+              page={"projects"}
+              downloadPermission={isDownload}
+            />
+            {/* <ProjectsInfoboxHeader
               // head1={details?.overview[0]?.projectCode}
               // head={details?.overview[0]?.projectName}
-              // projectId={details?.overview[0]?.projectId}
+              projectId={details?.overview[0]?.projectId}
               head1={selectedTab?.projectCode}
               head={selectedTab?.projectName}
-              projectId={selectedTab?.projectId}
+              // projectId={selectedTab?.projectId}
               page={"project"}
               downloadPermission={isDownload}
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-            />
+            /> */}
             <ProjectsInfoboxTable
               info={details?.overview[0]}
               onSelectedChange={handleSelectedTab}

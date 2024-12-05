@@ -252,6 +252,10 @@ function ProjectsInfoboxHeader({
                 api = `${BaseURL}/api/v1/company/${comId}/trigger-ai`;
 
             }
+            console.log("projectId", projectId);
+            console.log("comId", comId);
+
+
             const response = await axios.post(api, {}, Authorization_header());
             response && setLoading(false);
             if (!loading) {
@@ -374,9 +378,6 @@ function ProjectsInfoboxHeader({
                 <Box sx={styles.paddingLeftBox}>
                     <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
                         {/* <span style={styles.appleSpan}>{head1} <ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /> </span> */}
-                        {projectId && (
-                            <span style={{ ...styles.optionalIdentifierStyle }}>{projectId} - </span>
-                        )}
                         {head}
                     </Typography>
                 </Box>
