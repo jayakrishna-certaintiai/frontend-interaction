@@ -27,6 +27,7 @@ import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
 import { Authorization_header } from "../../utils/helper/Constant";
 import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
+import InfoboxHeader from "../../components/Common/InfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -40,11 +41,11 @@ const tableData = {
     "Project ID",
     "Task Description",
     "Employee",
-    "R&D Classification",
+    "QRE Classification",
     "Hourly Rate",
     "Task Effort(Hrs)",
     "Total Expense",
-    "R&D Expense",
+    "QRE Expense",
     "Created By",
     "Created Time",
     "Modified By",
@@ -58,7 +59,7 @@ const tableData = {
       taskID: "43568",
       taskDesc: "Task Description",
       employee: "Ezra Romero",
-      rndClassification: "R&D",
+      rndClassification: "QRE",
       hourlyRate: "$ 70.00",
       taskEffort: "8.00",
       totalExpense: "$ 560.00",
@@ -68,7 +69,7 @@ const tableData = {
 };
 function ProjectsInfo() {
   const arr = [
-    { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    // { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
     { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
@@ -85,7 +86,7 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [selectedTab, setSelectedTab] = useState("Financial");
+  const [selectedTab, setSelectedTab] = useState("Details");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
 
@@ -143,7 +144,7 @@ function ProjectsInfo() {
       case "Total Expense":
         sortField = "totalExpense";
         break;
-      case "R&D Expense":
+      case "QRE Expense":
         sortField = "rndCost";
         break;
       default:
@@ -181,7 +182,7 @@ function ProjectsInfo() {
     setSelectedProject(selectedItemData);
     setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
-    fetchProjectDetails();
+    // fetchProjectDetails();
   };
 
   const handleDocumentUploadSuccess = () => {
@@ -668,19 +669,28 @@ function ProjectsInfo() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <ProjectsInfoboxHeader
-              // head1={details?.overview[0]?.projectCode}
-              // head={details?.overview[0]?.projectName}
-              // projectId={details?.overview[0]?.projectId}
-              head1={selectedTab?.projectCode}
-              head={selectedTab?.projectName}
-              projectId={selectedTab?.projectId}
-              page={"project"}
+            <InfoboxHeader
+              head={selectedProject?.projectName}
+              projectId={details?.overview[0]?.projectId}
+              page={"projects"}
               downloadPermission={isDownload}
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
             />
+            {/* <ProjectsInfoboxHeader
+              // head1={details?.overview[0]?.projectCode}
+              // head={details?.overview[0]?.projectName}
+              projectId={details?.overview[0]?.projectId}
+              head1={selectedTab?.projectCode}
+              head={selectedTab?.projectName}
+              // projectId={selectedTab?.projectId}
+              page={"project"}
+              downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+            /> */}
             <ProjectsInfoboxTable
               info={details?.overview[0]}
               onSelectedChange={handleSelectedTab}

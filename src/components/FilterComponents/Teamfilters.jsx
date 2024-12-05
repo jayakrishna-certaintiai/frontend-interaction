@@ -198,7 +198,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
         { label: 'Hourly Rate' },
         // { label: 'Total Hours' },
         { label: 'Total Expense' },
-        { label: 'R&D Expense' },
+        { label: 'QRE Expense' },
     ];
 
     const handleSearchInputChange = (event) => {
@@ -477,7 +477,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                                         ? showProjectRoles
                                                                         : field.label === "Total Expense"
                                                                             ? showTotalExpense
-                                                                            : field.label === "R&D Expense"
+                                                                            : field.label === "QRE Expense"
                                                                                 ? showRnDExpense
                                                                                 : field.label === "Hourly Rate"
                                                                                     ? showTotalHourlyrate
@@ -510,7 +510,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                                             totalExpense: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Expense") {
+                                                                } else if (field.label === "QRE Expense") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDExpense(true);
                                                                     } else {
@@ -615,7 +615,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Expense' && (
+                                            {field.label === 'QRE Expense' && (
                                                 <Collapse in={showRnDExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField

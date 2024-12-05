@@ -10,9 +10,6 @@ import axios from 'axios';
 import { Authorization_header } from '../../utils/helper/Constant';
 
 
-const token = localStorage.getItem("tokens");
-const token_obj = JSON.parse(token);
-
 const styles = {
     paperStyle: {
         boxShadow: "0px 3px 6px #0000001F",
@@ -90,14 +87,6 @@ const styles = {
         transition: "transform 0.3s ease",
     },
     sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
-    inputBase: {
-        borderRadius: "20px",
-        height: "40px",
-        border: "1px solid #c4c4c4",
-        pl: 1,
-        mb: 0.5,
-        width: "600px",
-    },
     box1Style: {
         display: "flex",
         flexDirection: "column",
@@ -200,14 +189,14 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
             }
             return response;
         })(),
-        {
-            loading: "Updating the SPOC details...",
-            success: respose => respose?.data?.message || "Spoc details updated successfully",
-            error: response => response?.error?.message || "Failed to update SPOC details",
-        }
-    )
+            {
+                loading: "Updating the SPOC details...",
+                success: respose => respose?.data?.message || "Spoc details updated successfully",
+                error: response => response?.error?.message || "Failed to update SPOC details",
+            }
+        )
 
-       
+
         setSelectedProjects([]);
     }
 
@@ -237,7 +226,7 @@ const SpocIncludeProjectsModal = ({ open, handleClose, updatePurpose, projects, 
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-                          
+
                             <SpocSelectProjectModal projects={projects} handleSelectProjects={handleSelectProjects} handleSelectAllProjects={handleSelectAllProjects} updatePurpose={updatePurpose} getFilteredProjects={getFilteredProjects} />
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>

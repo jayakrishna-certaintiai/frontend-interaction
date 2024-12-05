@@ -78,7 +78,7 @@ const LineChart = ({ totalExpense, rndExpense, date, symbol, currency }) => {
 
       },
       {
-        name: "R&D Expense",
+        name: "QRE Expense",
         data: rndExpense,
         type: 'spline',
         color: "#FD5707",

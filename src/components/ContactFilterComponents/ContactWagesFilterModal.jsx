@@ -156,28 +156,6 @@ const ContactWagesFilterModal = ({ open, handleClose, contactId, getFilterParams
         getWagesFilterFields();
     }, []);
 
-    // useEffect(() => {
-    //     const params = {};
-    //     if (annualSalary?.min) {
-    //         params.minAnnualSalary = annualSalary?.min;
-    //     } if (annualSalary?.max) {
-    //         params.maxAnnualSalary = annualSalary?.max;
-    //     } if (hourlyRate?.min) {
-    //         params.minHourlyRate = hourlyRate?.min;
-    //     } if (hourlyRate?.max) {
-    //         params.maxHourlyRate = hourlyRate?.max;
-    //     } if (startDate?.min) {
-    //         params.minStartDate = startDate?.min;
-    //     } if (startDate?.max) {
-    //         params.maxStartDate = startDate?.max;
-    //     } if (endDate?.min) {
-    //         params.minEndDate = endDate?.min;
-    //     } if (endDate?.max) {
-    //         params.maxEndDate = endDate?.max;
-    //     }
-    //     getFilterParams({ params });
-    // }, [annualSalary, hourlyRate, startDate, endDate]);
-
     const handleFilterChange = ({ field, scale, value }) => {
         if (field === "AnnualSalary") {
             const numericValue = Number(value);

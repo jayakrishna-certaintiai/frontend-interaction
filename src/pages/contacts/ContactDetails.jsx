@@ -40,7 +40,7 @@ function ContactDetails() {
     { name: "Details", isAuth: useHasAccessToFeature("F034", "P000000003") },
     { name: "Projects", isAuth: useHasAccessToFeature("F035", "P000000003") },
     {
-      name: "R&D Expense",
+      name: "QRE Expense",
       isAuth: useHasAccessToFeature("F036", "P000000003"),
     },
     { name: "Wages", isAuth: useHasAccessToFeature("F037", "P000000003") },
@@ -103,11 +103,11 @@ function ContactDetails() {
     setProjectsFilterState(params);
   }
 
-  const getRndFilterParams = ( params ) => {
+  const getRndFilterParams = (params) => {
     setRndFilterState(params);
   }
 
-  const getWagesFilterParams = ( params ) => {
+  const getWagesFilterParams = (params) => {
     setWagesFilterState(params);
   }
 
@@ -499,11 +499,12 @@ function ContactDetails() {
           >
             <ContactInfoboxHeader
               head1={data?.employeeId}
-              head={
-                data?.firstName && data?.lastName
-                  ? data?.firstName + " " + data?.lastName
-                  : ""
-              }
+              // head={
+              //   data?.firstName && data?.lastName
+              //     ? data?.firstName + " " + data?.lastName
+              //     : ""
+              // }
+              head={data?.firstName}
               page={"contact"}
               downloadPermission={isDownload}
               data={filteredRows}
@@ -548,7 +549,7 @@ function ContactDetails() {
                   />
                 )}
               {useHasAccessToFeature("F036", "P000000003") &&
-                selectedTab === "R&D Expense" && (
+                selectedTab === "QRE Expense" && (
                   <RndExpenseTab
                     data={contactRnd}
                     modifiedBy={contactRnd?.modifiedBy}

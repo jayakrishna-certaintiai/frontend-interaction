@@ -7,7 +7,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import SearchIcon from "@mui/icons-material/Search";
 import MinMaxFilter from "../FilterComponents/MinMaxFilter";
 import ActionButton from "../FilterComponents/ActionButton";
-import { ProjectTeamContext } from "../../context/ProjectTeammemberContext";
+import { ProjectTeammemberContext } from "../../context/ProjectTeammemberContext";
 
 const styles = {
     drawerPaper: {
@@ -176,7 +176,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [clearTeamMemberFilterTrigger, setClearTeamMemberFilterTrigger] = useState(false);
     const [triggerFilter, setTriggerFilter] = useState(false);
-    const { getFilterstate, triggerClear, setTriggerClear } = useContext(ProjectTeamContext)
+    const { getFilterstate, triggerClear, setTriggerClear } = useContext(ProjectTeammemberContext)
 
     const handleSearchInputChange = (event) => {
         const value = event.target.value.toLowerCase();
@@ -232,7 +232,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
         setRndHours({ min: null, max: null });
         setShowRndCost(false);
         setRndCost({ min: null, max: null });
-    
+
         // Reset error messages (if any)
         setHourlyRateError("");
         setTotalHoursError("");
@@ -240,17 +240,17 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
         setRndPotentialError("");
         setRndHoursError("");
         setRndCostError("");
-    
+
         // Clear search term (optional)
         setSearchTerm("");
-    
+
         // Make the network call
         // setTimeout(() => {
         //     applyFilters();
         // }, 1000);
         setTriggerFilter(true);
         setTriggerClear(false);
-         // Or invoke the appropriate network call function here
+        // Or invoke the appropriate network call function here
     };
 
     useEffect(() => {

@@ -155,13 +155,17 @@ function CompanyContacts({
   }
 
   useEffect(() => {
+    console.log(data);
     const filteredData = data?.filter(task => (
       task?.firstName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.lastName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       (task?.firstName + " " + task?.lastName)?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.employeeTitle?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.employementType?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.phone?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.email?.toString().toLowerCase().includes(search?.toString().toLowerCase())
+      task?.email?.toString().toLowerCase().includes(search?.toString().toLowerCase()) ||
+      task?.companyId?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.employeeId?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
     ))
     setFilteredRows(filteredData);
   }, [search, data])
@@ -287,10 +291,11 @@ function CompanyContacts({
             maxHeight: "50vh",
             flexGrow: 1,
             marginLeft: filterPanelOpen ? '280px' : '0',
-            // px: 2,
             borderTopLeftRadius: filterPanelOpen ? "20px" : "0",
             borderTopRightRadius: filterPanelOpen ? "20px" : "0",
-            overflow: "hidden",
+            // overflow: "hidden",
+            maxHeight: '50vh', // Controls the scrollable area height
+            overflowY: 'auto', // Enables vertical scrolling
           }}
         >
           <Table aria-label="simple table" stickyHeader>
