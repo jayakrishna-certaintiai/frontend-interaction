@@ -823,20 +823,20 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                 maxSubconCost: selectedSubconCost?.max
             }),
             ...((selectedTotalProjectCost?.min || selectedTotalProjectCost?.max) && {
-                minminTotalProjectCost: selectedTotalProjectCost?.min,
+                minTotalProjectCost: selectedTotalProjectCost?.min,
                 maxTotalProjectCost: selectedTotalProjectCost?.max
             }),
             ...((selectedQreFte?.min || selectedQreFte?.max) && {
-                minQreFte: selectedTotalProjectCost?.min,
-                maxQreFte: selectedTotalProjectCost?.max
+                minQreFte: selectedQreFte?.min,
+                maxQreFte: selectedQreFte?.max
             }),
             ...((selectedQreSubcon?.min || selectedQreSubcon?.max) && {
                 minQreSubcon: selectedQreSubcon?.min,
                 maxQreSubcon: selectedQreSubcon?.max
             }),
-            ...((selectedQreFinal?.min || selectedQreFinal?.max) && {
-                minQreTotal: selectedQreFinal?.min,
-                maxQreTotal: selectedQreFinal?.max
+            ...((selectedTotalQre?.min || selectedTotalQre?.max) && {
+                minQreTotal: selectedTotalQre?.min,
+                maxQreTotal: selectedTotalQre?.max
             }),
             ...((selectedProjectHoursFte?.min || selectedProjectHoursFte?.max) && {
                 minFteHours: selectedProjectHoursFte?.min,
@@ -863,7 +863,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                 maxRndCredits: selectedQreCredits?.max
             })
         };
-        // console.log("filters, case-projects-filters :", filters);
+        console.log("filters, case-projects-filters :", filters);
         fetchFilterProjectsList(filters);
     };
 
@@ -1429,7 +1429,7 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                                             )}
                                             {field.label === "Project Hours - FTE" && (
                                                 <Collapse in={showFteHours}>
-                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedProjectHoursFte?.min} maxValue={selectedProjectHoursTotal?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={projectHoursFteError} field={"Project Hours - FTE"} />
+                                                    <MinMaxFilter minName={"min"} maxName={"max"} minValue={selectedProjectHoursFte?.min} maxValue={selectedProjectHoursFte?.max} handleFilterChange={handleFilterChange} minPlaceholder={"Min Value"} maxPlaceholder={"Max Value"} positiveNumberError={projectHoursFteError} field={"Project Hours - FTE"} />
                                                 </Collapse>
                                             )}
                                             {field.label === "Project Hours - Sub-Con" && (
