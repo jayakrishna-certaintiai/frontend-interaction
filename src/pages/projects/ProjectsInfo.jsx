@@ -674,6 +674,9 @@ function ProjectsInfo() {
               projectId={details?.overview[0]?.projectId}
               page={"projects"}
               downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
             />
             {/* <ProjectsInfoboxHeader
               // head1={details?.overview[0]?.projectCode}
