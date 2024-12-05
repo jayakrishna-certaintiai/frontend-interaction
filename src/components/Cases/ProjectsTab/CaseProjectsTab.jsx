@@ -1090,7 +1090,11 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
 
                           {row?.s_subcon_cost ? formatCurrency(row?.s_subcon_cost, "en-US", row?.currency || "USD") : ""}
                         </TableCell>
+                        {/* <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndPotential) : ""}
+                        </TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
+
                           {row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
@@ -1137,6 +1141,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {row?.s_pending_data || ""}
+
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {row?.s_timesheet_status || ""}
