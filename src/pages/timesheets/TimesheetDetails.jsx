@@ -87,6 +87,9 @@ function TimesheetDetails() {
       setData(selectedItemData);
     }
   };
+  console.log("timesheetId", data?.timesheetIdentifier);
+  console.log("filteredData", filteredData);
+
 
   useEffect(() => {
     if (timesheets) {
@@ -394,6 +397,7 @@ function TimesheetDetails() {
           >
             <TimesheetInfoboxHeader
               head1={data?.timesheetIdentifier}
+              timesheetId={data?.timesheetId}
               head={data?.originalFileName}
               downloadPermission={isDownload}
               uploadPermission={isReUpload}

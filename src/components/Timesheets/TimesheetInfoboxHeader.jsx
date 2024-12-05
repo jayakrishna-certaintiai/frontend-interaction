@@ -98,6 +98,7 @@ function TimesheetInfoboxHeader({
   head,
   head1,
   data,
+  timesheetId,
   downloadPermission = true,
   uploadPermission = true,
   fieldMapping, onItemSelected, page
@@ -196,6 +197,7 @@ function TimesheetInfoboxHeader({
   const handleModalClose = () => {
     setIsModalOpen(false);
   };
+  console.log("data?.timesheetId", data?.timesheetId);
 
   const handleFormSubmit = async (formData) => {
     const apiUrl = `${BaseURL}/api/v1/timesheets/${localStorage.getItem(
@@ -232,7 +234,7 @@ function TimesheetInfoboxHeader({
     try {
       let api;
       if (true) {
-        api = `${BaseURL}/api/v1/timesheets/${data?.timesheetId}/trigger-ai`;
+        api = `${BaseURL}/api/v1/timesheets/${timesheetId}/trigger-ai`;
       }
       const response = await axios.post(api, {}, Authorization_header());
       response && setLoading(false);
@@ -269,13 +271,13 @@ function TimesheetInfoboxHeader({
 
           {uploadPermission && (
             <><Tooltip title="Reupload File">
-              <Button
+              {/* <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={openModal}
               >
                 <FileUpload style={{ fontSize: "20px" }} />
-              </Button>
+              </Button> */}
             </Tooltip>
               <Button
                 variant="contained"
