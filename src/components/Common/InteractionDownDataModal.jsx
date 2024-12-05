@@ -1,237 +1,206 @@
-import { Box, Button, Modal, Paper, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react'
-import { BaseURL } from '../../constants/Baseurl';
-import toast from 'react-hot-toast';
-import axios from 'axios';
-import DocumentFormatSelect from '../Documents/DocumentFormatSelect';
-import DownloadDataModal from './DownloadDataModal';
+import SearchIcon from "@mui/icons-material/Search";
+import { Box, Checkbox, CircularProgress, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow } from '@mui/material';
+import DataProjectTableCell from '../Common/DataProjectTableCell';
+
 const styles = {
-    paperStyle: {
-        boxShadow: "none",
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
-        borderRadius: "20px",
-        margin: "auto",
-        width: 600,
-        height: "800",
-        position: "absolute",
-        transform: "translate(-0%, -0%)",
-        border: "none",
-        borderBottom: "1px solid #E4E4E4",
-    },
-    titleStyle: {
-        textAlign: "left",
-        fontWeight: 600,
-        fontSize: "110px",
-    },
-    buttonStyle: {
-        mr: 1,
-        borderRadius: "20px",
-        textTransform: "capitalize",
-        backgroundColor: "#9F9F9F",
-        "&:hover": { backgroundColor: "#9F9F9F" },
-    },
-    uploadButtonStyle: {
-        borderRadius: "20px",
-        textTransform: "capitalize",
-        backgroundColor: "#00A398",
-        "&:hover": { backgroundColor: "#00A398" },
-    },
-    modalStyle: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-    },
-    buttonBox: {
-        mt: 1,
-        display: "flex",
-        justifyContent: "flex-end",
-        px: 2,
-        mb: 2,
-    },
     label: {
         color: "#404040",
         fontSize: "14px",
+        fontWeight: 600,
     },
     inputBase: {
         borderRadius: "20px",
         height: "40px",
         border: "1px solid #E4E4E4",
         pl: 1,
-        mb: 0.5,
-        width: "600px",
+        width: "200px",
     },
-    box1Style: {
+    iconStyle: { fontSize: "17px", color: "#00A398" },
+    paperStyle: {
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
-        pl: -15,
-        borderBottom: "1px solid #E4E4E4",
-        alignItems: "center",
+        gap: "0 2rem",
+        margin: "auto",
+        width: "100%",
+        height: "300px",
+        marginTop: "10px",
+    },
+    searchIconStyle: {
+        color: "#9F9F9F",
+        ml: "3px",
+        mr: "-3px",
+        width: "20px",
+        height: "20px",
+    },
+    cellStyle: {
+        whiteSpace: "nowrap",
+        borderRight: "1px solid #ddd",
+        // borderLeft: "1px solid #ddd",
+        textAlign: "center",
+        fontSize: "13px",
+        py: 0,
+    },
+    headerRowStyle: {
+        backgroundColor: "rgba(64, 64, 64, 0.1)",
+        height: "10px"
     },
 };
-const documentType = ["pdf", "docx",];
-const InteractionDownDataModal = ({ open, usedfor, handleClose, updatePurpose, projects, postUpdate, }) => {
-    const [selectedSummary, setSelectedSummary] = useState([]);
-    const [summaryError, setSummaryError] = useState("");
+const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectAllSummary, updatePurpose, getFilteredSummary }) => {
+    const [search, setSearch] = useState("");
     const [filteredSummary, setFilteredSummary] = useState([]);
-    const [docTypeError, setDocTypeError] = useState("");
-    const [selectedDocumentType, setSelectedDocumentType] = useState(documentType[0]);
+    const [selected, setSelected] = useState([]);
+    const [selectedAllSummary, setSelectedAllSummary] = useState([]);
+    const [page, setPage] = useState(0);
+    const [rowsPerPage, setRowsPerPage] = useState(5);
+    const [loading, setLoading] = useState(false);
+    const [newFilteredSummary, setNewFilteredSummary] = useState([]);
     useEffect(() => {
-        setSelectedDocumentType([]);
-        setSelectedSummary([]);
-    }, [open]);
+        getFilteredSummary(newFilteredSummary);
+    }, [newFilteredSummary])
     useEffect(() => {
-        if (selectedSummary.length > 0) {
-            setSummaryError("");
+        if (filteredSummary && filteredSummary.length) {
+            const newSummary = filteredSummary.filter(p => p?.status?.toLocaleLowerCase() != "response received");
+            setNewFilteredSummary(newSummary);
         }
-    }, [selectedSummary]);
-    const handleSelectSummary = (projectId, checked) => {
-        if (checked) {
-            setSelectedSummary([...selectedSummary, projectId]);
-            setSummaryError("");
+    }, [filteredSummary])
+    const handleSummarySelectAllClick = (e) => {
+        if (e.target.checked) {
+            const allSelectedSummary = newFilteredSummary.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.TechnicalSummaryId);
+            setSelectedAllSummary(allSelectedSummary);
+            setSelected(allSelectedSummary);
         } else {
-            const updateSummary = selectedSummary.filter(pr => pr !== projectId);
-            setSelectedSummary(updateSummary);
+            setSelectedAllSummary([]);
+            setSelected([]);
         }
+        handleSelectAllSummary(e.target.checked);
     }
-    const getFilteredSummary = (filteredSummary) => {
-        setFilteredSummary(filteredSummary);
-    }
-    const handleSelectAllSummary = (checked) => {
-        if (checked) {
-            const allSummary = filteredSummary.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Summary" ? pr.TechnicalSummaryId : ""))
-            setSelectedSummary(allSummary);
-            setSummaryError("");
-        } else {
-            setSelectedSummary([]);
-        }
-    }
-    const handleDownload = async () => {
-        let isValid = true;
-        if (!selectedDocumentType || selectedDocumentType?.length === 0) {
-            setDocTypeError("Please select document format!");
-            isValid = false;
-        } else {
-            setDocTypeError("");
-        }
-        if (selectedSummary?.length === 0) {
-            setSummaryError("Please select at least one summary to download.");
-            isValid = false;
-        } else {
-            setSummaryError("");
-        }
-        if (!isValid) return;
-        try {
-            const token = localStorage.getItem("tokens");
-            const token_obj = JSON.parse(token);
-            const currentDocumentType = selectedDocumentType;
-            const response = await axios.get(
-                `${BaseURL}/api/v1/projects/download-technicalSummary-report`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${token_obj?.accessToken}`,
-                    },
-                    params: {
-                        technicalSummaryIds: JSON.stringify(selectedSummary),
-                        format: currentDocumentType,
-                    },
-                    responseType: "blob",
-                }
+    useEffect(() => {
+        if (projects) {
+            const trimmedSearch = search.trim();
+
+            const filteredData = projects.filter((task) =>
+                task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.Code?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.TechnicalSummaryIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.Status?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
-            if (response.data) {
-                const blob = new Blob([response.data], {
-                    type: "application/zip",
-                });
-                const blobUrl = window.URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = blobUrl;
-
-                const contentDisposition = response.headers["content-disposition"];
-                let fileName = "technical-summary-report.zip";
-                if (contentDisposition) {
-                    fileName = contentDisposition
-                        .split("filename=")[1]?.replace(/"/g, "") || fileName;
-                }
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                link.remove();
-
-                toast.success("File downloaded successfully.");
-                handleClose();
-                postUpdate();
-            } else {
-                toast.error("Failed to download. No data received.");
-            }
-        } catch (error) {
-            toast.error(error.response?.data?.message || "Error downloading file.");
+            setFilteredSummary(filteredData)
         }
-    };
-    const handleDocumentTypeChange = (type) => {
-        setSelectedDocumentType(type);
-        if (type) {
-            setDocTypeError("");
+    }, [search])
+    const handleClick = (event, id) => {
+        const selectedIndex = selected.indexOf(id);
+        let newSelected = [];
+        if (selectedIndex === -1) {
+            newSelected = newSelected.concat(selected, id);
+        } else if (selectedIndex === 0) {
+            newSelected = newSelected.concat(selected.slice(1))
+        } else if (selectedIndex === selected.length - 1) {
+            newSelected = newSelected.concat(selected.slice(0, -1));
+        } else if (selectedIndex > 0) {
+            newSelected = newSelected.concat(selected.slice(0, selectedIndex), selected.slice(selectedIndex + 1));
         }
-    };
-    const handleCloseModal = () => {
-        setDocTypeError("");
-        setSummaryError("");
-        setSelectedDocumentType(documentType[0]);
-        setSelectedSummary([]);
-        handleClose();
-    };
+        setSelected(newSelected);
+        if (event.target.checked) {
+            setSelected([...selected, id]);
+            handleSelectSummary(id, event.target.checked);
+        } else {
+            setSelected(selected.filter(p => p !== id));
+            handleSelectSummary(id, event.target.checked);
+        }
+    }
+    const handlePageChange = (newPage) => {
+        setPage(newPage);
+    }
+    const handleRowsPerPageChange = (event) => {
+        setRowsPerPage(parseInt(event.target.value, 10));
+        setPage(0);
+    }
+    const isSelected = (id) => { return selected.indexOf(id) !== -1 };
 
     return (
-        <Modal open={open} onClose={(event) => {
-            handleCloseModal();
-            setSelectedDocumentType(documentType[0]);
-        }}
-            sx={styles.modalStyle}
-            id="update-modal"
-        >
-            <Paper sx={styles.paperStyle}>
-                <Box sx={{ ...styles.box1Style, py: 1, }}>
-                    <Box sx={{ display: "flex", flexDirection: "column", py: 1, ml: 3, width: "96%", alignItems: "left", justifyContent: "flex-start", mb: -2, }}>
-                        <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "15px", mb: 0, borderBottom: "1px solid #E4E4E4", width: "100%", }}>
-                            Download Summary
-                        </Typography>
-                    </Box>
-                    <Box sx={{ display: "flex", alignItems: "center", ml: 6, mt: 1 }}>
-                        <DocumentFormatSelect
-                            docType={documentType}
-                            error={docTypeError}
-                            selectedDocumentType={selectedDocumentType}
-                            setSelectedDocumentType={handleDocumentTypeChange}
-                            sx={{ marginBottom: 20 }}
-                            usedfor={usedfor}
-                        />
-                    </Box>
-                    <form>
-                        <Box sx={{ height: "90%" }}>
-                            <DownloadDataModal
-                                projects={projects}
-                                handleSelectSummary={handleSelectSummary}
-                                handleSelectAllSummary={handleSelectAllSummary}
-                                updatePurpose={updatePurpose}
-                                getFilteredSummary={getFilteredSummary}
-                                documentType={documentType}
-                            />
-                            {summaryError && (<Typography color="error" sx={{ mt: 1 }}>{summaryError}</Typography>)}
-                        </Box>
-                        <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box><Typography>Selected {selectedSummary?.length || 0} {updatePurpose} out of {filteredSummary?.length || 0}</Typography></Box>
-                            <Box sx={styles.buttonBox}>
-                                <Button variant='contained' sx={styles.buttonStyle} onClick={handleCloseModal}>Cancel</Button>
-                                <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => { e.preventDefault(); handleDownload(); }}>Download</Button>
-                            </Box>
-                        </Box>
-                    </form>
-                </Box>
-            </Paper>
-        </Modal>
-    );
+        <Paper sx={styles.paperStyle}>
+            <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
+                {/* <InputBase type='text' value={search} placeholder='Search...' onChange={e => setSearch(e.target.value)} startAdornment={<InputAdornment position='start'> <SearchIcon sx={styles.searchIconStyle} /> </InputAdornment>} sx={{ ...styles.inputBase, width: "30%", alignItems: "right" }} /> */}
+            </Box>
+            <Box sx={{ px: 2 }}>
+                <TableContainer sx={{ height: 300 }} >
+                    <Table stickyHeader aria-label="simple table">
+                        <TableHead>
+                            <TableRow sx={styles.headerRowStyle}>
+                                <TableCell padding='checkbox' sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC" }}>
+                                    <Checkbox color='success' onChange={e => handleSummarySelectAllClick(e)} inputProps={{ "aria-label": "select all desserts" }} />
+                                </TableCell>
+                                <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", backgroundColor: "#ECECEC", }} >{updatePurpose.slice(0, -1)} Id</TableCell>
+                                <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", backgroundColor: "#ECECEC", }}>Project Name</TableCell>
+                                <TableCell sx={{ ...styles?.cellStyle, textAlign: "left", backgroundColor: "#ECECEC", }}>Project Code</TableCell>
+                            </TableRow>
+                        </TableHead>
+                        <TableBody>
+                            {newFilteredSummary?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
+                                const newRow = {};
+                                if (updatePurpose === "Summary") {
+                                    newRow.id = row?.TechnicalSummaryId;
+                                    newRow.Code = row?.TechnicalSummaryIdentifier;
+                                    newRow.Status = row?.Status;
+                                    newRow.caseCode = row?.caseCode;
+                                    newRow.projectName = row?.projectName;
+                                }
+                                const isItemSelected = isSelected(newRow.id);
+                                const labelId = `enhanced-table-checkbox-${index}`;
+                                return (
+                                    <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={newRow?.id} selected={isItemSelected} sx={{ cursor: "pointer" }}>
+                                        <TableCell padding='checkbox'>
+                                            <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
+                                                <Checkbox onClick={event => {
+                                                    handleClick(event, newRow?.id)
+                                                }} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
+                                            </div>
+                                        </TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{(newRow?.Code || "")}</TableCell>
+                                        <DataProjectTableCell id={row?.projectId} name={`${row?.ProjectName}`} />
+                                        <DataProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
+                                    </TableRow>
+                                )
+                            })}
+                        </TableBody>
+                    </Table>
+                    {loading && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+
+                            }}
+                        >
+                            <CircularProgress sx={{ color: "#00A398" }} />
+                        </div>
+                    )}
+                    {newFilteredSummary?.length === 0 && (
+                        <div
+                            style={{
+                                display: "flex",
+                                justifyContent: "center",
+                                marginTop: "50px",
+                            }}
+                        >
+                            No {updatePurpose} found.
+                        </div>)}
+                </TableContainer>
+                <TablePagination
+                    rowsPerPageOptions={[5, 10, 25]}
+                    component="div"
+                    count={newFilteredSummary?.length}
+                    rowsPerPage={rowsPerPage}
+                    page={page}
+                    onPageChange={handlePageChange}
+                    onRowsPerPageChange={handleRowsPerPageChange}
+                    sx={{ marginTop: "-70px" }}
+                />
+            </Box>
+        </Paper>
+    )
 }
 
-export default InteractionDownDataModal
+export default InteractionDownDataModal;

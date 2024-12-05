@@ -219,6 +219,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
     const handleClose = () => {
         setShowUpdateSpocModal(false);
+        setShowUpdateDownloadModal(false);
     };
 
     const filteredColumns = (usedfor === 'project') ? columns.filter(column => column != "Interaction History") : columns;
@@ -290,7 +291,6 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
         const payload = { headers: Authorization_header().headers };
         setLoader(true);
-
         try {
             const response = await axios.get(url, payload);
             setInteractionData(response?.data?.data || []);
@@ -587,7 +587,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         )}
                     </Drawer>
                     <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-500px", mr: -1, alignItems: "right" }} />
-                    <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "20%", marginRight: "-80px" }}>
+                    {/* <Box sx={{ ml: "20px" }}>
                         <Tooltip title="Download Summary">
                             <Button
                                 variant="contained"
@@ -606,8 +606,26 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                                 <Download sx={{ height: 20 }} />
                             </Button>
                         </Tooltip>
-                    </Box>
+                    </Box> */}
                     <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
+                        <Tooltip title="Download Summary">
+                            <Button
+                                variant="contained"
+                                sx={{
+                                    borderRadius: "10px",
+                                    backgroundColor: "#00A398",
+                                    height: "2.2em",
+                                    minWidth: "5px",
+                                    padding: "0 0.5em",
+                                    "&:hover": {
+                                        backgroundColor: "#00A398",
+                                    },
+                                }}
+                                onClick={handleDownlaodOpen}
+                            >
+                                <Download sx={{ height: 20 }} />
+                            </Button>
+                        </Tooltip>
                         <Tooltip title="Update SPOC">
                             <Button
                                 variant="contained"
@@ -718,7 +736,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                     open={showUpdateDownloadModal}
                     handleClose={handleClose}
                     updatePurpose={UpdatePurposeRef.current}
-                    projects={summaryDatas}
+                    projects={interactionData}
                     postUpdate={getAllInteractions}
                     usedfor="project"
                 />

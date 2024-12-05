@@ -4,6 +4,7 @@ import { BaseURL } from '../../constants/Baseurl';
 import toast from 'react-hot-toast';
 import axios from 'axios';
 import DocumentFormatSelect from '../Documents/DocumentFormatSelect';
+import InteractionDownDataModal from './InteractionDownDataModal';
 // import DownloadDataModal from './DownloadDataModal';
 const styles = {
     paperStyle: {
@@ -210,14 +211,14 @@ const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, pr
                     </Box>
                     <form>
                         <Box sx={{ height: "90%" }}>
-                            {/* <DownloadDataModal
+                            <InteractionDownDataModal
                                 projects={projects}
                                 handleSelectSummary={handleSelectSummary}
                                 handleSelectAllSummary={handleSelectAllSummary}
                                 updatePurpose={updatePurpose}
                                 getFilteredSummary={getFilteredSummary}
                                 documentType={documentType}
-                            /> */}
+                            />
                             {summaryError && (<Typography color="error" sx={{ mt: 1 }}>{summaryError}</Typography>)}
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
