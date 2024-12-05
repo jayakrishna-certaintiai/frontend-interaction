@@ -291,6 +291,8 @@ function CompanyContacts({
             borderTopLeftRadius: filterPanelOpen ? "20px" : "0",
             borderTopRightRadius: filterPanelOpen ? "20px" : "0",
             overflow: "hidden",
+            maxHeight: '50vh', // Controls the scrollable area height
+            overflowY: 'auto', // Enables vertical scrolling
           }}
         >
           <Table aria-label="simple table" stickyHeader>
