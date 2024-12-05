@@ -253,8 +253,6 @@ function TimesheetInfoboxHeader({
     }
   }
 
-  console.log("loading", loading);
-
   return (
     <>
       <Box sx={styles.containerBox} onScroll={handleContainerScroll}>

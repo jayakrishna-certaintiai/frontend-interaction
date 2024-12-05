@@ -87,9 +87,6 @@ function TimesheetDetails() {
       setData(selectedItemData);
     }
   };
-  console.log("timesheetId", data?.timesheetIdentifier);
-  console.log("filteredData", filteredData);
-
 
   useEffect(() => {
     if (timesheets) {
