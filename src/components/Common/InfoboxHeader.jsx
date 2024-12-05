@@ -316,13 +316,11 @@ function InfoboxHeader({
           <Typography sx={styles.companyTypography}>
             {/* {page === "companies" ? "Accounts" : page}{" "} */}
             {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
-            <span style={styles.appleSpan}>{head} {" "}<ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /></span>
-
             <span style={styles.appleSpan2}>
-              {projectId && (
+              {/* {projectId && (
                 <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
               )}
-              {head1}
+              {head1} */}
               {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
