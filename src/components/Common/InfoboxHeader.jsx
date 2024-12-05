@@ -334,12 +334,12 @@ function InfoboxHeader({
             </ThemeProvider> */}
             </span>
           </Typography>
-          {/* <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
-            {projectId && (
-              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+          <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
+            {head && (
+              <span style={{ ...styles.optionalIdentifierStyle, }}>{head} - </span>
             )}
             {head1}
-            <ThemeProvider theme={theme}>
+            {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
                 <Tooltip
@@ -349,8 +349,8 @@ function InfoboxHeader({
                   <BusinessCenterIcon sx={styles.lanIcon} />
                 </Tooltip>
               )}
-            </ThemeProvider>
-          </Typography> */}
+            </ThemeProvider> */}
+          </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
           {/* {page === "projects" && (
