@@ -107,7 +107,7 @@ function Task({
             case "Task Date":
                 sortField = "taskDate";
                 break;
-            case "Employee":
+            case "Team Member":
                 sortField = "name";
                 break;
             case "Hourly Rate":
