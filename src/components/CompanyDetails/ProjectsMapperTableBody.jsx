@@ -11,10 +11,10 @@ const cellStyle = {
 };
 
 const validateSheetColumnName = (value) => {
-  const regex = /^[A-Za-z]+[A-Za-z0-9 _-]*$/;
-  if (!value.match(regex)) {
-    return "Invalid format. Must start with a letter and can only contain letters, numbers, spaces, hyphens, and underscores.";
-  }
+  // const regex = /^[A-Za-z]+[A-Za-z0-9 _-]*$/;
+  // if (!value.match(regex)) {
+  //   return "Invalid format. Must start with a letter and can only contain letters, numbers, spaces, hyphens, and underscores.";
+  // }
   return null;
 };
 
@@ -60,7 +60,7 @@ const ProjectsMapperTableBody = ({ editMode, filledRows, onUpdateRows, getUpdate
           <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
             {row.sequence}
           </TableCell>
-          <TableCell sx={{...cellStyle, textAlign: "left"}}>
+          <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
             {row.columnName || ""}
           </TableCell>
           <TableCell sx={{ ...cellStyle, textAlign: "left" }}>

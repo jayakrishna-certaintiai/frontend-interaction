@@ -20,8 +20,8 @@ const tableData = {
         "SPOC Name",
         "SPOC Email",
         "Total Expense",
-        "R&D Expense",
-        "R&D Potential (%)",
+        "QRE Expense",
+        "QRE Potential (%)",
     ],
 };
 
@@ -64,9 +64,9 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
         return () => {
-          document.body.style.overflow = "";
+            document.body.style.overflow = "";
         };
-      }, [filterPanelOpen]);
+    }, [filterPanelOpen]);
 
     useEffect(() => {
         if (timesheetId) {
@@ -196,10 +196,10 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
             case "Total Expense":
                 sortField = "TotalExpense";
                 break;
-            case "R&D Expense":
+            case "QRE Expense":
                 sortField = "rndExpense";
                 break;
-            case "R&D Potential (%)":
+            case "QRE Potential (%)":
                 sortField = "rndPotential";
                 break;
             default:

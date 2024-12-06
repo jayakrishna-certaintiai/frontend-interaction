@@ -161,7 +161,7 @@ const Survey = () => {
 
     return (<>
         {!urlValid ?
-             <div style={{
+            <div style={{
                 justifyContent: 'center',
                 fontSize: 26,
                 color: '#29B1A8',
@@ -170,7 +170,7 @@ const Survey = () => {
                 display: 'flex',
                 height: '100vh',
                 textAlign: 'center',
-                paddingTop:'10%',
+                paddingTop: '10%',
             }}>
                 {verifyMessage}
             </div>
@@ -184,7 +184,7 @@ const Survey = () => {
                             <div style={{ fontSize: '24px', padding: '5px' }}>{pageDetails?.clientName}</div>
                             <Divider style={{ borderColor: '#29B1A8', }} />
                             <div style={{ padding: '5px' }}>
-                                <div style={{ fontSize: '18px', padding: '4px' }}>Project R&D Assessment Survey - FY{pageDetails?.assesmentYear}</div>
+                                <div style={{ fontSize: '18px', padding: '4px' }}>Project QRE Assessment Survey - FY{pageDetails?.assesmentYear}</div>
                                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                                     <div style={{ textAlign: 'left' }}>
                                         <div style={{ fontSize: '14px' }}>Project ID: {pageDetails?.projectId}</div>

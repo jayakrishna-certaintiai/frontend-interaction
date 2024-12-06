@@ -156,7 +156,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                 const response3 = await axios.get(
                     `${BaseURL}/api/v1/projects/${localStorage.getItem(
                         "userid"
-                    )}/${detailedCase?.companyId}/get-projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
+                    )}/projects${queryString ? `?${queryString}` : ""}`, Authorization_header()
                 );
                 setCompanyProjects(response3?.data?.data?.list);
                 setSelected([]);
@@ -177,7 +177,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
     };
 
     useEffect(() => {
-        fetchData();
+        // fetchData();
     }, [fetchCompanyProjects]);
 
     useEffect(() => {
@@ -408,7 +408,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    Total R&D Efforts(Hrs)
+                                    Total QRE Efforts(Hrs)
                                 </TableCell> */}
                                 <TableCell
                                     sx={{
@@ -417,7 +417,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    {`R&D Cost (${currencySymbol} ${currency})`}
+                                    {`QRE Cost (${currencySymbol} ${currency})`}
                                 </TableCell>
                                 <TableCell
                                     sx={{
@@ -426,7 +426,7 @@ const CaseAddProjectModal = ({ open, company, handleClose, fetchAddedCaseProject
                                         backgroundColor: "#ECECEC",
                                     }}
                                 >
-                                    R&D Potential(%)
+                                    QRE Potential(%)
                                 </TableCell>
                             </TableRow>
                         </TableHead>

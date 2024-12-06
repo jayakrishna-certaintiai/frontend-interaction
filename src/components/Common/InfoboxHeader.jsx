@@ -316,13 +316,11 @@ function InfoboxHeader({
           <Typography sx={styles.companyTypography}>
             {/* {page === "companies" ? "Accounts" : page}{" "} */}
             {/* <ChevronRightIcon sx={{ fontSize: "17px" }} /> */}
-            <span style={styles.appleSpan}>{head} {" "}<ChevronRightIcon sx={{ fontSize: "20px", mb: -0.5 }} /></span>
-
             <span style={styles.appleSpan2}>
-              {projectId && (
+              {/* {projectId && (
                 <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
               )}
-              {head1}
+              {head1} */}
               {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
@@ -336,12 +334,12 @@ function InfoboxHeader({
             </ThemeProvider> */}
             </span>
           </Typography>
-          {/* <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
-            {projectId && (
-              <span style={{ ...styles.optionalIdentifierStyle, }}>{projectId} - </span>
+          <Typography sx={{ ...styles.appleIncTypography, color: "#FD5707" }}>
+            {head && (
+              <span style={{ ...styles.optionalIdentifierStyle, }}>{head} - </span>
             )}
             {head1}
-            <ThemeProvider theme={theme}>
+            {/* <ThemeProvider theme={theme}>
 
               {page === "companies" && (
                 <Tooltip
@@ -351,8 +349,8 @@ function InfoboxHeader({
                   <BusinessCenterIcon sx={styles.lanIcon} />
                 </Tooltip>
               )}
-            </ThemeProvider>
-          </Typography> */}
+            </ThemeProvider> */}
+          </Typography>
         </Box>
         <Box sx={styles.buttonGroup}>
           {/* {page === "projects" && (

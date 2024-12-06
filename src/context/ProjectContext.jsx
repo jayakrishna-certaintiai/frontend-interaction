@@ -132,7 +132,7 @@ export const ProjectProvider = ({ children }) => {
       case "Project Cost - FTE":
         sortField = "s_fte_cost";
         break;
-      case "Project Cost - Sub-Con":
+      case "Project Cost - Subcon":
         sortField = "s_subcon_cost";
         break;
       case "Project Cost - Total":
@@ -150,7 +150,7 @@ export const ProjectProvider = ({ children }) => {
       case "QRE - FTE":
         sortField = "s_fte_qre_cost";
         break;
-      case "QRE - Sub-Con":
+      case "QRE - Subcon":
         sortField = "s_subcon_qre_cost";
         break;
       case "QRE - Final":
@@ -159,7 +159,7 @@ export const ProjectProvider = ({ children }) => {
       case "QRE - Total":
         sortField = "s_qre_cost";
         break;
-      case "QRE Credits":
+      case "R&D Credits":
         sortField = "s_rd_credits";
         break;
       case "Timesheet Status":
@@ -168,7 +168,7 @@ export const ProjectProvider = ({ children }) => {
       case "Cost Status - Employee":
         sortField = "s_fte_cost_status";
         break;
-      case "Cost Status - Sub-Con":
+      case "Cost Status - Subcon":
         sortField = "s_subcon_cost_status";
         break;
       case "Survey - Sent Date":
@@ -207,7 +207,7 @@ export const ProjectProvider = ({ children }) => {
       case "Project Hours - FTE":
         sortField = "s_fte_hours";
         break;
-      case "Project Hours - Sub-Con":
+      case "Project Hours - Subcon":
         sortField = "s_subcon_hours";
         break;
       case "Project Hours - Total":
@@ -400,7 +400,7 @@ export const ProjectProvider = ({ children }) => {
   }
 
   const fetchProjects = async (options = {}) => {
-    // setProjectFilterState(options);
+    setProjectSortParams(options);
     setLoading(true);
     const queryParams = new URLSearchParams();
 

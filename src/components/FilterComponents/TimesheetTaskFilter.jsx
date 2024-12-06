@@ -192,7 +192,7 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
         { label: 'Task Date' },
         { label: 'Hourly Rate' },
         { label: 'Total Expense' },
-        { label: 'R&D Expense' },
+        { label: 'QRE Expense' },
     ];
 
     useEffect(() => {
@@ -484,7 +484,7 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                                             ? showUploadedOn
                                                                             : field.label === "Total Expense"
                                                                                 ? showTotalExpense
-                                                                                : field.label === "R&D Expense"
+                                                                                : field.label === "QRE Expense"
                                                                                     ? showRnDExpense
                                                                                     : field.label === "Project Name"
                                                                                         ? showProjectNames
@@ -528,7 +528,7 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                                             totalExpense: [0, null],
                                                                         }));
                                                                     }
-                                                                } else if (field.label === "R&D Expense") {
+                                                                } else if (field.label === "QRE Expense") {
                                                                     if (e.target.checked) {
                                                                         setShowRnDExpense(true);
                                                                     } else {
@@ -695,7 +695,7 @@ function TimesheetTaskFilters({ timesheetId, open, handleClose, fetchTimesheetDe
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'R&D Expense' && (
+                                            {field.label === 'QRE Expense' && (
                                                 <Collapse in={showRnDExpense}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
