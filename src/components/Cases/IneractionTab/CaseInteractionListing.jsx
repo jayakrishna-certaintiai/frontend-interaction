@@ -726,7 +726,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                     open={showUpdateDownloadModal}
                     handleClose={handleClose}
                     updatePurpose={UpdatePurposeRef.current}
-                    projects={caseSummaryData}
+                    projects={interactionData}
                     postUpdate={getAllInteractions}
                     usedfor="case"
                 />

@@ -11,7 +11,7 @@ const DocumentFormatSelect = ({
 }) => {
     // Check if docType is an array; if not, default to an empty array
     const options = Array.isArray(docType) ? docType : [];
-    const selectWidth = usedfor === "project" ? "440px" : usedfor === "case" ? "530px" : "450px";
+    const selectWidth = usedfor === "project" ? "440px" : usedfor === "case" ? "600px" : "450px";
     return (
         <Box sx={{ ml: "-50px", width: "auto" }}> {/* Ensure width of the Box is auto */}
             <InputLabel

@@ -21,7 +21,7 @@ const styles = {
         gap: "0 2rem",
         margin: "auto",
         width: "100%",
-        height: "300px",
+        height: "350px",
         marginTop: "10px"
     },
     searchIconStyle: {
@@ -47,7 +47,7 @@ const ProjectInteractionDataDownModal = ({ projects, handleSelectInteraction, ha
     const [search, setSearch] = useState("");
     const [filteredInteraction, setFilteredinteraction] = useState([]);
     const [selected, setSelected] = useState([]);
-    const [selectedAllProjectes, setSelectedAllInteraction] = useState([]);
+    const [selectedAllInteraction, setSelectedAllInteraction] = useState([]);
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [loading, setLoading] = useState(false);
@@ -189,7 +189,7 @@ const ProjectInteractionDataDownModal = ({ projects, handleSelectInteraction, ha
                     page={page}
                     onPageChange={handlePageChange}
                     onRowsPerPageChange={handleRowsPerPageChange}
-                    sx={{ marginTop: "-70px" }}
+                    sx={{ marginTop: "-10px" }}
                 />
             </Box>
         </Paper>

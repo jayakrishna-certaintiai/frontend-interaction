@@ -419,7 +419,6 @@ export const CaseContextProvider = ({ children }) => {
       const response = await axios.get(
         `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/surveylist${queryString ? `?${queryString}` : ""}`, Authorization_header()
       );
-      console.log(response?.data?.data.data);
       setCaseSurveysList(response?.data?.data.data);
       setUnsentSurveyList(response?.data?.data?.unSentSurveys || []);
       setLoading(false);

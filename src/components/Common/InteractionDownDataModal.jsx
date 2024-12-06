@@ -23,7 +23,7 @@ const styles = {
         gap: "0 2rem",
         margin: "auto",
         width: "100%",
-        height: "300px",
+        height: "350px",
         marginTop: "10px",
     },
     searchIconStyle: {
@@ -46,34 +46,34 @@ const styles = {
         height: "10px"
     },
 };
-const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectAllSummary, updatePurpose, getFilteredSummary }) => {
+const InteractionDownDataModal = ({ projects, handleSelectInteraction, handleSelectAllInteraction, updatePurpose, getFilteredInteraction }) => {
     const [search, setSearch] = useState("");
-    const [filteredSummary, setFilteredSummary] = useState([]);
+    const [filteredInteraction, setFilteredSummary] = useState([]);
     const [selected, setSelected] = useState([]);
-    const [selectedAllSummary, setSelectedAllSummary] = useState([]);
+    const [selectedAllInteraction, setSelectedAllInteraction] = useState([]);
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [loading, setLoading] = useState(false);
-    const [newFilteredSummary, setNewFilteredSummary] = useState([]);
+    const [newFilteredInteraction, setNewFilteredInteraction] = useState([]);
+
     useEffect(() => {
-        getFilteredSummary(newFilteredSummary);
-    }, [newFilteredSummary])
+        getFilteredInteraction(newFilteredInteraction);
+    }, [newFilteredInteraction])
     useEffect(() => {
-        if (filteredSummary && filteredSummary.length) {
-            const newSummary = filteredSummary.filter(p => p?.status?.toLocaleLowerCase() != "response received");
-            setNewFilteredSummary(newSummary);
+        if (filteredInteraction && filteredInteraction.length) {
+            setNewFilteredInteraction(filteredInteraction);
         }
-    }, [filteredSummary])
+    }, [filteredInteraction]);
     const handleSummarySelectAllClick = (e) => {
         if (e.target.checked) {
-            const allSelectedSummary = newFilteredSummary.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.TechnicalSummaryId);
-            setSelectedAllSummary(allSelectedSummary);
-            setSelected(allSelectedSummary);
+            const allSelectedInteraction = newFilteredInteraction.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.interactionId);
+            setSelectedAllInteraction(allSelectedInteraction);
+            setSelected(allSelectedInteraction);
         } else {
-            setSelectedAllSummary([]);
+            setSelectedAllInteraction([]);
             setSelected([]);
         }
-        handleSelectAllSummary(e.target.checked);
+        handleSelectAllInteraction(e.target.checked);
     }
     useEffect(() => {
         if (projects) {
@@ -82,7 +82,7 @@ const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectA
             const filteredData = projects.filter((task) =>
                 task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.Code?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
-                task.TechnicalSummaryIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.interactionsIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.Status?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
             setFilteredSummary(filteredData)
@@ -103,21 +103,23 @@ const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectA
         setSelected(newSelected);
         if (event.target.checked) {
             setSelected([...selected, id]);
-            handleSelectSummary(id, event.target.checked);
+            handleSelectInteraction(id, event.target.checked);
         } else {
             setSelected(selected.filter(p => p !== id));
-            handleSelectSummary(id, event.target.checked);
+            handleSelectInteraction(id, event.target.checked);
         }
     }
-    const handlePageChange = (newPage) => {
-        setPage(newPage);
+    const handlePageChange = (event, newPage) => {
+        setPage(newPage >= 0 ? newPage : 0);
     }
     const handleRowsPerPageChange = (event) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
+        const newRowsPerPage = parseInt(event.target.value, 10);
+        setRowsPerPage(isNaN(newRowsPerPage) ? 5 : newRowsPerPage);
         setPage(0);
     }
-    const isSelected = (id) => { return selected.indexOf(id) !== -1 };
+    const itemsToDisplay = Array.isArray(newFilteredInteraction) ? newFilteredInteraction.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) : [];
 
+    const isSelected = (id) => { return selected.indexOf(id) !== -1 };
     return (
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
@@ -137,15 +139,16 @@ const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectA
                             </TableRow>
                         </TableHead>
                         <TableBody>
-                            {newFilteredSummary?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)?.map((row, index) => {
+                            {itemsToDisplay?.map((row, index) => {
                                 const newRow = {};
-                                if (updatePurpose === "Summary") {
-                                    newRow.id = row?.TechnicalSummaryId;
-                                    newRow.Code = row?.TechnicalSummaryIdentifier;
-                                    newRow.Status = row?.Status;
+                                if (updatePurpose === "Interactions") {
+                                    newRow.id = row?.interactionId;
+                                    newRow.Code = row?.interactionsIdentifier;
                                     newRow.caseCode = row?.caseCode;
                                     newRow.projectName = row?.projectName;
                                 }
+                                console.log("interactionsIdentifier", newRow.Code);
+
                                 const isItemSelected = isSelected(newRow.id);
                                 const labelId = `enhanced-table-checkbox-${index}`;
                                 return (
@@ -158,8 +161,8 @@ const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectA
                                             </div>
                                         </TableCell>
                                         <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{(newRow?.Code || "")}</TableCell>
-                                        <DataProjectTableCell id={row?.projectId} name={`${row?.ProjectName}`} />
                                         <DataProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
+                                        <DataProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
                                     </TableRow>
                                 )
                             })}
@@ -177,7 +180,7 @@ const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectA
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                    {newFilteredSummary?.length === 0 && (
+                    {newFilteredInteraction?.length === 0 && (
                         <div
                             style={{
                                 display: "flex",
@@ -191,12 +194,12 @@ const InteractionDownDataModal = ({ projects, handleSelectSummary, handleSelectA
                 <TablePagination
                     rowsPerPageOptions={[5, 10, 25]}
                     component="div"
-                    count={newFilteredSummary?.length}
+                    count={newFilteredInteraction?.length}
                     rowsPerPage={rowsPerPage}
                     page={page}
                     onPageChange={handlePageChange}
                     onRowsPerPageChange={handleRowsPerPageChange}
-                    sx={{ marginTop: "-70px" }}
+                    sx={{ marginTop: "-10px" }}
                 />
             </Box>
         </Paper>

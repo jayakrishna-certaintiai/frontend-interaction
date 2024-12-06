@@ -14,7 +14,7 @@ const styles = {
         gap: 2,
         borderRadius: "20px",
         margin: "auto",
-        width: 600,
+        width: 700,
         height: "800",
         position: "absolute",
         transform: "translate(-0%, -0%)",
@@ -74,39 +74,39 @@ const styles = {
 };
 const documentType = ["pdf", "docx",];
 const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, projects, postUpdate, }) => {
-    const [selectedSummary, setSelectedSummary] = useState([]);
-    const [summaryError, setSummaryError] = useState("");
-    const [filteredSummary, setFilteredSummary] = useState([]);
+    const [selectedInteraction, setSelectedInteraction] = useState([]);
+    const [InteractionError, setInteractionError] = useState("");
+    const [filteredInteraction, setFilteredInteraction] = useState([]);
     const [docTypeError, setDocTypeError] = useState("");
     const [selectedDocumentType, setSelectedDocumentType] = useState(documentType[0]);
     useEffect(() => {
         setSelectedDocumentType([]);
-        setSelectedSummary([]);
+        setSelectedInteraction([]);
     }, [open]);
     useEffect(() => {
-        if (selectedSummary.length > 0) {
-            setSummaryError("");
+        if (selectedInteraction.length > 0) {
+            setInteractionError("");
         }
-    }, [selectedSummary]);
-    const handleSelectSummary = (projectId, checked) => {
+    }, [selectedInteraction]);
+    const handleSelectInteraction = (projectId, checked) => {
         if (checked) {
-            setSelectedSummary([...selectedSummary, projectId]);
-            setSummaryError("");
+            setSelectedInteraction([...selectedInteraction, projectId]);
+            setInteractionError("");
         } else {
-            const updateSummary = selectedSummary.filter(pr => pr !== projectId);
-            setSelectedSummary(updateSummary);
+            const updateInteraction = selectedInteraction.filter(pr => pr !== projectId);
+            setSelectedInteraction(updateInteraction);
         }
     }
-    const getFilteredSummary = (filteredSummary) => {
-        setFilteredSummary(filteredSummary);
+    const getFilteredInteraction = (filteredInteraction) => {
+        setFilteredInteraction(filteredInteraction);
     }
-    const handleSelectAllSummary = (checked) => {
+    const handleSelectAllInteraction = (checked) => {
         if (checked) {
-            const allSummary = filteredSummary.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Summary" ? pr.TechnicalSummaryId : ""))
-            setSelectedSummary(allSummary);
-            setSummaryError("");
+            const allInteraction = filteredInteraction.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Interactions" ? pr.interactionId : ""))
+            setSelectedInteraction(allInteraction);
+            setInteractionError("");
         } else {
-            setSelectedSummary([]);
+            setSelectedInteraction([]);
         }
     }
     const handleDownload = async () => {
@@ -117,11 +117,11 @@ const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, pr
         } else {
             setDocTypeError("");
         }
-        if (selectedSummary?.length === 0) {
-            setSummaryError("Please select at least one summary to download.");
+        if (selectedInteraction?.length === 0) {
+            setInteractionError("Please select at least one Interaction to download.");
             isValid = false;
         } else {
-            setSummaryError("");
+            setInteractionError("");
         }
         if (!isValid) return;
         try {
@@ -129,13 +129,13 @@ const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, pr
             const token_obj = JSON.parse(token);
             const currentDocumentType = selectedDocumentType;
             const response = await axios.get(
-                `${BaseURL}/api/v1/projects/download-technicalSummary-report`,
+                `${BaseURL}/api/v1/projects/download-interactions-report`,
                 {
                     headers: {
                         Authorization: `Bearer ${token_obj?.accessToken}`,
                     },
                     params: {
-                        technicalSummaryIds: JSON.stringify(selectedSummary),
+                        interactionsIds: JSON.stringify(selectedInteraction),
                         format: currentDocumentType,
                     },
                     responseType: "blob",
@@ -150,7 +150,7 @@ const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, pr
                 link.href = blobUrl;
 
                 const contentDisposition = response.headers["content-disposition"];
-                let fileName = "technical-summary-report.zip";
+                let fileName = "interaction-report.zip";
                 if (contentDisposition) {
                     fileName = contentDisposition
                         .split("filename=")[1]?.replace(/"/g, "") || fileName;
@@ -178,9 +178,9 @@ const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, pr
     };
     const handleCloseModal = () => {
         setDocTypeError("");
-        setSummaryError("");
+        setInteractionError("");
         setSelectedDocumentType(documentType[0]);
-        setSelectedSummary([]);
+        setSelectedInteraction([]);
         handleClose();
     };
 
@@ -196,7 +196,7 @@ const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, pr
                 <Box sx={{ ...styles.box1Style, py: 1, }}>
                     <Box sx={{ display: "flex", flexDirection: "column", py: 1, ml: 3, width: "96%", alignItems: "left", justifyContent: "flex-start", mb: -2, }}>
                         <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "15px", mb: 0, borderBottom: "1px solid #E4E4E4", width: "100%", }}>
-                            Download Summary
+                            Download Interaction
                         </Typography>
                     </Box>
                     <Box sx={{ display: "flex", alignItems: "center", ml: 6, mt: 1 }}>
@@ -213,16 +213,16 @@ const CaseInteractionDownlaod = ({ open, usedfor, handleClose, updatePurpose, pr
                         <Box sx={{ height: "90%" }}>
                             <InteractionDownDataModal
                                 projects={projects}
-                                handleSelectSummary={handleSelectSummary}
-                                handleSelectAllSummary={handleSelectAllSummary}
+                                handleSelectInteraction={handleSelectInteraction}
+                                handleSelectAllInteraction={handleSelectAllInteraction}
                                 updatePurpose={updatePurpose}
-                                getFilteredSummary={getFilteredSummary}
+                                getFilteredInteraction={getFilteredInteraction}
                                 documentType={documentType}
                             />
-                            {summaryError && (<Typography color="error" sx={{ mt: 1 }}>{summaryError}</Typography>)}
+                            {InteractionError && (<Typography color="error" sx={{ mt: 1 }}>{InteractionError}</Typography>)}
                         </Box>
                         <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
-                            <Box><Typography>Selected {selectedSummary?.length || 0} {updatePurpose} out of {filteredSummary?.length || 0}</Typography></Box>
+                            <Box><Typography>Selected {selectedInteraction?.length || 0} {updatePurpose} out of {filteredInteraction?.length || 0}</Typography></Box>
                             <Box sx={styles.buttonBox}>
                                 <Button variant='contained' sx={styles.buttonStyle} onClick={handleCloseModal}>Cancel</Button>
                                 <Button variant='contained' sx={styles.uploadButtonStyle} type='submit' onClick={(e) => { e.preventDefault(); handleDownload(); }}>Download</Button>

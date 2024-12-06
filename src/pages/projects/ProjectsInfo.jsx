@@ -120,9 +120,6 @@ function ProjectsInfo() {
 
     if (ProjectId) setProjectId(ProjectId);
   }, [location.search]);
-  console.log("detaisl", details?.survey?.surveyDetails);
-  console.log("details?.survey?.surveyDetails?.sentToEmail", details?.survey?.surveyDetails?.sentToEmail);
-
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Name":
