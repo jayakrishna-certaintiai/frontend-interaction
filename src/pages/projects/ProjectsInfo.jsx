@@ -70,7 +70,7 @@ const tableData = {
 function ProjectsInfo() {
   const arr = [
     // { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
-    { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
+    { name: "Project Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
     { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Task", isAuth: useHasAccessToFeature("F024", "P000000003") },
@@ -86,10 +86,9 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [selectedTab, setSelectedTab] = useState("Details");
+  const [selectedTab, setSelectedTab] = useState("Project Details");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
-
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -97,11 +96,7 @@ function ProjectsInfo() {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [totalBudget, setTotalBudget] = useState([0]);
-  const [totalExpense, setTotalExpense] = useState([0]);
-  const [rndExpense, setRndExpense] = useState([0]);
   const [financialData, setFinancialData] = useState(null);
-  const [date, setDate] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] = useState("Just now");
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
@@ -126,7 +121,6 @@ function ProjectsInfo() {
 
     if (ProjectId) setProjectId(ProjectId);
   }, [location.search]);
-
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Name":
@@ -271,24 +265,24 @@ function ProjectsInfo() {
   };
 
   // Fetch Financial Data Function
-  const fetchFinancialData = async () => {
-    try {
-      const headers = Authorization_header().headers;
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${companyId}/${projectId}/get-project-financials`;
+  // const fetchFinancialData = async () => {
+  //   try {
+  //     const headers = Authorization_header().headers;
+  //     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+  //       "userid"
+  //     )}/${companyId}/${projectId}/get-project-financials`;
 
-      const response = await axios.get(url, { headers });
-      // return response.data?.data;
-      setFinancialData(response?.data?.data);
-    } catch (error) {
-      console.error("Error fetching financial data:", error);
-      return null;
-    }
-  };
+  //     const response = await axios.get(url, { headers });
+  //     // return response.data?.data;
+  //     setFinancialData(response?.data?.data);
+  //   } catch (error) {
+  //     console.error("Error fetching financial data:", error);
+  //     return null;
+  //   }
+  // };
 
   useEffect(() => {
-    fetchFinancialData()
+    // fetchFinancialData()
   }, [companyId, projectId])
 
   // Fetch Project Details Data Function
@@ -363,6 +357,9 @@ function ProjectsInfo() {
       case "Team":
         const teamData = await fetchTeamData(filters);
         break;
+      case "Project Details":
+        const details = await fetchProjectDetails(filters);
+        break;
       // case "Financial":
       //   try {
       //     const [financialData, projectDetails] = await Promise.all([
@@ -418,9 +415,8 @@ function ProjectsInfo() {
     setLatestUpdateTime(timeDifference);
     // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
     // setLatestFinancialUpdateTime(timeDifference1);
-    const timeDifference2 = updateTimeDiff(details);
+    const timeDifference2 = updateTimeDiff(details, "modifiedTime");
     setDetailLatestUpdateTime(timeDifference2);
-
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
@@ -429,7 +425,6 @@ function ProjectsInfo() {
     setDocumentLatestUpdateTime(timeDifference5);
   }, [projects, details, financialData, teamData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
-
   useEffect(() => {
     const pageName = "projects";
     const relationId = projectId;
@@ -711,7 +706,7 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-              {useHasAccessToFeature("F014", "P000000003") &&
+              {/* {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial
                     symbol={symbol}
@@ -726,14 +721,19 @@ function ProjectsInfo() {
                     modifiedBy={details?.modifiedBy}
                     fetchData={fetchProjectDetails}
                   />
-                )}
+                )} */}
               {useHasAccessToFeature("F015", "P000000003") &&
-                selectedTab === "Details" && (
+                selectedTab === "Project Details" && (
                   <Details
                     data={details?.overview[0]}
+                    surveyDetails={details?.survey?.surveyDetails}
+                    sureveyQuestions={details?.survey?.questionAnswer}
+                    sentToEmail={details?.survey?.surveyDetails?.sentToEmail}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
-                    // fetchData={fetchProjectDetails}
+                    s_last_updated_by={details?.s_last_updated_by}
+                    s_last_updated_timestamp={details?.s_last_updated_timestamp}
+                    fetchData={fetchProjectDetails}
                     milestones={details?.milestones}
                   />
                 )}
