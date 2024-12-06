@@ -149,7 +149,7 @@ function ProjectsInfo() {
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Timesheet":
-        sortField = "name";
+        sortField = "originalFileName";
         break;
       case "Status":
         sortField = "status";
