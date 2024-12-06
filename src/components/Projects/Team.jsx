@@ -116,10 +116,10 @@ function Team({
     const filteredData = teamData?.filter(task => (
       task?.contactFirstName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.contactLastName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.contactTitle?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.projectRole?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.hourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.totalHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.rndHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.totalExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.rndCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
     ))
