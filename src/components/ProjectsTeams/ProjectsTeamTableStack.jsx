@@ -207,10 +207,9 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task?.totalHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndCredits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-                        task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                    task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                    task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-
+                        task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
                 })
 
             setFilteredRows(filteredData);
