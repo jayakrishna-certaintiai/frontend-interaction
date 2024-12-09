@@ -210,9 +210,10 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     }, [summaryDatas, search, rowsPerPage, currentPageNumber]);
 
     useEffect(() => {
+        // console.log(caseSummaryData[0]?.projectId?.toLowerCase().includes(search.toLowerCase()));
         const filtered = caseSummaryData.filter((data) =>
             data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             data?.Status?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
             data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||

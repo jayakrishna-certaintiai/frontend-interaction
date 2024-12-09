@@ -110,7 +110,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         interactionFilterData,
     } = useContext(CaseContext);
     const { projectInteractionData, projectFilterState } = useContext(ProjectContext);
-    const [rowsPerPage, setRowsPerPage] = useState(5)
+    const [rowsPerPage, setRowsPerPage] = useState(5);
     const [search, setSearch] = useState("");
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
