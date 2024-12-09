@@ -109,12 +109,19 @@ function ProjectsInfo() {
   const { fetchUserDetails } = useContext(FilterListContext);
   const [loading, setLoading] = useState(true);
   const [projectId, setProjectId] = useState("");
+  const [projectName, setProjectName] = useState("");
   const [companyId, setCompanyId] = useState();
+  const [companyName, setCompanyName] = useState("");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
   const location = useLocation();
+
+  useEffect(() => {
+    console.log(selectedProject);
+  }, [selectedProject])
+
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     const ProjectId = queryParams.get("projectId");
@@ -174,7 +181,7 @@ function ProjectsInfo() {
 
   const handleSelectedItem = (selectedItemData) => {
     setSelectedProject(selectedItemData);
-    setProjectId(selectedItemData?.projectId);
+    // setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
     // fetchProjectDetails();
   };
@@ -283,7 +290,14 @@ function ProjectsInfo() {
 
   useEffect(() => {
     // fetchFinancialData()
-  }, [companyId, projectId])
+    // console.log("Projects info page :",companyId, projectId)
+  }, [companyId, projectId]);
+
+  useEffect(() => {
+    setCompanyId(details?.overview[0]?.companyId);
+    setCompanyName(details?.overview[0]?.companyName);
+    setProjectName(details?.overview[0]?.projectName);
+  }, [details])
 
   // Fetch Project Details Data Function
   const fetchProjectDetails = async () => {
@@ -295,8 +309,8 @@ function ProjectsInfo() {
       setLoading(true); // Start loading
       const headers = Authorization_header().headers;
       const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/project-details`;
-
       const response = await axios.get(url, { headers });
+      // console.log("response :", response)
       setDetails(response?.data?.data);
     } catch (error) {
       console.error("Error fetching project details:", error);
@@ -306,7 +320,7 @@ function ProjectsInfo() {
   };
 
   useEffect(() => {
-    fetchProjectDetails();
+    companyId && projectId && fetchProjectDetails();
   }, [companyId, projectId]);
 
   // Fetch Timesheet Data Function
@@ -779,6 +793,9 @@ function ProjectsInfo() {
                   <Interaction usedfor={'project'} projectId={projectId} />
                 )}
 
+                {console.log("the company id in projects document page :", companyId)}
+                {console.log("the company name in projects document page :", companyName)}
+
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
@@ -787,14 +804,13 @@ function ProjectsInfo() {
                     page="project"
                     comId={companyId}
                     projId={projectId}
-                    projName={selectedProject?.projectName}
-                    comName={selectedProject?.companyName}
+                    projName={projectName}
+                    comName={companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                     fetchDocuments={fetchDocuments}
                   />
                 )}
-
             </Paper>
           </Box>
         </Box>
