@@ -232,7 +232,7 @@ function Team({
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-            <Box sx={{ marginLeft: "1px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
+            <Box sx={{ marginLeft: "10px", marginTop: "-7px", display: "flex", alignItems: "center" }}>
               {!(page === "alerts") && (
                 <Badge
                   badgeContent={countActiveFilters()}
