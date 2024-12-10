@@ -155,7 +155,6 @@ function CompanyContacts({
   }
 
   useEffect(() => {
-    console.log(data);
     const filteredData = data?.filter(task => (
       task?.firstName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.lastName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||

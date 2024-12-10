@@ -449,12 +449,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
   };
 
   const handleSubmit = (values) => {
-    console.log("values :", values);
-    // if (values.uploadFor === 'Employee') {
     handleUploadEmployee(values);
-    // } else if (values.uploadFor === 'Wages') {
-    //   handleUploadwages(values);
-    // }
   };
 
   const handleFilterClick = () => {
