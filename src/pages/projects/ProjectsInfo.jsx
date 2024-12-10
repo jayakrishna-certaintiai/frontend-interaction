@@ -71,7 +71,7 @@ function ProjectsInfo() {
   const arr = [
     // { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
     { name: "Project Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
-    { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
+    { name: "Project Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Task", isAuth: useHasAccessToFeature("F024", "P000000003") },
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
@@ -157,7 +157,7 @@ function ProjectsInfo() {
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Timesheet":
-        sortField = "name";
+        sortField = "originalFileName";
         break;
       case "Status":
         sortField = "status";
@@ -368,7 +368,7 @@ function ProjectsInfo() {
 
   const handleApiCalls = async (filters = {}) => {
     switch (selectedTab) {
-      case "Team":
+      case "Project Team":
         const teamData = await fetchTeamData(filters);
         break;
       case "Project Details":
@@ -752,7 +752,7 @@ function ProjectsInfo() {
                   />
                 )}
               {useHasAccessToFeature("F017", "P000000003") &&
-                selectedTab === "Team" && (
+                selectedTab === "Project Team" && (
                   <Team
                     projectId={projectId}
                     symbol={symbol}

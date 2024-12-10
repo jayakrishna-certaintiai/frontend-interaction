@@ -493,6 +493,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
     return count;
   };
 
+  console.log("currentDatavvvvvvvvv", currentData);
 
   return (
     <>
@@ -624,6 +625,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   }}
                 >
                   <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                    {/* <TableHeader tableData={tableData} page="contacts" data={currentData} /> */}
                     <TableHeader tableData={tableData} page="contacts" />
                     {!loading && (
                       <ContactsTableBody

@@ -16,6 +16,7 @@ const styles = {
   flexBox: {
     display: "flex",
     justifyContent: "space-between",
+    mb: -8
   },
   paddingLeftBox: {
     p: 1,
@@ -26,17 +27,17 @@ const styles = {
     fontSize: "15px",
   },
   appleSpan: {
-    fontSize: "17px",
+    // fontSize: "17px",
     color: "#00A398",
   },
   appleIncTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "25px",
+    fontSize: "23px",
     fontWeight: 600,
     color: "#FD5707",
-    mt: -2,
-    mb: -0.1
+    mt: -12,
+    mb: -50
   },
   lanIcon: {
     borderRadius: "50%",
@@ -52,8 +53,9 @@ const styles = {
   buttonGroup: {
     display: "flex",
     alignItems: "center",
-    mt: -3,
+    mt: -20,
     p: 1,
+    pb: -5,
   },
   buttonStyle: {
     textTransform: "capitalize",

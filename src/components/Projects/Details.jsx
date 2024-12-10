@@ -185,9 +185,6 @@ function Details({
       description: data?.description || null,
     });
   }, [data]);
-  console.log("surveyDetails", data?.survey?.surveyDetails?.sentToEmail);
-  console.log("sentToEmail", sentToEmail);
-
 
   const handleEditChange = (field, value) => {
     setEditedValues((prevValues) => ({
@@ -195,18 +192,15 @@ function Details({
       [field]: value,
     }));
 
-    console.log("Highlighting field:", field);
-
     setHighlightedFields((prev) => ({
       ...prev,
-      [field]: true,  // Highlight the field when edited
+      [field]: true,
     }));
   };
 
 
   const getFieldStyles = (field) => {
     const isHighlighted = highlightedFields[field];
-    console.log("Field:", field, "isHighlighted:", isHighlighted);
     return isHighlighted
       ? {
         // border: "2px solid red !important",
