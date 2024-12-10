@@ -297,7 +297,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "Project Cost - FTE":
         sortField = "s_fte_cost";
         break;
-      case "Project Cost - Sub-Con":
+      case "Project Cost - Subcon":
         sortField = "s_subcon_cost";
         break;
       case "Project Cost - Total":
@@ -318,7 +318,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "QRE - FTE":
         sortField = "s_fte_qre_cost";
         break;
-      case "QRE - Sub-Con":
+      case "QRE - Subcon":
         sortField = "s_subcon_qre_cost";
         break;
       case "QRE - Final":
@@ -336,7 +336,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "Cost Status - Employee":
         sortField = "s_fte_cost_status";
         break;
-      case "Cost Status - Sub-Con":
+      case "Cost Status - Subcon":
         sortField = "s_subcon_cost_status";
         break;
       case "Survey - Sent Date":
@@ -375,7 +375,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "Project Hours - FTE":
         sortField = "s_fte_hours";
         break;
-      case "Project Hours - Sub-Con":
+      case "Project Hours - Subcon":
         sortField = "s_subcon_hours";
         break;
       case "Project Hours - Total":
@@ -389,6 +389,12 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         break;
       case "Project Identifer":
         sortField = "projectIdentifier";
+        break;
+      case "Project Cost - Subcon":
+        sortField = "s_subcon_cost";
+        break;
+      case "R&D Credits":
+        sortField = "s_rd_credits";
         break;
       default:
         sortField = null;
