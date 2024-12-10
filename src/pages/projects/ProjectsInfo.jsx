@@ -130,23 +130,35 @@ function ProjectsInfo() {
   }, [location.search]);
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
-      case "Name":
-        sortField = "name";
+      case "Employee ID":
+        sortField = "employeeId";
         break;
-      case "Project Role":
-        sortField = "projectRole";
+      case "Employee Name":
+        sortField = "firstName";
         break;
-      case "Hourly Rate":
-        sortField = "hourlyRate";
+      case "Employement Type":
+        sortField = "employementType";
+        break;
+      case "Designation":
+        sortField = "employeeTitle";
         break;
       case "Total Hours":
         sortField = "totalHours";
         break;
-      case "Total Expense":
-        sortField = "totalExpense";
+      case "Hourly Rate":
+        sortField = "hourlyRate";
         break;
-      case "QRE Expense":
-        sortField = "rndCost";
+      case "Total Expense":
+        sortField = "totalCost";
+        break;
+      case "QRE Potential (%)":
+        sortField = "rndPotential";
+        break;
+      case "R&D Credits":
+        sortField = "rndCredits";
+        break;
+      case "QRE Cost":
+        sortField = "qreCost";
         break;
       default:
         sortField = null;
@@ -259,12 +271,10 @@ function ProjectsInfo() {
       }
 
       const queryString = queryParams.toString();
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${companyId}/${projectId}/get-team-members?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+      const url = `${BaseURL}/api/v1/contacts/get-team-members?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
 
       const response = await axios.get(url, teamPayload);
-      setTeamData(response?.data?.data);
+      setTeamData(response?.data?.list);
     } catch (error) {
       console.error("Error fetching team data:", error);
       return null;
@@ -793,8 +803,8 @@ function ProjectsInfo() {
                   <Interaction usedfor={'project'} projectId={projectId} />
                 )}
 
-                {console.log("the company id in projects document page :", companyId)}
-                {console.log("the company name in projects document page :", companyName)}
+              {console.log("the company id in projects document page :", companyId)}
+              {console.log("the company name in projects document page :", companyName)}
 
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (

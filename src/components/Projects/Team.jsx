@@ -61,12 +61,16 @@ const styles = {
 
 const tableData = {
   columns: [
-    "Name",
-    "Project Role",
-    "Hourly Rate",
+    "Employee ID",
+    "Employee Name",
+    "Employement Type",
+    "Designation",
     "Total Hours",
+    "Hourly Rate",
     "Total Expense",
-    "QRE Expense",
+    "QRE Potential (%)",
+    "R&D Credits",
+    "QRE Cost",
   ],
   rows: [
     {
@@ -114,14 +118,17 @@ function Team({
   //update data after filter applied
   useEffect(() => {
     const filteredData = teamData?.filter(task => (
-      task?.contactFirstName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.contactLastName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.contactTitle?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.hourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.employeeId?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.firstName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.lastName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.employementType?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.employeeTitle?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.totalHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.rndHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.rndCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.employeeTitle?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+      task?.hourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.totalCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.rndCredits?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.qreCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
     ))
     setFilteredRows(filteredData);
   }, [search, teamData])
