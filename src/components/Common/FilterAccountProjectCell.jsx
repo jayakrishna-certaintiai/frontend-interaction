@@ -33,19 +33,12 @@ const FilterAccountProjectCell = ({ id, name, sCase }) => {
     const companyId = searchParams.get("companyId");
 
     const handleClick = (e, id, sCase) => {
-        console.log("id", id);
-
         e.stopPropagation();
-
-        fetchProjects(sCase, companyId);
-        (async () => {
-            navigate(`/projects?companyId=${id}`);
-        })();
+        fetchProjects(sCase, id);
+        navigate(`/projects?companyId=${id}`);
     };
 
-
     const hasAccess = useHasAccessToFeature("F005", "P000000004");
-
     return (
         <TableCell sx={hasAccess ? cellLinkStyle : cellStyle}>
             {hasAccess ? (

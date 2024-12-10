@@ -126,33 +126,6 @@ function CompanyTableBody({ filledRows }) {
     setSnackbarOpen(false);
   };
 
-
-  const fetchCompanyProjects = async (sortParams = {}, companyId) => {
-
-    const params = {};
-
-    if (sortParams && sortParams.sortField && sortParams.sortOrder) {
-      params.sortField = sortParams.sortField;
-      params.sortOrder = sortParams.sortOrder;
-    }
-
-    const payLoad = {
-      params: params,
-      headers: Authorization_header()?.headers,
-    };
-
-    try {
-      const response3 = await axios.get(
-        `${BaseURL}/api/v1/projects/${localStorage.getItem(
-          "userid"
-        )}/a0ds/get-projects?companyIds=[${JSON.stringify(companyId)}]`, payLoad
-      );
-      setCompanyProjects(response3?.data?.data?.list);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
   return (
     <>
       <TableBody>

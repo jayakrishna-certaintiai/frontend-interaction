@@ -78,20 +78,20 @@ export const ProjectProvider = ({ children }) => {
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
 
-  const location = useLocation();
-  useEffect(() => {
-    const queryParams = new URLSearchParams(location.search);
-    const companyId = queryParams.get("companyId");
-    let options = {};
-    const savedFilters = localStorage.getItem("projectFilters");
-    if (savedFilters) {
-      options = JSON.parse(savedFilters);
-    } else if (companyId) {
-      options = { companyId: [companyId] };
-    }
-    fetchProjects(options);
+  // const location = useLocation();
+  // useEffect(() => {
+  //   const queryParams = new URLSearchParams(location.search);
+  //   const companyId = queryParams.get("companyId");
+  //   let options = {};
+  //   const savedFilters = localStorage.getItem("projectFilters");
+  //   if (savedFilters) {
+  //     options = JSON.parse(savedFilters);
+  //   } else if (companyId) {
+  //     options = { companyId: [companyId] };
+  //   }
+  //   fetchProjects(options);
 
-  }, [sortParams]);
+  // }, [sortParams]);
 
   // const getProjectsSortParams = ({ sortField, sortOrder }) => {
   //   // switch(sortField) 

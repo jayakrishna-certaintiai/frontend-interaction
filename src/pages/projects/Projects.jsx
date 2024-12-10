@@ -125,8 +125,6 @@ function Projects() {
       } else if (companyId) {
         options = { companyId: [companyId] };
       }
-
-      console.log("Fetching with options:", options);
       fetchProjects(options);
     } else if (selectedTab === "Uploaded Sheets") {
       fetchProjectsSheets();
