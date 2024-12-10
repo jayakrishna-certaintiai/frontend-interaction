@@ -542,7 +542,7 @@ export const ProjectProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectId(response?.data?.data?.list);
-      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter || {});
       setProjectsSortFields(response?.data?.data?.appliedSort);
       if (options?.timesheetId) {
         setTimesheetProject(response?.data?.data?.list);
