@@ -269,9 +269,9 @@ function ProjectsInfo() {
       if (filters.maxTotalHourlyrate != null) {
         queryParams.append("maxTotalHourlyrate", filters.maxTotalHourlyrate);
       }
-
+      const projectIds = [projectId];
       const queryString = queryParams.toString();
-      const url = `${BaseURL}/api/v1/contacts/get-team-members?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+      const url = `${BaseURL}/api/v1/contacts/get-team-members?projectIds=${JSON.stringify(projectIds)}${queryString ? `&${queryString}` : ""}`;
 
       const response = await axios.get(url, teamPayload);
       setTeamData(response?.data?.list);
