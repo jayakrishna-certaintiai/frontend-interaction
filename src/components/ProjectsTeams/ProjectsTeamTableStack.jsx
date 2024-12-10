@@ -341,7 +341,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     }}>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHeader tableData={tableData} page={"projectTeam"} />
-                        {!loading && <ProjectsTeamTableBody data={currentData} />}
+                        {!loading && <ProjectsTeamTableBody data={currentData} getProjectsTeamMembers={getProjectsTeamMembers} />}
                     </Table>
                     {loading && (
                         <div
