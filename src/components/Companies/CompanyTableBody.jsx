@@ -6,6 +6,7 @@ import CompanyTableCell from "../Common/CompanyTableCell";
 import { Authorization_header } from "../../utils/helper/Constant";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
+import FilterAccountProjectCell from "../Common/FilterAccountProjectCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -58,6 +59,7 @@ function CompanyTableBody({ filledRows }) {
   const [snackbarOpen, setSnackbarOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
   const [companyProjects, setCompanyProjects] = useState(null);
+  const [arrayCompany, setArrayCompany] = useState([]);
 
   function formatCurrency(amount, locale, currency) {
     // Create a new Intl.NumberFormat instance
@@ -156,11 +158,9 @@ function CompanyTableBody({ filledRows }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell> */}
-            {/* <CompanyTableCell id={row?.companyId} name={row?.companyIdentifier} sCase={row} /> */}
             <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
             <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
-            <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
+            {/* <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
               <Link to={`/projects?companyId=${row.companyId}`}>
                 <span
                   style={{ color: "#00A398", textDecoration: "underline", cursor: "pointer" }}
@@ -168,7 +168,8 @@ function CompanyTableBody({ filledRows }) {
                   {row?.projectsCount || ""}
                 </span>
               </Link>
-            </TableCell>
+            </TableCell> */}
+            <FilterAccountProjectCell id={row?.companyId ? [row?.companyId] : []} name={row?.projectsCount} sCase={row} />
             <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={cellStyle1}>
               {row?.companyId && (
@@ -181,21 +182,9 @@ function CompanyTableBody({ filledRows }) {
                 </Tooltip>
               )}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.totalProjectCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
-              {row?.totalProjectCost 
-                ? parseFloat(row?.totalProjectCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""}
-            </TableCell> */}
             <TableCell sx={currencyCellStyle}>
               {row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
-              {row?.totalRnDCost && (String.fromCharCode(parseInt(row?.currencySymbol, 16)))}
-              {row?.totalRnDCost
-                ? parseFloat(row?.totalRnDCost).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""}
-            </TableCell> */}
             <TableCell sx={currencyCellStyle}>
               {row?.totalRnDCost ? formatCurrency(row?.totalRnDCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
@@ -206,59 +195,6 @@ function CompanyTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>
               {row?.email || ""}
             </TableCell>
-            {/* <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
-              {row?.surveyStatus ? toCamelCaseWithFirstLetterCapital(row.surveyStatus) : ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.qrePercentage !== null & row?.qrePercentage !== undefined
-                ? parseFloat(row?.qrePercentage).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-                : ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.fteCost ? formatCurrency(row?.fteCost, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.subconCost ? formatCurrency(row?.subconCost, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.fteQRE ? formatCurrency(row?.fteQRE, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={{ ...cellStyle, color: "#00A398", textAlign: "left" }}>
-              {row?.subconQRE ? formatCurrency(row?.subconQRE, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.totalQRE ? formatCurrency(row?.totalQRE, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.rndCredits ? formatCurrency(row?.totalQRE, "en-US", row?.currency || "USD") : ""}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.projectStatus}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.dataGathering}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.pendingData}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.timesheetStatus}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.FTEExpenseStatus}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.subconExpenseStatus}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.lastUpdatedBy}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.lastUpdatedDate}
-            </TableCell>
-            <TableCell sx={currencyCellStyle}>
-              {row?.notes}
-            </TableCell> */}
           </TableRow>
         ))}
       </TableBody>

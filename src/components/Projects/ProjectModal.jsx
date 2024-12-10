@@ -171,7 +171,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
 
 
   useEffect(() => {
-    fetchClientList();
+    // fetchClientList();
     const fetchData = async () => {
       try {
         const response = await axios.get(
@@ -191,7 +191,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
         console.error(error);
       }
     };
-    fetchData();
+    // fetchData();
   }, [localStorage?.getItem("keys")]);
 
   const toggleVisibility = (key) => {
@@ -248,7 +248,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
 
   useEffect(() => {
 
-    fetchCompanyContacts();
+    // fetchCompanyContacts();
 
 
   }, [addProjectFormik.values.companyId])
