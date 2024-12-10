@@ -379,6 +379,10 @@ function Documents({
               </Button>
             </Tooltip>
           )} */}
+          {console.log("company id in Documents.jsx :", comId)}
+          {console.log("company name in Documents.jsx :", comName)}
+          {console.log("project id in Documents.jsx :", projId)}
+          {console.log("project name in Documents.jsx :", projName)}
           <DocumentsModal
             open={modalOpen}
             handleClose={handleModalClose}
