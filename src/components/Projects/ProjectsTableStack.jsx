@@ -165,7 +165,7 @@ function ProjectsTableStack({ onApplyFilters,
     "All Projects": false,
     "Recently Viewed": false,
   });
-  console.log("clientData", clientData);
+
 
 
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);

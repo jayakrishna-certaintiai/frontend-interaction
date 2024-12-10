@@ -175,7 +175,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         setLoader(true);
         try {
             const response = await axios.get(url, payload);
-            console.log(response?.data?.data);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {

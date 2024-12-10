@@ -108,7 +108,6 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
         e.preventDefault();
         const isValid = validateAll(formData);
         if (isValid) {
-            console.log("Everything validated");
             const payload = {
                 file: formData.file,
                 companyId: type === "upload" ? formData.client : data?.companyId,
