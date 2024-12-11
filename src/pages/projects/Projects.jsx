@@ -105,7 +105,7 @@ function Projects() {
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
-      // fetchDropdown();
+      fetchDropdown();
     } else {
       toast.error("Please select at least one filter.");
     }

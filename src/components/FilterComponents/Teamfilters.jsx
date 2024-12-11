@@ -8,6 +8,8 @@ import {
     Checkbox,
     Collapse,
     TextField,
+    InputAdornment,
+    InputBase,
 } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
@@ -19,27 +21,29 @@ import SentToFilters from "./SentToFilters";
 import TeamMemberSelector from "./TeamMemberSelector";
 import ProjectRolesSelector from "./ProjectRolesSelector";
 import zIndex from "@mui/material/styles/zIndex";
+import SearchIcon from "@mui/icons-material/Search";
 
 const styles = {
     drawerPaper: {
         "& .MuiDrawer-paper": {
-            height: "37%",
+            height: "37.5%",
             display: "flex",
             flexDirection: "column",
-            marginTop: "340px",
+            marginTop: "25rem",
             marginLeft: "20px",
-            borderBottom: "1px solid #E4E4E4",
+            // borderBottom: "1px solid #E4E4E4",
             borderTopLeftRadius: "20px",
             borderTopRightRadius: "20px",
             borderLeft: "1px solid #E4E4E4",
+            overflow: "hidden",
         },
     },
     drawerContainer: {
         display: "flex",
         flexDirection: "column",
-        flex: 10,
         marginTop: "-0%",
-        width: "17rem"
+        flex: 1,
+        overflow: "hidden",
     },
     header: {
         display: "flex",
@@ -47,14 +51,9 @@ const styles = {
         borderBottom: "1px solid #E4E4E4",
         borderTop: "1px solid #E4E4E4",
         px: 2,
-        height: "45px",
+        height: "40px",
         justifyContent: "space-between",
         backgroundColor: "#ececec",
-        position: "sticky",
-        backgroundColor: "#ececec",
-        px: 0.5,
-        py: 1,
-        zIndex: 1,
     },
     title: {
         fontWeight: "500",
@@ -64,8 +63,7 @@ const styles = {
         fontSize: '16px',
         position: "sticky",
         backgroundColor: "#ececec",
-        px: 0.5,
-        py: 1,
+        top: 0,
         zIndex: 1,
     },
     closeButton: {
@@ -88,21 +86,21 @@ const styles = {
         marginTop: "-20px"
     },
     accordionDetails: {
-        overflowX: 'hidden',
+        overflowY: 'auto',
     },
     footer: {
         display: "flex",
         justifyContent: "flex-end",
-        padding: "16px",
+        padding: "8px",
         borderTop: "1px solid #E4E4E4",
-        marginTop: "1px",
+        marginTop: "5px",
         gap: 1,
     },
     textField: {
         fontSize: '0.82rem',
         padding: '2px 0px',
         height: '32px',
-        width: "120px",
+        width: "100px",
         borderRadius: "20px",
     },
     applyButton: {
@@ -110,6 +108,7 @@ const styles = {
     },
     clearButton: {
         color: "#9F9F9F",
+        mt: -1
     },
     searchBox: {
         mt: 1,
@@ -122,7 +121,7 @@ const styles = {
     inputBase: {
         borderRadius: "20px",
         width: "80%",
-        height: "35px",
+        height: "25px",
         border: "1px solid #9F9F9F",
         mr: 2,
     },
@@ -136,7 +135,7 @@ const styles = {
     inputStyle: {
         borderRadius: "20px",
         width: "90%",
-        height: "37px",
+        height: "30px",
         border: "1px solid #9F9F9F",
         mt: 2,
         ml: 1.5,
@@ -439,10 +438,33 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
             sx={styles.drawerPaper}
         >
             <Box sx={styles.drawerContainer}>
-                <Box sx={styles.header}>
+                <Box sx={{
+                    ...styles.header,
+                    position: 'sticky',
+                    top: 0,
+                    zIndex: 10,
+                }}>
                     <Typography sx={styles.title}>
                         Team Member Filter
                     </Typography>
+                </Box>
+                <Box sx={{
+                    position: 'sticky',
+                    top: "10px",
+                    zIndex: 9,
+                }}>
+                    <InputBase
+                        type="text"
+                        placeholder="Search Field Here..."
+                        startAdornment={
+                            <InputAdornment position="start">
+                                <SearchIcon />
+                            </InputAdornment>
+                        }
+                        value={searchTerm}
+                        onChange={handleSearchInputChange}
+                        sx={styles.inputStyle}
+                    />
                 </Box>
                 <Box sx={styles.accordion}>
                     <Accordion

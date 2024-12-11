@@ -1,11 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { TableBody, TableRow, TableCell } from "@mui/material";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import FormatDatetime from "../../utils/helper/FormatDatetime";
-import ContactTableCell from "../Common/ContactTableCell";
-import ProjectTableCell from "../Common/ProjectTableCell";
-import CompanyTableCell from "../Common/CompanyTableCell";
 import { formatCurrency } from "../../utils/helper/FormatCurrency";
 
 const cellStyle = {
@@ -13,8 +7,10 @@ const cellStyle = {
   borderRight: "1px solid #ddd",
   borderLeft: "1px solid #ddd",
   textAlign: "center",
-  py: 1.5,
+  py: 0.5,
   fontSize: "12px",
+  color: "#404040",
+  height: "30px",
 };
 const currencyCellStyle = {
   whiteSpace: "nowrap",
@@ -33,15 +29,15 @@ const cellLinkStyle = {
 };
 
 function TeamTableBody({ filledRows, rowsPerPage, symbol }) {
-  // const rows = Array.from(
-  //   { length: rowsPerPage || 10 },
-  //   (_, index) => filledRows?.[index] || null
-  // );
+  const rows = Array.from(
+    { length: rowsPerPage || 10 },
+    (_, index) => filledRows?.[index] || null
+  );
 
   return (
     <>
       <TableBody>
-        {filledRows?.map((row, rowIndex) => (
+        {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             <TableCell sx={cellStyle}>{row?.employeeId || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
