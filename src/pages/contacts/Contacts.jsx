@@ -399,6 +399,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
     const data = {
       companyId: values.companyId,
       employees: values.file,
+      documentType: values.documentType,
     };
     toast.loading("Uploading employees sheet....");
     try {
@@ -493,7 +494,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
     return count;
   };
 
-  console.log("currentDatavvvvvvvvv", currentData);
 
   return (
     <>
