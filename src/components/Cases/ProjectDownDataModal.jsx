@@ -21,7 +21,7 @@ const styles = {
         gap: "0 2rem",
         margin: "auto",
         width: "100%",
-        height: "300px",
+        height: "350px",
         marginTop: "10px"
     },
     searchIconStyle: {
@@ -189,7 +189,7 @@ const ProjectDownDataModal = ({ projects, handleSelectSummary, handleSelectAllSu
                     page={page}
                     onPageChange={handlePageChange}
                     onRowsPerPageChange={handleRowsPerPageChange}
-                    sx={{ marginTop: "-70px" }}
+                    sx={{ marginTop: "-10px" }}
                 />
             </Box>
         </Paper>

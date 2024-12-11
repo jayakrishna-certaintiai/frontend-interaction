@@ -131,6 +131,11 @@ const DocumentsModal = ({
   const company_ref = useRef();
   const project_ref = useRef();
 
+useEffect(() => {
+  console.log("company id :", companyId);
+  console.log("company name :", company);
+}, [])
+
 
   company_ref.current = comName;
   project_ref.current = projName;

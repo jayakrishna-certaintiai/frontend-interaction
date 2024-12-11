@@ -39,7 +39,7 @@ const tableData = {
         "Employee ID",
         "Employee Name",
         "Employement Type",
-        "Designation",
+        "Role",
         "Company Name",
         "Project Ids",
         "Project Name",

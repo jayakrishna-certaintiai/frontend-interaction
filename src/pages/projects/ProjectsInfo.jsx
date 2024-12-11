@@ -27,6 +27,7 @@ import Interaction from "../../components/Cases/IneractionTab/Interaction";
 import { useLocation } from "react-router-dom";
 import { Authorization_header } from "../../utils/helper/Constant";
 import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
+import InfoboxHeader from "../../components/Common/InfoboxHeader";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -68,9 +69,9 @@ const tableData = {
 };
 function ProjectsInfo() {
   const arr = [
-    { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
-    { name: "Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
-    { name: "Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
+    // { name: "Financial", isAuth: useHasAccessToFeature("F014", "P000000003") },
+    { name: "Project Details", isAuth: useHasAccessToFeature("F015", "P000000003") },
+    { name: "Project Team", isAuth: useHasAccessToFeature("F017", "P000000003") },
     { name: "Timesheets", isAuth: useHasAccessToFeature("F018", "P000000003") },
     { name: "Task", isAuth: useHasAccessToFeature("F024", "P000000003") },
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
@@ -85,10 +86,9 @@ function ProjectsInfo() {
     setCurrentState,
     currentState,
   } = useContext(ProjectContext);
-  const [selectedTab, setSelectedTab] = useState("Financial");
+  const [selectedTab, setSelectedTab] = useState("Project Details");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
-
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -96,11 +96,7 @@ function ProjectsInfo() {
   const [page, setPage] = useState(0);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const [totalBudget, setTotalBudget] = useState([0]);
-  const [totalExpense, setTotalExpense] = useState([0]);
-  const [rndExpense, setRndExpense] = useState([0]);
   const [financialData, setFinancialData] = useState(null);
-  const [date, setDate] = useState(null);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const [latestTimesheetUpdateTime, setLatestTimesheetUpdateTime] = useState("Just now");
   const [latestTeamUpdateTime, setLatestTeamUpdateTime] = useState("Just now");
@@ -113,19 +109,25 @@ function ProjectsInfo() {
   const { fetchUserDetails } = useContext(FilterListContext);
   const [loading, setLoading] = useState(true);
   const [projectId, setProjectId] = useState("");
+  const [projectName, setProjectName] = useState("");
   const [companyId, setCompanyId] = useState();
+  const [companyName, setCompanyName] = useState("");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
   const location = useLocation();
+
+  useEffect(() => {
+    console.log(selectedProject);
+  }, [selectedProject])
+
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     const ProjectId = queryParams.get("projectId");
 
     if (ProjectId) setProjectId(ProjectId);
   }, [location.search]);
-
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Name":
@@ -155,7 +157,7 @@ function ProjectsInfo() {
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Timesheet":
-        sortField = "name";
+        sortField = "originalFileName";
         break;
       case "Status":
         sortField = "status";
@@ -179,7 +181,7 @@ function ProjectsInfo() {
 
   const handleSelectedItem = (selectedItemData) => {
     setSelectedProject(selectedItemData);
-    setProjectId(selectedItemData?.projectId);
+    // setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
     // fetchProjectDetails();
   };
@@ -270,25 +272,32 @@ function ProjectsInfo() {
   };
 
   // Fetch Financial Data Function
-  const fetchFinancialData = async () => {
-    try {
-      const headers = Authorization_header().headers;
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${companyId}/${projectId}/get-project-financials`;
+  // const fetchFinancialData = async () => {
+  //   try {
+  //     const headers = Authorization_header().headers;
+  //     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+  //       "userid"
+  //     )}/${companyId}/${projectId}/get-project-financials`;
 
-      const response = await axios.get(url, { headers });
-      // return response.data?.data;
-      setFinancialData(response?.data?.data);
-    } catch (error) {
-      console.error("Error fetching financial data:", error);
-      return null;
-    }
-  };
+  //     const response = await axios.get(url, { headers });
+  //     // return response.data?.data;
+  //     setFinancialData(response?.data?.data);
+  //   } catch (error) {
+  //     console.error("Error fetching financial data:", error);
+  //     return null;
+  //   }
+  // };
 
   useEffect(() => {
-    fetchFinancialData()
-  }, [companyId, projectId])
+    // fetchFinancialData()
+    // console.log("Projects info page :",companyId, projectId)
+  }, [companyId, projectId]);
+
+  useEffect(() => {
+    setCompanyId(details?.overview[0]?.companyId);
+    setCompanyName(details?.overview[0]?.companyName);
+    setProjectName(details?.overview[0]?.projectName);
+  }, [details])
 
   // Fetch Project Details Data Function
   const fetchProjectDetails = async () => {
@@ -300,8 +309,8 @@ function ProjectsInfo() {
       setLoading(true); // Start loading
       const headers = Authorization_header().headers;
       const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/project-details`;
-
       const response = await axios.get(url, { headers });
+      // console.log("response :", response)
       setDetails(response?.data?.data);
     } catch (error) {
       console.error("Error fetching project details:", error);
@@ -311,7 +320,7 @@ function ProjectsInfo() {
   };
 
   useEffect(() => {
-    fetchProjectDetails();
+    companyId && projectId && fetchProjectDetails();
   }, [companyId, projectId]);
 
   // Fetch Timesheet Data Function
@@ -359,8 +368,11 @@ function ProjectsInfo() {
 
   const handleApiCalls = async (filters = {}) => {
     switch (selectedTab) {
-      case "Team":
+      case "Project Team":
         const teamData = await fetchTeamData(filters);
+        break;
+      case "Project Details":
+        const details = await fetchProjectDetails(filters);
         break;
       // case "Financial":
       //   try {
@@ -417,9 +429,8 @@ function ProjectsInfo() {
     setLatestUpdateTime(timeDifference);
     // const timeDifference1 = getTimeDifference(financialData, "modifiedTime");
     // setLatestFinancialUpdateTime(timeDifference1);
-    const timeDifference2 = updateTimeDiff(details);
+    const timeDifference2 = updateTimeDiff(details, "modifiedTime");
     setDetailLatestUpdateTime(timeDifference2);
-
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
@@ -428,7 +439,6 @@ function ProjectsInfo() {
     setDocumentLatestUpdateTime(timeDifference5);
   }, [projects, details, financialData, teamData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
-
   useEffect(() => {
     const pageName = "projects";
     const relationId = projectId;
@@ -668,19 +678,28 @@ function ProjectsInfo() {
               boxShadow: "0px 3px 6px #0000001F",
             }}
           >
-            <ProjectsInfoboxHeader
-              // head1={details?.overview[0]?.projectCode}
-              // head={details?.overview[0]?.projectName}
-              // projectId={details?.overview[0]?.projectId}
-              head1={selectedTab?.projectCode}
-              head={selectedTab?.projectName}
-              projectId={selectedTab?.projectId}
-              page={"project"}
+            <InfoboxHeader
+              head={selectedProject?.projectName}
+              projectId={details?.overview[0]?.projectId}
+              page={"projects"}
               downloadPermission={isDownload}
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
             />
+            {/* <ProjectsInfoboxHeader
+              // head1={details?.overview[0]?.projectCode}
+              // head={details?.overview[0]?.projectName}
+              projectId={details?.overview[0]?.projectId}
+              head1={selectedTab?.projectCode}
+              head={selectedTab?.projectName}
+              // projectId={selectedTab?.projectId}
+              page={"project"}
+              downloadPermission={isDownload}
+              data={filteredRows}
+              fieldMapping={fieldMapping}
+              onItemSelected={handleSelectedItem}
+            /> */}
             <ProjectsInfoboxTable
               info={details?.overview[0]}
               onSelectedChange={handleSelectedTab}
@@ -701,7 +720,7 @@ function ProjectsInfo() {
                 onSelectedChange={handleSelectedTab}
                 selectedTab={selectedTab}
               />
-              {useHasAccessToFeature("F014", "P000000003") &&
+              {/* {useHasAccessToFeature("F014", "P000000003") &&
                 selectedTab === "Financial" && (
                   <Financial
                     symbol={symbol}
@@ -716,19 +735,24 @@ function ProjectsInfo() {
                     modifiedBy={details?.modifiedBy}
                     fetchData={fetchProjectDetails}
                   />
-                )}
+                )} */}
               {useHasAccessToFeature("F015", "P000000003") &&
-                selectedTab === "Details" && (
+                selectedTab === "Project Details" && (
                   <Details
                     data={details?.overview[0]}
+                    surveyDetails={details?.survey?.surveyDetails}
+                    sureveyQuestions={details?.survey?.questionAnswer}
+                    sentToEmail={details?.survey?.surveyDetails?.sentToEmail}
                     latestUpdateTime={latestDetailUpdateTime}
                     modifiedBy={details?.modifiedBy}
-                    // fetchData={fetchProjectDetails}
+                    s_last_updated_by={details?.s_last_updated_by}
+                    s_last_updated_timestamp={details?.s_last_updated_timestamp}
+                    fetchData={fetchProjectDetails}
                     milestones={details?.milestones}
                   />
                 )}
               {useHasAccessToFeature("F017", "P000000003") &&
-                selectedTab === "Team" && (
+                selectedTab === "Project Team" && (
                   <Team
                     projectId={projectId}
                     symbol={symbol}
@@ -769,6 +793,9 @@ function ProjectsInfo() {
                   <Interaction usedfor={'project'} projectId={projectId} />
                 )}
 
+                {console.log("the company id in projects document page :", companyId)}
+                {console.log("the company name in projects document page :", companyName)}
+
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
@@ -777,14 +804,13 @@ function ProjectsInfo() {
                     page="project"
                     comId={companyId}
                     projId={projectId}
-                    projName={selectedProject?.projectName}
-                    comName={selectedProject?.companyName}
+                    projName={projectName}
+                    comName={companyName}
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                     fetchDocuments={fetchDocuments}
                   />
                 )}
-
             </Paper>
           </Box>
         </Box>

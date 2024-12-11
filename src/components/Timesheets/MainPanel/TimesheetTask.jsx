@@ -265,12 +265,13 @@ const TimesheetTask = ({ timesheetId, searchInput }) => {
                     task?.taskDescription
                         ?.toLowerCase()
                         ?.includes(searchInput?.toLowerCase()) ||
-                    task?.firstName?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.name?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     formattedDateOnly(task?.taskDate)?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.projectId?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.projectCode?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.taskHourlyRate?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.taskTotalExpense?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
+                    task?.taskEffort?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.RnDExpense?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.createdBy?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||
                     task?.modifiedBy?.toString()?.toLowerCase().includes(searchInput?.toLowerCase()) ||

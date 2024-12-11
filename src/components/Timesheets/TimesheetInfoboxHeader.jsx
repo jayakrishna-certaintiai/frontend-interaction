@@ -10,12 +10,13 @@ import toast from "react-hot-toast";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { CaseContext } from "../../context/CaseContext";
 import { color } from "highcharts";
-import { FileUpload } from "@mui/icons-material";
+import { FileUpload, Height } from "@mui/icons-material";
 
 const styles = {
   flexBox: {
     display: "flex",
     justifyContent: "space-between",
+    mb: -8
   },
   paddingLeftBox: {
     p: 1,
@@ -26,17 +27,17 @@ const styles = {
     fontSize: "15px",
   },
   appleSpan: {
-    fontSize: "17px",
+    // fontSize: "17px",
     color: "#00A398",
   },
   appleIncTypography: {
     display: "flex",
     alignItems: "center",
-    fontSize: "25px",
+    fontSize: "23px",
     fontWeight: 600,
     color: "#FD5707",
-    mt: -2,
-    mb: -0.1
+    mt: -12,
+    mb: -50
   },
   lanIcon: {
     borderRadius: "50%",
@@ -52,17 +53,20 @@ const styles = {
   buttonGroup: {
     display: "flex",
     alignItems: "center",
-    mt: -3,
+    mt: -20,
     p: 1,
+    pb: -5,
   },
   buttonStyle: {
     textTransform: "capitalize",
-    borderRadius: "20px",
+    borderRadius: "10px",
+    height: "2.3em",
     backgroundColor: "#00A398",
     mr: 2,
     "&:hover": {
       backgroundColor: "#00A398",
     },
+    mt: 1.5
   },
   goDownloadIcon: {
     color: "white",
@@ -98,6 +102,7 @@ function TimesheetInfoboxHeader({
   head,
   head1,
   data,
+  timesheetId,
   downloadPermission = true,
   uploadPermission = true,
   fieldMapping, onItemSelected, page
@@ -180,7 +185,7 @@ function TimesheetInfoboxHeader({
     if (selectedIndex >= 0 && itemRefs.current[selectedIndex]) {
       itemRefs.current[selectedIndex].scrollIntoView({
         behavior: "smooth",
-        block: "start", // Positions the selected item at the top of the container
+        block: "start",
       });
     }
   }, [selectedIndex]);
@@ -228,21 +233,27 @@ function TimesheetInfoboxHeader({
 
   const handleTriggerAi = async () => {
     setLoading(true);
-    loading && toast.loading("Triggering AI");
+    loading && toast.loading("Triggering AI", { position: "top-center" });
     try {
       let api;
       if (true) {
-        api = `${BaseURL}/api/v1/timesheets/${data?.timesheetId}/trigger-ai`;
+        api = `${BaseURL}/api/v1/timesheets/${timesheetId}/trigger-ai`;
       }
       const response = await axios.post(api, {}, Authorization_header());
       response && setLoading(false);
-      !loading && toast.success(response?.data?.message);
+      if (!loading) {
+        toast.dismiss();
+        toast.success(response?.data?.message || "Ai triggered Successfully");
+      }
     } catch (err) {
       console.error(JSON.stringify(err));
-      toast.error("Error in Triggering AI");
+      err && setLoading(false);
+      if (!loading) {
+        toast.dismiss();
+        toast.error("Error in Triggering AI");
+      }
     }
   }
-
 
   return (
     <>
@@ -269,13 +280,13 @@ function TimesheetInfoboxHeader({
 
           {uploadPermission && (
             <><Tooltip title="Reupload File">
-              <Button
+              {/* <Button
                 variant="contained"
                 sx={styles.buttonStyle}
                 onClick={openModal}
               >
                 <FileUpload style={{ fontSize: "20px" }} />
-              </Button>
+              </Button> */}
             </Tooltip>
               <Button
                 variant="contained"

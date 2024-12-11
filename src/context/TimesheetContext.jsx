@@ -204,14 +204,14 @@ export const TimesheetProvider = ({ children }) => {
       );
     if (options.startDate || timesheetFilterState.startDate) {
       queryParams.append(
-        "startDate",
-        JSON.stringify(options.startDate || timesheetFilterState.startDate)
+        "startUploadedOn",
+        options.startDate || timesheetFilterState.startDate
       );
     }
     if (options.endDate || timesheetFilterState.endDate) {
       queryParams.append(
-        "endDate",
-        JSON.stringify(options.endDate || timesheetFilterState.endDate)
+        "endUploadedOn",
+        options.endDate || timesheetFilterState.endDate
       );
     }
     if (options.minTotalhours != null && options.minTotalhours > 0) {

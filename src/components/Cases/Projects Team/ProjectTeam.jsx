@@ -47,7 +47,7 @@ const tableData = {
     "Employee ID",
     "Employee Name",
     "Employement Type",
-    "Designation",
+    "Role",
     "Company Name",
     "Project Ids",
     "Project Name",
@@ -127,7 +127,7 @@ const ProjectTeam = ({ caseId }) => {
       case "Employement Type":
         sortField = "employementType";
         break;
-      case "Designation":
+      case "Role":
         sortField = "employeeTitle";
         break;
       case "Company Name":
@@ -178,7 +178,7 @@ const ProjectTeam = ({ caseId }) => {
 
   const handleFilterClick = () => {
     setFilterPanelOpen(!filterPanelOpen);
-    setFilterPanelOpen(!filterPanelOpen);
+    // setFilterPanelOpen(!filterPanelOpen);
   };
 
   const handleSearchInputChange = (event) => {
