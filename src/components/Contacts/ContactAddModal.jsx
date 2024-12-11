@@ -16,7 +16,7 @@ import useFormValidation from '../../hooks/useFormValidations';
 import DocumentTypeSelect from '../Documents/ModalComponents/DocumentSelect';
 
 const styles = {
-    flexBoxItem: { display: "flex", justifyContent: "space-between", px: 2 },
+    flexBoxItem: { display: "flex", justifyContent: "space-between", px: 2 }, 
     label: { color: "#404040", fontSize: "14px", fontWeight: 600, mb: "5px" },
     inputBase: { borderRadius: "20px", height: "40px", border: "1px solid #E4E4E4", pl: 1, width: "200px" },
     iconStyle: { fontSize: "17px", color: "#00A398" },
@@ -65,7 +65,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     const [formData, setFormData] = useState({client: '',file: null,});
     const [doc, setDoc] = useState("");
     const [docTypeError, setDocTypeError] = useState("");
-    const docType = ["Wages", "Payrole"];
+    const docType = ["Employees", "Wages"];
 
     useEffect(() => { fetchClientList(); }, []);
 
@@ -109,13 +109,11 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
         e.preventDefault();
         const isValid = validateAll(formData);
         if (isValid) {
-            console.log("Everything validated");
             const payload = {
                 file: formData.file,
                 companyId: type === "upload" ? formData.client : data?.companyId,
                 documentType: doc,
             };
-            console.log("payload :", payload);
             handleSubmit(payload);
         }
     };
@@ -123,7 +121,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     return (
         <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
             <Paper sx={styles.paperStyle}>
-                <Typography variant='h6' sx={styles.titleStyle}>Upload Employees</Typography>
+                <Typography variant='h6' sx={styles.titleStyle}>Upload Documents</Typography>
                 <Box sx={styles.flexBoxItem}>
                     <Box>
                         <InputLabel sx={styles.label}>Account</InputLabel>
