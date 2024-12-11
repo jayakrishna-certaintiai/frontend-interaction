@@ -150,12 +150,16 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
         setIsProjectFilterApplied,
         triggerProjectClearFilters,
     } = useContext(ProjectContext);
-    const [projectRoles, setProjectRoles] = useState(projectFilterState.projectRoles || []);
-    const [projectRolesList, setProjectRolesList] = useState([]);
-    const [showProjectRoles, setShowProjectRoles] = useState(false);
-    const [totalHourlyrate, setTotalHourlyRate] = useState(projectFilterState.totalHourlyrate);
-    const [totalExpense, setTotalExpense] = useState(projectFilterState.totalExpense);
-    const [rndExpense, setRndExpense] = useState(projectFilterState.rndExpense);
+    const [hourlyRate, setTotalHourlyRate] = useState(projectFilterState.hourlyRate);
+    const [totalCost, setTotalExpense] = useState(projectFilterState.totalCost);
+    const [qreCost, setQRECost] = useState(projectFilterState.qreCost);
+    const [totalHours, setTotalHours] = useState(projectFilterState.totalHours);
+    const [rndPotential, setRndPotential] = useState(projectFilterState.rndPotential);
+    const [showTotalExpense, setShowTotalExpense] = useState(false);
+    const [showQRECost, setShowQRECost] = useState(false);
+    const [showTotalHourlyrate, setShowTotalHourlyRate] = useState(false);
+    const [showTotalHours, setShowTotalHours] = useState(false);
+    const [showRndPotential, setShowRndPotential] = useState(false);
     const [currentPageProjects, setCurrentPageProjects] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(20);
     const [filteredRows, setFilteredRows] = useState([]);
@@ -169,27 +173,24 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
     const [dateError, setDateError] = useState("");
     const [responseDateError, setResponseDateError] = useState("");
     const [showdateError, setShowDateError] = useState(false);
+    const [employeeIds, setEmployeeIds] = useState(projectFilterState.employeeIds || []);
+    const [employeeIdsList, setEmployeeIdsList] = useState([]);
+    const [showEmployeeIds, setShowEmployeeIds] = useState(false);
     const [names, setNames] = useState(projectFilterState.names || []);
     const [namesList, setNamesList] = useState([]);
     const [showNames, setShowNames] = useState(false);
-    const [showTotalExpense, setShowTotalExpense] = useState(false);
-    const [showRnDExpense, setShowRnDExpense] = useState(false);
-    const [showTotalHourlyrate, setShowTotalHourlyRate] = useState(false);
-
+    const [employementTypes, setEmployementTypes] = useState(projectFilterState.employementTypes || []);
+    const [employementTypesList, setEmployementTypesList] = useState([]);
+    const [showEmployementTypes, setShowEmployementTypes] = useState(false);
+    const [employeeTitles, setEmployeeTitles] = useState(projectFilterState.employeeTitles || []);
+    const [employeeTitlesList, setEmployeeTitlesList] = useState([]);
+    const [showEmployeeTitles, setShowEmployeeTitles] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
-    // const filterFields = [
-    //     { label: 'Member Name' },
-    //     { label: 'Project Role' },
-    //     { label: 'Hourly Rate' },
-    //     // { label: 'Total Hours' },
-    //     { label: 'Total Expense' },
-    //     { label: 'QRE Expense' },
-    // ];
     const filterFields = [
         { label: "Employee Ids" },
         { label: "Employee Name" },
         { label: "Employeement Type" },
-        { label: "Designation" },
+        { label: "Employee Title" },
         { label: "Hourly Rate" },
         { label: "Total Hours" },
         { label: "Total Expense" },
@@ -222,40 +223,40 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                 const maxValue = parseFloat(updatedField[1]);
 
                 // Reset error states initially
-                if (field === "totalExpense") {
+                if (field === "totalCost") {
                     setProjectsCountError('');
                     setPositiveNumberError('');
                 }
-                if (field === "rndExpense") {
+                if (field === "qreCost") {
                     setProjectsCountError2('');
                     setPositiveNumberError2('');
                 }
-                if (field === "totalHourlyrate") {
+                if (field === "hourlyRate") {
                     setProjectsCountError3('');
                     setPositiveNumberError3('');
                 }
 
                 // Check for negative values first
                 if (value < 0) {
-                    if (field === "totalExpense") {
+                    if (field === "totalCost") {
                         setPositiveNumberError("Only positive num");
                     }
-                    if (field === "rndExpense") {
+                    if (field === "qreCost") {
                         setPositiveNumberError2("Only positive num");
                     }
-                    if (field === "totalHourlyrate") {
+                    if (field === "hourlyRate") {
                         setPositiveNumberError3("Only positive num");
                     }
                 } else {
                     // Only check min/max validation if both values are non-negative
                     if (minValue && maxValue && minValue > maxValue) {
-                        if (field === "totalExpense") {
+                        if (field === "totalCost") {
                             setProjectsCountError("Max should be greater than Min");
                         }
-                        if (field === "rndExpense") {
+                        if (field === "qreCost") {
                             setProjectsCountError2("Max should be greater than Min");
                         }
-                        if (field === "totalHourlyrate") {
+                        if (field === "hourlyRate") {
                             setProjectsCountError3("Max should be greater than Min");
                         }
                     }
@@ -284,24 +285,33 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
     }
 
     useEffect(() => {
+        const updatedemployeeId = employeeIdsList?.find((proj) => proj?.employeeId === employeeIds)?.employeeId
         const updatedNameId = namesList?.find((proj) => proj?.name === names)?.namesId;
-        const updatedProjectRolesId = projectRolesList?.find((proj) => proj?.name === projectRoles)?.projectRolesId;
+        const updatedProjectRolesId = employementTypesList?.find((proj) => proj?.name === employementTypes)?.employementTypesId;
+        const updatedEmployeeTitles = employeeTitlesList?.find((proj) => proj?.employeeTitle === employeeTitles)?.employeeTitlesId;
         setProjectFilterState(prev => ({
             ...prev,
+            employeeId: [updatedemployeeId],
+            employeeIds,
             namesId: [updatedNameId],
             names,
-            projectRolesId: [updatedProjectRolesId],
-            projectRoles,
+            employementTypesId: [updatedProjectRolesId],
+            employementTypes,
+            employeeTitlesId: [updatedEmployeeTitles],
+            employeeTitles,
         }));
-    }, [names, namesList, projectRoles, projectRolesList]);
+    }, [employeeIds, employeeIdsList, names, namesList, employementTypes, employementTypesList, employeeTitles, employeeTitlesList]);
 
     const fetchFilterTeamList = async () => {
         try {
-            const url = `${BaseURL}/api/v1/projects/get-team-filter-values?projectId=${projectId}`;
+            const newProjectId = [projectId];
+            const url = `${BaseURL}/api/v1/contacts/get-contact-filter-values?projectIds=${JSON.stringify(newProjectId)}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
+            setEmployeeIdsList(data?.employeeIds || []);
             setNamesList(data?.names || []);
-            setProjectRolesList(data?.projectRoles || []);
+            setEmployementTypesList(data?.employementTypes || []);
+            setEmployeeTitlesList(data?.employeeTitles || []);
         } catch (error) {
             console.error(error);
         }
@@ -313,28 +323,37 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
 
     useEffect(() => {
         if (clearProjectFilterTrigger) {
-            setProjectRoles([]);
+            setEmployementTypes([]);
             setDateError([]);
+            setEmployeeIds([]);
             setNames([]);
+            setEmployeeTitles([]);
             setResponseDateError([]);
             setProjectFilterState({
                 projectId: [],
                 sentBy: [],
+                employeeIds: [],
                 names: [],
-                projectRoles: [],
-                totalExpense: [0, null],
-                rndExpense: [0, null],
-                totalHourlyrate: [0, null],
+                employementTypes: [],
+                employeeTitles: [],
+                totalCost: [0, null],
+                qreCost: [0, null],
+                hourlyRate: [0, null],
+                rndPotential: [null, null],
+                totalHours: [null, null],
             });
             setShowDateError(false);
+            setShowEmployeeIds(false);
             setShowNames(false);
-            setShowProjectRoles(false);
+            setShowEmployementTypes(false);
             setShowTotalExpense(false);
-            setShowRnDExpense(false);
+            setShowQRECost(false);
             setShowTotalHourlyRate(false);
             setTotalHourlyRate(false);
-            setTotalExpense(false);
-            setRndExpense(false);
+            setShowTotalExpense(false);
+            setShowQRECost(false);
+            setShowTotalHours(false);
+            setShowRndPotential(false);
 
         }
     }, [clearProjectFilterTrigger]);
@@ -343,40 +362,59 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
             projectFilterState.projectId?.length > 0 ||
+            projectFilterState.employeeIds?.length > 0 ||
             projectFilterState.names?.length > 0 ||
-            projectFilterState.projectRoles?.length > 0 ||
-            projectFilterState.rndExpense?.length > 0 ||
-            projectFilterState.totalHourlyrate?.length > 0 ||
-            projectFilterState.totalExpense?.length > 0 ||
-            projectFilterState.rndExpense?.length > 0;
+            projectFilterState.employementTypes?.length > 0 ||
+            projectFilterState.employeeTitles?.length > 0 ||
+            projectFilterState.hourlyRate?.length > 0 ||
+            projectFilterState.totalCost?.length > 0 ||
+            projectFilterState.qreCost?.length > 0;
         if (shouldFetchWithFiltersProjects) {
             projectsOptions = {
                 ...(projectFilterState.projectId?.length > 0 && {
                     projectId: projectFilterState.projectId,
                 }),
+                ...(projectFilterState.employeeIds?.length > 0 && {
+                    employeeIds: projectFilterState.employeeIds,
+                }),
                 ...(projectFilterState.names?.length > 0 && {
                     names: projectFilterState.names,
                 }),
-                ...(projectFilterState.projectRoles?.length > 0 && {
-                    projectRoles: projectFilterState.projectRoles,
+                ...(projectFilterState.employementTypes?.length > 0 && {
+                    employementTypes: projectFilterState.employementTypes,
                 }),
-                ...(projectFilterState.totalExpense && {
-                    minTotalExpense: projectFilterState.totalExpense[0],
+                ...(projectFilterState.employeeTitles?.length > 0 && {
+                    employeeTitles: projectFilterState.employeeTitles,
                 }),
-                ...(projectFilterState.totalExpense && {
-                    maxTotalExpense: projectFilterState.totalExpense[1],
+                ...(projectFilterState.totalCost && {
+                    minTotalExpense: projectFilterState.totalCost[0],
                 }),
-                ...(projectFilterState.rndExpense && {
-                    minRnDExpense: projectFilterState.rndExpense[0],
+                ...(projectFilterState.totalCost && {
+                    maxTotalExpense: projectFilterState.totalCost[1],
                 }),
-                ...(projectFilterState.rndExpense && {
-                    maxRnDExpense: projectFilterState.rndExpense[1],
+                ...(projectFilterState.qreCost && {
+                    minRnDExpense: projectFilterState.qreCost[0],
                 }),
-                ...(projectFilterState.totalHourlyrate && {
-                    minTotalHourlyrate: projectFilterState.totalHourlyrate[0],
+                ...(projectFilterState.qreCost && {
+                    maxRnDExpense: projectFilterState.qreCost[1],
                 }),
-                ...(projectFilterState.totalHourlyrate && {
-                    maxTotalHourlyrate: projectFilterState.totalHourlyrate[1],
+                ...(projectFilterState.hourlyRate && {
+                    minTotalHourlyrate: projectFilterState.hourlyRate[0],
+                }),
+                ...(projectFilterState.hourlyRate && {
+                    maxTotalHourlyrate: projectFilterState.hourlyRate[1],
+                }),
+                ...(projectFilterState.totalHours && {
+                    minTotalHours: projectFilterState.totalHours[0],
+                }),
+                ...(projectFilterState.totalHours && {
+                    maxTotalHours: projectFilterState.totalHours[1],
+                }),
+                ...(projectFilterState.rndPotential && {
+                    minRndPotential: projectFilterState.rndPotential[0],
+                }),
+                ...(projectFilterState.rndPotential && {
+                    maxRndPotential: projectFilterState.rndPotential[1],
                 }),
             };
         }
@@ -384,17 +422,23 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
 
     const clearFilters = () => {
         setSearchTerm('');
+        setEmployeeIds([]);
         setNames([]);
         setDateError([]);
-        setProjectRoles([]);
+        setEmployementTypes([]);
+        setEmployeeTitles([]);
         setResponseDateError([]);
         setProjectFilterState({
             projectId: [],
+            employeeIds: [],
             names: [],
-            projectRoles: [],
-            totalExpense: [0, null],
-            rndExpense: [0, null],
-            totalHourlyrate: [0, null],
+            employementTypes: [],
+            employeeTitles: [],
+            totalCost: [0, null],
+            qreCost: [0, null],
+            hourlyRate: [0, null],
+            rndPotential: [null, null],
+            totalHours: [null, null],
         });
         setPositiveNumberError('');
         setPositiveNumberError2('');
@@ -411,19 +455,29 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
 
     const applyFilters = () => {
         const filters = {
+            ...(employeeIds?.length > 0 && { employeeIds }),
             ...(names?.length > 0 && { names }),
-            ...(projectRoles?.length > 0 && { projectRoles }),
-            ...(projectFilterState.totalExpense && {
-                minTotalExpense: projectFilterState.totalExpense[0],
-                maxTotalExpense: projectFilterState.totalExpense[1],
+            ...(employementTypes?.length > 0 && { employementTypes }),
+            ...(employeeTitles?.length > 0 && { employeeTitles }),
+            ...(projectFilterState.totalCost && {
+                minTotalCost: projectFilterState.totalCost[0],
+                maxTotalCost: projectFilterState.totalCost[1],
             }),
-            ...(projectFilterState.rndExpense && {
-                minRnDExpense: projectFilterState.rndExpense[0],
-                maxRnDExpense: projectFilterState.rndExpense[1],
+            ...(projectFilterState.qreCost && {
+                minQRECost: projectFilterState.qreCost[0],
+                maxQRECost: projectFilterState.qreCost[1],
             }),
-            ...(projectFilterState.totalHourlyrate && {
-                minTotalHourlyrate: projectFilterState.totalHourlyrate[0],
-                maxTotalHourlyrate: projectFilterState.totalHourlyrate[1],
+            ...(projectFilterState.hourlyRate && {
+                minHourlyrate: projectFilterState.hourlyRate[0],
+                maxHourlyrate: projectFilterState.hourlyRate[1],
+            }),
+            ...(projectFilterState.totalHours && {
+                minTotalHours: projectFilterState.totalHours[0],
+                maxTotalHours: projectFilterState.totalHours[1],
+            }),
+            ...(projectFilterState.rndPotential && {
+                minRndPotential: projectFilterState.rndPotential[0],
+                maxRndPotential: projectFilterState.rndPotential[1],
             }),
         };
         fetchTeamData(filters);
@@ -490,32 +544,32 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                         <Checkbox
                                                             checked={
                                                                 field.label === "Employee Ids"
-                                                                    ? showNames
+                                                                    ? showEmployeeIds
                                                                     : field.label === "Employee Name"
                                                                         ? showNames
                                                                         : field.label === "Employeement Type"
-                                                                            ? showProjectRoles
-                                                                            : field.label === "Designation"
-                                                                                ? showProjectRoles
+                                                                            ? showEmployementTypes
+                                                                            : field.label === "Employee Title"
+                                                                                ? showEmployeeTitles
                                                                                 : field.label === "Hourly Rate"
                                                                                     ? showTotalHourlyrate
                                                                                     : field.label === "Total Hours"
-                                                                                        ? showTotalHourlyrate
+                                                                                        ? showTotalHours
                                                                                         : field.label === "Total Expense"
                                                                                             ? showTotalExpense
                                                                                             : field.label === "QRE Potential"
-                                                                                                ? showRnDExpense
+                                                                                                ? showRndPotential
                                                                                                 : field.label === "QRE Expense"
-                                                                                                    ? showRnDExpense
+                                                                                                    ? showQRECost
                                                                                                     : false
                                                             }
                                                             onChange={(e) => {
                                                                 if (field.label === "Employee Ids") {
-                                                                    setNames([]);
+                                                                    setEmployeeIds([]);
                                                                     if (e.target.checked) {
-                                                                        setShowNames(true);
+                                                                        setShowEmployeeIds(true);
                                                                     } else {
-                                                                        setShowNames(false);
+                                                                        setShowEmployeeIds(false);
                                                                     }
                                                                 }
                                                                 if (field.label === "Employee Name") {
@@ -527,40 +581,40 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                                     }
                                                                 }
                                                                 else if (field.label === "Employeement Type") {
-                                                                    setProjectRoles([]);
+                                                                    setEmployementTypes([]);
                                                                     if (e.target.checked) {
-                                                                        setShowProjectRoles(true);
+                                                                        setShowEmployementTypes(true);
                                                                     } else {
-                                                                        setShowProjectRoles(false);
+                                                                        setShowEmployementTypes(false);
                                                                     }
                                                                 }
-                                                                else if (field.label === "Designation") {
-                                                                    setProjectRoles([]);
+                                                                else if (field.label === "Employee Title") {
+                                                                    setEmployeeTitles([]);
                                                                     if (e.target.checked) {
-                                                                        setShowProjectRoles(true);
+                                                                        setShowEmployeeTitles(true);
                                                                     } else {
-                                                                        setShowProjectRoles(false);
+                                                                        setShowEmployeeTitles(false);
                                                                     }
                                                                 }
                                                                 else if (field.label === "Hourly Rate") {
                                                                     if (e.target.checked) {
-                                                                        setShowTotalExpense(true);
+                                                                        setShowTotalHourlyRate(true);
                                                                     } else {
-                                                                        setShowTotalExpense(false);
+                                                                        setShowTotalHourlyRate(false);
                                                                         setProjectFilterState(prev => ({
                                                                             ...prev,
-                                                                            totalExpense: [0, null],
+                                                                            hourlyRate: [0, null],
                                                                         }));
                                                                     }
                                                                 }
                                                                 else if (field.label === "Total Hours") {
                                                                     if (e.target.checked) {
-                                                                        setShowTotalExpense(true);
+                                                                        setShowTotalHours(true);
                                                                     } else {
-                                                                        setShowTotalExpense(false);
+                                                                        setShowTotalHours(false);
                                                                         setProjectFilterState(prev => ({
                                                                             ...prev,
-                                                                            totalExpense: [0, null],
+                                                                            totalHours: [null, null],
                                                                         }));
                                                                     }
                                                                 }
@@ -571,28 +625,28 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                                         setShowTotalExpense(false);
                                                                         setProjectFilterState(prev => ({
                                                                             ...prev,
-                                                                            totalExpense: [0, null],
+                                                                            totalCost: [0, null],
                                                                         }));
                                                                     }
                                                                 }
                                                                 else if (field.label === "QRE Potential") {
                                                                     if (e.target.checked) {
-                                                                        setShowTotalHourlyRate(true);
+                                                                        setShowRndPotential(true);
                                                                     } else {
-                                                                        setShowTotalHourlyRate(false);
+                                                                        setShowRndPotential(false);
                                                                         setProjectFilterState(prev => ({
                                                                             ...prev,
-                                                                            totalHourlyrate: [0, null],
+                                                                            rndPotential: [null, null],
                                                                         }));
                                                                     }
                                                                 } else if (field.label === "QRE Expense") {
                                                                     if (e.target.checked) {
-                                                                        setShowRnDExpense(true);
+                                                                        setShowQRECost(true);
                                                                     } else {
-                                                                        setShowRnDExpense(false);
+                                                                        setShowQRECost(false);
                                                                         setProjectFilterState(prev => ({
                                                                             ...prev,
-                                                                            rndExpense: [0, null],
+                                                                            qreCost: [0, null],
                                                                         }));
                                                                     }
                                                                 }
@@ -611,11 +665,11 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                 label={field.label}
                                             />
                                             {field.label === 'Employee Ids' && (
-                                                <Collapse in={showNames}>
+                                                <Collapse in={showEmployeeIds}>
                                                     <TeamMemberSelector
-                                                        teamName={names}
-                                                        teamNameList={namesList}
-                                                        setTeamName={setNames}
+                                                        teamName={employeeIds}
+                                                        teamNameList={employeeIdsList}
+                                                        setTeamName={setEmployeeIds}
                                                     />
                                                 </Collapse>
                                             )}
@@ -629,31 +683,73 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                 </Collapse>
                                             )}
                                             {field.label === 'Employeement Type' && (
-                                                <Collapse in={showProjectRoles}>
+                                                <Collapse in={showEmployementTypes}>
                                                     <ProjectRolesSelector
-                                                        projectRoles={projectRoles}
-                                                        projectRolesList={projectRolesList}
-                                                        setProjectRoles={setProjectRoles}
+                                                        projectRoles={employementTypes}
+                                                        projectRolesList={employementTypesList}
+                                                        setProjectRoles={setEmployementTypes}
                                                     />
                                                 </Collapse>
                                             )}
-                                            {field.label === 'Designation' && (
-                                                <Collapse in={showProjectRoles}>
+                                            {field.label === 'Employee Title' && (
+                                                <Collapse in={showEmployeeTitles}>
                                                     <ProjectRolesSelector
-                                                        projectRoles={projectRoles}
-                                                        projectRolesList={projectRolesList}
-                                                        setProjectRoles={setProjectRoles}
+                                                        employementTypes={employeeTitles}
+                                                        employementTypesList={employeeTitlesList}
+                                                        setProjectRoles={setEmployeeTitles}
                                                     />
                                                 </Collapse>
                                             )}
                                             {field.label === 'Hourly Rate' && (
-                                                <Collapse in={showTotalExpense}>
+                                                <Collapse in={showTotalHourlyrate}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
                                                             name="min"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[0] : ''}
-                                                            onChange={handleFilterChange({ field: "totalExpense", scale: "min" })}
+                                                            value={Array.isArray(projectFilterState?.hourlyRate) ? projectFilterState.hourlyRate[0] : ''}
+                                                            onChange={handleFilterChange({ field: "hourlyRate", scale: "min" })}
+                                                            placeholder="Min Value"
+                                                            fullWidth
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                            error={!!positiveNumberError3}
+                                                            helperText={positiveNumberError3 || ""}
+                                                            FormHelperTextProps={{
+                                                                sx: {
+                                                                    textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red'
+                                                                }
+                                                            }}
+                                                            sx={{ padding: '0px' }}
+                                                        />
+                                                        <TextField
+                                                            name="max"
+                                                            type="number"
+                                                            value={Array.isArray(projectFilterState?.hourlyRate) ? projectFilterState.hourlyRate[1] : ''}
+                                                            onChange={handleFilterChange({ field: "hourlyRate", scale: "max" })}
+                                                            fullWidth
+                                                            placeholder="Max Value"
+                                                            sx={{ marginRight: "10px" }}
+                                                            InputProps={{
+                                                                sx: styles.textField,
+                                                            }}
+                                                        />
+                                                    </Box>
+                                                    {projectsCountError3 && (
+                                                        <Typography color="error" variant="body2">
+                                                            {projectsCountError3}
+                                                        </Typography>
+                                                    )}
+                                                </Collapse>
+                                            )}
+                                            {field.label === 'Total Hours' && (
+                                                <Collapse in={showTotalHours}>
+                                                    <Box display="flex" gap={3}>
+                                                        <TextField
+                                                            name="min"
+                                                            type="number"
+                                                            value={Array.isArray(projectFilterState?.totalHours) ? projectFilterState.totalHours[0] : ''}
+                                                            onChange={handleFilterChange({ field: "totalHours", scale: "min" })}
                                                             placeholder="Min Value"
                                                             fullWidth
                                                             InputProps={{
@@ -666,7 +762,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             // helperText={positiveNumberError || ""}
                                                             // FormHelperTextProps={{
                                                             //     sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
-                                                            // }} error={!!positiveNumberError || !!totalExpenseError}
+                                                            // }} error={!!positiveNumberError || !!totalCostError}
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
@@ -679,8 +775,8 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                         <TextField
                                                             name="max"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[1] : ''}
-                                                            onChange={handleFilterChange({ field: "totalExpense", scale: "max" })}
+                                                            value={Array.isArray(projectFilterState?.totalHours) ? projectFilterState.totalHours[1] : ''}
+                                                            onChange={handleFilterChange({ field: "totalHours", scale: "max" })}
                                                             fullWidth
                                                             placeholder="Max Value"
                                                             sx={{ marginRight: "10px" }}
@@ -704,8 +800,8 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                         <TextField
                                                             name="min"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[0] : ''}
-                                                            onChange={handleFilterChange({ field: "totalExpense", scale: "min" })}
+                                                            value={Array.isArray(projectFilterState?.totalCost) ? projectFilterState.totalCost[0] : ''}
+                                                            onChange={handleFilterChange({ field: "totalCost", scale: "min" })}
                                                             placeholder="Min Value"
                                                             fullWidth
                                                             InputProps={{
@@ -718,7 +814,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             // helperText={positiveNumberError || ""}
                                                             // FormHelperTextProps={{
                                                             //     sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
-                                                            // }} error={!!positiveNumberError || !!totalExpenseError}
+                                                            // }} error={!!positiveNumberError || !!totalCostError}
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
@@ -731,8 +827,8 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                         <TextField
                                                             name="max"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[1] : ''}
-                                                            onChange={handleFilterChange({ field: "totalExpense", scale: "max" })}
+                                                            value={Array.isArray(projectFilterState?.totalCost) ? projectFilterState.totalCost[1] : ''}
+                                                            onChange={handleFilterChange({ field: "totalCost", scale: "max" })}
                                                             fullWidth
                                                             placeholder="Max Value"
                                                             sx={{ marginRight: "10px" }}
@@ -750,14 +846,14 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                     {/* </Box> */}
                                                 </Collapse>
                                             )}
-                                            {field.label === 'Total Expense' && (
-                                                <Collapse in={showTotalExpense}>
+                                            {field.label === 'QRE Potential' && (
+                                                <Collapse in={showRndPotential}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
                                                             name="min"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[0] : ''}
-                                                            onChange={handleFilterChange({ field: "totalExpense", scale: "min" })}
+                                                            value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[0] : ''}
+                                                            onChange={handleFilterChange({ field: "rndPotential", scale: "min" })}
                                                             placeholder="Min Value"
                                                             fullWidth
                                                             InputProps={{
@@ -770,7 +866,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                             // helperText={positiveNumberError || ""}
                                                             // FormHelperTextProps={{
                                                             //     sx: { textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red' },
-                                                            // }} error={!!positiveNumberError || !!totalExpenseError}
+                                                            // }} error={!!positiveNumberError || !!totalCostError}
                                                             error={!!positiveNumberError}
                                                             helperText={positiveNumberError || ""}
                                                             FormHelperTextProps={{
@@ -783,8 +879,8 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                         <TextField
                                                             name="max"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.totalExpense) ? projectFilterState.totalExpense[1] : ''}
-                                                            onChange={handleFilterChange({ field: "totalExpense", scale: "max" })}
+                                                            value={Array.isArray(projectFilterState?.rndPotential) ? projectFilterState.rndPotential[1] : ''}
+                                                            onChange={handleFilterChange({ field: "rndPotential", scale: "max" })}
                                                             fullWidth
                                                             placeholder="Max Value"
                                                             sx={{ marginRight: "10px" }}
@@ -803,13 +899,13 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                 </Collapse>
                                             )}
                                             {field.label === 'QRE Expense' && (
-                                                <Collapse in={showRnDExpense}>
+                                                <Collapse in={showQRECost}>
                                                     <Box display="flex" gap={3}>
                                                         <TextField
                                                             name="min"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[0] : ''}
-                                                            onChange={handleFilterChange({ field: "rndExpense", scale: "min" })}
+                                                            value={Array.isArray(projectFilterState?.qreCost) ? projectFilterState.qreCost[0] : ''}
+                                                            onChange={handleFilterChange({ field: "qreCost", scale: "min" })}
                                                             placeholder="Min Value"
                                                             fullWidth
                                                             InputProps={{
@@ -830,8 +926,8 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                         <TextField
                                                             name="max"
                                                             type="number"
-                                                            value={Array.isArray(projectFilterState?.rndExpense) ? projectFilterState.rndExpense[1] : ''}
-                                                            onChange={handleFilterChange({ field: "rndExpense", scale: "max" })}
+                                                            value={Array.isArray(projectFilterState?.qreCost) ? projectFilterState.qreCost[1] : ''}
+                                                            onChange={handleFilterChange({ field: "qreCost", scale: "max" })}
                                                             fullWidth
                                                             placeholder="Max Value"
                                                             sx={{ marginRight: "10px" }}
@@ -843,48 +939,6 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
                                                     {projectsCountError2 && (
                                                         <Typography color="error" variant="body2">
                                                             {projectsCountError2}
-                                                        </Typography>
-                                                    )}
-                                                </Collapse>
-                                            )}
-                                            {field.label === 'Hourly Rate' && (
-                                                <Collapse in={showTotalHourlyrate}>
-                                                    <Box display="flex" gap={3}>
-                                                        <TextField
-                                                            name="min"
-                                                            type="number"
-                                                            value={Array.isArray(projectFilterState?.totalHourlyrate) ? projectFilterState.totalHourlyrate[0] : ''}
-                                                            onChange={handleFilterChange({ field: "totalHourlyrate", scale: "min" })}
-                                                            placeholder="Min Value"
-                                                            fullWidth
-                                                            InputProps={{
-                                                                sx: styles.textField,
-                                                            }}
-                                                            error={!!positiveNumberError3}
-                                                            helperText={positiveNumberError3 || ""}
-                                                            FormHelperTextProps={{
-                                                                sx: {
-                                                                    textAlign: 'left', padding: 0, margin: 0, fontSize: '0.8rem', color: 'red'
-                                                                }
-                                                            }}
-                                                            sx={{ padding: '0px' }}
-                                                        />
-                                                        <TextField
-                                                            name="max"
-                                                            type="number"
-                                                            value={Array.isArray(projectFilterState?.totalHourlyrate) ? projectFilterState.totalHourlyrate[1] : ''}
-                                                            onChange={handleFilterChange({ field: "totalHourlyrate", scale: "max" })}
-                                                            fullWidth
-                                                            placeholder="Max Value"
-                                                            sx={{ marginRight: "10px" }}
-                                                            InputProps={{
-                                                                sx: styles.textField,
-                                                            }}
-                                                        />
-                                                    </Box>
-                                                    {projectsCountError3 && (
-                                                        <Typography color="error" variant="body2">
-                                                            {projectsCountError3}
                                                         </Typography>
                                                     )}
                                                 </Collapse>
