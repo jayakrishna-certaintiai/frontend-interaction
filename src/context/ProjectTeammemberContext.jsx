@@ -53,7 +53,7 @@ export const ProjectTeamProvider = ({ children }) => {
             case "Employement Type":
                 sortField = "employementType";
                 break;
-            case "Designation":
+            case "Role":
                 sortField = "employeeTitle";
                 break;
             case "Company Name":
