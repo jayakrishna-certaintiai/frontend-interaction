@@ -91,7 +91,6 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     useEffect(() => {
-        console.log("trigger clear :", triggerClear);
         setFilter(null);
     }, [triggerClear]);
 
@@ -131,7 +130,6 @@ export const ProjectTeamProvider = ({ children }) => {
             setTeamMembers(response?.data?.list);
             setAppliedSortParams(response?.data?.appliedSort);
             setAppliedFilterParams(response?.data?.appliedFilter);
-            console.log(response);
         } catch (error) {
             console.error(error);
             if (error.response?.status === 401) {
