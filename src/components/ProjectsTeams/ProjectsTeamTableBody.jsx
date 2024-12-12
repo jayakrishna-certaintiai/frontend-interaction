@@ -190,8 +190,18 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
 
     useEffect(() => {
         async function fetchData() {
-            const response = axios.get();
+            const url = `${BaseURL}/api/v1/contacts/get-contact-field-options`;
+            const response = await axios.get(url,{
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token_obj.accessToken}`
+                }
+            });
+            console.log(response?.data?.data);
+            setEmployeementTypeOptions(response?.data?.data?.employementTypes)
         }
+
+        fetchData();
     }, []);
 
     const handleMenuItemClick = (value, columnName, teamMemberId) => {
@@ -237,7 +247,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
     };
 
     const handleSave = async () => {
-        const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/0/edit-project`;
+        const apiUrl = `${BaseURL}/api/v1/contacts/update-team-member`;
         const data = {
             editFields: editFields
         };
@@ -422,8 +432,8 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 )}
                             </div>
                         </TableCell>
-                        {/* <TableCell id={row?.teamMemberId} sx={currencyCellStyle}>{row?.hourlyRate ? formatCurrency(row?.hourlyRate, "en-US", row?.currency || "USD") : ""}</TableCell> */}
-                        <TableCell
+                        <TableCell id={row?.teamMemberId} sx={currencyCellStyle}>{row?.hourlyRate ? formatCurrency(row?.hourlyRate, "en-US", row?.currency || "USD") : ""}</TableCell>
+                        {/* <TableCell
                             sx={{
                                 ...cellStyle,
                                 textAlign: "right",
@@ -475,7 +485,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                     </IconButton>
                                 )}
                             </div>
-                        </TableCell>
+                        </TableCell> */}
                         {/* <TableCell id={row?.teamMemberId} sx={currencyCellStyle}>{row?.totalCost ? formatCurrency(row?.totalCost, "en-US", row?.currency || "USD") : ""}</TableCell> */}
                         <TableCell
                             sx={{
@@ -487,7 +497,8 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                     : "transparent",
                                 '&:hover .edit-icon': {
                                     opacity: 1,
-                                }
+                                },
+                                color: "#FD5707",
                             }}
                         >
                             <div style={{
@@ -495,7 +506,8 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 justifyContent: "flex-end", // Align content to the right
                                 alignItems: "center", // Align items vertically center
                                 margin: 0,
-                                padding: 0
+                                padding: 0,
+                                color: "#FD5707",
                                 // gap: "8px", // Add gap between content and IconButton
                             }}>
                                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "totalCost") ? (
@@ -552,7 +564,8 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 justifyContent: "flex-end", // Align content to the right
                                 alignItems: "center", // Align items vertically center
                                 margin: 0,
-                                padding: 0
+                                padding: 0,
+                                color: "#FD5707",
                                 // gap: "8px", // Add gap between content and IconButton
                             }}>
                                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "rndCredits") ? (
@@ -608,7 +621,8 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 justifyContent: "flex-end", // Align content to the right
                                 alignItems: "center", // Align items vertically center
                                 margin: 0,
-                                padding: 0
+                                padding: 0,
+                                color: "#FD5707",
                                 // gap: "8px", // Add gap between content and IconButton
                             }}>
                                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "qreCost") ? (
