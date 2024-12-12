@@ -436,8 +436,8 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         //   queryParams.append("caseId", (options.caseId));
         // }
         // dropdown filter values
-        if (options.companyId && options.companyId?.length > 0)
-          queryParams.append("companyIds", JSON.stringify(options.companyId));
+        // if (options.companyId && options.companyId?.length > 0)
+          // queryParams.append("companyIds", JSON.stringify(options.companyId));
         if (options.spocName ) { queryParams.append("spocNames", JSON.stringify(options.spocName )); }
         if (options.fiscalYear ) { queryParams.append("fiscalYears", JSON.stringify(options.fiscalYear )); }
         if (options.spocEmail ) { queryParams.append("spocEmails", JSON.stringify(options.spocEmail )); }
@@ -544,12 +544,12 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         if (options.lastUpdatedEndDate ) { lastUpdatedDates[1] = options.lastUpdatedEndDate ; }
         if (lastUpdatedDates[0] || lastUpdatedDates[1]) { queryParams.append("lastUpdatedTimestamps", JSON.stringify(lastUpdatedDates)); }
   
-        if (options?.timesheetId !== null && options?.timesheetId) {
-          queryParams.append("timesheetId", (options.timesheetId));
-        }
-        if (options?.projectId !== null && options?.projectId) {
-          queryParams.append("projectId", (options.projectId));
-        }
+        // if (options?.timesheetId !== null && options?.timesheetId) {
+        //   queryParams.append("timesheetId", (options.timesheetId));
+        // }
+        // if (options?.projectId !== null && options?.projectId) {
+        //   queryParams.append("projectId", (options.projectId));
+        // }
   
         if (options?.sortField != null && options?.sortField) {
           queryParams.append("sortField", options.sortField)
