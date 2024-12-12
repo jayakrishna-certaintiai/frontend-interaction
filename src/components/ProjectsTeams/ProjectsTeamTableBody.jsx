@@ -432,7 +432,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 )}
                             </div>
                         </TableCell>
-                        <TableCell id={row?.teamMemberId} sx={currencyCellStyle}>{row?.hourlyRate ? formatCurrency(row?.hourlyRate, "en-US", row?.currency || "USD") : ""}</TableCell>
+                        <TableCell id={row?.teamMemberId} sx={{...currencyCellStyle, color: "#00A398",}}>{row?.hourlyRate ? formatCurrency(row?.hourlyRate, "en-US", row?.currency || "USD") : ""}</TableCell>
                         {/* <TableCell
                             sx={{
                                 ...cellStyle,
@@ -498,7 +498,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 '&:hover .edit-icon': {
                                     opacity: 1,
                                 },
-                                color: "#FD5707",
+                                
                             }}
                         >
                             <div style={{
@@ -507,7 +507,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 alignItems: "center", // Align items vertically center
                                 margin: 0,
                                 padding: 0,
-                                color: "#FD5707",
+                                
                                 // gap: "8px", // Add gap between content and IconButton
                             }}>
                                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "totalCost") ? (
@@ -565,7 +565,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 alignItems: "center", // Align items vertically center
                                 margin: 0,
                                 padding: 0,
-                                color: "#FD5707",
+                                
                                 // gap: "8px", // Add gap between content and IconButton
                             }}>
                                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "rndCredits") ? (
@@ -622,7 +622,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                                 alignItems: "center", // Align items vertically center
                                 margin: 0,
                                 padding: 0,
-                                color: "#FD5707",
+                                
                                 // gap: "8px", // Add gap between content and IconButton
                             }}>
                                 {editMode.some(item => item.rowIndex === rowIndex && item.columnName === "qreCost") ? (
