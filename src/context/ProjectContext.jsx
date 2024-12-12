@@ -884,7 +884,7 @@ export const ProjectProvider = ({ children }) => {
 
 
   useEffect(() => {
-    getSummaryListing();
+    // getSummaryListing();
   }, [detailedCase?.projectId]);
 
   const getInteractionListing = async (filters = {}) => {

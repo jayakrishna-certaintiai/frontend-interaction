@@ -97,7 +97,7 @@ export const ProjectTeamProvider = ({ children }) => {
 
 
     useEffect(() => {
-        getProjectsTeamMembers();
+        // getProjectsTeamMembers();
     }, [sortParams, filter])
 
     const getProjectsTeamMembers = async () => {
