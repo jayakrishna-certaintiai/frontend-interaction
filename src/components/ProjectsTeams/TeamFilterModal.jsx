@@ -184,6 +184,17 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     };
 
     useEffect(() => {
+        if (open) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "";
+        }
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [open]);
+
+    useEffect(() => {
         const companyId = companyNames.map((name) => {
             const account = filterValues.accounts.find(acc => acc.companyName === name);
             return account ? account.companyId : null; // Return null if no matching account is found
