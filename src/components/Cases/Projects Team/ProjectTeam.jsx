@@ -103,7 +103,7 @@ const ProjectTeam = ({ caseId }) => {
       const queryString = queryParams.toString();
       const url = `${BaseURL}/api/v1/contacts/get-team-members?${queryString && queryString}`;
       const response = await axios.get(url, Authorization_header())
-      // console.log(response?.data?.list);
+  
       setData(response?.data?.list);
     } catch (err) {
       console.error(err);
@@ -194,7 +194,7 @@ const ProjectTeam = ({ caseId }) => {
   };
 
   useEffect(() => {
-    console.log(data);
+
     const filteredData = data?.filter(task => (
       task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
       task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||

@@ -118,9 +118,7 @@ function ProjectsInfo() {
   });
   const location = useLocation();
 
-  useEffect(() => {
-    console.log(selectedProject);
-  }, [selectedProject])
+
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -288,10 +286,7 @@ function ProjectsInfo() {
   //   }
   // };
 
-  useEffect(() => {
-    // fetchFinancialData()
-    // console.log("Projects info page :",companyId, projectId)
-  }, [companyId, projectId]);
+
 
   useEffect(() => {
     setCompanyId(details?.overview[0]?.companyId);
@@ -310,7 +305,7 @@ function ProjectsInfo() {
       const headers = Authorization_header().headers;
       const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/project-details`;
       const response = await axios.get(url, { headers });
-      // console.log("response :", response)
+  
       setDetails(response?.data?.data);
     } catch (error) {
       console.error("Error fetching project details:", error);
@@ -798,9 +793,6 @@ function ProjectsInfo() {
                 selectedTab === "Interactions" && (
                   <Interaction usedfor={'project'} projectId={projectId} />
                 )}
-
-                {console.log("the company id in projects document page :", companyId)}
-                {console.log("the company name in projects document page :", companyName)}
 
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (

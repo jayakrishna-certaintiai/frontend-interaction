@@ -30,7 +30,6 @@ const currencyCellStyle = {
 };
 
 const ProjectTeamTableBody = ({ filledRows, rowsPerPage }) => {
-    console.log(filledRows);
     const rows =
         filledRows?.length > rowsPerPage
             ? filledRows
