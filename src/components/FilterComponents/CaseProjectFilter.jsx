@@ -603,7 +603,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
     }, [projectFilterState]);
 
     const clearFilters = () => {
-        console.log("Clearing filters");
         setCompany([]);
         setFiscalYear([]);
         setSpocName([]);
@@ -863,7 +862,6 @@ function CaseProjectFilters({ open, handleClose, onApplyFilters }) {
                 maxRndCredits: selectedQreCredits?.max
             })
         };
-        console.log("filters, case-projects-filters :", filters);
         fetchFilterProjectsList(filters);
     };
 

@@ -451,7 +451,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
   };
 
   const handleSubmit = (values) => {
-    console.log("values :", values);
     if (values.documentType === 'Employees') {
       handleUploadEmployee(values);
     } else if (values.documentType === 'Wages') {

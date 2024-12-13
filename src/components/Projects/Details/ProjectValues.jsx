@@ -141,15 +141,14 @@ function ProjectValues({
                             <NonEditableInput label="QRE - Total" value={data.s_qre_cost} disabled />
                         </Box>
                         <Box sx={styles.flexBoxItem}>
+                            {/* <NonEditableInput label="QRE (%) - Potential" value={data.rndPotential} disabled /> */}
                             <EditableInput
                                 label="QRE (%) - Potential"
                                 value={editedValues.rndPotential}
                                 onChange={(e) => handleEditChange("rndPotential", e.target.value)}
                                 disabled={!editMode}
-                                // required={true}
                                 errors={errors.rndPotential}
                             />
-                            {/* <NonEditableInput label="QRE (%) - Potential" value={data.rndPotential} disabled /> */}
                             <EditableInput
                                 label="QRE (%) - Adjustment"
                                 value={editedValues.s_rnd_adjustment}
@@ -157,7 +156,7 @@ function ProjectValues({
                                 disabled={!editMode}
                                 // required={true}
                                 errors={errors.s_rnd_adjustment}
-                                sx={{ pl: 10 }}
+                                sx={{ margineLeft: -23 }}
                             />
                             <NonEditableInput label="QRE (%) - Final" value={data.rndFinal} disabled />
                         </Box>

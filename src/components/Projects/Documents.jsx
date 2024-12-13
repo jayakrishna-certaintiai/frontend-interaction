@@ -114,7 +114,6 @@ function Documents({
 
 
   useEffect(() => {
-    // console.log(data[0]?.documentType?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()));
     const filteredData = data?.filter(task => (
       task?.documentName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
