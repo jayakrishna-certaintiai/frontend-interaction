@@ -85,7 +85,6 @@ const ProjectSummaryDownloadModal = ({ open, usedfor, handleClose, updatePurpose
     const [filteredSummary, setFilteredSummary] = useState([]);
     const [docTypeError, setDocTypeError] = useState("");
     const [selectedDocumentType, setSelectedDocumentType] = useState(documentType[0]);
-    console.log("selectedSummary", selectedSummary);
 
     useEffect(() => {
         setSelectedDocumentType([]);

@@ -59,9 +59,7 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
   const toggleVisibility = () => {
     setVisibility((prevVisibility) => !prevVisibility);
   };
-  useEffect(() => {
-    console.log("data object:", data); // Logs the whole data object
-  }, [data]);
+
 
 
 
