@@ -85,7 +85,7 @@ export const CaseContextProvider = ({ children }) => {
   }, [clearCaseFilterTrigger]);
 
   useEffect(() => {
-    fetchAllCases();
+    // fetchAllCases();
   }, [sortParams])
 
   const getCaseById = async (id) => {
@@ -510,7 +510,7 @@ export const CaseContextProvider = ({ children }) => {
   }
 
   useEffect(() => {
-    fetchSurveyList();
+    // fetchSurveyList();
   }, [detailedCase?.caseId]);
 
   const getSummaryListing = async (filters = {}) => {
@@ -539,7 +539,7 @@ export const CaseContextProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    getSummaryListing();
+    // getSummaryListing();
   }, [detailedCase?.caseId]);
 
 
@@ -581,7 +581,7 @@ export const CaseContextProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    getAllInteractions();
+    // getAllInteractions();
   }, [detailedCase?.caseId]);
 
 

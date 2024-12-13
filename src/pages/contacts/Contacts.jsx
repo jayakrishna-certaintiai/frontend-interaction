@@ -445,7 +445,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload wages sheet.");
-    } finally  {
+    } finally {
       fetchEmployeesSheets();
     }
   };
