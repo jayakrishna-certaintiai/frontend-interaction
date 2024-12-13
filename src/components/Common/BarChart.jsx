@@ -21,9 +21,9 @@ function BarChart({
   yaxis
 }) {
   const [labelObj, setLabelObj] = useState(null);
-  const [sortBy, setSortBy] = useState("value"); // New state for sorting by value or name
+  const [sortBy, setSortBy] = useState("value");
   const [ascending, setAscending] = useState(true);
-  
+
   useEffect(() => {
     setLabelObj(createObjectFromArray(data, labels));
   }, [data, labels]);
@@ -161,8 +161,8 @@ function BarChart({
   };
 
   const chartContainerStyle = {
-    width: "100%", // Set width as 100% to make it responsive
-    maxWidth: "600px", // Optional: You can set a max-width if needed
+    width: "100%",
+    maxWidth: "600px",
   };
 
   return (

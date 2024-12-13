@@ -74,8 +74,7 @@ export const TimesheetProvider = ({ children }) => {
   }
 
   useEffect(() => {
-
-    getTimeSheets();
+    // getTimeSheets();
   }, [sortParams])
 
   const triggerTimesheetClearFilters = () => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Box, Button, CircularProgress, Drawer, InputAdornment, InputBase, Table, TableContainer, TablePagination } from "@mui/material";
+import { Box, Button, CircularProgress, Drawer, InputAdornment, InputBase, Table, TableContainer, TablePagination, Typography } from "@mui/material";
 import { HiFilter } from 'react-icons/hi';
 import SearchIcon from "@mui/icons-material/Search";
 import MiniTableHeader from '../../Common/MiniTableHeader';
@@ -230,10 +230,13 @@ const ProjectTeam = ({ caseId }) => {
         }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <HiFilter
-            style={styleConstants.filterDownloadStyle}
-            onClick={handleFilterClick}
-          />
+          <Box sx={{ display: "flex", alignItems:"center" }}>
+            {/* <HiFilter
+              style={styleConstants.filterDownloadStyle}
+              onClick={handleFilterClick}
+            /> */}
+            <Typography sx={{fontWeight: 600, fontSize: "15px"}} >Projects Team</Typography>
+          </Box>
           <InputBase
             type="text"
             placeholder="Search..."
