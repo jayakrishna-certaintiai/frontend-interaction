@@ -124,7 +124,7 @@ function DocumentsTableBody({ data }) {
             <CompanyTableCell id={row?.companyId} name={row?.companyName} />
             <TableCell sx={cellStyle}>{row?.documentType || ""}</TableCell>
             <TableCell sx={{ ...cellStyle, color: "#FD5707" }}>
-              {(+row?.rd_score)?.toFixed(2).toLocaleString('en-US') || ""}
+              { !isNaN(+row?.rd_score ) && (+row?.rd_score)?.toFixed(2)?.toLocaleString('en-US') || ""}
             </TableCell>
             <TableCell sx={cellStyle}>
               <Link>
