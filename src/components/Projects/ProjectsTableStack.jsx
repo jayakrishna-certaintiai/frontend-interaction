@@ -22,6 +22,7 @@ import { HiFilter } from "react-icons/hi";
 import ProjectsFilters from "./ProjectsFilters";
 import DownloadModalForm from "../Common/DownloadModalForm";
 import { ClientContext } from "../../context/ClientContext";
+import { useLocation } from "react-router-dom";
 
 const tableData = {
   columns: [
@@ -165,61 +166,12 @@ function ProjectsTableStack({ onApplyFilters,
     "All Projects": false,
     "Recently Viewed": false,
   });
-
-
-
   const [showAddProjectsModal, setShowAddProjectsModal] = useState(false);
 
   const appliedFilters = {
     company: projectFilterState.company,
   };
 
-  let projectsOptions;
-  useEffect(() => {
-    const shouldFetchWithFiltersProjects =
-      projectFilterState.company?.length > 0 ||
-      projectFilterState.spocName?.length > 0 ||
-      projectFilterState.spocEmail?.length > 0 ||
-      projectFilterState.accountingYear?.length > 0 ||
-      projectFilterState.totalExpense?.length > 0 ||
-      projectFilterState.rndExpense?.length > 0 ||
-      projectFilterState.rndPotential?.length > 0;
-
-    if (shouldFetchWithFiltersProjects) {
-      projectsOptions = {
-        ...(projectFilterState.companyId?.length > 0 && {
-          companyIds: projectFilterState.companyId,
-        }),
-        ...(projectFilterState.spocName?.length > 0 && {
-          spocName: projectFilterState.spocName,
-        }),
-        ...(projectFilterState.spocEmail?.length > 0 && {
-          spocEmail: projectFilterState.spocEmail,
-        }),
-        ...(projectFilterState.accountingYear?.length > 0 && {
-          accountingYear: projectFilterState.accountingYear,
-        }),
-        ...(projectFilterState.totalExpense && {
-          minTotalExpense: projectFilterState.totalExpense[0],
-        }),
-        ...(projectFilterState.totalExpense && {
-          maxTotalExpense: projectFilterState.totalExpense[1],
-        }),
-        ...(projectFilterState.rndExpense && {
-          minRnDExpense: projectFilterState.rndExpense[0],
-        }),
-        ...(projectFilterState.rndExpense && {
-          maxRnDExpense: projectFilterState.rndExpense[1],
-        }),
-        ...(projectFilterState.rndPotential && {
-          minRnDPotential: projectFilterState.rndPotential[0],
-        }),
-        ...(projectFilterState.rndPotential && {
-          maxRnDPotential: projectFilterState.rndPotential[1],
-        }),
-      };
-    }
-  }, [projectFilterState]);
 
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
@@ -293,6 +245,8 @@ function ProjectsTableStack({ onApplyFilters,
     setPinStates(updatedPinStates);
   }, [pinnedObject.PROJ]);
 
+  const location = useLocation();
+
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
       projectFilterState.companyIds?.length > 0 ||
@@ -303,10 +257,13 @@ function ProjectsTableStack({ onApplyFilters,
       projectFilterState.rndExpense?.length > 0 ||
       projectFilterState.rndPotential?.length > 0;
 
+
+    let projectOptions = {};
+
     if (shouldFetchWithFiltersProjects) {
-      let options = {
-        ...(projectFilterState.companyId?.length > 0 && {
-          client: projectFilterState.companyId,
+      projectOptions = {
+        ...(projectFilterState.companyIds?.length > 0 && {
+          companyIds: projectFilterState.companyIds,
         }),
         ...(projectFilterState.accountingYear?.length > 0 && {
           accountingYear: projectFilterState.accountingYear,
@@ -319,29 +276,46 @@ function ProjectsTableStack({ onApplyFilters,
         }),
         ...(projectFilterState.totalExpense && {
           minTotalExpense: projectFilterState.totalExpense[0],
-        }),
-        ...(projectFilterState.totalExpense && {
           maxTotalExpense: projectFilterState.totalExpense[1],
         }),
         ...(projectFilterState.rndExpense && {
           minRnDExpense: projectFilterState.rndExpense[0],
-        }),
-        ...(projectFilterState.rndExpense && {
           maxRnDExpense: projectFilterState.rndExpense[1],
         }),
         ...(projectFilterState.rndPotential && {
           minRnDPotential: projectFilterState.rndPotential[0],
-        }),
-        ...(projectFilterState.rndPotential && {
           maxRnDPotential: projectFilterState.rndPotential[1],
         }),
       };
-      fetchProjects(options);
     }
-    // else {
-    //   // fetchProjects();
-    // }
-  }, [currentState]);
+  }, [projectFilterState, currentState]);
+
+  // useEffect(() => {
+  //   const queryParams = new URLSearchParams(location.search);
+  //   const companyId = queryParams.get("companyId");
+  //   let options = {};
+
+  //   const isFiltersCleared = Object.values(projectFilterState).every(
+  //     (value) =>
+  //       value === null || value === undefined || (Array.isArray(value) && value.length === 0)
+  //   );
+
+  //   if (isFiltersCleared) {
+  //     const savedFilters = localStorage.getItem("projectFilters");
+  //     if (savedFilters) {
+  //       options = JSON.parse(savedFilters);
+  //     }
+  //   } else {
+  //     const savedFilters = localStorage.getItem("projectFilters");
+  //     if (savedFilters) {
+  //       options = JSON.parse(savedFilters);
+  //     } else if (companyId) {
+  //       options = { companyIds: [companyId] }; 
+  //     }
+  //   }
+  //   fetchProjects(options);
+  // }, [projectFilterState, location.search]);
+
 
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {

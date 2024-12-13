@@ -13,10 +13,11 @@ import {
 import { GoUpload } from "react-icons/go";
 import { FilterListContext } from '../../context/FiltersListContext';
 import useFormValidation from '../../hooks/useFormValidations';
+import DocumentTypeSelect from '../Documents/ModalComponents/DocumentSelect';
 
 const styles = {
-    flexBoxItem: { display: "flex", justifyContent: "space-between", px: 2 },
-    label: { color: "#404040", fontSize: "14px", fontWeight: 600 },
+    flexBoxItem: { display: "flex", justifyContent: "space-between", px: 2 }, 
+    label: { color: "#404040", fontSize: "14px", fontWeight: 600, mb: "5px" },
     inputBase: { borderRadius: "20px", height: "40px", border: "1px solid #E4E4E4", pl: 1, width: "200px" },
     iconStyle: { fontSize: "17px", color: "#00A398" },
     paperStyle: {
@@ -61,10 +62,10 @@ const validateFileType = (file) => {
 
 const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     const { fetchClientList, clientList } = useContext(FilterListContext);
-    const [formData, setFormData] = useState({
-        client: '',
-        file: null,
-    });
+    const [formData, setFormData] = useState({client: '',file: null,});
+    const [doc, setDoc] = useState("");
+    const [docTypeError, setDocTypeError] = useState("");
+    const docType = ["Employees", "Wages"];
 
     useEffect(() => { fetchClientList(); }, []);
 
@@ -111,6 +112,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
             const payload = {
                 file: formData.file,
                 companyId: type === "upload" ? formData.client : data?.companyId,
+                documentType: doc,
             };
             handleSubmit(payload);
         }
@@ -119,14 +121,14 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     return (
         <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
             <Paper sx={styles.paperStyle}>
-                <Typography variant='h6' sx={styles.titleStyle}>Upload Employees</Typography>
+                <Typography variant='h6' sx={styles.titleStyle}>Upload Documents</Typography>
                 <Box sx={styles.flexBoxItem}>
                     <Box>
                         <InputLabel sx={styles.label}>Account</InputLabel>
                         <Select
                             value={type === "reupload" ? data?.companyId : formData.client}
                             onChange={(e) => handleChange('client', e.target.value)}
-                            sx={{ ...styles.inputBase, width: "660px", border: "none" }}
+                            sx={{ ...styles.inputBase, width: "250px", border: "none" }}
                             displayEmpty
                             disabled={type === "reupload"}
                         >
@@ -141,6 +143,15 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                             )}
                         </Select>
                         {errors.client && <FormHelperText error>{errors.client}</FormHelperText>}
+                    </Box>
+                    <Box>
+                        <DocumentTypeSelect
+                            docType={docType}
+                            doc={doc}
+                            setDoc={setDoc}
+                            disabled={false}
+                            error={docTypeError}
+                        />
                     </Box>
                 </Box>
                 <Typography sx={{ px: 2, mb: "-2", fontWeight: 600 }}>Upload Employees sheet</Typography>
@@ -171,6 +182,8 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                         sx={styles.buttonStyle}
                         onClick={() => {
                             setFormData({ client: '', file: null });
+                            setDoc("");
+                            setDocTypeError("");
                             setErrors({});
                             handleClose();
                         }}

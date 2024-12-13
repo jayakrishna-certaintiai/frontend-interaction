@@ -69,7 +69,7 @@ function Projects() {
   };
 
   useEffect(() => {
-    fetchProjectKPIData();
+    // fetchProjectKPIData();
     setCurrentState(
       // (pinnedObject && pinnedObject?.CLNT === "RV" ? "Recently Viewed" : "All Accounts")
       (pinnedObject) => {
@@ -115,12 +115,9 @@ function Projects() {
   }
 
   useEffect(() => {
-    if (selectedTab === "Uploaded Sheets") {
-      fetchProjectsSheets();
-    } else if (selectedTab === "All Projects") {
+    if (selectedTab === "All Projects") {
       const queryParams = new URLSearchParams(location.search);
-      const companyId = queryParams.get('companyId');
-
+      const companyId = queryParams.get("companyId");
       let options = {};
       const savedFilters = localStorage.getItem("projectFilters");
       if (savedFilters) {
@@ -129,17 +126,14 @@ function Projects() {
         options = { companyId: [companyId] };
       }
       fetchProjects(options);
-      fetchDropdown(options);
-
-      if (!savedFilters) {
-        fetchProjectsSheets();
-      }
+    } else if (selectedTab === "Uploaded Sheets") {
+      fetchProjectsSheets();
     }
   }, [Authorization_header, selectedTab]);
 
 
   useEffect(() => {
-    fetchProjectKPIData();
+    // fetchProjectKPIData();
   }, [Authorization_header]);
 
   useEffect(() => {

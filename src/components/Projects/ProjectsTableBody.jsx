@@ -8,9 +8,10 @@ import { formatFyscalYear } from "../../utils/helper/FormatFiscalYear";
 import EditIcon from "@mui/icons-material/Edit";
 import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
-import { token_obj } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 const cellStyle = {
   whiteSpace: "nowrap",
@@ -86,6 +87,7 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
   const [editedValues, setEditedValues] = useState({});
   const [highlightedFields, setHighlightedFields] = useState({});
   const [errorMessages, setErrorMessages] = useState({});
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     setEditedValues({});
@@ -212,40 +214,29 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = {
-        success: true,
-        "message": "Projects field options fetched successfully.",
-        "data": {
-          "s_claims_form_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
-          "s_data_gathering": ["Complete", "Not Complete", "Not Applicable"],
-          "s_final_review_status": ["Not started", "In-Progress", "Complete", "Not Applicable", "To be determined"],
-          "s_financial_summary_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
-          "s_fte_cost_status": ["Not received", "Received", "Review Complete", "Not Applicable", "To be Reviewed"],
-          "s_project_status": ["Received", "SPOC pending", "Not qualified-Low Cost", "Not qualified-Duplicate", "Not qualified-Merged", "Not qualified-Ineligible", "Not qualified-Insufficient Data", "Loaded to system",
-            "Survey - In Progress", "Not qualified-Survey Response", "Not qualified-Technical Deep Dive", "Technical Deep Dive - In Progress", "Documentation - In Progress", "Review - In Progress", "Complete", "HVT-Re-Engage SPOC", "LVT-Re-Engage SPOC Optional", "Base Data Pending"],
-          "s_subcon_cost_status": ["Not received", "Received", "Review Complete", "Not Applicable", "To be Reviewed"],
-          "s_technical_interview_status": ["To be Scheduled", "Scheduled", "Completed", "Not Applicable", "To be determined"],
-          "s_technical_summary_status": ["Not generated", "Review in-progress", "Review complete", "Not Applicable", "To be determined"],
-          "s_timesheet_status": ["Not received", "Received", "Review complete", "Not Applicable", "To be Reviewed"],
-          "s_interaction_status": ["Not Sent", "Sent", "Response Received", "Review Complete", "Not Applicable", "To Be Determined"],
-        }
-      }
-      if (response?.success) {
-        setClaimsFormStatusOptions(response?.data?.s_claims_form_status);
-        setFinalReviewStatusOptions(response?.data?.s_final_review_status);
-        setFinancialSummaryStatusOptions(response?.data?.s_financial_summary_status);
-        setTechnicalSummaryStatusOptions(response?.data?.s_technical_summary_status);
-        setDataGatheringOptions(response?.data?.s_data_gathering);
-        setProjectStatusOptions(response?.data?.s_project_status);
-        setTimesheetStatusOptions(response?.data?.s_timesheet_status);
-        setFTESalaryStatusOptions(response?.data?.s_fte_cost_status);
-        setSubconSalaryStatusOptions(response?.data?.s_subcon_cost_status);
-        setTechnicalInterviewStatusOptions(response?.data?.s_technical_interview_status);
-        setInteractionStatusOptions(response?.data?.s_interaction_status);
+      const url = `${BaseURL}/api/v1/projects/get-project-field-options`;
+      try {
+        // setLoading(false);
+        const response = await axios.get(url, Authorization_header());
+        setClaimsFormStatusOptions(response?.data?.data?.s_claims_form_status);
+        setFinalReviewStatusOptions(response?.data?.data?.s_final_review_status);
+        setFinancialSummaryStatusOptions(response?.data?.data?.s_financial_summary_status);
+        setTechnicalSummaryStatusOptions(response?.data?.data?.s_technical_summary_status);
+        setDataGatheringOptions(response?.data?.data?.s_data_gathering);
+        setProjectStatusOptions(response?.data?.data?.s_project_status);
+        setTimesheetStatusOptions(response?.data?.data?.s_timesheet_status);
+        setFTESalaryStatusOptions(response?.data?.data?.s_fte_cost_status);
+        setSubconSalaryStatusOptions(response?.data?.data?.s_subcon_cost_status);
+        setTechnicalInterviewStatusOptions(response?.data?.data?.s_technical_interview_status);
+        setInteractionStatusOptions(response?.data?.data?.s_interaction_status);
+      } catch (error) {
+        setLoading(false);
+        console.error("Failed to fetch Projects:", error);
       }
     };
     fetchData();
   }, []);
+
 
   const handleMenuItemClick = (value, columnName, projectId) => {
     handleMenuClose(projectId);
@@ -331,6 +322,8 @@ const ProjectsTableBody = ({ data, fetchProjects }) => {
     setEditedValues({});
     setShowSaveCancelButtons(false);
   };
+  useEffect(() => {
+  }, [projectStatusOptions]);
 
   return (
     <>

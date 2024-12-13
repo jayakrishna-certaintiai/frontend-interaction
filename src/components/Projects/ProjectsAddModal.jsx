@@ -103,7 +103,7 @@ const ProjectsAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
   const { fetchClientList, clientList } = useContext(FilterListContext);
 
   useEffect(() => {
-    fetchClientList();
+    // fetchClientList();
   }, []);
 
   const validateFileType = (file) => {

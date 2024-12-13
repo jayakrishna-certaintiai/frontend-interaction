@@ -411,21 +411,22 @@ function Contacts(page, documentType = "", onApplyFilters) {
         }
       });
       handleEmployeeUploadClose();
-      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "employees uploaded successfully");
     } catch (error) {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload employees sheet.");
+    } finally {
+      fetchEmployeesSheets();
     }
   };
 
   const handleUploadwages = async (values) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/wages-upload`;
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/upload-payroll-sheet`;
     const data = {
       companyId: values.companyId,
-      wages: values.file,
+      payroll: values.file,
     };
     toast.loading("Uploading wages sheet....");
     try {
@@ -438,18 +439,23 @@ function Contacts(page, documentType = "", onApplyFilters) {
         }
       });
       handleEmployeeUploadClose();
-      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "wages uploaded successfully");
     } catch (error) {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload wages sheet.");
+    } finally {
+      fetchEmployeesSheets();
     }
   };
 
   const handleSubmit = (values) => {
-    handleUploadEmployee(values);
+    if (values.documentType === 'Employees') {
+      handleUploadEmployee(values);
+    } else if (values.documentType === 'Wages') {
+      handleUploadwages(values);
+    }
   };
 
   const handleFilterClick = () => {
@@ -619,6 +625,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   }}
                 >
                   <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                    {/* <TableHeader tableData={tableData} page="contacts" data={currentData} /> */}
                     <TableHeader tableData={tableData} page="contacts" />
                     {!loading && (
                       <ContactsTableBody

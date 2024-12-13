@@ -108,6 +108,10 @@ function CompanyContacts({
         break;
       case "Email Address":
         getEmployeeSortState({ sortField: "email", sortOrder: sortOrder });
+        break;
+      case "Employee Name":
+        getEmployeeSortState({ sortField: "name", sortOrder: sortOrder });
+        break;
       default:
         getEmployeeSortState({ sortField: "", sortOrder: "" });
     }

@@ -120,7 +120,6 @@ function Documents({
       formattedDate(task?.createdTime)?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.createdBy?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.documentType?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
-     
       // task?.spocName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
@@ -379,6 +378,10 @@ function Documents({
               </Button>
             </Tooltip>
           )} */}
+          {console.log("company id in Documents.jsx :", comId)}
+          {console.log("company name in Documents.jsx :", comName)}
+          {console.log("project id in Documents.jsx :", projId)}
+          {console.log("project name in Documents.jsx :", projName)}
           <DocumentsModal
             open={modalOpen}
             handleClose={handleModalClose}
