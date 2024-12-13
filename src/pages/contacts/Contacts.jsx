@@ -19,48 +19,25 @@ import ContactAddModal from "../../components/Contacts/ContactAddModal";
 import { EmployeeContext } from "../../context/EmployeeContext";
 import { HiFilter } from "react-icons/hi";
 import ContactFilters from "../../components/Contacts/ContactFilters";
+import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 
 const tableData = {
-
-  columns: ["Employee ID", "Name", "Employement Type", "Employee Title", "Account"],
-
-  rows: [
-    {
-      id: 1,
-      name: "Adam Smith",
-      title: "Finance Head",
-      role: "Finance Head",
-      company: "Apple Inc.",
-      phone: "(336) 222-7000",
-      emailAddress: "adam.smith@apple.com",
-      rndExpense: "$ 12,213.59",
-    },
-    // ...add more rows as needed
-  ],
+  columns: ["Employee ID", "Name", "Employment Type", "Employee Title", "Account"],
 };
-// const tableData2 = {
-//   columns: ["Sheet ID", "Sheet Name", "Related To", "Uploaded By", "Uploaded On", "Status", "Note"],
-//   rows: [
-//     {
-//       sheetID: "SH_0001",
-//       sheetName: "Employees Sheet",
-//       relatedTo: "Employees",
-//       UploadedBy: "Manisha",
-//       UploadedOn: "19/08/2024 1:06:04",
-//       Status: "Uploaded",
-//       Note: "Uploaded successfully"
-//     },
-//     {
-//       sheetID: "SH_0002",
-//       sheetName: "infotech_Sheet",
-//       relatedTo: "Wages",
-//       UploadedBy: "Manisha",
-//       UploadedOn: "12/08/2024 1:06:04",
-//       Status: "Uploaded",
-//       Note: "Uploaded successfully"
-//     },
-//   ],
-// };
+
+const headerCellStyle = {
+  fontSize: "13px",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  py: 0.8,
+  textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 10,
+  backgroundColor: "#ececec",
+  cursor: "pointer",
+};
 const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
@@ -75,10 +52,16 @@ const styleConstants = {
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,
   },
 };
-
+function CustomToolbar({ onColumnsClick }) {
+  return (
+    <Box sx={{ display: 'flex', justifyContent: 'flex-start', p: 1 }}>
+      <GridToolbarColumnsButton onClick={onColumnsClick} />
+    </Box>
+  );
+}
 function Contacts(page, documentType = "", onApplyFilters) {
   const { pinnedObject } = usePinnedData();
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
@@ -93,6 +76,8 @@ function Contacts(page, documentType = "", onApplyFilters) {
   // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
 
   //000000000000000000000000
   // const employeeNavs = [
@@ -115,6 +100,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
     "All Employees": false,
     "Recently Viewed": false,
   });
+  console.log("contactData", contactData);
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
   const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
@@ -411,22 +397,21 @@ function Contacts(page, documentType = "", onApplyFilters) {
         }
       });
       handleEmployeeUploadClose();
+      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "employees uploaded successfully");
     } catch (error) {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload employees sheet.");
-    } finally {
-      fetchEmployeesSheets();
     }
   };
 
   const handleUploadwages = async (values) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/upload-payroll-sheet`;
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/wages-upload`;
     const data = {
       companyId: values.companyId,
-      payroll: values.file,
+      wages: values.file,
     };
     toast.loading("Uploading wages sheet....");
     try {
@@ -439,23 +424,23 @@ function Contacts(page, documentType = "", onApplyFilters) {
         }
       });
       handleEmployeeUploadClose();
+      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "wages uploaded successfully");
     } catch (error) {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload wages sheet.");
-    } finally {
-      fetchEmployeesSheets();
     }
   };
 
   const handleSubmit = (values) => {
-    if (values.documentType === 'Employees') {
-      handleUploadEmployee(values);
-    } else if (values.documentType === 'Wages') {
-      handleUploadwages(values);
-    }
+    console.log("values :", values);
+    // if (values.uploadFor === 'Employee') {
+    handleUploadEmployee(values);
+    // } else if (values.uploadFor === 'Wages') {
+    //   handleUploadwages(values);
+    // }
   };
 
   const handleFilterClick = () => {
@@ -472,8 +457,46 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
   };
+  const handleColumnClick = (column) => {
+    if (sortField === column) {
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(column);
+      setSortOrder("asc");
+    }
+  };
+  // const rows = data?.map((item, index) => ({
+  //   id: item.id || index,
+  //   ...item,
+  // }));
+  // console.log("rows", data);
+  console.log('Filtered Rows:', filteredRows);
 
+  const rows = contactData?.map((row, rowIndex) => ({
+    id: row.employeeId,
+    name: row?.firstName,
+    employeeid: row.employeeId,
+    firstName: row.firstName,
+    employmenttype: row?.employementType,
+    employeeTitle: row.employeeTitle,
+    account: row.companyName,
+  }));
+  console.log("tableData.rows", rows);
+  const columns = tableData.columns.map((col) => ({
+    field: col.toLowerCase().replace(/\s+/g, ''), // Remove spaces and convert to lowercase
+    headerName: col,
+    width: 200,
+    sortable: false,
+  }));
 
+  console.log("columns", columns);
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchContactData(filters);
@@ -494,6 +517,12 @@ function Contacts(page, documentType = "", onApplyFilters) {
     return count;
   };
 
+  useEffect(() => {
+    console.log("Table Data Columns:", tableData.columns);
+    console.log("Rows:", rows);
+  }, [tableData, rows]);
+  console.log('Rows:', rows);
+  console.log('Contact Data:', contactData);
 
   return (
     <>
@@ -624,17 +653,43 @@ function Contacts(page, documentType = "", onApplyFilters) {
                     borderTopLeftRadius: "20px",
                   }}
                 >
-                  <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                    {/* <TableHeader tableData={tableData} page="contacts" data={currentData} /> */}
-                    <TableHeader tableData={tableData} page="contacts" />
+                  <div
+                    style={{
+                      ...headerCellStyle,
+                      textAlign: "center",
+                      width: "100%",
+                      // height: rows?.length ? 0 : "auto",
+                    }}
+                  >
+                    <DataGrid
+                      columns={columns}
+                      // rows={tableData.currentData || []}
+                      rows={rows}
+                      hideFooter
+                      loading={false}
+                      disableColumnResize={true}
+                      components={{
+                        NoRowsOverlay: () => null,
+                      }}
+                      // style={{
+                      //   height: rows?.length ? 0 : 95,
+                      //   width: "100%",
+                      // }}
+                      slots={{
+                        toolbar: () => <CustomToolbar onColumnsClick={handleColumnClick} />,
+                      }}
+                    />
+                  </div>
+                  {/* <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     {!loading && (
                       <ContactsTableBody
-                        data={currentData}
+                        columns={columns}
+                        data={rows}
                         currentPage={currentPage}
                         itemsPerPage={itemsPerPage}
                       />
                     )}
-                  </Table>
+                  </Table> */}
                   {loading && (
                     <div
                       style={{
@@ -647,7 +702,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
                       <CircularProgress sx={{ color: "#00A398" }} />
                     </div>
                   )}
-                  {currentData?.length === 0 && (
+                  {rows?.length === 0 && (
                     <div
                       style={{
                         display: "flex",
@@ -661,13 +716,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   )}
                 </TableContainer>
               )}
-              {/* <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-                minRows={20}
-              /> */}
             </Box>
           </Paper>
         )}
