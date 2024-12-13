@@ -141,7 +141,6 @@ export const ProjectTeamProvider = ({ children }) => {
     };
 
     const getFilterstate = (filter) => {
-        console.log(filter);
         setFilter(filter);
     }
 

@@ -199,7 +199,6 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
             const account = filterValues.accounts.find(acc => acc.companyName === name);
             return account ? account.companyId : null; // Return null if no matching account is found
         });
-        // console.log(companyId);
         setCompanyIds(companyId);
     }, [companyNames, filterValues.accounts]);
 
@@ -304,10 +303,8 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     };
 
     useEffect(() => {
-        console.log(filterValues?.accounts)
         const names = filterValues?.accounts?.map(a => a.companyName);
         setFilterCompanyNames(names);
-        console.log(names);
     }, [filterValues])
 
     useEffect(() => {
