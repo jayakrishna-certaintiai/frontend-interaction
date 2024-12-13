@@ -231,10 +231,10 @@ const ProjectTeam = ({ caseId }) => {
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Box sx={{ display: "flex", alignItems:"center" }}>
-            <HiFilter
+            {/* <HiFilter
               style={styleConstants.filterDownloadStyle}
               onClick={handleFilterClick}
-            />
+            /> */}
             <Typography sx={{fontWeight: 600, fontSize: "15px"}} >Projects Team</Typography>
           </Box>
           <InputBase
