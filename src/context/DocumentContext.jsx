@@ -78,7 +78,7 @@ export const DocumentProvider = ({ children }) => {
   }
 
   useEffect(() => {
-    getDocuments();
+    // getDocuments();
     fetchDocuments(documentFilterOption);
   }, [sortParams])
 
