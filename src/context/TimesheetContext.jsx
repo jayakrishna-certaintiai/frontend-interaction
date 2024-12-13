@@ -74,7 +74,7 @@ export const TimesheetProvider = ({ children }) => {
   }
 
   useEffect(() => {
-    // getTimeSheets();
+    getTimeSheets();
   }, [sortParams])
 
   const triggerTimesheetClearFilters = () => {
@@ -135,11 +135,11 @@ export const TimesheetProvider = ({ children }) => {
         "UploadedBy",
         JSON.stringify(timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy)
       );
-      if (timeSheetOptions.accYear || timesheetFilterState.accYear.length > 0)
-        queryParams.append(
-          "fiscalYears",
-          JSON.stringify(timeSheetOptions.accYear || timesheetFilterState.accYear)
-        );
+    if (timeSheetOptions.accYear || timesheetFilterState.accYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(timeSheetOptions.accYear || timesheetFilterState.accYear)
+      );
     if (timeSheetOptions.uploadedOn || timesheetFilterState.uploadedOn?.length > 0)
       queryParams.append(
         "uploadedOn",
