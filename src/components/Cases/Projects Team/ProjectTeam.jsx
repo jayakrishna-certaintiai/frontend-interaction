@@ -140,7 +140,7 @@ const ProjectTeam = ({ caseId }) => {
         sortField = "projectName"
         break;
       case "Total Hours":
-        sortField = "totalHourses";
+        sortField = "totalHours";
         break;
       case "Hourly Rate":
         sortField = "hourlyRate";
