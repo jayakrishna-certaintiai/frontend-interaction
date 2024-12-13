@@ -171,7 +171,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
 
 
   useEffect(() => {
-    // fetchClientList();
+    fetchClientList();
     const fetchData = async () => {
       try {
         const response = await axios.get(
