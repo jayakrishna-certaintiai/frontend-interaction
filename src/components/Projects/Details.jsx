@@ -202,23 +202,6 @@ function Details({
   const getFieldStyles = (field) => {
     const isHighlighted = highlightedFields[field];
     return isHighlighted
-      ? {
-        // border: "2px solid red !important",
-        // backgroundColor: "lightyellow !important",
-        // width: "200px",
-        // height: "40px",
-        // boxSizing: "border-box",
-        // border: "1px solid #E4E4E4",
-        // borderRadius: "20px",
-        // height: "32px",
-        // pl: 1,
-        // mb: 0.5,
-        // width: "200px",
-        // transition: "background-color 0.3s ease",
-      }
-      : {
-
-      };
   };
 
 
@@ -382,7 +365,13 @@ function Details({
         editedValues={editedValues}
         handleEditChange={handleEditChange}
         clientData={clientList}
-        errors={errors}
+        errors={{
+          s_fte_cost: errors.s_fte_cost,
+          s_subcon_cost: errors.s_subcon_cost,
+          s_qre_cost: errors.s_qre_cost,
+          rndPotential: errors.rndPotential,
+          // Add any other fields specific to ProjectValues
+        }}
         getFieldStyles={getFieldStyles}
       />
       <ProjectStatus
