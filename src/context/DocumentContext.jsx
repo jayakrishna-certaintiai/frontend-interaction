@@ -79,7 +79,7 @@ export const DocumentProvider = ({ children }) => {
 
   useEffect(() => {
     // getDocuments();
-    // fetchDocuments(documentFilterOption);
+    fetchDocuments(documentFilterOption);
   }, [sortParams])
 
   const documentSort = async ({ sortField, sortOrder }) => {
