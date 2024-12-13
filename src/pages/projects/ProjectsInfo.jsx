@@ -109,7 +109,6 @@ function ProjectsInfo() {
   const { fetchUserDetails } = useContext(FilterListContext);
   const [loading, setLoading] = useState(true);
   const [projectId, setProjectId] = useState("");
-  const [projectName, setProjectName] = useState("");
   const [companyId, setCompanyId] = useState();
   const [projectName, setProjectName] = useState("");
   const [companyName, setCompanyName] = useState(""); 
