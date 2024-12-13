@@ -315,7 +315,6 @@ export const CaseContextProvider = ({ children }) => {
   }, [caseProjects]);
 
   const fetchFilterProjectsList = async (options = {}) => {
-    console.log(options);
     setCaseFilterState(options);
     // const payload = { headers: Authorization_header().headers };
     const queryParams = new URLSearchParams();

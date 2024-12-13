@@ -608,7 +608,6 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   }, [currentState, projectSortParams]);
 
   const applyFiltersAndFetch = (filters) => {
-    console.log("filters applied :", filters);
     if (areFiltersApplied(appliedFilters)) {
       fetchAddedCaseProjects(filters);
     } else {

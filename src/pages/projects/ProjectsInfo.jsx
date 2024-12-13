@@ -111,7 +111,8 @@ function ProjectsInfo() {
   const [projectId, setProjectId] = useState("");
   const [projectName, setProjectName] = useState("");
   const [companyId, setCompanyId] = useState();
-  const [companyName, setCompanyName] = useState("");
+  const [projectName, setProjectName] = useState("");
+  const [companyName, setCompanyName] = useState(""); 
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
@@ -302,7 +303,7 @@ function ProjectsInfo() {
   // Fetch Project Details Data Function
   const fetchProjectDetails = async () => {
     if (details) {
-      console.log("Project details already fetched.");
+    
       return;
     }
     try {
@@ -322,6 +323,12 @@ function ProjectsInfo() {
   useEffect(() => {
     companyId && projectId && fetchProjectDetails();
   }, [companyId, projectId]);
+
+  useEffect(() => {
+    setCompanyId(details?.overview[0]?.companyId);
+    setCompanyName(details?.overview[0]?.companyName);
+    setProjectName(details?.overview[0]?.projectName);
+  }, [details])
 
   // Fetch Timesheet Data Function
   const fetchTimesheetData = async (filters = {}) => {

@@ -319,8 +319,6 @@ function SummarySelector({ open, handleClose, onApplyFilters, getSummaryListing 
     };
 
     const applyFilters = () => {
-        console.log(projectCodes);
-        console.log(summaryProjectNames);
         const filters = {
             ...(detailedCase?.caseId && { caseId: detailedCase?.caseId }),
             ...(summaryProjectNames?.length > 0 && { summaryProjectNames: summaryProjectNames }),
