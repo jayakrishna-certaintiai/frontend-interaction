@@ -41,7 +41,7 @@ export const ClientProvider = ({ children }) => {
 
 
   useEffect(() => {
-    // getClientData();
+    getClientData();
   }, [sortParams])
 
   const triggerClientClearFilters = () => {

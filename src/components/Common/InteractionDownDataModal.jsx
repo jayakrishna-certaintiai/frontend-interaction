@@ -147,7 +147,6 @@ const InteractionDownDataModal = ({ projects, handleSelectInteraction, handleSel
                                     newRow.caseCode = row?.caseCode;
                                     newRow.projectName = row?.projectName;
                                 }
-                                console.log("interactionsIdentifier", newRow.Code);
 
                                 const isItemSelected = isSelected(newRow.id);
                                 const labelId = `enhanced-table-checkbox-${index}`;

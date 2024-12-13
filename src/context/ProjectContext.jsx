@@ -595,7 +595,7 @@ export const ProjectProvider = ({ children }) => {
     try {
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data);
-      console.log("response", response?.data);
+   
       if (options?.timesheetId) {
         setTimesheetProject(response?.data?.data?.list);
       }

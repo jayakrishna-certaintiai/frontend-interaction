@@ -197,7 +197,7 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
                     "Authorization": `Bearer ${token_obj.accessToken}`
                 }
             });
-            console.log(response?.data?.data);
+      
             setEmployeementTypeOptions(response?.data?.data?.employementTypes)
         }
 
@@ -284,8 +284,8 @@ const ProjectsTeamTableBody = ({ data, getProjectsTeamMembers }) => {
             <TableBody>
                 {data.map((row, rowIndex) => (
                     <TableRow id={rowIndex}>
-                        <ContactTableCell id={row?.teamMemberId} name={row?.employeeId} />
-                        <ContactTableCell id={row?.teamMemberId} name={row?.firstName || row?.lastName ? row?.firstName + " " + row?.lastName : ""} />
+                        <ContactTableCell id={row?.contactId} name={row?.employeeId} />
+                        <ContactTableCell id={row?.contactId} name={row?.firstName || row?.lastName ? row?.firstName + " " + row?.lastName : ""} />
                         {/* <TableCell sx={{ ...cellStyle, textAlign: "left" }} id={row?.teamMemberId} > {row?.employementType || ""} </TableCell> */}
                         <TableCell
                             sx={{

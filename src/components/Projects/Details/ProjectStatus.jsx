@@ -92,7 +92,7 @@ function ProjectStatus({
     //                 setSubconSalaryStatusOptions(data?.s_subcon_cost_status || []);
     //                 setTechnicalInterviewStatusOptions(data?.s_technical_interview_status || []);
     //                 setInteractionStatusOptions(data?.s_interaction_status || []);
-    //                 console.log("s_project_status", data?.s_project_status);
+    //             
     //             } else {
     //                 console.error('Failed to fetch project field options:', response?.data?.message || 'Unknown error');
     //             }

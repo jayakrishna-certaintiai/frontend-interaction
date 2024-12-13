@@ -469,11 +469,10 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
             const filteredData = caseSurveysList?.filter((task) => {
 
                 const values = Object.values(task);
-                console.log(values);
+            
                 const bools = values?.filter((value) => {
                     return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.trim()?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
                 });
-                console.log(bools);
                 return bools.length;
             })
             setFilteredSurvey(filteredData);
