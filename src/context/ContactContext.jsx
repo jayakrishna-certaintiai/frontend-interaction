@@ -26,7 +26,6 @@ export const ContactProvider = ({ children }) => {
   const [clearContactFilterCounter, setClearContactFilterCounter] = useState(0);
   const [contactFilterFields, setContactFilterFields] = useState("");
   const [contactSortFileds, setContactSortFileds] = useState("");
-
   const [clearContactFilterTrigger, setClearContactFilterTrigger] =
     useState(false);
   const [isContactFilterApplied, setIsContactFilterApplied] = useState(false);
@@ -36,14 +35,12 @@ export const ContactProvider = ({ children }) => {
   const { logout } = useAuthContext();
 
   useEffect(() => {
-    fetchContactData();
+    getContactData();
   }, [sortParams]);
 
   const triggerContactClearFilters = () => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
   };
-
-  // columns: ["Name", "Employee ID", "Employement Type", "Employee Title", "Account"],
 
   const getEmployeeSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
