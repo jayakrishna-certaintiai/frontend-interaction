@@ -224,8 +224,14 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
             case "Sent To":
                 sortField = "sentTo";
                 break;
+            case "Reminder Sent Date":
+                sortField = "lastUpdated";
+                break;
             case "External Link":
                 sortField = "privateUrl";
+                break;
+            case "Response Type":
+                sortField = "responseType";
                 break;
             default:
                 sortField = null;
@@ -409,9 +415,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         setSpocUpdateList([...unsentSurveyList, ...filterCaseSurveysList]);
     }, [unsentSurveyList, filterCaseSurveysList])
 
-    useEffect(() => {
-    }, [spocUpdateList])
-
     const handleUploadClick = (val) => {
         // setSelectedEmail(val);
         setPurpose(val)
@@ -466,8 +469,9 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
             const filteredData = caseSurveysList?.filter((task) => {
 
                 const values = Object.values(task);
+            
                 const bools = values?.filter((value) => {
-                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
+                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.trim()?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
                 });
                 return bools.length;
             })
@@ -481,7 +485,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
 
                 const values = Object.values(task);
                 const bools = values?.filter((value) => {
-                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
+                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.trim().toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
                 });
                 return bools.length;
             })

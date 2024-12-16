@@ -108,6 +108,10 @@ function CompanyContacts({
         break;
       case "Email Address":
         getEmployeeSortState({ sortField: "email", sortOrder: sortOrder });
+        break;
+      case "Employee Name":
+        getEmployeeSortState({ sortField: "name", sortOrder: sortOrder });
+        break;
       default:
         getEmployeeSortState({ sortField: "", sortOrder: "" });
     }
@@ -155,7 +159,6 @@ function CompanyContacts({
   }
 
   useEffect(() => {
-    console.log(data);
     const filteredData = data?.filter(task => (
       task?.firstName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.lastName?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||

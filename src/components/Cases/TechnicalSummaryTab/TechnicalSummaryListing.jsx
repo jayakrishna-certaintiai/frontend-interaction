@@ -175,7 +175,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         setLoader(true);
         try {
             const response = await axios.get(url, payload);
-            console.log(response?.data?.data);
             setSummaryData(response?.data?.data || []);
             setLoader(false);
         } catch (error) {
@@ -183,6 +182,10 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
             console.error(error);
         }
     };
+
+    useEffect(() => {
+        setSummaryData(caseSummaryData);
+    }, [caseSummaryData])
 
     useEffect(() => {
         getSummaryListing();
@@ -195,7 +198,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
     useEffect(() => {
         const filtered = summaryDatas.filter((data) =>
             data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
+            data?.projectId?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             data?.Status?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
             data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
@@ -209,22 +212,23 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
         setFilteredData(newData);
     }, [summaryDatas, search, rowsPerPage, currentPageNumber]);
 
-    useEffect(() => {
-        const filtered = caseSummaryData.filter((data) =>
-            data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.ProjectId?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.Status?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
-            data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
-            data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
-        );
-        const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        setFilteredData(newData);
-    }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
+    // useEffect(() => {
+    //    
+    //     const filtered = caseSummaryData.filter((data) =>
+    //         data?.TechnicalSummaryIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.projectCode?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.Status?.toString()?.toLowerCase()?.trim().includes(search.toLowerCase()) ||
+    //         data?.ProjectName?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.TaxConsultantName?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.GeneratedOn?.toLowerCase().includes(search.toLowerCase()) ||
+    //         data?.GeneratedBy?.toLowerCase().includes(search.toLowerCase()) ||
+    //         FormatDatetime(data?.GeneratedOn)?.toLowerCase()?.trim()?.includes(search.toLowerCase()) ||
+    //         data?.LastEditedOn?.toLowerCase().includes(search.toLowerCase())
+    //     );
+    //     const newData = filtered.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+    //     setFilteredData(newData);
+    // }, [caseSummaryData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);

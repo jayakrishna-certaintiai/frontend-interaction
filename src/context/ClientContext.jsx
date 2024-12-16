@@ -41,7 +41,6 @@ export const ClientProvider = ({ children }) => {
 
 
   useEffect(() => {
-  
     getClientData();
   }, [sortParams])
 
@@ -120,29 +119,18 @@ export const ClientProvider = ({ children }) => {
   }
 
   const getClientData = async () => {
+    console.log(clientFilterOptions);
     const queryParams = new URLSearchParams();
-    if (!Array.isArray(clientFilterOptions?.companyId) && clientFilterOptions?.companyId || clientFilters?.companyId?.length > 0)
-      queryParams.append("companyIds", JSON.stringify(clientFilters?.companyId || clientFilters?.companyId));
-    if (clientFilterOptions.sendInteractions != null) {
-      queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
-    }
-    if (clientFilterOptions.billingCountry) {
-      queryParams.append("billingCountry", clientFilterOptions.billingCountry);
-    }
-    if (clientFilterOptions.minProjectsCount != null && clientFilterOptions.minProjectsCount > 1)
-      queryParams.append("minTotalProjects", clientFilterOptions.minProjectsCount);
-    if (clientFilterOptions.maxProjectsCount != null && clientFilterOptions.maxProjectsCount < 2000000)
-      queryParams.append("maxTotalProjects", clientFilterOptions.maxProjectsCount);
-    if (clientFilterOptions.minTotalExpense != null && clientFilterOptions.minTotalExpense > 1)
-      queryParams.append("minTotalExpense", clientFilterOptions.minTotalExpense);
-    if (clientFilterOptions.maxTotalExpense != null && clientFilterOptions.maxTotalExpense < 2000000)
-      queryParams.append("maxTotalExpense", clientFilterOptions.maxTotalExpense);
-    if (clientFilterOptions.minTotalRnDExpense != null && clientFilterOptions.minTotalRnDExpense > 1)
-      queryParams.append("minTotalRnDExpense", clientFilterOptions.minTotalRnDExpense);
-    if (clientFilterOptions.maxTotalRnDExpense != null && clientFilterOptions.maxTotalRnDExpense < 2000000)
-      queryParams.append("maxTotalRnDExpense", clientFilterOptions.maxTotalRnDExpense);
-    if (currentState === "Recently Viewed")
-      queryParams.append("recentlyViewed", true);
+    if (clientFilterOptions?.companyId) queryParams.append("companyIds", JSON.stringify(clientFilterOptions?.companyId));
+    if (clientFilterOptions.sendInteractions != null) queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
+    if (clientFilterOptions.billingCountry) queryParams.append("billingCountry", clientFilterOptions.billingCountry);
+    if (clientFilterOptions.minProjectsCount != null && clientFilterOptions.minProjectsCount > 1) queryParams.append("minTotalProjects", clientFilterOptions.minProjectsCount);
+    if (clientFilterOptions.maxProjectsCount != null && clientFilterOptions.maxProjectsCount < 2000000) queryParams.append("maxTotalProjects", clientFilterOptions.maxProjectsCount);
+    if (clientFilterOptions.minTotalExpense != null && clientFilterOptions.minTotalExpense > 1) queryParams.append("minTotalExpense", clientFilterOptions.minTotalExpense);
+    if (clientFilterOptions.maxTotalExpense != null && clientFilterOptions.maxTotalExpense < 2000000) queryParams.append("maxTotalExpense", clientFilterOptions.maxTotalExpense);
+    if (clientFilterOptions.minTotalRnDExpense != null && clientFilterOptions.minTotalRnDExpense > 1) queryParams.append("minTotalRnDExpense", clientFilterOptions.minTotalRnDExpense);
+    if (clientFilterOptions.maxTotalRnDExpense != null && clientFilterOptions.maxTotalRnDExpense < 2000000) queryParams.append("maxTotalRnDExpense", clientFilterOptions.maxTotalRnDExpense);
+    if (currentState === "Recently Viewed") queryParams.append("recentlyViewed", true);
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
@@ -180,35 +168,17 @@ export const ClientProvider = ({ children }) => {
     if (options.sendInteractions != null) {
       queryParams.append("sendInteractions", options.sendInteractions);
     }
-    if (options.billingCountry && Array?.isArray(options.billingCountry) && options.billingCountry.length > 0) {
-      queryParams.append("billingCountries", JSON.stringify(options.billingCountry));
-    }
-    if (options.emails && Array?.isArray(options.emails) && options.emails.length > 0) {
-      queryParams.append("emails", JSON.stringify(options.emails));
-    }
-    if (options.phones && Array?.isArray(options.phones) && options.phones.length > 0) {
-      queryParams.append("phones", JSON.stringify(options.phones));
-    }
-    if (options.primaryContacts && Array?.isArray(options.primaryContacts) && options.primaryContacts.length > 0) {
-      queryParams.append("primaryContacts", JSON.stringify(options.primaryContacts));
-    }
-    if (options.minProjectsCount != null && options.minProjectsCount > 0)
-      queryParams.append("minTotalProjects", options.minProjectsCount);
-    if (options.maxProjectsCount != null)
-      queryParams.append("maxTotalProjects", options.maxProjectsCount);
-
-    if (options.minTotalExpense != null && options.minTotalExpense > 0)
-      queryParams.append("minTotalExpense", options.minTotalExpense);
-    if (options.maxTotalExpense != null)
-      queryParams.append("maxTotalExpense", options.maxTotalExpense);
-
-    if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 0)
-      queryParams.append("minTotalRnDExpense", options.minTotalRnDExpense);
-    if (options.maxTotalRnDExpense != null)
-      queryParams.append("maxTotalRnDExpense", options.maxTotalRnDExpense);
-
-    if (currentState === "Recently Viewed")
-      queryParams.append("recentlyViewed", true);
+    if (options.billingCountry && Array?.isArray(options.billingCountry) && options.billingCountry.length > 0) queryParams.append("billingCountries", JSON.stringify(options.billingCountry));
+    if (options.emails && Array?.isArray(options.emails) && options.emails.length > 0) queryParams.append("emails", JSON.stringify(options.emails));
+    if (options.phones && Array?.isArray(options.phones) && options.phones.length > 0) queryParams.append("phones", JSON.stringify(options.phones));
+    if (options.primaryContacts && Array?.isArray(options.primaryContacts) && options.primaryContacts.length > 0) queryParams.append("primaryContacts", JSON.stringify(options.primaryContacts));
+    if (options.minProjectsCount != null && options.minProjectsCount > 0) queryParams.append("minTotalProjects", options.minProjectsCount);
+    if (options.maxProjectsCount != null) queryParams.append("maxTotalProjects", options.maxProjectsCount);
+    if (options.minTotalExpense != null && options.minTotalExpense > 0) queryParams.append("minTotalExpense", options.minTotalExpense);
+    if (options.maxTotalExpense != null) queryParams.append("maxTotalExpense", options.maxTotalExpense);
+    if (options.minTotalRnDExpense != null && options.minTotalRnDExpense > 0) queryParams.append("minTotalRnDExpense", options.minTotalRnDExpense);
+    if (options.maxTotalRnDExpense != null) queryParams.append("maxTotalRnDExpense", options.maxTotalRnDExpense);
+    if (currentState === "Recently Viewed") queryParams.append("recentlyViewed", true);
     if (options.sortField && options.sortOrder && options.sortField !== null && options.sortOrder !== null) {
       queryParams.append("sortField", options.sortField);
       queryParams.append("sortOrder", options.sortOrder);

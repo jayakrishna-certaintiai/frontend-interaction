@@ -74,7 +74,6 @@ export const TimesheetProvider = ({ children }) => {
   }
 
   useEffect(() => {
-
     getTimeSheets();
   }, [sortParams])
 
@@ -136,11 +135,11 @@ export const TimesheetProvider = ({ children }) => {
         "UploadedBy",
         JSON.stringify(timeSheetOptions.uploadedBy || timesheetFilterState.uploadedBy)
       );
-      if (timeSheetOptions.accYear || timesheetFilterState.accYear.length > 0)
-        queryParams.append(
-          "fiscalYears",
-          JSON.stringify(timeSheetOptions.accYear || timesheetFilterState.accYear)
-        );
+    if (timeSheetOptions.accYear || timesheetFilterState.accYear.length > 0)
+      queryParams.append(
+        "fiscalYears",
+        JSON.stringify(timeSheetOptions.accYear || timesheetFilterState.accYear)
+      );
     if (timeSheetOptions.uploadedOn || timesheetFilterState.uploadedOn?.length > 0)
       queryParams.append(
         "uploadedOn",
@@ -204,14 +203,14 @@ export const TimesheetProvider = ({ children }) => {
       );
     if (options.startDate || timesheetFilterState.startDate) {
       queryParams.append(
-        "startDate",
-        JSON.stringify(options.startDate || timesheetFilterState.startDate)
+        "startUploadedOn",
+        options.startDate || timesheetFilterState.startDate
       );
     }
     if (options.endDate || timesheetFilterState.endDate) {
       queryParams.append(
-        "endDate",
-        JSON.stringify(options.endDate || timesheetFilterState.endDate)
+        "endUploadedOn",
+        options.endDate || timesheetFilterState.endDate
       );
     }
     if (options.minTotalhours != null && options.minTotalhours > 0) {

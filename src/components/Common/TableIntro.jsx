@@ -739,7 +739,6 @@ function TableIntro({
           style={styleConstants.clearFiltersStyle}
           onClick={() => {
             if (page === "projectTeam") {
-              console.log("clicked `Clear Filter`");
               setTriggerClear(true);
             }
             else clearFilters();

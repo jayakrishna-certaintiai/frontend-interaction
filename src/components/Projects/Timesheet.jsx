@@ -120,12 +120,11 @@ function Timesheet({ timesheetData, fetchTimesheetData, projectId, getTimeSheetS
 
   useEffect(() => {
     const filteredData = timesheetData?.filter(task => (
-      task?.timesheetMonth?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.timesheetYear?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.status?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+      task?.status?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.uploadedOn?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.originalFileName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       FormatDatetime(task?.uploadedOn)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.totalHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+      task?.totalhours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
     ))
     setFilteredRows(filteredData);
   }, [search, timesheetData])

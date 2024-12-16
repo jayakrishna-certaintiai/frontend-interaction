@@ -79,7 +79,6 @@ export const DocumentProvider = ({ children }) => {
 
   useEffect(() => {
     // getDocuments();
-
     fetchDocuments(documentFilterOption);
   }, [sortParams])
 
@@ -242,9 +241,9 @@ export const DocumentProvider = ({ children }) => {
     }
   };
 
-  useEffect(() => {
-    fetchDocuments();
-  }, []);
+  // useEffect(() => {
+  //   fetchDocuments();
+  // }, []);
 
   return (
     <DocumentContext.Provider

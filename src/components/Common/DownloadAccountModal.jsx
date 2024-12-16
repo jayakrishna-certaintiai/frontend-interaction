@@ -144,8 +144,6 @@ const DownloadAccountModal = ({ projects, getAllSelectedProject }) => {
             const allSpocProjects = filteredInteractions.map((row) => row.companyId);
             setSpockProjects(allSpocProjects);
             setSelectedCompanies(filteredInteractions);
-
-            console.log("allCompanyIds", allCompanyIds);
         } else {
             setSelected([]);
             setSpockProjects([]);

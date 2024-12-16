@@ -3,6 +3,7 @@ import { Box, InputLabel, Typography } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { formattedDateOnly } from "../../../utils/helper/FormatDatetime";
 import EditableInput from "../../Common/EditableInput";
+import NonEditableInput from "../../Common/NonEditableInput";
 
 const styles = {
   flexBox: {
@@ -17,12 +18,14 @@ const styles = {
     justifyContent: "space-between",
     gap: 2,
     mt: 2,
+    mb: 4
   },
   textStyle: {
     fontWeight: 600,
     mt: 1,
     display: "flex",
     alignItems: "center",
+    mb: 1
   },
   expandMoreIcon: {
     borderRadius: "50%",
@@ -58,6 +61,8 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
   };
 
 
+
+
   return (
     <Box sx={styles.flexBox}>
       <Typography sx={styles.textStyle} onClick={toggleVisibility}>
@@ -67,74 +72,53 @@ function ProjectTimeline({ data, editMode, editedValues, handleEditChange }) {
             transform: visibility ? "rotate(180deg)" : "rotate(0deg)",
           }}
         />
-        Project Timeline
+        Timelines
       </Typography>
       {visibility && (
         <>
           <Box sx={styles.flexBoxItem}>
             <div>
-              <InputLabel sx={styles.label}>Kickoff Date</InputLabel>
+              <InputLabel sx={styles.label}>Survey - Response Date</InputLabel>
               <span style={styles.inputBase}>
-                {formattedDateOnly(editedValues.startDate)}
+                {formattedDateOnly(editedValues.surveyResponseDate)}
               </span>
             </div>
-            <div>
-              <InputLabel sx={styles.label}>Deadline Date</InputLabel>
-              <span style={styles.inputBase}>
-                {formattedDateOnly(editedValues.endDate)}
-              </span>
-            </div>
-            {/* <EditableInput
-              label="Kickoff Date"
-              value={editedValues.startDate}
-              onChange={(e) => handleEditChange("startDate", e.target.value)}
-              // disabled
-              type="date"
+            {/* <NonEditableInput
+              label="Survey - Response Date"
+              value={formattedDateOnly(data?.surveyResponseDate)}
+              disabled={!editMode}
+            /> */}
+            <NonEditableInput
+              label="Survey - Sent Date"
+              value={formattedDateOnly(data?.surveySentDate)}
+              disabled={!editMode}
             />
-            <EditableInput
-              label="Deadline Date"
-              value={editedValues.endDate}
-              onChange={(e) => handleEditChange("endDate", e.target.value)}
-              // disabled
+            {/* <EditableInput
+              label="Survey - Sent Date"
+              value={editedValues.surveySentDate}
+              onChange={(e) =>
+                handleEditChange("surveySentDate", e.target.value)
+              }
+              disabled={!editMode}
               type="date"
             /> */}
             <EditableInput
-              label="Planned Duration"
-              value={editedValues.plannedDuration}
+              label="Survey - Reminder Sent Date"
+              value={editedValues.reminderSentDate}
               onChange={(e) =>
-                handleEditChange("plannedDuration", e.target.value)
-              }
-              disabled={!editMode}
-              type="number"
-            />
-          </Box>
-          <Box sx={styles.flexBoxItem}>
-            <EditableInput
-              label="Actual Start Date"
-              value={editedValues.actualStartDate}
-              onChange={(e) =>
-                handleEditChange("actualStartDate", e.target.value)
+                handleEditChange("reminderSentDate", e.target.value)
               }
               disabled={!editMode}
               type="date"
             />
             <EditableInput
-              label="Actual End Date"
-              value={editedValues.actualEndDate}
+              label="Survey - Response Date"
+              value={editedValues.surveyResponseDate}
               onChange={(e) =>
-                handleEditChange("actualEndDate", e.target.value)
+                handleEditChange("surveyResponseDate", e.target.value)
               }
               disabled={!editMode}
               type="date"
-            />
-            <EditableInput
-              label="Actual Duration"
-              value={editedValues.actualDuration}
-              onChange={(e) =>
-                handleEditChange("actualDuration", e.target.value)
-              }
-              disabled={!editMode}
-              type="number"
             />
           </Box>
         </>

@@ -1175,7 +1175,6 @@ function ProjectsFilters({ open, handleClose, onApplyFilters, countActiveFilters
                                   } else {
                                     setShowQreFte(false);
                                     setProjectFilterState(prev => {
-                                      console.log('Clearing filter:', prev.s_fte_qre_cost);
                                       return {
                                         ...prev,
                                         s_fte_qre_cost: [0, null],

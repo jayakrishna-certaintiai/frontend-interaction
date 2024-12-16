@@ -19,7 +19,11 @@ import InteractionFilters from '../../FilterComponents/InteractionFilters';
 import ProjectSummaryFilter from '../../FilterComponents/ProjectSummaryFilter';
 import ProjectinteractionFilter from '../../FilterComponents/ProjectInteractionFilter';
 import { ProjectContext } from '../../../context/ProjectContext';
-import { Edit, Send, Update } from '@mui/icons-material';
+import { Download, Edit, Send, Update } from '@mui/icons-material';
+import DownloadModal from '../DownloadModal';
+import ProjectSummaryDownloadModal from '../ProjectSummaryDownloadModal';
+import CaseInteractionDownlaod from '../../Common/CaseInteractionDownlaod';
+import ProjectInteractionDownlaod from '../../Common/ProjectInteractionDownlaod';
 
 const columns = [
     "Interaction ID",
@@ -99,13 +103,14 @@ const styleConstants = {
 const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowInteractionListing, handleInteractionId, usedfor, caseId, projectId }) => {
     const {
         caseFilterState,
+        caseSummaryData,
         setCaseFilterState,
         triggerCaseClearFilters,
         setIsCaseFilterApplied,
         interactionFilterData,
     } = useContext(CaseContext);
     const { projectInteractionData, projectFilterState } = useContext(ProjectContext);
-    const [rowsPerPage, setRowsPerPage] = useState(5)
+    const [rowsPerPage, setRowsPerPage] = useState(5);
     const [search, setSearch] = useState("");
     const [filteredData, setFilteredData] = useState([]);
     const [currentPageNumber, setCurrentPageNumber] = useState(0);
@@ -121,8 +126,22 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [page, setPage] = React.useState(0);
     const [interactionSortParams, setInteractionSortParams] = useState({ sortField: null, sortOrder: null });
+    const [summaryDatas, setSummaryData] = useState([]);
+    const [showUpdateDownloadModal, setShowUpdateDownloadModal] = useState(false);
+
+    const isCase = usedfor === "case";
+    const isProject = usedfor === "project";
+
     const UpdatePurposeRef = useRef();
     UpdatePurposeRef.current = "Interactions"
+
+    useEffect(() => {
+        setInteractionData(interactionFilterData);
+    }, [interactionFilterData]);
+
+    useEffect(() => {
+        setInteractionData(projectInteractionData);
+    },[projectInteractionData]);
 
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
@@ -202,8 +221,13 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
         setShowUpdateSpocModal(true);
     };
 
+    const handleDownlaodOpen = () => {
+        setShowUpdateDownloadModal(true);
+    };
+
     const handleClose = () => {
         setShowUpdateSpocModal(false);
+        setShowUpdateDownloadModal(false);
     };
 
     const filteredColumns = (usedfor === 'project') ? columns.filter(column => column != "Interaction History") : columns;
@@ -275,7 +299,6 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
         const payload = { headers: Authorization_header().headers };
         setLoader(true);
-
         try {
             const response = await axios.get(url, payload);
             setInteractionData(response?.data?.data || []);
@@ -297,51 +320,57 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
     // for landing listing data
     useEffect(() => {
-        const filtered = interactionData.filter((data) =>
-            data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.status?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
-        );
-        const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        setFilteredData(newData);
-    }, [interactionData, search, rowsPerPage, currentPageNumber, interactionData]);
+        if (usedfor === "case" || usedfor === "project") {
+            const filtered = interactionData.filter((data) =>
+                data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+                data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+                data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
+                data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+                data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+                FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+                FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+                data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+            );
+            const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+            setFilteredData(newData);
+        }
+    }, [interactionData, search, rowsPerPage, currentPageNumber]);
 
     //for filter case intertaction data
-    useEffect(() => {
-        const filtered = interactionFilterData.filter((data) =>
-            data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.status?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
-        );
-        const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-        setFilteredData(newData);
-    }, [interactionFilterData, search, rowsPerPage, currentPageNumber, interactionFilterData]);
-
-    //for project filter interaction data
     // useEffect(() => {
-    //     const filtered = projectInteractionData.filter((data) =>
-    //         data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.status?.toLowerCase().includes(search.toLowerCase()) ||
-    //         FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-    //         FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-    //         data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
-    //     );
-    //     const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-    //     setFilteredData(newData);
-    // }, [projectInteractionData, search, rowsPerPage, currentPageNumber, projectInteractionData]);
+    //     if (usedfor === "project") {
+    //         const filtered = interactionFilterData.filter((data) =>
+    //             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+    //             FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //             FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+    //         );
+    //         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+    //         setFilteredData(newData);
+    //     }
+    // }, [interactionFilterData, search, rowsPerPage, currentPageNumber, interactionFilterData]);
+
+    // for project filter interaction data
+    // useEffect(() => {
+    //     if (usedfor === "project") {
+    //         const filtered = projectInteractionData.filter((data) =>
+    //             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.status?.toLowerCase().includes(search.toLowerCase()) ||
+    //             FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //             FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
+    //             data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
+    //         );
+    //         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
+    //         setFilteredData(newData);
+    //     }
+    // }, [projectInteractionData, search, rowsPerPage, currentPageNumber]);
 
     const handlePageChange = (event, value) => {
         setCurrentPageNumber(value);
@@ -572,7 +601,45 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         )}
                     </Drawer>
                     <InputBase type="text" placeholder="search..." onChange={(e) => { handleSearch(e.target.value) }} startAdornment={<InputAdornment position='start'><SearchIcon sx={styles.searchIconStyle} /></InputAdornment>} sx={{ ...styles.inputBase, width: "20%", ml: "-500px", mr: -1, alignItems: "right" }} />
+                    {/* <Box sx={{ ml: "20px" }}>
+                        <Tooltip title="Download Summary">
+                            <Button
+                                variant="contained"
+                                sx={{
+                                    borderRadius: "10px",
+                                    backgroundColor: "#00A398",
+                                    height: "2.2em",
+                                    minWidth: "5px",
+                                    padding: "0 0.5em",
+                                    "&:hover": {
+                                        backgroundColor: "#00A398",
+                                    },
+                                }}
+                                onClick={handleDownlaodOpen}
+                            >
+                                <Download sx={{ height: 20 }} />
+                            </Button>
+                        </Tooltip>
+                    </Box> */}
                     <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
+                        <Tooltip title="Download Summary">
+                            <Button
+                                variant="contained"
+                                sx={{
+                                    borderRadius: "10px",
+                                    backgroundColor: "#00A398",
+                                    height: "2.2em",
+                                    minWidth: "5px",
+                                    padding: "0 0.5em",
+                                    "&:hover": {
+                                        backgroundColor: "#00A398",
+                                    },
+                                }}
+                                onClick={handleDownlaodOpen}
+                            >
+                                <Download sx={{ height: 20 }} />
+                            </Button>
+                        </Tooltip>
                         <Tooltip title="Update SPOC">
                             <Button
                                 variant="contained"
@@ -668,7 +735,26 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                     Automatic Send Interaction On
                 </Alert>
             </Snackbar> */}
-
+            {isCase && (
+                <CaseInteractionDownlaod
+                    open={showUpdateDownloadModal}
+                    handleClose={handleClose}
+                    updatePurpose={UpdatePurposeRef.current}
+                    projects={interactionData}
+                    postUpdate={getAllInteractions}
+                    usedfor="case"
+                />
+            )}
+            {isProject && (
+                <ProjectInteractionDownlaod
+                    open={showUpdateDownloadModal}
+                    handleClose={handleClose}
+                    updatePurpose={UpdatePurposeRef.current}
+                    projects={interactionData}
+                    postUpdate={getAllInteractions}
+                    usedfor="project"
+                />
+            )}
             < SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleClose} updatePurpose={UpdatePurposeRef.current} projects={interactionData} postUpdate={getAllInteractions} />
             <NewInteractionModal open={showSendInteractions} tableColumn={tableData} handleClose={handleShowSendInteractions} handleSendMail={handleSendMail} handleSurveysMailOpen={handleShowSendInteractions} handleConfirmationModalOpen={handleConfirmationModalOpen} interactionData={interactionData} interactionPurpose={interactionPurpose} />
         </>

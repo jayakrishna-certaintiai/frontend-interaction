@@ -234,17 +234,16 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
                 (task) =>
                     task?.projectName?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.projectId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.projectCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task.firstName?.toLowerCase().includes(search.toLowerCase()) ||
                     task.lastName?.toLowerCase().includes(search.toLowerCase()) ||
                     task.middleName?.toLowerCase().includes(search.toLowerCase()) ||
-                    task.companyName?.toLowerCase().includes(search.toLowerCase()) ||
                     task?.description?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.projectCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.spocName?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.spocEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.TotalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.rndExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                    task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                    task?.TotalExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                    task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                    task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
                     formatFyscalYear(task?.accountingYear)?.toLowerCase()?.includes(search?.toLowerCase()) ||
                     task?.companyId?.toString()?.includes(search) ||
                     task?.RnDExpenseCumulative?.toString()?.includes(search)
@@ -269,14 +268,15 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
                         task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
                         task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-                        task?.description?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.totalExpense?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.RnDExpenseCumulative?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-                        task?.rndpotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
+                        task?.TotalExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                        task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                        task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
                         task?.accountingYear?.toString()?.includes(search?.toLowerCase());
+
                 })
 
             setFilteredRows(filteredData);

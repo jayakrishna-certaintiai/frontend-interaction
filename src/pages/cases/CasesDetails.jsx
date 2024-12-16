@@ -22,6 +22,7 @@ import { useLocation } from "react-router-dom";
 import { ProjectContext } from "../../context/ProjectContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import toast from "react-hot-toast";
+import ProjectTeam from "../../components/Cases/Projects Team/ProjectTeam";
 
 function CaseDetails() {
   const { pinnedObject } = usePinnedData();
@@ -54,6 +55,7 @@ function CaseDetails() {
     { name: "Surveys", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F035", "P000000003") },
     { name: "Project Interactions", isAuth: useHasAccessToFeature("F035", "P000000003") },
+    { name: "Projects Team", isAuth: useHasAccessToFeature("F035", "P000000003") },
   ];
 
   useEffect(() => {
@@ -238,6 +240,10 @@ function CaseDetails() {
                 showSurveysListing ?
                   <CaseSurveysTab handleShowSurveyDetails={handleShowSurveyDetails} handleSelectedSurveyId={handleSelectedSurveyId} getReminderStatusId={getReminderStatusId} company={detailedCase?.companyId} /> :
                   <CaseSurveysQuestionDetails handleShowSurveyDetails={handleShowSurveyDetails} selectedSurveyId={selectedSurveyId} reminderStatusId={reminderStatusId} />
+              )}
+              {useHasAccessToFeature("F035", "P000000003") && 
+              selectedTab === "Projects Team" && (
+                <ProjectTeam caseId={detailedCase?.caseId} />
               )}
             </Paper>
           </Box>
