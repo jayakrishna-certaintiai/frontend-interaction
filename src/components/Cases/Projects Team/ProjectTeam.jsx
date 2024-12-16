@@ -8,6 +8,7 @@ import { BaseURL } from '../../../constants/Baseurl';
 import { Authorization_header } from '../../../utils/helper/Constant';
 import { useAuthContext } from '../../../context/AuthProvider';
 import axios from 'axios';
+import CaseProjectTeamFilterModal from './CaseProjectTeamFilterModal';
 
 const styleConstants = {
   inputStyle: {
@@ -92,15 +93,46 @@ const ProjectTeam = ({ caseId }) => {
   const [filteredData, setFilteredData] = useState([]);
   const [triggerClear, setTriggerClear] = useState({});
 
+  const fetchFilters = (filterParams) => {
+    console.log("The filter params :",filterParams);
+    setFilterParams(filterParams);
+    setTriggerFetch(true);
+  };
+
+  const clearFilters = () => {
+    setFilterParams({});
+    setTriggerFetch(true);
+    setTriggerClear(false);
+  }
+
+  useEffect(() => {
+    clearFilters();
+  }, [triggerClear])
+
   async function getTeamData() {
     setLoading(true);
     const queryParams = new URLSearchParams();
     try {
+      if (filterParams?.teamMembers && filterParams?.teamMembers?.length) queryParams.append("teamMembers", JSON.stringify(filterParams?.teamMembers));
+            if (filterParams?.employeeIds && filterParams?.employeeIds?.length) queryParams.append("employeeIds", JSON.stringify(filterParams?.employeeIds));
+            if (filterParams?.employeeTitles && filterParams?.employeeTitles?.length) queryParams.append("employeeTitles", JSON.stringify(filterParams?.employeeTitles));
+            if (filterParams?.names && filterParams?.names?.length) queryParams.append("names", JSON.stringify(filterParams?.names));
+            if (filterParams?.employementTypes && filterParams?.employementTypes?.length) queryParams.append("employementTypes", JSON.stringify(filterParams?.employementTypes));
+            if (filterParams?.companyIds && filterParams?.companyIds?.length) queryParams.append("companyIds", JSON.stringify(filterParams?.companyIds));
+            if (filterParams?.projectIds && filterParams?.projectIds?.length) queryParams.append("projectIds", JSON.stringify(filterParams?.projectIds));
+            if (filterParams?.projectCodes && filterParams?.projectCodes?.length) queryParams.append("projectCodes", JSON.stringify(filterParams?.projectCodes));
+            if (filterParams?.projectNames && filterParams?.projectNames?.length) queryParams.append("projectNames", JSON.stringify(filterParams?.projectNames));
+            if (filterParams?.hourlyRate && filterParams?.hourlyRate?.length) queryParams.append("hourlyRates", JSON.stringify(filterParams?.hourlyRate));
+            if (filterParams?.totalHours && filterParams?.totalHours?.length) queryParams.append("totalHourses", JSON.stringify(filterParams?.totalHours));
+            if (filterParams?.totalCosts && filterParams?.totalCosts?.length) queryParams.append("totalCosts", JSON.stringify(filterParams?.totalCosts));
+            if (filterParams?.qreCosts && filterParams?.qreCosts?.length) queryParams.append("qreCosts", JSON.stringify(filterParams?.qreCosts));
+            if (filterParams?.rndPotentials && filterParams?.rndPotentials?.length) queryParams.append("rndPotentials", JSON.stringify(filterParams?.rndPotentials));
       queryParams.append("caseId", caseId);
       if (sortParams && sortParams?.sortField && sortParams?.sortOrder) {
         queryParams.append("sortField", sortParams?.sortField);
         queryParams.append("sortOrder", sortParams?.sortOrder);
       }
+
       const queryString = queryParams.toString();
       const url = `${BaseURL}/api/v1/contacts/get-team-members?${queryString && queryString}`;
       const response = await axios.get(url, Authorization_header())
@@ -257,6 +289,7 @@ const ProjectTeam = ({ caseId }) => {
         }}
         variant="persistent"
       >
+        {filterPanelOpen && <CaseProjectTeamFilterModal open={filterPanelOpen} onClose={handleFilterClick} caseId={caseId} fetchFilters={fetchFilters}  triggerClear={triggerClear} setTriggerClear={setTriggerClear} />}
         {/* {filterPanelOpen && <ContactProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} contactId={contactId} getFilterParams={getFilterParams} selectedEmployeeTitle={selectedEmployeeTitle} selectedRole={selectedRole} selectedProjectId={selectedProjectId} setSetelectedProjectId={setSelectedProjectId} selectedProjectNames={selectedProjectNames} setSelectedProjectNames={setSelectedProjectNames} setSelectedProjectId={setSelectedProjectId} setSelectedRole={setSelectedRole} setSelectedEmployeeTitle={setSelectedEmployeeTitle} applyFilters={applyFilters} clearFilters={clearFilters} />} */}
       </Drawer>
       </Box>

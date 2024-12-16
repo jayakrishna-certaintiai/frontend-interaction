@@ -1,8 +1,11 @@
 import { Accordion, AccordionDetails, Box, Checkbox, Collapse, Drawer, FormControlLabel, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
-import { BaseURL } from "../../constants/Baseurl";
-import { Authorization_header } from "../../utils/helper/Constant";
 import axios from "axios";
+import PrimaryContactsFilter from "../../FilterComponents/PrimaryContactsFilter";
+import MinMaxFilter from "../../FilterComponents/MinMaxFilter";
+import ActionButton from "../../FilterComponents/ActionButton";
+import { BaseURL } from "../../../constants/Baseurl";
+import { Authorization_header } from "../../../utils/helper/Constant";
 
 const styles = {
     drawerPaper: {
@@ -128,9 +131,9 @@ const styles = {
     },
 };
 
-const filterFields = [{ label: "Employee Ids" }, { label: "Role" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Project Name" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
+const filterFields = [{ label: "Employee Ids" }, { label: "Role" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Project Name" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
 
-const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, applyFilters, clearFilters, triggerFilter, triggerClear, setTriggerClear }) => {
+const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, fetchFilters, triggerClear, setTriggerClear }) => {
     const [teamMemberIds, setTeamMemberIds] = useState([]);
     const [showTeamMemberIds, setShowTeamMemberIds] = useState(false);
     const [employeeIds, setEmployeeIds] = useState([]);
@@ -243,8 +246,8 @@ const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, applyFilters, c
         // setTimeout(() => {
         //     applyFilters();
         // }, 1000);
-        setTriggerFilter(true);
-        setTriggerClear(false);
+        setTriggerClear(true);
+        // setTriggerFilter(true);
         // Or invoke the appropriate network call function here
     };
 
@@ -255,7 +258,6 @@ const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, applyFilters, c
             ...(designations.length > 0 && { employeeTitles: designations }),
             ...(names.length && { names: names }),
             ...(employementTypes.length && { employementTypes: employementTypes }),
-            // ...(companyIds.length && { companyIds: companyIds }),
             ...(projectIds.length && { projectIds: projectIds }),
             ...(projectCodes.length && { projectCodes: projectCodes }),
             ...(projectNames.length && { projectNames: projectNames }),
@@ -265,8 +267,7 @@ const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, applyFilters, c
             ...((rndCost?.min || rndCost?.max) && { qreCosts: [rndCost.min, rndCost.max] }),
             ...((rndPotential?.min || rndPotential?.max) && { rndPotentials: [rndPotential.min, rndPotential.max] }),
         }
-        getFilterstate(filters);
-        setTriggerFilter(false);
+        fetchFilters(filters);
     };
 
     const fetchTeamMemberList = async () => {
