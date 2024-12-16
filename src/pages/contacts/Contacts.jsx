@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -24,7 +24,7 @@ import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 const tableData = {
   columns: ["Employee ID", "Name", "Employment Type", "Employee Title", "Account"],
 };
-
+const employmentTypeOptions = ["FTE", "Subcon", "Etc"]; // Dropdown options
 const headerCellStyle = {
   fontSize: "13px",
   borderRight: "1px solid #ddd",
@@ -63,6 +63,17 @@ function CustomToolbar({ onColumnsClick }) {
   );
 }
 function Contacts(page, documentType = "", onApplyFilters) {
+  const {
+    contactData,
+    fetchContactData,
+    contactFilterState,
+    setIsContactFilterApplied,
+    setCurrentState,
+    currentState,
+    loading,
+    setContactFilterState,
+    triggerContactClearFilters,
+  } = useContext(ContactContext);
   const { pinnedObject } = usePinnedData();
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
@@ -78,6 +89,74 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
+  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
+  const [editFields, setEditFields] = useState({});
+  const [editedValues, setEditedValues] = useState({});
+
+  const initialRows = contactData?.map((row) => ({
+    id: row.employeeId,
+    name: row.firstName || "",
+    employeeid: row.employeeId,
+    employmenttype: row?.employementType || "",
+    employeeTitle: row.employeeTitle || "",
+    account: row.companyName || "",
+  }));
+
+  // State to manage rows
+  const [rows, setRows] = useState(initialRows);
+
+  const columns = tableData.columns.map((col) => {
+    const fieldName = col.toLowerCase().replace(/\s+/g, "");
+
+    return {
+      field: fieldName,
+      headerName: col,
+      width: 200,
+      editable: true,
+      sortable: false,
+      cellClassName: (params) =>
+        editFields[params.id]?.[params.field] ? "edited-cell" : "",
+      ...(fieldName === "employmenttype" && {
+        renderEditCell: (params) => (
+          <Select
+            value={params.value || ""}
+            onChange={(event) => {
+              const newValue = event.target.value;
+              params.api.setEditCellValue(
+                { id: params.id, field: params.field, value: newValue },
+                event
+              );
+            }}
+            fullWidth
+          >
+            {employmentTypeOptions.map((option) => (
+              <MenuItem key={option} value={option}>
+                {option}
+              </MenuItem>
+            ))}
+          </Select>
+        ),
+      }),
+    };
+  });
+  const handleCellEditStart = () => {
+    setShowSaveCancelButtons(true);
+  };
+
+  const processRowUpdate = (newRow, oldRow) => {
+    const updatedFields = {
+      ...editFields,
+      [newRow.id]: { ...editFields[newRow.id], ...newRow },
+    };
+    setEditFields(updatedFields);
+
+    const updatedRows = rows.map((row) =>
+      row.id === newRow.id ? { ...row, ...newRow } : row
+    );
+    setRows(updatedRows);
+
+    return newRow;
+  };
 
   //000000000000000000000000
   // const employeeNavs = [
@@ -85,17 +164,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
   //   { name: "Uploaded Sheets", isAuth: true }
   // ];
   const [selectedTab, setSelectedTab] = useState("All Employees");
-  const {
-    contactData,
-    fetchContactData,
-    contactFilterState,
-    setIsContactFilterApplied,
-    setCurrentState,
-    currentState,
-    loading,
-    setContactFilterState,
-    triggerContactClearFilters,
-  } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Employees": false,
     "Recently Viewed": false,
@@ -166,19 +234,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
   //   }
   // };
 
-  const clearFilters = () => {
-    if (page === "Employees") {
-      setContactFilterState({
-        companyId: [],
-        company: [],
-        employeeTitles: [],
-        phones: [],
-      });
-      onApplyFilters({});
-      triggerContactClearFilters();
-      setIsContactFilterApplied(false);
-    }
-  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -478,25 +533,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
   // }));
   // console.log("rows", data);
   console.log('Filtered Rows:', filteredRows);
-
-  const rows = contactData?.map((row, rowIndex) => ({
-    id: row.employeeId,
-    name: row?.firstName,
-    employeeid: row.employeeId,
-    firstName: row.firstName,
-    employmenttype: row?.employementType,
-    employeeTitle: row.employeeTitle,
-    account: row.companyName,
-  }));
-  console.log("tableData.rows", rows);
-  const columns = tableData.columns.map((col) => ({
-    field: col.toLowerCase().replace(/\s+/g, ''), // Remove spaces and convert to lowercase
-    headerName: col,
-    width: 200,
-    sortable: false,
-  }));
-
-  console.log("columns", columns);
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchContactData(filters);
@@ -523,6 +559,40 @@ function Contacts(page, documentType = "", onApplyFilters) {
   }, [tableData, rows]);
   console.log('Rows:', rows);
   console.log('Contact Data:', contactData);
+
+
+  const handleSave = async () => {
+    const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      "userid"
+    )}/0/edit-project`;
+    const data = { editFields };
+
+    try {
+      const response = await axios.post(apiUrl, JSON.stringify(data), {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token_obj.accessToken}`,
+        },
+      });
+
+      if (response?.data?.success) {
+        fetchContactData();
+      } else {
+        console.error("API call unsuccessful:", response?.data);
+      }
+
+      setEditFields({});
+      setShowSaveCancelButtons(false);
+    } catch (error) {
+      console.error("Error saving changes:", error);
+    }
+  };
+
+  const handleCancel = () => {
+    fetchContactData(); // Reset to initial data
+    setEditFields({});
+    setShowSaveCancelButtons(false);
+  };
 
   return (
     <>
@@ -663,33 +733,35 @@ function Contacts(page, documentType = "", onApplyFilters) {
                   >
                     <DataGrid
                       columns={columns}
-                      // rows={tableData.currentData || []}
-                      rows={rows}
+                      rows={initialRows}
                       hideFooter
                       loading={false}
                       disableColumnResize={true}
+                      processRowUpdate={processRowUpdate}
+                      // onProcessRowUpdateError={handleProcessRowUpdateError}
+                      onCellEditStart={handleCellEditStart}
+                      experimentalFeatures={{ newEditingApi: true }}
                       components={{
                         NoRowsOverlay: () => null,
                       }}
-                      // style={{
-                      //   height: rows?.length ? 0 : 95,
-                      //   width: "100%",
-                      // }}
                       slots={{
-                        toolbar: () => <CustomToolbar onColumnsClick={handleColumnClick} />,
+                        toolbar: () => (
+                          <CustomToolbar onColumnsClick={handleColumnClick} />
+                        ),
                       }}
+                    // sx={{
+                    //   "& .MuiDataGrid-columnHeaders": {
+                    //     backgroundColor: "green !important",
+                    //     color: "white !important",
+                    //     fontWeight: "bold",
+                    //   },
+                    //   "& .MuiDataGrid-cell": {
+                    //     backgroundColor: "#FFCDD2",
+                    //     color: "#000",
+                    //   },
+                    // }}
                     />
                   </div>
-                  {/* <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                    {!loading && (
-                      <ContactsTableBody
-                        columns={columns}
-                        data={rows}
-                        currentPage={currentPage}
-                        itemsPerPage={itemsPerPage}
-                      />
-                    )}
-                  </Table> */}
                   {loading && (
                     <div
                       style={{
@@ -711,12 +783,44 @@ function Contacts(page, documentType = "", onApplyFilters) {
                         minHeight: "380px",
                       }}
                     >
-                      No Employees found.
+                      {/* No Employees found. */}
                     </div>
                   )}
                 </TableContainer>
               )}
             </Box>
+            {showSaveCancelButtons && (
+              <Box
+                sx={{
+                  position: "fixed",
+                  bottom: 0,
+                  marginTop: -4,
+                  left: 0,
+                  width: "100%",
+                  display: "flex",
+                  gap: 2,
+                  justifyContent: "center",
+                  bgcolor: "background.paper",
+                  py: 1,
+                  boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
+                }}
+              >
+                <Button
+                  variant="contained"
+                  onClick={handleCancel}
+                  sx={{ bgcolor: "#9F9F9F", height: "2em", width: "5.5em", "&:hover": { bgcolor: "#9F9F9F" } }}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  variant="contained"
+                  onClick={handleSave}
+                  sx={{ bgcolor: "#00A398", height: "2em", "&:hover": { bgcolor: "#00A398" } }}
+                >
+                  Save
+                </Button>
+              </Box>
+            )}
           </Paper>
         )}
       </Box>
