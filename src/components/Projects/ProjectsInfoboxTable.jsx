@@ -379,7 +379,7 @@ function ProjectsInfoboxTable({ info, onSelectedChange,
                   {info?.rndPotential?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell> */}
                 <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                  {info?.rndFinal?.toFixed(2).toLocaleString('en-US') || ""}
+                  {(+info?.rndFinal)?.toFixed(2).toLocaleString('en-US') || ""}
                 </TableCell>
                 {/* <TableCell sx={styles.tableCell}>
                   {`${info?.totalEfforts?.toLocaleString('en-US') || ""}`}

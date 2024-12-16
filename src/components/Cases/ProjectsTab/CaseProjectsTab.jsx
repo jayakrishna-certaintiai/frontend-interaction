@@ -297,7 +297,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "Project Cost - FTE":
         sortField = "s_fte_cost";
         break;
-      case "Project Cost - Sub-Con":
+      case "Project Cost - Subcon":
         sortField = "s_subcon_cost";
         break;
       case "Project Cost - Total":
@@ -318,7 +318,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "QRE - FTE":
         sortField = "s_fte_qre_cost";
         break;
-      case "QRE - Sub-Con":
+      case "QRE - Subcon":
         sortField = "s_subcon_qre_cost";
         break;
       case "QRE - Final":
@@ -336,7 +336,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "Cost Status - Employee":
         sortField = "s_fte_cost_status";
         break;
-      case "Cost Status - Sub-Con":
+      case "Cost Status - Subcon":
         sortField = "s_subcon_cost_status";
         break;
       case "Survey - Sent Date":
@@ -375,7 +375,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
       case "Project Hours - FTE":
         sortField = "s_fte_hours";
         break;
-      case "Project Hours - Sub-Con":
+      case "Project Hours - Subcon":
         sortField = "s_subcon_hours";
         break;
       case "Project Hours - Total":
@@ -389,6 +389,12 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         break;
       case "Project Identifer":
         sortField = "projectIdentifier";
+        break;
+      case "Project Cost - Subcon":
+        sortField = "s_subcon_cost";
+        break;
+      case "R&D Credits":
+        sortField = "s_rd_credits";
         break;
       default:
         sortField = null;
@@ -430,8 +436,8 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         //   queryParams.append("caseId", (options.caseId));
         // }
         // dropdown filter values
-        if (options.companyId && options.companyId?.length > 0)
-          queryParams.append("companyIds", JSON.stringify(options.companyId));
+        // if (options.companyId && options.companyId?.length > 0)
+          // queryParams.append("companyIds", JSON.stringify(options.companyId));
         if (options.spocName ) { queryParams.append("spocNames", JSON.stringify(options.spocName )); }
         if (options.fiscalYear ) { queryParams.append("fiscalYears", JSON.stringify(options.fiscalYear )); }
         if (options.spocEmail ) { queryParams.append("spocEmails", JSON.stringify(options.spocEmail )); }
@@ -538,12 +544,12 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         if (options.lastUpdatedEndDate ) { lastUpdatedDates[1] = options.lastUpdatedEndDate ; }
         if (lastUpdatedDates[0] || lastUpdatedDates[1]) { queryParams.append("lastUpdatedTimestamps", JSON.stringify(lastUpdatedDates)); }
   
-        if (options?.timesheetId !== null && options?.timesheetId) {
-          queryParams.append("timesheetId", (options.timesheetId));
-        }
-        if (options?.projectId !== null && options?.projectId) {
-          queryParams.append("projectId", (options.projectId));
-        }
+        // if (options?.timesheetId !== null && options?.timesheetId) {
+        //   queryParams.append("timesheetId", (options.timesheetId));
+        // }
+        // if (options?.projectId !== null && options?.projectId) {
+        //   queryParams.append("projectId", (options.projectId));
+        // }
   
         if (options?.sortField != null && options?.sortField) {
           queryParams.append("sortField", options.sortField)
@@ -602,7 +608,6 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   }, [currentState, projectSortParams]);
 
   const applyFiltersAndFetch = (filters) => {
-    console.log("filters applied :", filters);
     if (areFiltersApplied(appliedFilters)) {
       fetchAddedCaseProjects(filters);
     } else {

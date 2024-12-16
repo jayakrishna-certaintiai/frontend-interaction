@@ -125,7 +125,7 @@ const styles = {
     },
 };
 
-const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Designation" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Project Name" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
+const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Role" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Project Name" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
 
 export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [teamMemberIds, setTeamMemberIds] = useState([]);
@@ -184,11 +184,21 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     };
 
     useEffect(() => {
+        if (open) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "";
+        }
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [open]);
+
+    useEffect(() => {
         const companyId = companyNames.map((name) => {
             const account = filterValues.accounts.find(acc => acc.companyName === name);
             return account ? account.companyId : null; // Return null if no matching account is found
         });
-        // console.log(companyId);
         setCompanyIds(companyId);
     }, [companyNames, filterValues.accounts]);
 
@@ -293,10 +303,8 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     };
 
     useEffect(() => {
-        console.log(filterValues?.accounts)
         const names = filterValues?.accounts?.map(a => a.companyName);
         setFilterCompanyNames(names);
-        console.log(names);
     }, [filterValues])
 
     useEffect(() => {
@@ -455,7 +463,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                             checked={
                                                                 field.label === "Team Member Ids" ? showTeamMemberIds :
                                                                     field.label === "Employee Ids" ? showEmployeeIds :
-                                                                        field.label === "Designation" ? showDesignations :
+                                                                        field.label === "Role" ? showDesignations :
                                                                             field.label === "Accounts" ? showCompanyNames :
                                                                                 field.label === "Employee Name" ? showNames :
                                                                                     field.label === "Employeement Type" ? showEmployementTypes :
@@ -484,7 +492,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                                         setShowEmployeeIds(false);
                                                                         setEmployeeIds([]);
                                                                     }
-                                                                } else if (field.label === "Designation") {
+                                                                } else if (field.label === "Role") {
                                                                     if (e.target.checked) setShowDesignations(true);
                                                                     else {
                                                                         setShowDesignations(false);
@@ -593,7 +601,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
                                                     {<PrimaryContactsFilter primaryContactsList={filterValues?.employeeIds} setPrimaryContacts={setEmployeeIds} primaryContacts={employeeIds} />}
                                                 </Collapse>
                                             )}
-                                            {field.label === "Designation" && (
+                                            {field.label === "Role" && (
                                                 <Collapse in={showDesignations}>
                                                     {<PrimaryContactsFilter setPrimaryContacts={setDesignations} primaryContacts={designations} primaryContactsList={filterValues?.employeeTitles} />}
                                                 </Collapse>

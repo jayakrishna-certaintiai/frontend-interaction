@@ -5,7 +5,8 @@ import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
-import { intersection } from "lodash";
+import { intersection, isArray } from "lodash";
+import { useLocation } from "react-router-dom";
 
 export const ProjectContext = createContext();
 
@@ -76,6 +77,21 @@ export const ProjectProvider = ({ children }) => {
   const [projectSummaryData, setSummaryData] = useState([]);
   const [projectInteractionData, setProjectInteractionData] = useState([]);
   const [loader, setLoader] = useState(false);
+
+  // const location = useLocation();
+  // useEffect(() => {
+  //   const queryParams = new URLSearchParams(location.search);
+  //   const companyId = queryParams.get("companyId");
+  //   let options = {};
+  //   const savedFilters = localStorage.getItem("projectFilters");
+  //   if (savedFilters) {
+  //     options = JSON.parse(savedFilters);
+  //   } else if (companyId) {
+  //     options = { companyId: [companyId] };
+  //   }
+  //   fetchProjects(options);
+
+  // }, [sortParams]);
 
   // const getProjectsSortParams = ({ sortField, sortOrder }) => {
   //   // switch(sortField) 
@@ -400,13 +416,16 @@ export const ProjectProvider = ({ children }) => {
   }
 
   const fetchProjects = async (options = {}) => {
-    setProjectSortParams(options);
-    setLoading(true);
     const queryParams = new URLSearchParams();
-
-    //for dropdown filter fields
-    if (options.companyId && options.companyId?.length > 0)
-      queryParams.append("companyIds", JSON.stringify(options.companyId));
+    if (options.companyId && options.companyId.length > 0) {
+      if (!isArray(options.companyId)) {
+        const idArray = [];
+        idArray[0] = options.companyId;
+        queryParams.append("companyIds", JSON.stringify(idArray));
+      } else {
+        queryParams.append("companyIds", JSON.stringify(options.companyId));
+      }
+    }
     if (options.spocName || projectFilterState.spocName?.length > 0) { queryParams.append("spocNames", JSON.stringify(options.spocName || projectFilterState.spocName)); }
     if (options.fiscalYear || projectFilterState.fiscalYear?.length > 0) { queryParams.append("fiscalYears", JSON.stringify(options.fiscalYear || projectFilterState.fiscalYear)); }
     if (options.spocEmail || projectFilterState.spocEmail?.length > 0) { queryParams.append("spocEmails", JSON.stringify(options.spocEmail || projectFilterState.spocEmail)); }
@@ -542,14 +561,13 @@ export const ProjectProvider = ({ children }) => {
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectId(response?.data?.data?.list);
-      setProjectsFilterFields(response?.data?.data?.appliedFilter);
+      setProjectsFilterFields(response?.data?.data?.appliedFilter || {});
       setProjectsSortFields(response?.data?.data?.appliedSort);
+      setLoading(false);
       if (options?.timesheetId) {
         setTimesheetProject(response?.data?.data?.list);
       }
-      setLoading(false);
     } catch (error) {
-      setLoading(false);
       if (
         error?.response?.data?.logout === true ||
         error?.response?.data?.message === "session timed out"
@@ -558,6 +576,8 @@ export const ProjectProvider = ({ children }) => {
         logout();
       }
       console.error("Failed to fetch Projects:", error);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -568,66 +588,14 @@ export const ProjectProvider = ({ children }) => {
 
     if (options.companyId && options.companyId?.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
-    if (options.spocName || projectFilterState.spocName?.length > 0) {
-      queryParams.append(
-        "spocNames",
-        JSON.stringify(options.spocName || projectFilterState.spocName)
-      );
-    }
-
-    if (options.spocEmail || projectFilterState.spocEmail?.length > 0) {
-      queryParams.append(
-        "spocEmails",
-        JSON.stringify(options.spocEmail || projectFilterState.spocEmail)
-      );
-    }
-
-    if (options.minTotalExpense != null && options.minTotalExpense > 0) {
-      queryParams.append("minTotalExpense", options.minTotalExpense);
-    }
-
-    if (options.maxTotalExpense != null && options.maxTotalExpense) {
-      queryParams.append("maxTotalExpense", options.maxTotalExpense);
-    }
-
-    if (options.minRnDExpense != null && options.minRnDExpense > 0) {
-      queryParams.append("minRnDExpense", options.minRnDExpense);
-    }
-
-    if (options.maxRnDExpense != null && options.maxRnDExpense) {
-      queryParams.append("maxRnDExpense", options.maxRnDExpense);
-    }
-
-    if (options.minRnDPotential != null) {
-      queryParams.append("minRnDPotential", options.minRnDPotential);
-    }
-
-    if (options.maxRnDPotential != null) {
-      queryParams.append("maxRnDPotential", options.maxRnDPotential);
-    }
-    if (options?.sortField != null && options?.sortField) {
-      queryParams.append("sortField", options.sortField)
-    }
-    if (options?.sortOrder != null && options?.sortOrder) {
-      queryParams.append("sortOrder", options.sortOrder)
-    }
-    if (options?.timesheetId !== null && options?.timesheetId) {
-      queryParams.append("timesheetId", (options.timesheetId));
-    }
-
-    if (sortParams?.sortField && sortParams?.sortOrder) {
-      queryParams.append("sortField", sortParams?.sortField);
-      queryParams.append("sortOrder", sortParams.sortOrder);
-    }
 
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/projects/get-project-field-options${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
       const response = await axios.get(url, Authorization_header());
-      setProjects(response?.data?.data?.list);
-      setProjectsFilterFields(response?.data?.data?.appliedFilter);
-      setProjectsSortFields(response?.data?.data?.appliedSort);
+      setProjects(response?.data);
+   
       if (options?.timesheetId) {
         setTimesheetProject(response?.data?.data?.list);
       }
@@ -916,7 +884,7 @@ export const ProjectProvider = ({ children }) => {
 
 
   useEffect(() => {
-    getSummaryListing();
+    // getSummaryListing();
   }, [detailedCase?.projectId]);
 
   const getInteractionListing = async (filters = {}) => {

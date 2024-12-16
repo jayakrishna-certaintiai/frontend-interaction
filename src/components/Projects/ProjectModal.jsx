@@ -191,7 +191,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
         console.error(error);
       }
     };
-    fetchData();
+    // fetchData();
   }, [localStorage?.getItem("keys")]);
 
   const toggleVisibility = (key) => {
@@ -248,7 +248,7 @@ const ProjectModal = ({ open, handleClose, comId = "", fetchProjectData }) => {
 
   useEffect(() => {
 
-    fetchCompanyContacts();
+    // fetchCompanyContacts();
 
 
   }, [addProjectFormik.values.companyId])

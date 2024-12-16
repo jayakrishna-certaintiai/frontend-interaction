@@ -296,10 +296,10 @@ function ProjectDocFilter({ open, handleClose, projectId, page, onApplyFilters, 
             status: [],
             uploadedBy: [],
         });
+        fetchDocuments({ projectId: [projectId] });
         setPositiveNumberError('');
         setProjectsCountError('');
-        fetchDocuments();
-        onApplyFilters({});
+        onApplyFilters({ projectId: [projectId] });
         triggerProjectClearFilters();
         setIsProjectFilterApplied(false);
         setShowDateError(false);

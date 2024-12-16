@@ -291,6 +291,7 @@ function ComDocFilters({ open, handleClose, projectId, page, onApplyFilters, fet
         setDateError([]);
         setDocumentType([]);
         setProjectFilterState({
+            companyId: [],
             projectId: [],
             documentType: [],
             status: [],
@@ -298,8 +299,8 @@ function ComDocFilters({ open, handleClose, projectId, page, onApplyFilters, fet
         });
         setPositiveNumberError('');
         setProjectsCountError('');
-        fetchDocuments();
-        onApplyFilters({});
+        fetchDocuments({ companyId: [companyId] });
+        onApplyFilters({ companyId: [companyId] });
         triggerProjectClearFilters();
         setIsProjectFilterApplied(false);
         setShowDateError(false);

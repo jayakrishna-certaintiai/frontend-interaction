@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Box, CircularProgress, Table, TableContainer, TablePagination, Drawer, Badge } from "@mui/material";
+import { Box, CircularProgress, Table, TableContainer, TablePagination, Drawer, Badge, InputBase, InputAdornment } from "@mui/material";
 import MiniTableHeader from "../Common/MiniTableHeader";
 import TaskTableBody from "./TaskTableBody";
 import axios from "axios";
@@ -10,6 +10,8 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { ProjectContext } from "../../context/ProjectContext";
 import Teamfilters from "../FilterComponents/Teamfilters";
 import ProjectTaskFilters from "../FilterComponents/ProjectTaskFilters";
+import FormatDatetime from "../../utils/helper/FormatDatetime";
+import SearchIcon from "@mui/icons-material/Search";
 
 const styleConstants = {
     inputStyle: {
@@ -38,6 +40,20 @@ const styleConstants = {
     },
     tableContainerStyle: {
         borderLeft: "1px solid #E4E4E4",
+    },
+    inputStyle: {
+        borderRadius: "20px",
+        width: "40%",
+        height: "40px",
+        border: "1px solid #9F9F9F",
+        mr: 2,
+    },
+    searchIconStyle: {
+        color: "#9F9F9F",
+        ml: "3px",
+        mr: "-3px",
+        width: "20px",
+        height: "20px",
     },
 };
 
@@ -76,15 +92,16 @@ function Task({
     const [page, setPage] = useState(0);
     const [rowsPerPage, setRowsPerPage] = useState(10);
     const [filteredProjectTask, setFilteredProjectTask] = useState([]);
-    const [taskData, setTaskData] = useState([]);
+    const [originalProjectTask, setOriginalProjectTask] = useState([]);
     const [error, setError] = useState(null);
     const [totalTask, setTotalTask] = useState(0);
     const [loading, setLoading] = useState(false);
     const [taskSortParams, setTaskSortParams] = useState({ sortField: null, sortOrder: null })
     const [filterClicked, setFilterClicked] = useState(false);
-    // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
     const { projectFilterState, currentState } = useContext(ProjectContext);
+    const [search, setSearch] = useState("");
+    const [filteredRow, setFilteredRows] = useState([]);
 
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
@@ -92,6 +109,40 @@ function Task({
             document.body.style.overflow = "";
         };
     }, [filterPanelOpen]);
+    useEffect(() => {
+        if (search.trim() === "") {
+            // Reset filteredRows to include all tasks when search is cleared
+            setFilteredRows(originalProjectTask);
+        } else {
+            // Filter data based on the search term
+            const filteredData = originalProjectTask?.filter(task => (
+                task?.taskDescription?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+                FormatDatetime(task?.taskDate)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                task?.name?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                task?.taskHourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                task?.taskEffort?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                task?.taskTotalExpense?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+                task?.RnDExpense?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                task?.originalFileName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                FormatDatetime(task?.uploadedOn)?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
+                task?.totalhours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
+            ));
+            setFilteredRows(filteredData);
+        }
+    }, [search, originalProjectTask]);
+
+
+    const handleSearchInputChange = (event) => {
+        setSearch(event?.target?.value);
+    }
+
+    useEffect(() => {
+        if (filteredRow) {
+            const filteredData = filteredRow?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
+            setFilteredProjectTask(filteredData);
+        }
+    }, [filteredRow, page, rowsPerPage]);
+
 
     const getTaskSortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -107,7 +158,7 @@ function Task({
             case "Task Date":
                 sortField = "taskDate";
                 break;
-            case "Employee":
+            case "Team Member":
                 sortField = "name";
                 break;
             case "Hourly Rate":
@@ -174,7 +225,9 @@ function Task({
             const response = await axios.get(
                 `${BaseURL}/api/v1/timesheets/get-tasks?projectIds=${taskProjectId}&page=${page}&limit=${rowsPerPage}${queryString ? `&${queryString}` : ""}`, payload
             );
-            setTaskData(response?.data?.data?.tasks || []);
+            setFilteredProjectTask(response?.data?.data?.tasks || []);
+            setOriginalProjectTask(response?.data?.data?.tasks || []);
+            setFilteredRows(response?.data?.data?.tasks || []);
             setTotalTask(response?.data?.data?.totalCount);
             setLoading(false);
         } catch (error) {
@@ -186,6 +239,12 @@ function Task({
     useEffect(() => {
         projectTask();
     }, [details?.id, page, rowsPerPage, taskSortParams]);
+
+    useEffect(() => {
+        // Paginate filtered rows
+        const paginatedData = filteredRow.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+        setFilteredProjectTask(paginatedData);
+    }, [filteredRow, page, rowsPerPage]);
 
     useEffect(() => {
         const shouldFetchWithFiltersProjects =
@@ -372,6 +431,17 @@ function Task({
                             )}
                         </Drawer>
                     </Box>
+                    <InputBase
+                        type="text"
+                        placeholder="Search..."
+                        onChange={handleSearchInputChange}
+                        startAdornment={
+                            <InputAdornment position="start">
+                                <SearchIcon sx={styleConstants.searchIconStyle} />
+                            </InputAdornment>
+                        }
+                        sx={styleConstants.inputStyle}
+                    />
                 </Box>
             </Box>
             <Box
@@ -392,7 +462,7 @@ function Task({
                 >
                     <Table stickyHeader aria-label="simple table">
                         <MiniTableHeader tableData={tableData} fetchSortParams={getTaskSortParams} />
-                        {!loading && <TaskTableBody filteredProjectTask={taskData} rowsPerPage={rowsPerPage} symbol={symbol} />}
+                        {!loading && <TaskTableBody filteredProjectTask={filteredProjectTask} rowsPerPage={rowsPerPage} symbol={symbol} />}
                     </Table>
                     {loading && (
                         <div
@@ -406,7 +476,7 @@ function Task({
                             <CircularProgress sx={{ color: "#00A398" }} />
                         </div>
                     )}
-                    {taskData.length === 0 && (
+                    {filteredProjectTask.length === 0 && (
                         <div
                             style={{
                                 display: "flex",

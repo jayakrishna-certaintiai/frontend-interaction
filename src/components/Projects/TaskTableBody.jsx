@@ -28,10 +28,14 @@ const cellLinkStyle = {
 };
 
 function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
+    const rows = Array.from(
+        { length: rowsPerPage || 10 },
+        (_, index) => filteredProjectTask?.[index] || null
+    );
     return (
         <>
             <TableBody>
-                {filteredProjectTask?.map((row, rowIndex) => (
+                {rows?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
                         <TableCell
                             sx={{
@@ -54,21 +58,30 @@ function TaskTableBody({ filteredProjectTask, rowsPerPage, symbol }) {
                         <TableCell sx={cellStyle}>
                             {row?.name}
                         </TableCell>
-                        {/* <TableCell sx={cellStyle}>{row?.rndClassification || ""}</TableCell> */}
-                        <TableCell sx={currencyCellStyle}>
-                            {symbol}{row?.taskHourlyRate
-                                ? parseFloat(row?.taskHourlyRate?.toLocaleString('en-US'))?.toFixed(2)
+                        <TableCell sx={cellStyle}>{row?.taskHourlyRate
+                            ? parseFloat(row?.taskHourlyRate?.toLocaleString('en-US'))?.toFixed(2)
+                            : ""}</TableCell>
+                        <TableCell sx={cellStyle}>{row?.taskEffort?.toLocaleString('en-US') || ""}</TableCell>
+                        <TableCell sx={{ ...currencyCellStyle, color: "#FD5707" }}>
+                            {row?.taskTotalExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+                            {row?.taskTotalExpense
+                                ? parseFloat(row?.taskTotalExpense)?.toFixed(2)
                                 : ""}
                         </TableCell>
-                        <TableCell sx={cellStyle}>{row?.taskEffort?.toLocaleString('en-US') || ""}</TableCell>
-                        <TableCell sx={currencyCellStyle}>
+                        <TableCell sx={{ ...currencyCellStyle, color: "#FD5707" }}>
+                            {row?.RnDExpense && (String.fromCharCode(parseInt(row?.symbol, 16)))}
+                            {row?.RnDExpense
+                                ? parseFloat(row?.RnDExpense)?.toFixed(2)
+                                : ""}
+                        </TableCell>
+                        {/* <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.taskTotalExpense
                                 ? parseFloat(row?.taskTotalExpense?.toLocaleString('en-US'))?.toFixed(2)
                                 : ""}
-                        </TableCell>
-                        <TableCell sx={currencyCellStyle}>
+                        </TableCell> */}
+                        {/* <TableCell sx={currencyCellStyle}>
                             {symbol}{row?.RnDExpense ? parseFloat(row?.RnDExpense?.toLocaleString('en-US'))?.toFixed(2) : "0"}
-                        </TableCell>
+                        </TableCell> */}
 
                     </TableRow>
                 ))}

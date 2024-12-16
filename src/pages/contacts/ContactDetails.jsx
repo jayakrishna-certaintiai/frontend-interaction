@@ -27,6 +27,7 @@ import {
 import { Authorization_header } from "../../utils/helper/Constant";
 import SalaryTab from "../../components/ContactDetails/SalaryTab";
 import ContactInfoboxHeader from "../../components/Common/ContactInfoboxHeader";
+import { useLocation, useParams } from "react-router-dom";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -86,6 +87,8 @@ function ContactDetails() {
   const [projectsFilterState, setProjectsFilterState] = useState([]);
   const [rndFilterState, setRndFilterState] = useState([]);
   const [wagesFilterState, setWagesFilterState] = useState([]);
+  // const [contactId, setContactId] = useState("");
+  const location = useLocation();
 
   function callProjects() {
     setCallFetchProjects(true);
@@ -131,7 +134,12 @@ function ContactDetails() {
     setSelectedTab(tab);
   };
 
-  const contactId = data?.contactId;
+  // const contactId = data?.contactId;
+
+  const queryParams = new URLSearchParams(location.search);
+const contactId = queryParams.get("contactId");
+
+
 
   const appliedFilters = {
     Clients: contactFilterState.company,
@@ -179,6 +187,7 @@ function ContactDetails() {
   };
   const fetchData = async () => {
     try {
+ 
       if (contactId) {
         const response1 = await axios.get(
           `${BaseURL}/api/v1/contacts/001/1/${contactId}/get-contact-details`, Authorization_header()
