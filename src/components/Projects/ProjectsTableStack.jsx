@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -13,7 +13,7 @@ import TableIntro from "../Common/TableIntro";
 import usePinnedData from "../CustomHooks/usePinnedData";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
-import { Authorization_header } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import SpocModalForm from "../Common/SpocModalForm";
 import ProjectsAddModal from "./ProjectsAddModal";
 import SheetsListing from "../Common/SheetsListing";
@@ -23,7 +23,7 @@ import ProjectsFilters from "./ProjectsFilters";
 import DownloadModalForm from "../Common/DownloadModalForm";
 import { ClientContext } from "../../context/ClientContext";
 import { useLocation } from "react-router-dom";
-
+import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 const tableData = {
   columns: [
     "Project ID",
@@ -64,10 +64,9 @@ const tableData = {
     "Notes",
     "Last Updated Date",
     "Last Updated By",
-    "Project Identifer",
+    "Project Identifier",
   ],
 };
-
 const styles = {
   uploadButtonStyle: {
     borderRadius: "20px",
@@ -92,6 +91,11 @@ const styles = {
       backgroundColor: "#00A398",
     },
   },
+  editedCellStyle: {
+    backgroundColor: "red !important",
+    color: "white!important",
+  },
+
 }
 
 const styleConstants = {
@@ -112,8 +116,28 @@ const styleConstants = {
   containerDimmed: {
   },
 };
+const headerCellStyle = {
+  fontSize: "13px",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  py: 0.8,
+  textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 10,
+  backgroundColor: "#ececec",
+  cursor: "pointer",
+};
 
-let editFields = [];
+
+function CustomToolbar({ onColumnsClick }) {
+  return (
+    <Box sx={{ display: 'flex', justifyContent: 'flex-start', p: 1 }}>
+      <GridToolbarColumnsButton onClick={onColumnsClick} />
+    </Box>
+  );
+}
 function ProjectsTableStack({ onApplyFilters,
   page,
   documentType = "",
@@ -155,8 +179,329 @@ function ProjectsTableStack({ onApplyFilters,
   const [filterClicked, setFilterClicked] = useState(false);
   // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [editFields, setEditFields] = useState([]);
   const [activeFilterCount, setActiveFilterCount] = useState(0);
+
+  const [dataGatheringOptions, setDataGatheringOptions] = useState([]);
+  const [projectStatusOptions, setProjectStatusOptions] = useState([]);
+  const [timesheetStatusOptions, setTimesheetStatusOptions] = useState([]);
+  const [fteSalaryStatusOptions, setFTESalaryStatusOptions] = useState([]);
+  const [subconSalaryStatusOptions, setSubconSalaryStatusOptions] = useState([]);
+  const [technicalInterviewStatusOptions, setTechnicalInterviewStatusOptions] = useState([]);
+  const [technicalSummaryStatusOptions, setTechnicalSummaryStatusOptions] = useState([]);
+  const [financialSummaryStatusOptions, setFinancialSummaryStatusOptions] = useState([]);
+  const [claimsFormStatusOptions, setClaimsFormStatusOptions] = useState([]);
+  const [finalReviewStatusOptions, setFinalReviewStatusOptions] = useState([]);
+  const [interactionStatusOptions, setInteractionStatusOptions] = useState([]);
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
+  const [highlightedFields, setHighlightedFields] = useState({});
+  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
+  const [editFields, setEditFields] = useState({});
+  const [editedValues, setEditedValues] = useState({});
+  const initialRows = projects?.map((row) => ({
+    id: row.projectId,
+    projectid: row.projectCode,
+    projectname: row.projectName || "",
+    account: row.companyName || "",
+    fiscalyear: row?.fiscalYear || "",
+    spocname: row.spocName || "",
+    spocemail: row.spocEmail || "",
+    projectstatus: row.s_project_status,
+    projectcostfte: row?.s_fte_cost || "",
+    projectcostsubcon: row.s_subcon_cost || "",
+    projectcosttotal: row.s_total_project_cost || "",
+    projecthoursfte: row.s_fte_hours,
+    projecthourssubcon: row.s_subcon_hours,
+    projecthourstotal: row.s_total_hours,
+    qrepotential: row.rndPotential,
+    qreadjustment: row.s_rnd_adjustment,
+    qrefinal: row.rndFinal,
+    qrefte: row.s_fte_qre_cost,
+    qresubcon: row.s_subcon_qre_cost,
+    qretotal: row.s_qre_cost,
+    rdcredits: row.s_rd_credits,
+    datagathering: row.s_data_gathering,
+    pendingdata: row.s_pending_data,
+    timesheetstatus: row.s_timesheet_status,
+    coststatusemployee: row.s_fte_cost_status,
+    coststatussubcon: row.s_subcon_cost_status,
+    surveystatus: row.surveyStatus,
+    surveysentdate: row.surveySentDate,
+    surveyremindersentdate: row.reminderSentDate,
+    surveyresponsedate: row.surveyResponseDate,
+    interactionstatus: row.s_interaction_status,
+    technicalinterviewstatus: row.s_technical_interview_status,
+    technicalsummarystatus: row.s_technical_summary_status,
+    financialsummarystatus: row.s_financial_summary_status,
+    claimsformstatus: row.s_claims_form_status,
+    finalreviewstatus: row.s_final_review_status,
+    notes: row.s_notes,
+    lastupdateddate: row.s_last_updated_timestamp,
+    lastupdatedby: row.s_last_updated_by,
+    projectidentifier: row.projectIdentifier
+  }));
+  const fieldNameMapping = {
+    projectname: "projectName",
+    account: "companyName",
+    fiscalyear: "fiscalYear",
+    spocname: "spocName",
+    spocemail: "spocEmail",
+    projectstatus: "s_project_status",
+    projectcostfte: "s_fte_cost",
+    projectcostsubcon: "s_subcon_cost",
+    projectcosttotal: "s_total_project_cost",
+    projecthoursfte: "s_fte_hours",
+    projecthourssubcon: "s_subcon_hours",
+    projecthourstotal: "s_total_hours",
+    qrepotential: "rndPotential",
+    qreadjustment: "s_rnd_adjustment",
+    qrefinal: "rndFinal",
+    qrefte: "s_fte_qre_cost",
+    qresubcon: "s_subcon_qre_cost",
+    qretotal: "s_qre_cost",
+    rdcredits: "s_rd_credits",
+    datagathering: "s_data_gathering",
+    pendingdata: "s_pending_data",
+    timesheetstatus: "s_timesheet_status",
+    coststatusemployee: "s_fte_cost_status",
+    coststatussubcon: "s_subcon_cost_status",
+    surveystatus: "surveyStatus",
+    surveysentdate: "surveySentDate",
+    surveyremindersentdate: "reminderSentDate",
+    surveyresponsedate: "surveyResponseDate",
+    interactionstatus: "s_interaction_status",
+    technicalinterviewstatus: "s_technical_interview_status",
+    technicalsummarystatus: "s_technical_summary_status",
+    financialsummarystatus: "s_financial_summary_status",
+    claimsformstatus: "s_claims_form_status",
+    finalreviewstatus: "s_final_review_status",
+    notes: "s_notes",
+    lastupdateddate: "s_last_updated_timestamp",
+    lastupdatedby: "s_last_updated_by",
+    projectidentifier: "projectIdentifier"
+  };
+
+  const removeSpecialCharsAndLowerCase = (str) => {
+    return str
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
+  };
+  const [rows, setRows] = useState(initialRows);
+
+  const columns = tableData.columns.map((col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    return {
+      field: fieldName,
+      headerName: col,
+      width: 200,
+      editable: true, // Ensure this is true for all fields you want editable
+      sortable: false,
+      cellClassName: (params) =>
+        editFields[params.id]?.[params.field] ? "edited-cell" : "",
+      ...(mappedField && {
+        renderEditCell: (params) => {
+          let options = [];
+
+          // Handle specific fields for selection
+          switch (fieldName) {
+            case "projectstatus":
+              options = projectStatusOptions;
+              break;
+            case "datagathering":
+              options = dataGatheringOptions;
+              break;
+            case "timesheetstatus":
+              options = timesheetStatusOptions;
+              break;
+            case "coststatusemployee":
+              options = fteSalaryStatusOptions;
+              break;
+            case "coststatussubcon":
+              options = subconSalaryStatusOptions;
+              break;
+            case "interactionstatus":
+              options = interactionStatusOptions;
+              break;
+            case "technicalinterviewstatus":
+              options = technicalInterviewStatusOptions;
+              break;
+            case "technicalsummarystatus":
+              options = technicalSummaryStatusOptions;
+              break;
+            case "financialsummarystatus":
+              options = financialSummaryStatusOptions;
+              break;
+            case "claimsformstatus":
+              options = claimsFormStatusOptions;
+              break;
+            case "finalreviewstatus":
+              options = finalReviewStatusOptions;
+              break;
+            default:
+              break;
+          }
+          // Render the text field or select field based on options
+          if (options.length === 0) {
+            return (
+              <TextField
+                value={params.value || ""}
+                onChange={(event) => {
+                  const newValue = event.target.value;
+                  params.api.setEditCellValue(
+                    { id: params.id, field: params.field, value: newValue },
+                    event
+                  );
+                }}
+                fullWidth
+              />
+            );
+          }
+
+          // Render select options for specific fields
+          return (
+            <Select
+              value={params.value || ""}
+              onChange={(event) => {
+                const newValue = event.target.value;
+                params.api.setEditCellValue(
+                  { id: params.id, field: params.field, value: newValue },
+                  event
+                );
+              }}
+              fullWidth
+            >
+              {options.map((option) => (
+                <MenuItem key={option} value={option}>
+                  {option}
+                </MenuItem>
+              ))}
+            </Select>
+          );
+        },
+      }),
+    };
+  });
+  console.log("columns", columns);
+  const handleCellEditStart = () => {
+    setShowSaveCancelButtons(true);
+  };
+
+  const processRowUpdate = (newRow, oldRow) => {
+    console.log("rows editFields", editFields);
+    const { id } = newRow;
+    const editedFields = Object.keys(newRow).filter((key) => newRow[key] !== oldRow[key]);
+
+    if (editedFields.length > 0) { // Ensure there are actually changes
+      // Create an object to track all updated fields
+      const updatedFields = {};
+
+      editedFields.forEach((field) => {
+        const backendField = fieldNameMapping[field];
+        if (backendField) {
+          updatedFields[backendField] = newRow[field];
+        }
+      });
+
+      // Merge the new updates into the existing editFields state
+      if (Object.keys(updatedFields).length > 0) {
+        console.log("updatedFields", updatedFields);
+
+        setEditFields((prev) => {
+          return {
+            ...prev,
+            [id]: {
+              ...prev[id], // Preserve the previous state for the row
+              ...updatedFields, // Merge the newly updated fields
+            },
+          };
+        });
+      }
+
+      // Update the rows immediately after the edit
+      setRows((prevRows) => {
+        return prevRows.map((row) =>
+          row.id === id ? { ...row, ...newRow } : row
+        );
+      });
+    }
+
+    return newRow;
+  };
+
+
+  const handleSave = async () => {
+    console.log("editFields api", editFields);
+    const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      "userid"
+    )}/0/edit-project`;
+    const data = {
+      editFields: editFields
+    };
+    try {
+      const response = await axios.post(apiUrl, JSON.stringify(data), {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token_obj.accessToken}`,
+        },
+      });
+
+      if (response?.data?.success) {
+        fetchProjects();
+      } else {
+        console.error("API call unsuccessful:", response?.data);
+      }
+
+      setEditFields({});
+      setShowSaveCancelButtons(false);
+    } catch (error) {
+      console.error("Error saving changes:", error);
+    }
+  };
+  useEffect(() => {
+    const fetchData = async () => {
+      const url = `${BaseURL}/api/v1/projects/get-project-field-options`;
+      try {
+        const response = await axios.get(url, Authorization_header());
+        setClaimsFormStatusOptions(response?.data?.data?.s_claims_form_status);
+        setFinalReviewStatusOptions(response?.data?.data?.s_final_review_status);
+        setFinancialSummaryStatusOptions(response?.data?.data?.s_financial_summary_status);
+        setTechnicalSummaryStatusOptions(response?.data?.data?.s_technical_summary_status);
+        setDataGatheringOptions(response?.data?.data?.s_data_gathering);
+        setProjectStatusOptions(response?.data?.data?.s_project_status);
+        setTimesheetStatusOptions(response?.data?.data?.s_timesheet_status);
+        setFTESalaryStatusOptions(response?.data?.data?.s_fte_cost_status);
+        setSubconSalaryStatusOptions(response?.data?.data?.s_subcon_cost_status);
+        setTechnicalInterviewStatusOptions(response?.data?.data?.s_technical_interview_status);
+        setInteractionStatusOptions(response?.data?.data?.s_interaction_status);
+      } catch (error) {
+        console.error("Failed to fetch Projects:", error);
+      }
+    };
+    fetchData();
+  }, []);
+  const handleCancel = () => {
+    fetchProjects(); // Reset to initial data
+    setEditFields({});
+    setShowSaveCancelButtons(false);
+  };
+
+  const handleColumnClick = (column) => {
+    if (sortField === column) {
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(column);
+      setSortOrder("asc");
+    }
+  };
+
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -437,7 +782,6 @@ function ProjectsTableStack({ onApplyFilters,
             task.s_fte_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             task.s_subcon_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
             task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.s_interaction_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
             task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
@@ -810,12 +1154,102 @@ function ProjectsTableStack({ onApplyFilters,
         >
           {selectedTab === "All Projects" && <TableContainer
             sx={{
-              maxHeight: "72vh",
+              maxHeight: "75vh",
               // overflowY: "auto",
               borderTopLeftRadius: "10px",
             }}>
-
-            <Table sx={{ minWidth: 650, borderBottomLeftRadius: "20px", }} aria-label="simple table">
+            <div
+              style={{
+                ...headerCellStyle,
+                textAlign: "center",
+                width: "100%",
+                height: "calc(96vh - 200px)",
+              }}
+            >
+              <style>
+                {`@media (max-width: 600px) {
+                .data-grid-container {
+                height: calc(100vh - 150px); /* Adjust for smaller screens */
+                }
+                    }
+                  `}
+              </style>
+              <DataGrid
+                columns={columns}
+                rows={initialRows}
+                // hideFooter
+                loading={false}
+                disableColumnResize={true}
+                processRowUpdate={processRowUpdate}
+                // onProcessRowUpdateError={handleProcessRowUpdateError}
+                onCellEditStart={handleCellEditStart}
+                experimentalFeatures={{ newEditingApi: true }}
+                components={{
+                  NoRowsOverlay: () => null,
+                }}
+                slots={{
+                  toolbar: () => (
+                    <CustomToolbar onColumnsClick={handleColumnClick} />
+                  ),
+                }}
+                sx={{
+                  "& .MuiDataGrid-columnHeaders": {
+                    backgroundColor: "green !important",
+                    color: "white !important",
+                    fontWeight: "bold",
+                    position: "sticky",
+                    top: 0,
+                    zIndex: 1,
+                  },
+                  "& .MuiDataGrid-cell": {
+                    backgroundColor: "white"
+                  },
+                  "& .MuiDataGrid-columnSeparator": {
+                    display: "none",
+                  },
+                  "& .MuiDataGrid-columnHeader": {
+                    position: "sticky",
+                    left: 0,
+                    zIndex: 2,
+                    backgroundColor: "#ececec !important",
+                    borderTop: "2px solid #ddd",
+                  },
+                }}
+              />
+              {showSaveCancelButtons && (
+                <Box
+                  sx={{
+                    position: "fixed",
+                    bottom: 0,
+                    marginTop: -4,
+                    left: 0,
+                    width: "100%",
+                    display: "flex",
+                    gap: 2,
+                    justifyContent: "center",
+                    bgcolor: "background.paper",
+                    py: 1,
+                    boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
+                  }}
+                >
+                  <Button
+                    variant="contained"
+                    onClick={handleCancel}
+                    sx={{ bgcolor: "#9F9F9F", height: "2em", width: "5.5em", "&:hover": { bgcolor: "#9F9F9F" } }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="contained"
+                    onClick={handleSave}
+                    sx={{ bgcolor: "#00A398", height: "2em", "&:hover": { bgcolor: "#00A398" } }}
+                  >
+                    Save
+                  </Button>
+                </Box>
+              )}
+            </div>
+            {/* <Table sx={{ minWidth: 650, borderBottomLeftRadius: "20px", }} aria-label="simple table">
               <TableHeader tableData={tableData} page="projects" />
               {!loading && <ProjectsTableBody
                 data={currentData}
@@ -826,7 +1260,7 @@ function ProjectsTableStack({ onApplyFilters,
                 editFields={editFields}
               />
               }
-            </Table>
+            </Table> */}
             {loading && (
               <div
                 style={{
@@ -853,6 +1287,38 @@ function ProjectsTableStack({ onApplyFilters,
               </div>
             )}
           </TableContainer>}
+          {/* {showSaveCancelButtons && (
+            <Box
+              sx={{
+                position: "fixed",
+                bottom: 0,
+                marginTop: -4,
+                left: 0,
+                width: "100%",
+                display: "flex",
+                gap: 2,
+                justifyContent: "center",
+                bgcolor: "background.paper",
+                py: 1,
+                boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
+              }}
+            >
+              <Button
+                variant="contained"
+                onClick={handleCancel}
+                sx={{ bgcolor: "#9F9F9F", height: "2em", width: "5.5em", "&:hover": { bgcolor: "#9F9F9F" } }}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="contained"
+                onClick={handleSave}
+                sx={{ bgcolor: "#00A398", height: "2em", "&:hover": { bgcolor: "#00A398" } }}
+              >
+                Save
+              </Button>
+            </Box>
+          )} */}
         </Box>
         <Box
           sx={{
