@@ -125,19 +125,16 @@ const styles = {
     },
 };
 
-const filterFields = [/*{ label: "Team Member Ids" },*/ { label: "Employee Ids" }, { label: "Role" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Project Name" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
+const filterFields = [{ label: "Employee Ids" }, { label: "Role" }, { label: "Accounts" }, { label: "Employee Name" }, { label: "Employeement Type" }, { label: "Project Ids" }, /*{ label: "Project Codes" }, */ { label: "Project Name" }, { label: "Hourly Rate" }, { label: "Total Hours" }, { label: "Total Expense" }, { label: "QRE Potential" }, /*{ label: "Rnd Hours" },*/ { label: "QRE Cost" }];
 
-export default function TeamFilter({ open, handleClose, onApplyFilters }) {
+export default function TeamFilter({ open, handleClose, onApplyFilters, }) {
     const [teamMemberIds, setTeamMemberIds] = useState([]);
     const [showTeamMemberIds, setShowTeamMemberIds] = useState(false);
     const [employeeIds, setEmployeeIds] = useState([]);
     const [showEmployeeIds, setShowEmployeeIds] = useState(false);
-    // const [companyList, setCompanyList] = useState([]);
-    // const [showCompany, setShowCompany] = useState(false);
     const [designations, setDesignations] = useState([]);
     const [showDesignations, setShowDesignations] = useState(false);
     const [companyIds, setCompanyIds] = useState([]);
-    const [showCompanyIds, setShowCompanyIds] = useState(false);
     const [names, setNames] = useState([]);
     const [showNames, setShowNames] = useState(false);
     const [employementTypes, setEmployementTypes] = useState([]);
@@ -145,7 +142,6 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [employeeTitles, setEmployeeTitles] = useState([]);
     const [showEmployeeTitles, setShowEmployeeTitle] = useState(false);
     const [companyNames, setCompanyNames] = useState([]);
-    // const [companyIds, setCompanyIds] = useState([]);
     const [showCompanyNames, setShowCompanyNames] = useState(false);
     const [projectIds, setProjectIds] = useState([]);
     const [showProjectIds, setShowProjectIds] = useState(false);
@@ -176,7 +172,7 @@ export default function TeamFilter({ open, handleClose, onApplyFilters }) {
     const [searchTerm, setSearchTerm] = useState('');
     const [clearTeamMemberFilterTrigger, setClearTeamMemberFilterTrigger] = useState(false);
     const [triggerFilter, setTriggerFilter] = useState(false);
-    const { getFilterstate, triggerClear, setTriggerClear } = useContext(ProjectTeammemberContext)
+    const { getFilterstate, triggerClear, setTriggerClear } = useContext(ProjectTeammemberContext);
 
     const handleSearchInputChange = (event) => {
         const value = event.target.value.toLowerCase();
