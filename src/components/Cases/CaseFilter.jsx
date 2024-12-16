@@ -354,8 +354,6 @@ const CaseFilter = ({ clientData, getCaseSortParams, CaseSort, open, handleClose
     };
     const applyFilters = () => {
         const companies = company.map(c => c.companyId);
-        console.log("Hello there, filter applied");
-        console.log(companies);
         const filters = {
             ...(company.length > 0 && { companyId: company.map(c => c.companyId) }),
             ...(countryName?.length > 0 && { countryName }),

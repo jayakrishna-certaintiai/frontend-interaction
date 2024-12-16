@@ -29,7 +29,7 @@ const tableData = {
     "Category",
     "QRE Potential (%)",
     "Status",
-    "Projects",
+    "Project Name",
     "Uploaded On",
     "Uploaded By",
   ],

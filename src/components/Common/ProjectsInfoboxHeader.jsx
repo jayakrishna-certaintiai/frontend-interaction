@@ -252,8 +252,7 @@ function ProjectsInfoboxHeader({
                 api = `${BaseURL}/api/v1/company/${comId}/trigger-ai`;
 
             }
-            console.log("projectId", projectId);
-            console.log("comId", comId);
+
 
 
             const response = await axios.post(api, {}, Authorization_header());

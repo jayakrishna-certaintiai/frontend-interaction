@@ -39,7 +39,7 @@ const tableData = {
         "Employee ID",
         "Employee Name",
         "Employement Type",
-        "Designation",
+        "Role",
         "Company Name",
         "Project Ids",
         "Project Name",
@@ -207,10 +207,9 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                         task?.totalHours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndCredits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
                         task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-                        task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                    task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-                    task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
-
+                        task?.hourlyRate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.currency?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+                        task?.qreCost?.toString()?.toLowerCase()?.includes(search?.toLowerCase());
                 })
 
             setFilteredRows(filteredData);
@@ -342,7 +341,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     }}>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
                         <TableHeader tableData={tableData} page={"projectTeam"} />
-                        {!loading && <ProjectsTeamTableBody data={currentData} />}
+                        {!loading && <ProjectsTeamTableBody data={currentData} getProjectsTeamMembers={getProjectsTeamMembers} />}
                     </Table>
                     {loading && (
                         <div

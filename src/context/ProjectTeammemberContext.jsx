@@ -53,7 +53,7 @@ export const ProjectTeamProvider = ({ children }) => {
             case "Employement Type":
                 sortField = "employementType";
                 break;
-            case "Designation":
+            case "Role":
                 sortField = "employeeTitle";
                 break;
             case "Company Name":
@@ -91,7 +91,6 @@ export const ProjectTeamProvider = ({ children }) => {
     }
 
     useEffect(() => {
-        console.log("trigger clear :", triggerClear);
         setFilter(null);
     }, [triggerClear]);
 
@@ -115,8 +114,8 @@ export const ProjectTeamProvider = ({ children }) => {
             if (filter?.projectIds && filter?.projectIds?.length) queryParams.append("projectIds", JSON.stringify(filter?.projectIds));
             if (filter?.projectCodes && filter?.projectCodes?.length) queryParams.append("projectCodes", JSON.stringify(filter?.projectCodes));
             if (filter?.projectNames && filter?.projectNames?.length) queryParams.append("projectNames", JSON.stringify(filter?.projectNames));
-            if (filter?.hourlyRate && filter?.hourlyRate?.length) queryParams.append("hourlyRate", JSON.stringify(filter?.hourlyRate));
-            if (filter?.totalHours && filter?.totalHours?.length) queryParams.append("totalHours", JSON.stringify(filter?.totalHours));
+            if (filter?.hourlyRate && filter?.hourlyRate?.length) queryParams.append("hourlyRates", JSON.stringify(filter?.hourlyRate));
+            if (filter?.totalHours && filter?.totalHours?.length) queryParams.append("totalHourses", JSON.stringify(filter?.totalHours));
             if (filter?.totalCosts && filter?.totalCosts?.length) queryParams.append("totalCosts", JSON.stringify(filter?.totalCosts));
             if (filter?.qreCosts && filter?.qreCosts?.length) queryParams.append("qreCosts", JSON.stringify(filter?.qreCosts));
             if (filter?.rndPotentials && filter?.rndPotentials?.length) queryParams.append("rndPotentials", JSON.stringify(filter?.rndPotentials));
@@ -131,7 +130,6 @@ export const ProjectTeamProvider = ({ children }) => {
             setTeamMembers(response?.data?.list);
             setAppliedSortParams(response?.data?.appliedSort);
             setAppliedFilterParams(response?.data?.appliedFilter);
-            console.log(response);
         } catch (error) {
             console.error(error);
             if (error.response?.status === 401) {
@@ -143,7 +141,6 @@ export const ProjectTeamProvider = ({ children }) => {
     };
 
     const getFilterstate = (filter) => {
-        console.log(filter);
         setFilter(filter);
     }
 

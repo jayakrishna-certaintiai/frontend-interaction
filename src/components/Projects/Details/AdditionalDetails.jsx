@@ -12,6 +12,8 @@ const styles = {
   textStyle: {
     fontWeight: 600,
     mt: 1,
+    mb: 1,
+    cursor: "pointer",
   },
   inputStyle: {
     mb: 2,
@@ -55,6 +57,42 @@ function AdditionalDetails({ data, editMode, editedValues, handleEditChange }) {
 
       {visibility && (
         <>
+          <InputLabel sx={styles.label}>Data Gathering</InputLabel>
+          <TextField
+            multiline
+            rows={1}
+            variant="outlined"
+            sx={styles.inputStyle}
+            value={editedValues.s_data_gathering}
+            onChange={(e) =>
+              handleEditChange("s_data_gathering", e.target.value)
+            }
+            disabled={!editMode}
+          />
+          <InputLabel sx={styles.label}>Pending Data</InputLabel>
+          <TextField
+            multiline
+            rows={1}
+            variant="outlined"
+            sx={styles.inputStyle}
+            value={editedValues.s_pending_data}
+            onChange={(e) =>
+              handleEditChange("s_pending_data", e.target.value)
+            }
+            disabled={!editMode}
+          />
+          <InputLabel sx={styles.label}>Notes</InputLabel>
+          <TextField
+            multiline
+            rows={1}
+            variant="outlined"
+            sx={styles.inputStyle}
+            value={editedValues.notes}
+            onChange={(e) =>
+              handleEditChange("notes", e.target.value)
+            }
+            disabled={!editMode}
+          />
           <InputLabel sx={styles.label}>Description</InputLabel>
           <TextField
             multiline
@@ -63,43 +101,6 @@ function AdditionalDetails({ data, editMode, editedValues, handleEditChange }) {
             sx={styles.inputStyle}
             value={editedValues.description}
             onChange={(e) => handleEditChange("description", e.target.value)}
-            disabled={!editMode}
-          />
-
-          <InputLabel sx={styles.label}>Nature of Project</InputLabel>
-          <TextField
-            multiline
-            rows={1}
-            variant="outlined"
-            sx={styles.inputStyle}
-            value={editedValues.natureofProject}
-            onChange={(e) =>
-              handleEditChange("natureofProject", e.target.value)
-            }
-            disabled={!editMode}
-          />
-
-          <InputLabel sx={styles.label}>Technologies to be used</InputLabel>
-          <TextField
-            multiline
-            rows={1}
-            variant="outlined"
-            sx={styles.inputStyle}
-            value={editedValues.techStack}
-            onChange={(e) => handleEditChange("techStack", e.target.value)}
-            disabled={!editMode}
-          />
-
-          <InputLabel sx={styles.label}>Accomplishment Criteria</InputLabel>
-          <TextField
-            multiline
-            rows={1}
-            variant="outlined"
-            sx={styles.inputStyle}
-            value={editedValues.successCriteria}
-            onChange={(e) =>
-              handleEditChange("successCriteria", e.target.value)
-            }
             disabled={!editMode}
           />
         </>
