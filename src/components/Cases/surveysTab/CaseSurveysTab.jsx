@@ -185,13 +185,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
     const [showUpdateSurveyModal, setShowUpdateSurveyModal] = useState(false);
 
-    // useEffect(() => {
-    //     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
-    //     return () => {
-    //       document.body.style.overflow = "";
-    //     };
-    //   }, [filterPanelOpen]);
-
     const getSurveySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
             case "Project Name":
@@ -243,6 +236,10 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
 
     useEffect(() => {
+        setCaseSurveysList(filterCaseSurveysList);
+    }, [filterCaseSurveysList])
+
+    useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
         return () => {
           document.body.style.overflow = "";
@@ -258,22 +255,25 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     useEffect(() => {
         if (Array.isArray(caseSurveysList)) {
 
-            setFilteredSurvey(caseSurveysList?.filter((_, index) => {
+            const filteredData = caseSurveysList?.filter((_, index) => {
                 return (index >= ((0) * rowsPerPage)) && (index <= (1 * (rowsPerPage - 1)));
-            }));
+            });
+
+            setFilteredSurvey(filteredData)
 
         }
     }, [caseSurveysList, rowsPerPage])
 
-    useEffect(() => {
-        if (Array.isArray(filterCaseSurveysList)) {
+    // useEffect(() => {
+    //     if (Array.isArray(filterCaseSurveysList)) {
 
-            setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
-                return (index >= ((0) * rowsPerPage)) && (index <= (1 * (rowsPerPage - 1)));
-            }));
+    //         const filteredData = filterCaseSurveysList?.filter((_, index) => {
+    //             return (index >= ((0) * rowsPerPage)) && (index <= (1 * (rowsPerPage - 1)));
+    //         });
 
-        }
-    }, [filterCaseSurveysList, rowsPerPage])
+    //         setFilteredSurvey(filteredData)
+    //     }
+    // }, [filterCaseSurveysList, rowsPerPage])
 
     const handleSurveysMailOpen = () => {
         setOpenSurveyMailModal(true);
@@ -297,11 +297,11 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                 return (index >= ((newPage) * rowsPerPage)) && (index < ((newPage + 1) * rowsPerPage));
             }));
         }
-        if (Array.isArray(filterCaseSurveysList)) {
-            setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
-                return (index >= ((newPage) * rowsPerPage)) && (index < ((newPage + 1) * rowsPerPage));
-            }));
-        }
+        // if (Array.isArray(filterCaseSurveysList)) {
+        //     setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
+        //         return (index >= ((newPage) * rowsPerPage)) && (index < ((newPage + 1) * rowsPerPage));
+        //     }));
+        // }
     };
 
     const handleChangeRowsPerPage = (event) => {
@@ -411,9 +411,9 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);
     }, [unsentSurveyList, caseSurveysList])
 
-    useEffect(() => {
-        setSpocUpdateList([...unsentSurveyList, ...filterCaseSurveysList]);
-    }, [unsentSurveyList, filterCaseSurveysList])
+    // useEffect(() => {
+    //     setSpocUpdateList([...unsentSurveyList, ...filterCaseSurveysList]);
+    // }, [unsentSurveyList, filterCaseSurveysList])
 
     const handleUploadClick = (val) => {
         // setSelectedEmail(val);
@@ -478,23 +478,23 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
             setFilteredSurvey(filteredData);
         }
     }, [search])
-    useEffect(() => {
-        if (filterCaseSurveysList && search) {
-            const searchText = search?.trim();
-            const filteredData = filterCaseSurveysList?.filter((task) => {
+    // useEffect(() => {
+    //     if (filterCaseSurveysList && search) {
+    //         const searchText = search?.trim();
+    //         const filteredData = filterCaseSurveysList?.filter((task) => {
 
-                const values = Object.values(task);
-                const bools = values?.filter((value) => {
-                    return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.trim().toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
-                });
-                return bools.length;
-            })
-            setFilteredSurvey(filteredData);
-        }
-    }, [search])
+    //             const values = Object.values(task);
+    //             const bools = values?.filter((value) => {
+    //                 return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.trim().toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
+    //             });
+    //             return bools.length;
+    //         })
+    //         setFilteredSurvey(filteredData);
+    //     }
+    // }, [search])
 
     useEffect(() => {
-        if (caseSurveysList) {
+        if (caseSurveysList && search) {
             if (selectedSurveyType === "") {
                 const filteredData = caseSurveysList?.map(task => task)
                 setFilteredSurvey(filteredData);
