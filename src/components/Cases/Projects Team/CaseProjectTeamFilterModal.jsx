@@ -176,8 +176,6 @@ const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, fetchFilters, t
     const [rndHoursError, setRndHoursError] = useState("");
     const [rndCostError, setRndCostError] = useState("");
     const [searchTerm, setSearchTerm] = useState('');
-    const [clearTeamMemberFilterTrigger, setClearTeamMemberFilterTrigger] = useState(false);
-    const [triggerFilter, setTriggerFilter] = useState(false);
 
     useEffect(() => {
         if (open) {
@@ -239,16 +237,9 @@ const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, fetchFilters, t
         setRndHoursError("");
         setRndCostError("");
 
-        // Clear search term (optional)
         setSearchTerm("");
 
-        // Make the network call
-        // setTimeout(() => {
-        //     applyFilters();
-        // }, 1000);
         setTriggerClear(true);
-        // setTriggerFilter(true);
-        // Or invoke the appropriate network call function here
     };
 
     const applyFilters = () => {
