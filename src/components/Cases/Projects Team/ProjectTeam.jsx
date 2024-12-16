@@ -90,6 +90,7 @@ const ProjectTeam = ({ caseId }) => {
   const [rowsPerPage, setRowsPerPage] = useState(5);
   const [currentPageNumber, setCurrentPageNumber] = useState(0);
   const [filteredData, setFilteredData] = useState([]);
+  const [triggerClear, setTriggerClear] = useState({});
 
   async function getTeamData() {
     setLoading(true);
@@ -231,10 +232,10 @@ const ProjectTeam = ({ caseId }) => {
       >
         <Box sx={{ display: "flex", justifyContent: "space-between" }}>
           <Box sx={{ display: "flex", alignItems:"center" }}>
-            {/* <HiFilter
+             <HiFilter
               style={styleConstants.filterDownloadStyle}
               onClick={handleFilterClick}
-            /> */}
+            /> 
             <Typography sx={{fontWeight: 600, fontSize: "15px"}} >Projects Team</Typography>
           </Box>
           <InputBase
@@ -249,6 +250,15 @@ const ProjectTeam = ({ caseId }) => {
             sx={styleConstants.inputStyle}
           />
         </Box>
+        <Drawer anchor="left" open={filterPanelOpen} onClose={handleFilterClick}
+        sx={{
+          width: '300px',
+          flexShrink: 0,
+        }}
+        variant="persistent"
+      >
+        {/* {filterPanelOpen && <ContactProjectFilterModal open={filterPanelOpen} handleClose={handleFilterClose} style={{ position: 'absolute', left: 0 }} contactId={contactId} getFilterParams={getFilterParams} selectedEmployeeTitle={selectedEmployeeTitle} selectedRole={selectedRole} selectedProjectId={selectedProjectId} setSetelectedProjectId={setSelectedProjectId} selectedProjectNames={selectedProjectNames} setSelectedProjectNames={setSelectedProjectNames} setSelectedProjectId={setSelectedProjectId} setSelectedRole={setSelectedRole} setSelectedEmployeeTitle={setSelectedEmployeeTitle} applyFilters={applyFilters} clearFilters={clearFilters} />} */}
+      </Drawer>
       </Box>
       <Box>
         <TableContainer
