@@ -305,7 +305,7 @@ function Teamfilters({ open, handleClose, projectId, page, onApplyFilters, fetch
     const fetchFilterTeamList = async () => {
         try {
             const newProjectId = [projectId];
-            const url = `${BaseURL}/api/v1/contacts/get-contact-filter-values?projectIds=${JSON.stringify(newProjectId)}`;
+            const url = `${BaseURL}/api/v1/contacts/get-contact-filter-values?projectId=${newProjectId}`;
             const response = await axios.get(url, Authorization_header());
             const data = response?.data?.data || {};
             setEmployeeIdsList(data?.employeeIds || []);
