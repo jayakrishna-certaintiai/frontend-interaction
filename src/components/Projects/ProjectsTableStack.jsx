@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField, Grid, Typography, IconButton } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField, Grid, Typography, IconButton, ThemeProvider, createTheme } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -27,6 +27,8 @@ import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import { DataGridPro } from "@mui/x-data-grid-pro";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 import ViewColumnIcon from '@mui/icons-material/ViewColumn';
+import VisibilityIcon from '@mui/icons-material/Visibility';
+
 const tableData = {
   columns: [
     "Project ID",
@@ -133,13 +135,43 @@ const headerCellStyle = {
   cursor: "pointer",
 };
 // DetailPanelContent
-
+const theme = createTheme({
+  components: {
+    // Override default Checkbox color
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: '#00A398 !important', // Color of the checkbox
+        },
+        checked: {
+          color: '#00A398 !important', // Color of the checkbox when checked
+        },
+      },
+    },
+  },
+});
 function CustomToolbar() {
   return (
     <>
-      <Box className="custom-toolbar" sx={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', p: 1 }}>
-        <Box sx={{ paddingRight: "10px", marginTop: 0, fontWeight: 600, fontSize: '14px', color: '#00A398' }}>MANAGE COLUMNS</Box>
-        <GridToolbarColumnsButton sx={{ fontSize: '24px' }} />
+      <Box className="custom-toolbar" sx={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', p: 0.5 }}>
+        <Box sx={{ paddingLeft: "6px", paddingRight: "5px", marginTop: 0, fontWeight: 600, fontSize: '14px', color: '#00A398' }}>MANAGE COLUMNS</Box>
+        <Box sx={{ position: 'relative' }}>
+          <GridToolbarColumnsButton
+            sx={{
+              '& .MuiCheckbox-root': {
+                color: 'red !important', // Red color for checkboxes
+              },
+              '& .Mui-checked': {
+                color: 'red !important', // Red color when checked
+              },
+              '& .MuiDataGrid-columnsPanelCheckbox': {
+                color: 'red !important', // Red color for column visibility checkboxes
+              }
+            }}
+          />
+          {/* Icon positioned underneath the button */}
+          {/* <VisibilityIcon sx={{ position: 'absolute', left: 0, top: 0, fontSize: '24px', zIndex: 4, color: "#FD5707" }} /> */}
+        </Box>
       </Box>
     </>
   );
@@ -1192,40 +1224,43 @@ function ProjectsTableStack({ onApplyFilters,
                     }
                   `}
               </style>
-              <DataGrid
-                columns={columns}
-                rows={initialRows}
-                // hideFooter
-                loading={false}
-                disableColumnResize={true}
-                processRowUpdate={processRowUpdate}
-                // onProcessRowUpdateError={handleProcessRowUpdateError}
-                onCellEditStart={handleCellEditStart}
-                onRowClick={handleRowClick}
-                experimentalFeatures={{ newEditingApi: true }}
-                slots={{
-                  toolbar: CustomToolbar, // Add the custom toolbar
-                }}
-                sx={{
-                  "& .MuiDataGrid-columnHeader": {
-                    position: "sticky",
-                    left: 0,
-                    zIndex: 1,
-                    backgroundColor: "#ececec !important",
-                    borderTop: "1px solid #ddd",
-                    borderRight: "1px solid #ddd",
-                  },
-                  "& .MuiDataGrid-cell": {
-                    backgroundColor: "white",
-                    borderRight: "1px solid #ccc",
-                  },
-                  "& .MuiDataGrid-row": {
-                    "&:not(:last-child)": {
-                      borderBottom: "1px solid #ccc",
+              <ThemeProvider theme={theme}>
+                <DataGrid
+                  columns={columns}
+                  rows={initialRows}
+                  // hideFooter
+                  loading={false}
+                  disableColumnResize={true}
+                  processRowUpdate={processRowUpdate}
+                  // onProcessRowUpdateError={handleProcessRowUpdateError}
+                  onCellEditStart={handleCellEditStart}
+                  onRowClick={handleRowClick}
+                  experimentalFeatures={{ newEditingApi: true }}
+                  slots={{
+                    toolbar: CustomToolbar, // Add the custom toolbar
+                  }}
+                  density="compact"
+                  sx={{
+                    "& .MuiDataGrid-columnHeader": {
+                      position: "sticky",
+                      left: 0,
+                      zIndex: 1,
+                      backgroundColor: "#ececec !important",
+                      borderTop: "1px solid #ddd",
+                      borderRight: "1px solid #ddd",
                     },
-                  },
-                }}
-              />
+                    "& .MuiDataGrid-cell": {
+                      backgroundColor: "white",
+                      borderRight: "1px solid #ccc",
+                    },
+                    "& .MuiDataGrid-row": {
+                      "&:not(:last-child)": {
+                        borderBottom: "1px solid #ccc",
+                      },
+                    },
+                  }}
+                />
+              </ThemeProvider>
               {showSaveCancelButtons && (
                 <Box
                   sx={{

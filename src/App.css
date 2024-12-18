@@ -34,9 +34,25 @@
 }
 
 .custom-toolbar .MuiButton-startIcon {
-  visibility: visible !important;
-color: #FD5707;
+  visibility: visible !important; 
+  color: #f6f6f6 !important; 
+  z-index: 5 !important;
+  background-color: #00A398;
+  border-radius: 5px;
+  border: 1px solid #f6f6f6;
+  width: 23px; 
+  height: 20px; 
+  padding: 4px; 
+  display: flex;
+  align-items: center; 
+  justify-content: center; 
 }
+  .custom-toolbar .MuiCheckbox-root.Mui-checked {
+    color: 'red !important',
+  }
+
+
+
 /* css for only project larger name */
 /* .project-table-cell::-webkit-scrollbar {
   width: 5px;
