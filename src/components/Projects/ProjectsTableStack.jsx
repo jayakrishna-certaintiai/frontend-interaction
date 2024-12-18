@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField, Grid, Typography } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField, Grid, Typography, IconButton } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -26,7 +26,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import { DataGridPro } from "@mui/x-data-grid-pro";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
-
+import ViewColumnIcon from '@mui/icons-material/ViewColumn';
 const tableData = {
   columns: [
     "Project ID",
@@ -134,11 +134,14 @@ const headerCellStyle = {
 };
 // DetailPanelContent
 
-function CustomToolbar({ onColumnsClick }) {
+function CustomToolbar() {
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'flex-start', p: 1 }}>
-      <GridToolbarColumnsButton onClick={onColumnsClick} />
-    </Box>
+    <>
+      <Box className="custom-toolbar" sx={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', p: 1 }}>
+        <Box sx={{ paddingRight: "10px", marginTop: 0, fontWeight: 600, fontSize: '14px', color: '#00A398' }}>MANAGE COLUMNS</Box>
+        <GridToolbarColumnsButton sx={{ fontSize: '24px' }} />
+      </Box>
+    </>
   );
 }
 function ProjectsTableStack({ onApplyFilters,
@@ -1200,23 +1203,17 @@ function ProjectsTableStack({ onApplyFilters,
                 onCellEditStart={handleCellEditStart}
                 onRowClick={handleRowClick}
                 experimentalFeatures={{ newEditingApi: true }}
-                components={{
-                  NoRowsOverlay: () => null,
-                }}
-
                 slots={{
-                  toolbar: () => (
-                    <CustomToolbar onColumnsClick={handleColumnClick} />
-                  ),
+                  toolbar: CustomToolbar, // Add the custom toolbar
                 }}
                 sx={{
-                  "& .MuiDataGrid-columnHeaders": {
-                    backgroundColor: "green !important",
-                    color: "white !important",
-                    fontWeight: "bold",
+                  "& .MuiDataGrid-columnHeader": {
                     position: "sticky",
-                    top: 0,
+                    left: 0,
                     zIndex: 1,
+                    backgroundColor: "#ececec !important",
+                    borderTop: "1px solid #ddd",
+                    borderRight: "1px solid #ddd",
                   },
                   "& .MuiDataGrid-cell": {
                     backgroundColor: "white",
@@ -1225,29 +1222,6 @@ function ProjectsTableStack({ onApplyFilters,
                   "& .MuiDataGrid-row": {
                     "&:not(:last-child)": {
                       borderBottom: "1px solid #ccc",
-                    },
-                  },
-                  "& .MuiDataGrid-columnSeparator": {
-                    display: "none",
-                  },
-                  "& .MuiDataGrid-columnHeader": {
-                    position: "sticky",
-                    left: 0,
-                    zIndex: 2,
-                    backgroundColor: "#ececec !important",
-                    borderTop: "1px solid #ddd",
-                    borderRight: "1px solid #ddd",
-                    height: "20px",
-                    py: -20,
-                  },
-                  "& .MuiDataGrid-panel": {
-                    "& .MuiList-root": {
-                      padding: 0,
-                    },
-                    "& .MuiListItem-root": {
-                      minHeight: "32px",
-                      padding: "4px 8px",
-                      fontSize: "14px",
                     },
                   },
                 }}

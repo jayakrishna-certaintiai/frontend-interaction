@@ -29,7 +29,14 @@
   border-radius: 20px;
   border: 1px solid #f6f6f6;
 }
+.custom-toolbar .MuiButton-text {
+  visibility: hidden !important;
+}
 
+.custom-toolbar .MuiButton-startIcon {
+  visibility: visible !important;
+color: #FD5707;
+}
 /* css for only project larger name */
 /* .project-table-cell::-webkit-scrollbar {
   width: 5px;
