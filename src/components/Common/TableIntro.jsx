@@ -149,17 +149,17 @@ function TableIntro({
       color: "#9F9F9F",
       ml: 2,
       fontWeight: 500,
-      mb: -5,
-      mt: 2
+      // mb: -5,
+      mt: 0.5,
     },
-    projectStyle: {
-      fontSize: "13px",
-      color: "#9F9F9F",
-      ml: 2,
-      fontWeight: 500,
-      mb: -2,
-      mt: 1.5
-    },
+    // projectStyle: {
+    //   fontSize: "13px",
+    //   color: "#9F9F9F",
+    //   ml: 2,
+    //   fontWeight: 500,
+    //   mb: 12,
+    //   mt: -10.5
+    // },
     clearFiltersStyle: {
       color: "#FD5707",
       fontSize: "13px",
@@ -167,6 +167,7 @@ function TableIntro({
       fontWeight: "500",
       textDecoration: "underline",
       cursor: "pointer",
+      mt: "50px"
     },
     pinStyle: {
       borderRadius: "50%",

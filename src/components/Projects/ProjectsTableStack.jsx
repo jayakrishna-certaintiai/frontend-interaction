@@ -141,10 +141,19 @@ const theme = createTheme({
     MuiCheckbox: {
       styleOverrides: {
         root: {
-          color: '#00A398 !important', // Color of the checkbox
+          color: '#00A398 !important',
+          height: '-5em', // Decrease height of the checkbox
         },
         checked: {
-          color: '#00A398 !important', // Color of the checkbox when checked
+          color: '#00A398 !important',
+
+        },
+        menu: {
+          sx: {
+            width: '150px', // Decrease the width of the dropdown
+            fontSize: '12px', // Decrease the font size of the items in the dropdown
+            padding: '4px 8px', // Adjust padding to make it more compact
+          },
         },
       },
     },
@@ -157,16 +166,27 @@ function CustomToolbar() {
         <Box sx={{ paddingLeft: "6px", paddingRight: "5px", marginTop: 0, fontWeight: 600, fontSize: '14px', color: '#00A398' }}>MANAGE COLUMNS</Box>
         <Box sx={{ position: 'relative' }}>
           <GridToolbarColumnsButton
+            componentsProps={{
+              // Target the Menu component of the GridToolbarColumnsButton
+              menu: {
+                sx: {
+                  height: "10px",
+                  width: '150px', // Decrease the width of the dropdown
+                  fontSize: '12px', // Decrease the font size of the items in the dropdown
+                  padding: '4px 8px', // Adjust padding to make it more compact
+                },
+              },
+            }}
             sx={{
               '& .MuiCheckbox-root': {
-                color: 'red !important', // Red color for checkboxes
+                color: 'red !important', // Set checkbox color to red
+                height: '16px', // Decrease height of the checkbox
+                width: '16px', // Decrease width if necessary
+                padding: 0, // Remove padding to make the checkbox smaller
               },
               '& .Mui-checked': {
                 color: 'red !important', // Red color when checked
               },
-              '& .MuiDataGrid-columnsPanelCheckbox': {
-                color: 'red !important', // Red color for column visibility checkboxes
-              }
             }}
           />
           {/* Icon positioned underneath the button */}
@@ -1136,15 +1156,15 @@ function ProjectsTableStack({ onApplyFilters,
           handleClose={handleModalClose}
           fetchProjectData={fetchProjects}
         />
-        <CustomPagination
+        {/* <CustomPagination
           currentPage={currentPageProjects}
           totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
           changePage={handleChangePage}
           changeItemsPerPage={handleChangeItemsPerPage}
           minRows={20}
-        />
+        /> */}
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-97px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -1216,14 +1236,7 @@ function ProjectsTableStack({ onApplyFilters,
                 height: "calc(96vh - 200px)",
               }}
             >
-              <style>
-                {`@media (max-width: 600px) {
-                .data-grid-container {
-                height: calc(100vh - 150px); /* Adjust for smaller screens */
-                }
-                    }
-                  `}
-              </style>
+
               <ThemeProvider theme={theme}>
                 <DataGrid
                   columns={columns}
@@ -1256,6 +1269,13 @@ function ProjectsTableStack({ onApplyFilters,
                     "& .MuiDataGrid-row": {
                       "&:not(:last-child)": {
                         borderBottom: "1px solid #ccc",
+                      },
+                    },
+                    '& .MuiDataGrid-columnMenu': {
+                      width: '150px', // Decrease dropdown width
+                      fontSize: '12px', // Decrease font size of items in dropdown
+                      '& .MuiMenuItem-root': {
+                        padding: '6px 8px', // Decrease padding inside menu items
                       },
                     },
                   }}
