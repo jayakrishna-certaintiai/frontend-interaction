@@ -111,14 +111,12 @@ function ProjectsInfo() {
   const [projectId, setProjectId] = useState("");
   const [companyId, setCompanyId] = useState();
   const [projectName, setProjectName] = useState("");
-  const [companyName, setCompanyName] = useState(""); 
+  const [companyName, setCompanyName] = useState("");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
   });
   const location = useLocation();
-
-
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -128,30 +126,41 @@ function ProjectsInfo() {
   }, [location.search]);
   const getTeamSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
-      case "Name":
-        sortField = "name";
+      case "Employee ID":
+        sortField = "employeeId";
         break;
-      case "Project Role":
-        sortField = "projectRole";
+      case "Employee Name":
+        sortField = "firstName";
         break;
-      case "Hourly Rate":
-        sortField = "hourlyRate";
+      case "Employement Type":
+        sortField = "employementType";
+        break;
+      case "Designation":
+        sortField = "employeeTitle";
         break;
       case "Total Hours":
         sortField = "totalHours";
         break;
-      case "Total Expense":
-        sortField = "totalExpense";
+      case "Hourly Rate":
+        sortField = "hourlyRate";
         break;
-      case "QRE Expense":
-        sortField = "rndCost";
+      case "Total Expense":
+        sortField = "totalCost";
+        break;
+      case "QRE Potential (%)":
+        sortField = "rndPotential";
+        break;
+      case "R&D Credits":
+        sortField = "rndCredits";
+        break;
+      case "QRE Cost":
+        sortField = "qreCost";
         break;
       default:
         sortField = null;
     }
     setTeamsSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
-
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
       case "Timesheet":
@@ -171,23 +180,18 @@ function ProjectsInfo() {
     }
     setTimeSheetSortParams({ sortField: sortField, sortOrder: sortOrder });
   }
-
-
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
   };
-
   const handleSelectedItem = (selectedItemData) => {
     setSelectedProject(selectedItemData);
     // setProjectId(selectedItemData?.projectId);
     setCompanyId(selectedItemData?.companyId);
     // fetchProjectDetails();
   };
-
   const handleDocumentUploadSuccess = () => {
     setShouldRefetch(true);
   };
-
 
   // const handleChangePage = (newPage) => {
   //   setPage(newPage);
@@ -223,46 +227,48 @@ function ProjectsInfo() {
       const queryParams = new URLSearchParams();
 
       // Add sorting parameters if present
-      if (teamsSortParams?.sortField) {
-        queryParams.append("sortField", teamsSortParams.sortField);
-      }
-      if (teamsSortParams?.sortOrder) {
-        queryParams.append("sortOrder", teamsSortParams.sortOrder);
-      }
+      if (teamsSortParams?.sortField) { queryParams.append("sortField", teamsSortParams.sortField); }
+      if (teamsSortParams?.sortOrder) { queryParams.append("sortOrder", teamsSortParams.sortOrder); }
 
       // Add filters if present
-      if (filters?.names?.length > 0) {
-        queryParams.append("names", JSON.stringify(filters.names));
+      if (filters?.employeeIds?.length > 0) { queryParams.append("employeeIds", JSON.stringify(filters.employeeIds)); }
+      if (filters?.names?.length > 0) { queryParams.append("names", JSON.stringify(filters.names)); }
+      if (filters?.employementTypes?.length > 0) { queryParams.append("employementTypes", JSON.stringify(filters.employementTypes)); }
+      if (filters?.employeeTitles?.length > 0) {
+        queryParams.append("employeeTitles", JSON.stringify(filters.employeeTitles));
       }
-      if (filters?.projectRoles?.length > 0) {
-        queryParams.append("projectRoles", JSON.stringify(filters.projectRoles));
-      }
-      if (filters.minTotalExpense != null && filters.minTotalExpense > 0) {
-        queryParams.append("minTotalExpense", filters.minTotalExpense);
-      }
-      if (filters.maxTotalExpense != null && filters.maxTotalExpense) {
-        queryParams.append("maxTotalExpense", filters.maxTotalExpense);
-      }
-      if (filters.minRnDExpense != null && filters.minRnDExpense > 0) {
-        queryParams.append("minRnDExpense", filters.minRnDExpense);
-      }
-      if (filters.maxRnDExpense != null && filters.maxRnDExpense) {
-        queryParams.append("maxRnDExpense", filters.maxRnDExpense);
-      }
-      if (filters.minTotalHourlyrate != null) {
-        queryParams.append("minTotalHourlyrate", filters.minTotalHourlyrate);
-      }
-      if (filters.maxTotalHourlyrate != null) {
-        queryParams.append("maxTotalHourlyrate", filters.maxTotalHourlyrate);
-      }
+      //values filters
+      let hourlyRate = [null, null];
+      if (filters.minHourlyrate != null && filters.minHourlyrate !== 0) { hourlyRate[0] = Number(filters.minHourlyrate); }
+      if (filters.maxHourlyrate != null) { hourlyRate[1] = Number(filters.maxHourlyrate); }
+      if (hourlyRate[0] || hourlyRate[1]) { queryParams.append("hourlyRates", JSON.stringify(hourlyRate)); }
 
+      let totalHours = [null, null];
+      if (filters.minTotalHours != null && filters.minTotalHours !== 0) { totalHours[0] = Number(filters.minTotalHours); }
+      if (filters.maxTotalHours != null) { totalHours[1] = Number(filters.maxTotalHours); }
+      if (totalHours[0] || totalHours[1]) { queryParams.append("totalHourses", JSON.stringify(totalHours)); }
+
+      let totalCosts = [null, null];
+      if (filters.minTotalCost != null && filters.minTotalCost !== 0) { totalCosts[0] = Number(filters.minTotalCost); }
+      if (filters.maxTotalCost != null) { totalCosts[1] = Number(filters.maxTotalCost); }
+      if (totalCosts[0] || totalCosts[1]) { queryParams.append("totalCostses", JSON.stringify(totalCosts)); }
+
+      let qreCost = [null, null];
+      if (filters.minQRECost != null && filters.minQRECost !== 0) { qreCost[0] = Number(filters.minQRECost); }
+      if (filters.maxQRECost != null) { qreCost[1] = Number(filters.maxQRECost); }
+      if (qreCost[0] || qreCost[1]) { queryParams.append("qreCostes", JSON.stringify(qreCost)); }
+
+      let rndPotential = [null, null];
+      if (filters.minRndPotential != null && filters.minRndPotential !== 0) { rndPotential[0] = Number(filters.minRndPotential); }
+      if (filters.maxRndPotential != null) { rndPotential[1] = Number(filters.maxRndPotential); }
+      if (rndPotential[0] || rndPotential[1]) { queryParams.append("rndPotentials", JSON.stringify(rndPotential)); }
+
+      const projectIds = [projectId];
       const queryString = queryParams.toString();
-      const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-        "userid"
-      )}/${companyId}/${projectId}/get-team-members?projectId=${projectId}${queryString ? `&${queryString}` : ""}`;
+      const url = `${BaseURL}/api/v1/contacts/get-team-members?projectIds=${JSON.stringify(projectIds)}${queryString ? `&${queryString}` : ""}`;
 
       const response = await axios.get(url, teamPayload);
-      setTeamData(response?.data?.data);
+      setTeamData(response?.data?.list);
     } catch (error) {
       console.error("Error fetching team data:", error);
       return null;
@@ -297,7 +303,7 @@ function ProjectsInfo() {
   // Fetch Project Details Data Function
   const fetchProjectDetails = async () => {
     if (details) {
-    
+
       return;
     }
     try {
@@ -305,7 +311,7 @@ function ProjectsInfo() {
       const headers = Authorization_header().headers;
       const url = `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${companyId}/${projectId}/project-details`;
       const response = await axios.get(url, { headers });
-  
+
       setDetails(response?.data?.data);
     } catch (error) {
       console.error("Error fetching project details:", error);
@@ -335,23 +341,12 @@ function ProjectsInfo() {
           sortOrder: timeSheetSortParams.sortOrder,
         };
       }
-
       const queryParams = new URLSearchParams();
-      if (filters?.status?.length > 0) {
-        queryParams.append("status", JSON.stringify(filters.status));
-      }
-      if (filters.startUploadedOn?.length > 0) {
-        queryParams.append("startUploadedOn", filters.startUploadedOn);
-      }
-      if (filters.endUploadedOn?.length > 0) {
-        queryParams.append("endUploadedOn", filters.endUploadedOn);
-      }
-      if (filters.minTotalhours != null && filters.minTotalhours > 0) {
-        queryParams.append("minTotalhours", filters.minTotalhours);
-      }
-      if (filters.maxTotalhours != null && filters.maxTotalhours < 100000) {
-        queryParams.append("maxTotalhours", filters.maxTotalhours);
-      }
+      if (filters?.status?.length > 0) { queryParams.append("status", JSON.stringify(filters.status)); }
+      if (filters.startUploadedOn?.length > 0) { queryParams.append("startUploadedOn", filters.startUploadedOn); }
+      if (filters.endUploadedOn?.length > 0) { queryParams.append("endUploadedOn", filters.endUploadedOn); }
+      if (filters.minTotalhours != null && filters.minTotalhours > 0) { queryParams.append("minTotalhours", filters.minTotalhours); }
+      if (filters.maxTotalhours != null && filters.maxTotalhours < 100000) { queryParams.append("maxTotalhours", filters.maxTotalhours); }
 
       const queryString = queryParams.toString();
 
@@ -410,9 +405,6 @@ function ProjectsInfo() {
     setSearch(input);
 
   };
-
-
-
   useEffect(() => {
     if (projects) {
       const filteredData = projects?.filter(
@@ -443,9 +435,7 @@ function ProjectsInfo() {
   useEffect(() => {
     const pageName = "projects";
     const relationId = projectId;
-
     updateAlertCriteria(pageName, relationId);
-
     return () => updateAlertCriteria(null, null);
   }, [projectId]);
 
@@ -463,7 +453,6 @@ function ProjectsInfo() {
       fetchProjects(filters);
     }
   };
-
   useEffect(() => {
     setCurrentState(
       pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
@@ -479,21 +468,11 @@ function ProjectsInfo() {
       projectFilterState?.endUploadedOn?.length > 0;
     if (shouldFetchWithFiltersProjects) {
       let filters = {
-        ...(projectFilterState?.status?.length > 0 && {
-          status: projectFilterState?.status,
-        }),
-        ...(projectFilterState?.startUploadedOn?.length > 0 && {
-          startUploadedOn: projectFilterState?.startUploadedOn,
-        }),
-        ...(projectFilterState?.endUploadedOn?.length > 0 && {
-          endUploadedOn: projectFilterState?.endUploadedOn,
-        }),
-        ...(projectFilterState?.minTotalhours?.length > 0 && {
-          minTotalhours: projectFilterState?.minTotalhours,
-        }),
-        ...(projectFilterState?.maxTotalhours?.length > 0 && {
-          maxTotalhours: projectFilterState?.maxTotalhours,
-        }),
+        ...(projectFilterState?.status?.length > 0 && { status: projectFilterState?.status, }),
+        ...(projectFilterState?.startUploadedOn?.length > 0 && { startUploadedOn: projectFilterState?.startUploadedOn, }),
+        ...(projectFilterState?.endUploadedOn?.length > 0 && { endUploadedOn: projectFilterState?.endUploadedOn, }),
+        ...(projectFilterState?.minTotalhours?.length > 0 && { minTotalhours: projectFilterState?.minTotalhours, }),
+        ...(projectFilterState?.maxTotalhours?.length > 0 && { maxTotalhours: projectFilterState?.maxTotalhours, }),
       };
       fetchTimesheetData(filters);
     } else {
@@ -512,31 +491,14 @@ function ProjectsInfo() {
       projectFilterState?.maxTotalHourlyrate?.length > 0;
     if (shouldFetchWithFiltersProjects) {
       let filters = {
-        ...(projectFilterState?.names?.length > 0 && {
-          names: projectFilterState?.names,
-        }),
-        ...(projectFilterState?.projectRoles?.length > 0 && {
-          projectRoles: projectFilterState?.projectRoles,
-        }),
-        ...(projectFilterState?.minTotalExpense?.length > 0 && {
-          minTotalExpense: projectFilterState?.minTotalExpense,
-        }),
-        ...(projectFilterState?.maxTotalExpense?.length > 0 && {
-          maxTotalExpense: projectFilterState?.maxTotalExpense,
-        }),
-        ...(projectFilterState?.minRnDExpense?.length > 0 && {
-          minRnDExpense: projectFilterState?.minRnDExpense,
-        }),
-        ...(projectFilterState?.maxRnDExpense?.length > 0 && {
-          maxRnDExpense: projectFilterState?.maxRnDExpense,
-        }),
-        ...(projectFilterState?.minTotalHourlyrate?.length > 0 && {
-          minTotalHourlyrate: projectFilterState?.minTotalHourlyrate,
-        }),
-        ...(projectFilterState?.maxTotalHourlyrate?.length > 0 && {
-          maxTotalHourlyrate: projectFilterState?.maxTotalHourlyrate,
-        }),
-
+        ...(projectFilterState?.names?.length > 0 && { names: projectFilterState?.names, }),
+        ...(projectFilterState?.projectRoles?.length > 0 && { projectRoles: projectFilterState?.projectRoles, }),
+        ...(projectFilterState?.minTotalExpense?.length > 0 && { minTotalExpense: projectFilterState?.minTotalExpense, }),
+        ...(projectFilterState?.maxTotalExpense?.length > 0 && { maxTotalExpense: projectFilterState?.maxTotalExpense, }),
+        ...(projectFilterState?.minRnDExpense?.length > 0 && { minRnDExpense: projectFilterState?.minRnDExpense, }),
+        ...(projectFilterState?.maxRnDExpense?.length > 0 && { maxRnDExpense: projectFilterState?.maxRnDExpense, }),
+        ...(projectFilterState?.minTotalHourlyrate?.length > 0 && { minTotalHourlyrate: projectFilterState?.minTotalHourlyrate, }),
+        ...(projectFilterState?.maxTotalHourlyrate?.length > 0 && { maxTotalHourlyrate: projectFilterState?.maxTotalHourlyrate, }),
       };
       fetchTeamData(filters);
     } else {
@@ -547,9 +509,7 @@ function ProjectsInfo() {
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
   };
-
   const isDownload = useHasAccessToFeature("F013", "P000000006");
-
   useEffect(() => {
     const updatedPinStates = {
       "All Projects": pinnedObject.PROJ === "ALL",
@@ -564,18 +524,15 @@ function ProjectsInfo() {
         acc[key] = false;
         return acc;
       }, {});
-
       const newState = {
         ...resetStates,
         [selectedHeading]: !prevStates[selectedHeading],
       };
-
       const allFalse =
         !newState["All Projects"] && !newState["Recently Viewed"];
       if (allFalse) {
         newState["All Projects"] = true;
       }
-
       return newState;
     });
   };
@@ -598,10 +555,8 @@ function ProjectsInfo() {
       headers: { "Content-Type": "application/json" },
       data: JSON.stringify({ pin: pinString }),
     };
-
     try {
       const response = await axios.request(config);
-
       fetchUserDetails();
     } catch (error) {
       console.error(error);
@@ -612,10 +567,8 @@ function ProjectsInfo() {
     const newState = Object.keys(pinStates).find(
       (key) => pinStates[key] === true
     );
-
     if (newState) {
       const newStateValue = newState === "All Projects" ? "ALL" : "RV";
-
       updatePinState(newStateValue)
         .then(() => {
         })
