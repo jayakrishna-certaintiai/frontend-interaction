@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField, Grid, Typography } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -22,8 +22,11 @@ import { HiFilter } from "react-icons/hi";
 import ProjectsFilters from "./ProjectsFilters";
 import DownloadModalForm from "../Common/DownloadModalForm";
 import { ClientContext } from "../../context/ClientContext";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
+import { DataGridPro } from "@mui/x-data-grid-pro";
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+
 const tableData = {
   columns: [
     "Project ID",
@@ -156,6 +159,7 @@ function ProjectsTableStack({ onApplyFilters,
     loading,
     setProjectFilterState,
   } = useContext(ProjectContext);
+  const navigate = useNavigate();
   const { clientData } = useContext(ClientContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -382,7 +386,18 @@ function ProjectsTableStack({ onApplyFilters,
       }),
     };
   });
-  console.log("columns", columns);
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const handleRowClick = (params) => {
+    handleClick(params.row.id);
+  };
+  const handleClick = (id) => {
+    (async () => {
+      await postRecentlyViewed(id, "projects");
+      navigate(`/projects/info?projectId=${encodeURIComponent(id)}`);
+    })();
+  };
+
   const handleCellEditStart = () => {
     setShowSaveCancelButtons(true);
   };
@@ -1183,10 +1198,12 @@ function ProjectsTableStack({ onApplyFilters,
                 processRowUpdate={processRowUpdate}
                 // onProcessRowUpdateError={handleProcessRowUpdateError}
                 onCellEditStart={handleCellEditStart}
+                onRowClick={handleRowClick}
                 experimentalFeatures={{ newEditingApi: true }}
                 components={{
                   NoRowsOverlay: () => null,
                 }}
+
                 slots={{
                   toolbar: () => (
                     <CustomToolbar onColumnsClick={handleColumnClick} />
@@ -1202,7 +1219,13 @@ function ProjectsTableStack({ onApplyFilters,
                     zIndex: 1,
                   },
                   "& .MuiDataGrid-cell": {
-                    backgroundColor: "white"
+                    backgroundColor: "white",
+                    borderRight: "1px solid #ccc",
+                  },
+                  "& .MuiDataGrid-row": {
+                    "&:not(:last-child)": {
+                      borderBottom: "1px solid #ccc",
+                    },
                   },
                   "& .MuiDataGrid-columnSeparator": {
                     display: "none",
@@ -1212,7 +1235,20 @@ function ProjectsTableStack({ onApplyFilters,
                     left: 0,
                     zIndex: 2,
                     backgroundColor: "#ececec !important",
-                    borderTop: "2px solid #ddd",
+                    borderTop: "1px solid #ddd",
+                    borderRight: "1px solid #ddd",
+                    height: "20px",
+                    py: -20,
+                  },
+                  "& .MuiDataGrid-panel": {
+                    "& .MuiList-root": {
+                      padding: 0,
+                    },
+                    "& .MuiListItem-root": {
+                      minHeight: "32px",
+                      padding: "4px 8px",
+                      fontSize: "14px",
+                    },
                   },
                 }}
               />
@@ -1287,38 +1323,6 @@ function ProjectsTableStack({ onApplyFilters,
               </div>
             )}
           </TableContainer>}
-          {/* {showSaveCancelButtons && (
-            <Box
-              sx={{
-                position: "fixed",
-                bottom: 0,
-                marginTop: -4,
-                left: 0,
-                width: "100%",
-                display: "flex",
-                gap: 2,
-                justifyContent: "center",
-                bgcolor: "background.paper",
-                py: 1,
-                boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
-              }}
-            >
-              <Button
-                variant="contained"
-                onClick={handleCancel}
-                sx={{ bgcolor: "#9F9F9F", height: "2em", width: "5.5em", "&:hover": { bgcolor: "#9F9F9F" } }}
-              >
-                Cancel
-              </Button>
-              <Button
-                variant="contained"
-                onClick={handleSave}
-                sx={{ bgcolor: "#00A398", height: "2em", "&:hover": { bgcolor: "#00A398" } }}
-              >
-                Save
-              </Button>
-            </Box>
-          )} */}
         </Box>
         <Box
           sx={{

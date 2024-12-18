@@ -111,7 +111,7 @@ function ProjectsInfo() {
   const [projectId, setProjectId] = useState("");
   const [companyId, setCompanyId] = useState();
   const [projectName, setProjectName] = useState("");
-  const [companyName, setCompanyName] = useState(""); 
+  const [companyName, setCompanyName] = useState("");
   const [pinStates, setPinStates] = useState({
     "All Projects": false,
     "Recently Viewed": false,
@@ -302,7 +302,7 @@ function ProjectsInfo() {
   // Fetch Project Details Data Function
   const fetchProjectDetails = async () => {
     if (details) {
-    
+
       return;
     }
     try {
@@ -798,10 +798,6 @@ function ProjectsInfo() {
                 selectedTab === "Interactions" && (
                   <Interaction usedfor={'project'} projectId={projectId} />
                 )}
-
-                {console.log("the company id in projects document page :", companyId)}
-                {console.log("the company name in projects document page :", companyName)}
-
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
