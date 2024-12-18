@@ -266,7 +266,6 @@ const CaseProjectTeamFilterModal = ({ open, handleClose, caseId, fetchFilters, t
         try {
             queryParams.append("caseId", caseId);
             const queryString = queryParams.toString();
-            console.log(queryString);
             const url = `${BaseURL}/api/v1/contacts/get-contact-filter-values?${queryString && queryString}`;
             const response = await axios.get(url, Authorization_header());
             setFilterValues(response?.data?.data);
