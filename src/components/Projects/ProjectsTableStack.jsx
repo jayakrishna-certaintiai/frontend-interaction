@@ -129,7 +129,7 @@ const headerCellStyle = {
   backgroundColor: "#ececec",
   cursor: "pointer",
 };
-
+// DetailPanelContent
 
 function CustomToolbar({ onColumnsClick }) {
   return (
