@@ -376,6 +376,7 @@ function ProjectsTableStack({ onApplyFilters,
     const sortedRows = sortRows(rows);
     setRows(sortedRows);
   }, [sortField, sortOrder]);
+  const nonEditableFields = ["projectCode", "projectName", "companyName", "fiscalYear", "s_total_project_cost", "s_total_hours", "rndPotential"];
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
@@ -383,10 +384,8 @@ function ProjectsTableStack({ onApplyFilters,
     const normalizedFieldName = fieldName?.toLowerCase()?.trim();
     const normalizedHighlightedColumn = highlightedColumn?.toLowerCase()?.trim();
     console.log("mappedField", mappedField);
-
-    // Determine if the column is active by comparing the mappedField with highlightedColumn
     const isActive = mappedField?.toLowerCase() === normalizedHighlightedColumn;
-    const iconColor = isActive ? "#FD5707" : "#404040"; // Highlight color for the mappedField
+    const iconColor = isActive ? "#FD5707" : "#404040";
 
     let upColor = iconColor;
     let downColor = iconColor;
@@ -405,12 +404,11 @@ function ProjectsTableStack({ onApplyFilters,
         downOpacity = 0.8;
       }
     }
-
     return {
       field: fieldName,
       headerName: col,
       width: 200,
-      editable: true,
+      editable: !nonEditableFields.includes(mappedField),
       sortable: false,
       headerAlign: 'center',
       renderHeader: () => (
