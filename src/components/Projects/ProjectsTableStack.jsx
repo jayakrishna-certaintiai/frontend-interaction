@@ -29,7 +29,7 @@ import StraightIcon from '@mui/icons-material/Straight';
 
 const tableData = {
   columns: [
-    "Project ID",
+    "Project Code",
     "Project Name",
     "Account",
     "Fiscal Year",
@@ -251,9 +251,10 @@ function ProjectsTableStack({ onApplyFilters,
   const [highlightedFields, setHighlightedFields] = useState({});
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editFields, setEditFields] = useState({});
+  const [highlightedColumn, setHighlightedColumn] = useState(null);
   const initialRows = projects?.map((row) => ({
     id: row.projectId,
-    projectid: row.projectCode,
+    projectcode: row.projectCode,
     projectname: row.projectName || "",
     account: row.companyName || "",
     fiscalyear: row?.fiscalYear || "",
@@ -295,6 +296,7 @@ function ProjectsTableStack({ onApplyFilters,
   }));
   const fieldNameMapping = {
     projectid: "projectCode",
+    projectcode: "projectCode",
     projectname: "projectName",
     account: "companyName",
     fiscalyear: "fiscalYear",
@@ -340,10 +342,12 @@ function ProjectsTableStack({ onApplyFilters,
       .replace(/[^a-z0-9]+/g, "");
   };
   const [rows, setRows] = useState(initialRows);
-  const handleColumnClick = (sortField) => {
+  const handleColumnClick = (field) => {
     const newSortOrder = sortParams.sortOrder === "asc" ? "dsc" : "asc";
-    setSortPrams({ ...sortParams, sortField, sortOrder: newSortOrder });
-  };
+    setSortPrams({ ...sortParams, sortField: field, sortOrder: newSortOrder });
+    setHighlightedColumn(field); // Highlight the clicked column
+    console.log("Highlighted Column Set To:", field);
+  };;
 
   useEffect(() => {
     if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
@@ -367,6 +371,7 @@ function ProjectsTableStack({ onApplyFilters,
       return 0;
     });
   };
+
   useEffect(() => {
     const sortedRows = sortRows(rows);
     setRows(sortedRows);
@@ -374,8 +379,33 @@ function ProjectsTableStack({ onApplyFilters,
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    const isActive = fieldName === sortParams.sortField;
-    const iconColor = isActive ? "red" : "#404040";
+
+    const normalizedFieldName = fieldName?.toLowerCase()?.trim();
+    const normalizedHighlightedColumn = highlightedColumn?.toLowerCase()?.trim();
+    console.log("mappedField", mappedField);
+
+    // Determine if the column is active by comparing the mappedField with highlightedColumn
+    const isActive = mappedField?.toLowerCase() === normalizedHighlightedColumn;
+    const iconColor = isActive ? "#FD5707" : "#404040"; // Highlight color for the mappedField
+
+    let upColor = iconColor;
+    let downColor = iconColor;
+    let upOpacity = 0.6;
+    let downOpacity = 0.6;
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        upColor = "#FD5707";
+        downColor = "#404040";
+        upOpacity = 10.8;
+        downOpacity = 0;
+      } else if (sortOrder === "dsc") {
+        upColor = "#404040";
+        downColor = "#FD5707";
+        upOpacity = 0.2;
+        downOpacity = 0.8;
+      }
+    }
+
     return {
       field: fieldName,
       headerName: col,
@@ -388,25 +418,24 @@ function ProjectsTableStack({ onApplyFilters,
           {col}
           <StraightIcon
             fontSize="small"
-            style={{ color: iconColor, opacity: 0.6, marginRight: -5, fontSize: "17px" }}
-            onClick={() => {
-              handleColumnClick(mappedField);
-              console.log("mappedField", mappedField);
-
+            style={{
+              color: upColor,
+              opacity: upOpacity, // Apply opacity based on sort order
+              marginRight: -5,
+              fontSize: "17px",
             }}
+            onClick={() => handleColumnClick(mappedField)} // Pass mappedField on click
           />
           <StraightIcon
             fontSize="small"
             style={{
-              color: iconColor,
-              opacity: 0.6,
+              color: downColor,
+              opacity: downOpacity, // Apply opacity based on sort order
               marginLeft: -5,
               fontSize: "17px",
               transform: "rotate(180deg)",
             }}
-            onClick={() => {
-              handleColumnClick(mappedField);
-            }}
+            onClick={() => handleColumnClick(mappedField)} // Pass mappedField on click
           />
         </Box>
       ),
@@ -490,6 +519,23 @@ function ProjectsTableStack({ onApplyFilters,
       }),
     };
   });
+
+
+  const activeColor = "#404040";
+  const inactiveColor = "#ccc";
+  let upColor = activeColor;
+  let downColor = activeColor;
+
+  // Check if the current column is being sorted
+  if (sortField === columns) {
+    if (sortOrder === "asc") {
+      downColor = "#FD5707";
+      upColor = inactiveColor;
+    } else if (sortOrder === "dsc") {
+      upColor = "#FD5707";
+      downColor = inactiveColor;
+    }
+  }
   const handleRowClick = (params) => {
     if (params.field == "projectid") {
       handleClick(params.row.id);
@@ -540,7 +586,6 @@ function ProjectsTableStack({ onApplyFilters,
   };
 
   const handleSave = async () => {
-    console.log("editFields api", editFields);
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
     )}/0/edit-project`;
