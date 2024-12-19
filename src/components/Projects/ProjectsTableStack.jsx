@@ -24,10 +24,8 @@ import DownloadModalForm from "../Common/DownloadModalForm";
 import { ClientContext } from "../../context/ClientContext";
 import { useLocation, useNavigate } from "react-router-dom";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
-import { DataGridPro } from "@mui/x-data-grid-pro";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
-import ViewColumnIcon from '@mui/icons-material/ViewColumn';
-import VisibilityIcon from '@mui/icons-material/Visibility';
+import StraightIcon from '@mui/icons-material/Straight';
 
 const tableData = {
   columns: [
@@ -134,15 +132,13 @@ const headerCellStyle = {
   backgroundColor: "#ececec",
   cursor: "pointer",
 };
-// DetailPanelContent
 const theme = createTheme({
   components: {
-    // Override default Checkbox color
     MuiCheckbox: {
       styleOverrides: {
         root: {
           color: '#00A398 !important',
-          height: '-5em', // Decrease height of the checkbox
+          height: '-5em',
         },
         checked: {
           color: '#00A398 !important',
@@ -150,9 +146,9 @@ const theme = createTheme({
         },
         menu: {
           sx: {
-            width: '150px', // Decrease the width of the dropdown
-            fontSize: '12px', // Decrease the font size of the items in the dropdown
-            padding: '4px 8px', // Adjust padding to make it more compact
+            width: '150px',
+            fontSize: '12px',
+            padding: '4px 8px',
           },
         },
       },
@@ -167,30 +163,27 @@ function CustomToolbar() {
         <Box sx={{ position: 'relative' }}>
           <GridToolbarColumnsButton
             componentsProps={{
-              // Target the Menu component of the GridToolbarColumnsButton
               menu: {
                 sx: {
                   height: "10px",
-                  width: '150px', // Decrease the width of the dropdown
-                  fontSize: '12px', // Decrease the font size of the items in the dropdown
-                  padding: '4px 8px', // Adjust padding to make it more compact
+                  width: '150px',
+                  fontSize: '12px',
+                  padding: '4px 8px',
                 },
               },
             }}
             sx={{
               '& .MuiCheckbox-root': {
-                color: 'red !important', // Set checkbox color to red
-                height: '16px', // Decrease height of the checkbox
-                width: '16px', // Decrease width if necessary
-                padding: 0, // Remove padding to make the checkbox smaller
+                color: 'red !important',
+                height: '16px',
+                width: '16px',
+                padding: 0,
               },
               '& .Mui-checked': {
-                color: 'red !important', // Red color when checked
+                color: 'red !important',
               },
             }}
           />
-          {/* Icon positioned underneath the button */}
-          {/* <VisibilityIcon sx={{ position: 'absolute', left: 0, top: 0, fontSize: '24px', zIndex: 4, color: "#FD5707" }} /> */}
         </Box>
       </Box>
     </>
@@ -205,14 +198,16 @@ function ProjectsTableStack({ onApplyFilters,
   projectsSheets }) {
   const {
     projects,
-    projectId,
-    company,
     fetchProjects,
     projectFilterState,
     setCurrentState,
     currentState,
     loading,
     setProjectFilterState,
+    // getProjects,
+    sortParams,
+    setSortPrams,
+    getProjectsSortParams,
   } = useContext(ProjectContext);
   const navigate = useNavigate();
   const { clientData } = useContext(ClientContext);
@@ -256,7 +251,6 @@ function ProjectsTableStack({ onApplyFilters,
   const [highlightedFields, setHighlightedFields] = useState({});
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editFields, setEditFields] = useState({});
-  const [editedValues, setEditedValues] = useState({});
   const initialRows = projects?.map((row) => ({
     id: row.projectId,
     projectid: row.projectCode,
@@ -300,6 +294,7 @@ function ProjectsTableStack({ onApplyFilters,
     projectidentifier: row.projectIdentifier
   }));
   const fieldNameMapping = {
+    projectid: "projectCode",
     projectname: "projectName",
     account: "companyName",
     fiscalyear: "fiscalYear",
@@ -339,30 +334,87 @@ function ProjectsTableStack({ onApplyFilters,
     lastupdatedby: "s_last_updated_by",
     projectidentifier: "projectIdentifier"
   };
-
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
   const [rows, setRows] = useState(initialRows);
+  const handleColumnClick = (sortField) => {
+    const newSortOrder = sortParams.sortOrder === "asc" ? "dsc" : "asc";
+    setSortPrams({ ...sortParams, sortField, sortOrder: newSortOrder });
+  };
 
+  useEffect(() => {
+    if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
+    if (page === "project_details") {
+      const options = {};
+      fetchProjects(options);
+    }
+  }, [sortField, sortOrder, page]);
+  const sortRows = (rows) => {
+    if (!sortField || !sortOrder) return rows;
+
+    return [...rows].sort((a, b) => {
+      const fieldA = a[sortField];
+      const fieldB = b[sortField];
+      if (fieldA < fieldB) {
+        return sortOrder === "asc" ? -1 : 1;
+      }
+      if (fieldA > fieldB) {
+        return sortOrder === "asc" ? 1 : -1;
+      }
+      return 0;
+    });
+  };
+  useEffect(() => {
+    const sortedRows = sortRows(rows);
+    setRows(sortedRows);
+  }, [sortField, sortOrder]);
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
+    const isActive = fieldName === sortParams.sortField;
+    const iconColor = isActive ? "red" : "#404040";
     return {
       field: fieldName,
       headerName: col,
       width: 200,
-      editable: true, // Ensure this is true for all fields you want editable
+      editable: true,
       sortable: false,
+      headerAlign: 'center',
+      renderHeader: () => (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {col}
+          <StraightIcon
+            fontSize="small"
+            style={{ color: iconColor, opacity: 0.6, marginRight: -5, fontSize: "17px" }}
+            onClick={() => {
+              handleColumnClick(mappedField);
+              console.log("mappedField", mappedField);
+
+            }}
+          />
+          <StraightIcon
+            fontSize="small"
+            style={{
+              color: iconColor,
+              opacity: 0.6,
+              marginLeft: -5,
+              fontSize: "17px",
+              transform: "rotate(180deg)",
+            }}
+            onClick={() => {
+              handleColumnClick(mappedField);
+            }}
+          />
+        </Box>
+      ),
       cellClassName: (params) =>
         editFields[params.id]?.[params.field] ? "edited-cell" : "",
       ...(mappedField && {
         renderEditCell: (params) => {
           let options = [];
-
-          // Handle specific fields for selection
           switch (fieldName) {
             case "projectstatus":
               options = projectStatusOptions;
@@ -400,7 +452,6 @@ function ProjectsTableStack({ onApplyFilters,
             default:
               break;
           }
-          // Render the text field or select field based on options
           if (options.length === 0) {
             return (
               <TextField
@@ -416,8 +467,6 @@ function ProjectsTableStack({ onApplyFilters,
               />
             );
           }
-
-          // Render select options for specific fields
           return (
             <Select
               value={params.value || ""}
@@ -441,10 +490,10 @@ function ProjectsTableStack({ onApplyFilters,
       }),
     };
   });
-  const [selectedProject, setSelectedProject] = useState(null);
-
   const handleRowClick = (params) => {
-    handleClick(params.row.id);
+    if (params.field == "projectid") {
+      handleClick(params.row.id);
+    }
   };
   const handleClick = (id) => {
     (async () => {
@@ -458,12 +507,10 @@ function ProjectsTableStack({ onApplyFilters,
   };
 
   const processRowUpdate = (newRow, oldRow) => {
-    console.log("rows editFields", editFields);
     const { id } = newRow;
     const editedFields = Object.keys(newRow).filter((key) => newRow[key] !== oldRow[key]);
 
-    if (editedFields.length > 0) { // Ensure there are actually changes
-      // Create an object to track all updated fields
+    if (editedFields.length > 0) {
       const updatedFields = {};
 
       editedFields.forEach((field) => {
@@ -472,33 +519,25 @@ function ProjectsTableStack({ onApplyFilters,
           updatedFields[backendField] = newRow[field];
         }
       });
-
-      // Merge the new updates into the existing editFields state
       if (Object.keys(updatedFields).length > 0) {
-        console.log("updatedFields", updatedFields);
-
         setEditFields((prev) => {
           return {
             ...prev,
             [id]: {
-              ...prev[id], // Preserve the previous state for the row
-              ...updatedFields, // Merge the newly updated fields
+              ...prev[id],
+              ...updatedFields,
             },
           };
         });
       }
-
-      // Update the rows immediately after the edit
       setRows((prevRows) => {
         return prevRows.map((row) =>
           row.id === id ? { ...row, ...newRow } : row
         );
       });
     }
-
     return newRow;
   };
-
 
   const handleSave = async () => {
     console.log("editFields api", editFields);
@@ -551,27 +590,10 @@ function ProjectsTableStack({ onApplyFilters,
     fetchData();
   }, []);
   const handleCancel = () => {
-    fetchProjects(); // Reset to initial data
+    fetchProjects();
     setEditFields({});
     setShowSaveCancelButtons(false);
   };
-
-  const handleColumnClick = (column) => {
-    if (sortField === column) {
-      if (sortOrder === "asc") {
-        setSortOrder("dsc");
-      } else if (sortOrder === "dsc") {
-        setSortOrder(null);
-        setSortField(null);
-      } else {
-        setSortOrder("asc");
-      }
-    } else {
-      setSortField(column);
-      setSortOrder("asc");
-    }
-  };
-
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -586,8 +608,6 @@ function ProjectsTableStack({ onApplyFilters,
   const appliedFilters = {
     company: projectFilterState.company,
   };
-
-
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
     return () => {
@@ -638,8 +658,6 @@ function ProjectsTableStack({ onApplyFilters,
       console.error(error);
     }
   }
-
-
   const filterSpocProjects = () => {
 
     const sp = projects?.filter((p) => {
@@ -660,8 +678,6 @@ function ProjectsTableStack({ onApplyFilters,
     setPinStates(updatedPinStates);
   }, [pinnedObject.PROJ]);
 
-  const location = useLocation();
-
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
       projectFilterState.companyIds?.length > 0 ||
@@ -671,10 +687,7 @@ function ProjectsTableStack({ onApplyFilters,
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
       projectFilterState.rndPotential?.length > 0;
-
-
     let projectOptions = {};
-
     if (shouldFetchWithFiltersProjects) {
       projectOptions = {
         ...(projectFilterState.companyIds?.length > 0 && {
@@ -705,54 +718,23 @@ function ProjectsTableStack({ onApplyFilters,
     }
   }, [projectFilterState, currentState]);
 
-  // useEffect(() => {
-  //   const queryParams = new URLSearchParams(location.search);
-  //   const companyId = queryParams.get("companyId");
-  //   let options = {};
-
-  //   const isFiltersCleared = Object.values(projectFilterState).every(
-  //     (value) =>
-  //       value === null || value === undefined || (Array.isArray(value) && value.length === 0)
-  //   );
-
-  //   if (isFiltersCleared) {
-  //     const savedFilters = localStorage.getItem("projectFilters");
-  //     if (savedFilters) {
-  //       options = JSON.parse(savedFilters);
-  //     }
-  //   } else {
-  //     const savedFilters = localStorage.getItem("projectFilters");
-  //     if (savedFilters) {
-  //       options = JSON.parse(savedFilters);
-  //     } else if (companyId) {
-  //       options = { companyIds: [companyId] }; 
-  //     }
-  //   }
-  //   fetchProjects(options);
-  // }, [projectFilterState, location.search]);
-
-
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
     } else {
-      // toast.error("Please select at least one filter.");
       fetchProjects(filters);
     }
   };
 
   const totalPagesProjects = Math.ceil(filteredRows?.length / itemsPerPage);
   const totalPagesSheets = Math.ceil(projectsSheets?.length / itemsPerPage);
-
   const handleChangePage = (newPage) => {
     setCurrentPageProjects(newPage);
   };
-
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
     setCurrentPageProjects(1);
   };
-
   const currentData = filteredRows?.slice(
     (currentPageProjects - 1) * itemsPerPage,
     currentPageProjects * itemsPerPage
@@ -1233,10 +1215,23 @@ function ProjectsTableStack({ onApplyFilters,
                 ...headerCellStyle,
                 textAlign: "center",
                 width: "100%",
-                height: "calc(96vh - 200px)",
+                height: "calc(101vh - 200px)",
               }}
             >
-
+              {/* <StraightIcon
+                fontSize="small"
+                style={{ color: "#404040", opacity: 0.6, marginRight: -5, fontSize: "17px" }}
+              />
+              <StraightIcon
+                fontSize="small"
+                style={{
+                  color: "#404040",
+                  opacity: 0.6,
+                  marginLeft: -5,
+                  fontSize: "17px",
+                  transform: "rotate(180deg)",
+                }}
+              /> */}
               <ThemeProvider theme={theme}>
                 <DataGrid
                   columns={columns}
