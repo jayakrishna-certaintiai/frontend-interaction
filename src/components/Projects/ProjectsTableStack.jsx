@@ -445,16 +445,32 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     }
   }
   const handleRowClick = (params) => {
-    if (params.field == "projectid") {
-      handleClick(params.row.id);
-    }
+    // Log the full params object to check the structure
+    console.log("Full params object:", params);
+
+    // Find the column where the click happened
+    const clickedColumn = params.columns.field; // Get the clicked column based on columnIndex
+    console.log("Clicked column:", clickedColumn);
+
+    // Check if the clicked column is 'projectcode'
+    // if (clickedColumn && clickedColumn.field === "projectcode" && params.row.projectcode) {
+    console.log("Valid projectcode found:", params.row.projectcode);
+    handleClick(params.row.id); // Proceed with navigation if 'projectcode' is clicked
+    // } else {
+    //   console.log("Not 'projectcode' field or no valid projectcode found, navigation not triggered.");
+    // }
   };
+
   const handleClick = (id) => {
+    console.log("Navigating to project with ID:", id);
+
+    // Perform the navigation logic with the project id
     (async () => {
       await postRecentlyViewed(id, "projects");
       navigate(`/projects/info?projectId=${encodeURIComponent(id)}`);
     })();
   };
+
 
   const handleCellEditStart = () => {
     setShowSaveCancelButtons(true);
