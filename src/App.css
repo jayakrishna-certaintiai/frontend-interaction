@@ -39,13 +39,14 @@
   z-index: 5 !important;
   background-color: #00A398;
   border-radius: 5px;
-  border: 1px solid #f6f6f6;
-  width: 23px; 
-  height: 20px; 
-  padding: 4px; 
+  border: "none";
+  width: 21px; 
+  height: 17px; 
+  padding: 0px; 
   display: flex;
   align-items: center; 
-  justify-content: center; 
+  justify-content: center;
+  margin-top: -20px; 
 }
   .custom-toolbar .MuiCheckbox-root.Mui-checked {
     color: 'red !important',

@@ -22,52 +22,19 @@ import { HiFilter } from "react-icons/hi";
 import ProjectsFilters from "./ProjectsFilters";
 import DownloadModalForm from "../Common/DownloadModalForm";
 import { ClientContext } from "../../context/ClientContext";
-import { useLocation, useNavigate } from "react-router-dom";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 import StraightIcon from '@mui/icons-material/Straight';
-
+import { useNavigate } from "react-router-dom";
 const tableData = {
   columns: [
-    "Project Code",
-    "Project Name",
-    "Account",
-    "Fiscal Year",
-    "SPOC Name",
-    "SPOC Email",
-    "Project Status",
-    "Project Cost - FTE",
-    "Project Cost - Subcon",
-    "Project Cost - Total",
-    "Project Hours - FTE",
-    "Project Hours - Subcon",
-    "Project Hours - Total",
-    "QRE (%) - Potential",
-    "QRE (%) - Adjustment",
-    "QRE (%) - Final",
-    "QRE - FTE",
-    "QRE - Subcon",
-    "QRE - Total",
-    "R&D Credits",
-    "Data Gathering",
-    "Pending Data",
-    "Timesheet Status",
-    "Cost Status - Employee",
-    "Cost Status - Subcon",
-    "Survey - Status",
-    "Survey - Sent Date",
-    "Survey - Reminder Sent Date",
-    "Survey - Response Date",
-    "Interaction - Status",
-    "Technical Interview Status",
-    "Technical Summary Status",
-    "Financial summary Status",
-    "Claims Form Status",
-    "Final Review Status",
-    "Notes",
-    "Last Updated Date",
-    "Last Updated By",
-    "Project Identifier",
+    "Project Code", "Project Name", "Account", "Fiscal Year", "SPOC Name", "SPOC Email", "Project Status", "Project Cost - FTE",
+    "Project Cost - Subcon", "Project Cost - Total", "Project Hours - FTE", "Project Hours - Subcon", "Project Hours - Total",
+    "QRE (%) - Potential", "QRE (%) - Adjustment", "QRE (%) - Final", "QRE - FTE", "QRE - Subcon", "QRE - Total", "R&D Credits",
+    "Data Gathering", "Pending Data", "Timesheet Status", "Cost Status - Employee", "Cost Status - Subcon", "Survey - Status",
+    "Survey - Sent Date", "Survey - Reminder Sent Date", "Survey - Response Date", "Interaction - Status", "Technical Interview Status",
+    "Technical Summary Status", "Financial summary Status", "Claims Form Status", "Final Review Status", "Notes",
+    "Last Updated Date", "Last Updated By", "Project Identifier",
   ],
 };
 const styles = {
@@ -100,7 +67,6 @@ const styles = {
   },
 
 }
-
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -155,57 +121,8 @@ const theme = createTheme({
     },
   },
 });
-function CustomToolbar() {
-  return (
-    <>
-      <Box className="custom-toolbar" sx={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', p: 0.5 }}>
-        <Box sx={{ paddingLeft: "6px", paddingRight: "5px", marginTop: 0, fontWeight: 600, fontSize: '14px', color: '#00A398' }}>MANAGE COLUMNS</Box>
-        <Box sx={{ position: 'relative' }}>
-          <GridToolbarColumnsButton
-            componentsProps={{
-              menu: {
-                sx: {
-                  height: "10px",
-                  width: '150px',
-                  fontSize: '12px',
-                  padding: '4px 8px',
-                },
-              },
-            }}
-            sx={{
-              '& .MuiCheckbox-root': {
-                color: 'red !important',
-                height: '16px',
-                width: '16px',
-                padding: 0,
-              },
-              '& .Mui-checked': {
-                color: 'red !important',
-              },
-            }}
-          />
-        </Box>
-      </Box>
-    </>
-  );
-}
-function ProjectsTableStack({ onApplyFilters,
-  page,
-  documentType = "",
-  data,
-  latestUpdateTime,
-  getSelectedTab,
-  projectsSheets }) {
-  const {
-    projects,
-    fetchProjects,
-    projectFilterState,
-    setCurrentState,
-    currentState,
-    loading,
-    setProjectFilterState,
-    // getProjects,
-    sortParams,
+function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, latestUpdateTime, getSelectedTab, projectsSheets }) {
+  const { projects, fetchProjects, projectFilterState, setCurrentState, currentState, loading, setProjectFilterState, sortParams,
     setSortPrams,
     getProjectsSortParams,
   } = useContext(ProjectContext);
@@ -231,10 +148,8 @@ function ProjectsTableStack({ onApplyFilters,
   const [spockEmail, setSpockEmail] = useState("");
   const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
   const [filterClicked, setFilterClicked] = useState(false);
-  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [activeFilterCount, setActiveFilterCount] = useState(0);
-
   const [dataGatheringOptions, setDataGatheringOptions] = useState([]);
   const [projectStatusOptions, setProjectStatusOptions] = useState([]);
   const [timesheetStatusOptions, setTimesheetStatusOptions] = useState([]);
@@ -348,7 +263,6 @@ function ProjectsTableStack({ onApplyFilters,
     setHighlightedColumn(field); // Highlight the clicked column
     console.log("Highlighted Column Set To:", field);
   };;
-
   useEffect(() => {
     if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
     if (page === "project_details") {
@@ -358,7 +272,6 @@ function ProjectsTableStack({ onApplyFilters,
   }, [sortField, sortOrder, page]);
   const sortRows = (rows) => {
     if (!sortField || !sortOrder) return rows;
-
     return [...rows].sort((a, b) => {
       const fieldA = a[sortField];
       const fieldB = b[sortField];
@@ -380,17 +293,15 @@ function ProjectsTableStack({ onApplyFilters,
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-
-    const normalizedFieldName = fieldName?.toLowerCase()?.trim();
     const normalizedHighlightedColumn = highlightedColumn?.toLowerCase()?.trim();
-    console.log("mappedField", mappedField);
+
     const isActive = mappedField?.toLowerCase() === normalizedHighlightedColumn;
     const iconColor = isActive ? "#FD5707" : "#404040";
-
     let upColor = iconColor;
     let downColor = iconColor;
     let upOpacity = 0.6;
     let downOpacity = 0.6;
+
     if (sortField === mappedField) {
       if (sortOrder === "asc") {
         upColor = "#FD5707";
@@ -403,6 +314,7 @@ function ProjectsTableStack({ onApplyFilters,
         upOpacity = 0.2;
         downOpacity = 0.8;
       }
+      fetchProjects();
     }
     return {
       field: fieldName,
@@ -418,22 +330,22 @@ function ProjectsTableStack({ onApplyFilters,
             fontSize="small"
             style={{
               color: upColor,
-              opacity: upOpacity, // Apply opacity based on sort order
+              opacity: upOpacity,
               marginRight: -5,
               fontSize: "17px",
             }}
-            onClick={() => handleColumnClick(mappedField)} // Pass mappedField on click
+            onClick={() => handleColumnClick(mappedField)}
           />
           <StraightIcon
             fontSize="small"
             style={{
               color: downColor,
-              opacity: downOpacity, // Apply opacity based on sort order
+              opacity: downOpacity,
               marginLeft: -5,
               fontSize: "17px",
               transform: "rotate(180deg)",
             }}
-            onClick={() => handleColumnClick(mappedField)} // Pass mappedField on click
+            onClick={() => handleColumnClick(mappedField)}
           />
         </Box>
       ),
@@ -518,12 +430,10 @@ function ProjectsTableStack({ onApplyFilters,
     };
   });
 
-
   const activeColor = "#404040";
   const inactiveColor = "#ccc";
   let upColor = activeColor;
   let downColor = activeColor;
-
   // Check if the current column is being sorted
   if (sortField === columns) {
     if (sortOrder === "asc") {
@@ -1121,6 +1031,47 @@ function ProjectsTableStack({ onApplyFilters,
     localStorage.setItem("projectFilters", JSON.stringify(newFilters));
   };
 
+  const CustomToolbar = () => {
+    return (
+      <Box
+        className="custom-toolbar"
+        sx={{
+          position: 'absolute',
+          top: '10px',
+          left: '5px',
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          p: 0.5,
+        }}
+      >
+        <GridToolbarColumnsButton
+          componentsProps={{
+            menu: {
+              sx: {
+                height: "10px",
+                width: '150px',
+                fontSize: '12px',
+                padding: '4px 8px',
+              },
+            },
+          }}
+          sx={{
+            '& .MuiCheckbox-root': {
+              color: 'red !important',
+              height: '16px',
+              width: '16px',
+              padding: 0,
+            },
+            '& .Mui-checked': {
+              color: 'red !important',
+            },
+          }}
+        />
+      </Box>
+    );
+  };
 
   return (
     <>
@@ -1189,7 +1140,7 @@ function ProjectsTableStack({ onApplyFilters,
           minRows={20}
         /> */}
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-97px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "14px", marginTop: "-97px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -1238,7 +1189,6 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </Drawer>
         </Box>
-        {/** Add the projects upload modal Open here **/}
         <Box
           sx={{
             flexGrow: 1,
@@ -1251,6 +1201,7 @@ function ProjectsTableStack({ onApplyFilters,
             sx={{
               maxHeight: "75vh",
               // overflowY: "auto",
+              position: 'relative',
               borderTopLeftRadius: "10px",
             }}>
             <div
@@ -1261,20 +1212,6 @@ function ProjectsTableStack({ onApplyFilters,
                 height: "calc(101vh - 200px)",
               }}
             >
-              {/* <StraightIcon
-                fontSize="small"
-                style={{ color: "#404040", opacity: 0.6, marginRight: -5, fontSize: "17px" }}
-              />
-              <StraightIcon
-                fontSize="small"
-                style={{
-                  color: "#404040",
-                  opacity: 0.6,
-                  marginLeft: -5,
-                  fontSize: "17px",
-                  transform: "rotate(180deg)",
-                }}
-              /> */}
               <ThemeProvider theme={theme}>
                 <DataGrid
                   columns={columns}
@@ -1288,10 +1225,11 @@ function ProjectsTableStack({ onApplyFilters,
                   onRowClick={handleRowClick}
                   experimentalFeatures={{ newEditingApi: true }}
                   slots={{
-                    toolbar: CustomToolbar, // Add the custom toolbar
+                    toolbar: CustomToolbar,
                   }}
                   density="compact"
                   sx={{
+                    backgroundColor: "white",
                     "& .MuiDataGrid-columnHeader": {
                       position: "sticky",
                       left: 0,
@@ -1310,10 +1248,10 @@ function ProjectsTableStack({ onApplyFilters,
                       },
                     },
                     '& .MuiDataGrid-columnMenu': {
-                      width: '150px', // Decrease dropdown width
-                      fontSize: '12px', // Decrease font size of items in dropdown
+                      width: '150px',
+                      fontSize: '12px',
                       '& .MuiMenuItem-root': {
-                        padding: '6px 8px', // Decrease padding inside menu items
+                        padding: '6px 8px',
                       },
                     },
                   }}

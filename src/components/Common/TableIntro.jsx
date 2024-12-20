@@ -147,7 +147,7 @@ function TableIntro({
     companyStyle: {
       fontSize: "13px",
       color: "#9F9F9F",
-      ml: 2,
+      ml: 1.8,
       fontWeight: 500,
       // mb: -5,
       mt: 0.5,
