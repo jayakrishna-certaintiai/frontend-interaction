@@ -65,7 +65,9 @@ const styles = {
     backgroundColor: "red !important",
     color: "white!important",
   },
-
+  redText: {
+    color: "red",
+  },
 }
 const styleConstants = {
   filterDownloadStyle: {
@@ -350,8 +352,19 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           />
         </Box>
       ),
-      cellClassName: (params) =>
-        editFields[params.id]?.[params.field] ? "edited-cell" : "",
+      renderCell: (params) => {
+        if (params.field === "projectname" || params.field === "account" || params.field === "projectcode") {
+          return (
+            <Typography className='value-text' sx={{
+              color: "#00A398", textDecoration: "underline", fontSize: "13px", lineHeight: 1, // Adjust line height to control the vertical spacing
+              marginBottom: "0"
+            }}>
+              {params.value}
+            </Typography>
+          );
+        }
+        return params.value;
+      },
       ...(mappedField && {
         renderEditCell: (params) => {
           let options = [];
