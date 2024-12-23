@@ -444,22 +444,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       downColor = inactiveColor;
     }
   }
-  const handleRowClick = (params) => {
-    // Log the full params object to check the structure
-    console.log("Full params object:", params);
-
-    // Find the column where the click happened
-    const clickedColumn = params.columns.field; // Get the clicked column based on columnIndex
-    console.log("Clicked column:", clickedColumn);
-
-    // Check if the clicked column is 'projectcode'
-    // if (clickedColumn && clickedColumn.field === "projectcode" && params.row.projectcode) {
-    console.log("Valid projectcode found:", params.row.projectcode);
-    handleClick(params.row.id); // Proceed with navigation if 'projectcode' is clicked
-    // } else {
-    //   console.log("Not 'projectcode' field or no valid projectcode found, navigation not triggered.");
-    // }
-  };
 
   const handleClick = (id) => {
     console.log("Navigating to project with ID:", id);
@@ -471,6 +455,17 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     })();
   };
 
+  const handleRowClick = (params) => {
+    // Log the full params object to check the structure
+    console.log("Full params object:", params);
+    console.log("params.columns[0].field", params.field);
+
+    if (params.field === "projectcode" || params.field === "projectname") {
+      handleClick(params.row.id);
+    } else {
+      console.log("Not 'projectcode' field or no valid projectcode found, navigation not triggered.");
+    }
+  };
 
   const handleCellEditStart = () => {
     setShowSaveCancelButtons(true);
@@ -1238,7 +1233,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
                   processRowUpdate={processRowUpdate}
                   // onProcessRowUpdateError={handleProcessRowUpdateError}
                   onCellEditStart={handleCellEditStart}
-                  onRowClick={handleRowClick}
+                  onCellClick={handleRowClick}
                   experimentalFeatures={{ newEditingApi: true }}
                   slots={{
                     toolbar: CustomToolbar,
