@@ -169,6 +169,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const [highlightedColumn, setHighlightedColumn] = useState(null);
   const initialRows = projects?.map((row) => ({
     id: row.projectId,
+    companyid: row.companyId,
     projectcode: row.projectCode,
     projectname: row.projectName || "",
     account: row.companyName || "",
@@ -434,7 +435,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const inactiveColor = "#ccc";
   let upColor = activeColor;
   let downColor = activeColor;
-  // Check if the current column is being sorted
   if (sortField === columns) {
     if (sortOrder === "asc") {
       downColor = "#FD5707";
@@ -445,25 +445,24 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     }
   }
 
-  const handleClick = (id) => {
-    console.log("Navigating to project with ID:", id);
-
-    // Perform the navigation logic with the project id
+  const handleProjectClick = (id) => {
     (async () => {
       await postRecentlyViewed(id, "projects");
       navigate(`/projects/info?projectId=${encodeURIComponent(id)}`);
     })();
   };
-
+  const handleCompanyClick = (companyid) => {
+    (async () => {
+      await postRecentlyViewed(companyid, "company");
+      navigate(`/accounts/info?companyId=${encodeURIComponent(companyid)}`);
+    })();
+  };
   const handleRowClick = (params) => {
-    // Log the full params object to check the structure
-    console.log("Full params object:", params);
-    console.log("params.columns[0].field", params.field);
-
     if (params.field === "projectcode" || params.field === "projectname") {
-      handleClick(params.row.id);
-    } else {
-      console.log("Not 'projectcode' field or no valid projectcode found, navigation not triggered.");
+      handleProjectClick(params.row.id);
+    }
+    else if (params.field === "account") {
+      handleCompanyClick(params.row.companyid);
     }
   };
 
