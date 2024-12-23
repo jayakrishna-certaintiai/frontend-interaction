@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -19,25 +19,48 @@ import ContactAddModal from "../../components/Contacts/ContactAddModal";
 import { EmployeeContext } from "../../context/EmployeeContext";
 import { HiFilter } from "react-icons/hi";
 import ContactFilters from "../../components/Contacts/ContactFilters";
-import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 
 const tableData = {
-  columns: ["Employee ID", "Name", "Employment Type", "Employee Title", "Account"],
+
+  columns: ["Employee ID", "Name", "Employement Type", "Employee Title", "Account"],
+
+  rows: [
+    {
+      id: 1,
+      name: "Adam Smith",
+      title: "Finance Head",
+      role: "Finance Head",
+      company: "Apple Inc.",
+      phone: "(336) 222-7000",
+      emailAddress: "adam.smith@apple.com",
+      rndExpense: "$ 12,213.59",
+    },
+    // ...add more rows as needed
+  ],
 };
-const employmentTypeOptions = ["FTE", "Subcon", "Etc"]; // Dropdown options
-const headerCellStyle = {
-  fontSize: "13px",
-  borderRight: "1px solid #ddd",
-  borderLeft: "1px solid #ddd",
-  whiteSpace: "nowrap",
-  py: 0.8,
-  textAlign: "left",
-  position: "sticky",
-  top: 0,
-  zIndex: 10,
-  backgroundColor: "#ececec",
-  cursor: "pointer",
-};
+// const tableData2 = {
+//   columns: ["Sheet ID", "Sheet Name", "Related To", "Uploaded By", "Uploaded On", "Status", "Note"],
+//   rows: [
+//     {
+//       sheetID: "SH_0001",
+//       sheetName: "Employees Sheet",
+//       relatedTo: "Employees",
+//       UploadedBy: "Manisha",
+//       UploadedOn: "19/08/2024 1:06:04",
+//       Status: "Uploaded",
+//       Note: "Uploaded successfully"
+//     },
+//     {
+//       sheetID: "SH_0002",
+//       sheetName: "infotech_Sheet",
+//       relatedTo: "Wages",
+//       UploadedBy: "Manisha",
+//       UploadedOn: "12/08/2024 1:06:04",
+//       Status: "Uploaded",
+//       Note: "Uploaded successfully"
+//     },
+//   ],
+// };
 const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
@@ -52,28 +75,11 @@ const styleConstants = {
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,
+    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
-function CustomToolbar({ onColumnsClick }) {
-  return (
-    <Box sx={{ display: 'flex', justifyContent: 'flex-start', p: 1 }}>
-      <GridToolbarColumnsButton onClick={onColumnsClick} />
-    </Box>
-  );
-}
+
 function Contacts(page, documentType = "", onApplyFilters) {
-  const {
-    contactData,
-    fetchContactData,
-    contactFilterState,
-    setIsContactFilterApplied,
-    setCurrentState,
-    currentState,
-    loading,
-    setContactFilterState,
-    triggerContactClearFilters,
-  } = useContext(ContactContext);
   const { pinnedObject } = usePinnedData();
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
@@ -87,76 +93,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
   // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [sortField, setSortField] = useState(null);
-  const [sortOrder, setSortOrder] = useState(null);
-  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
-  const [editFields, setEditFields] = useState({});
-  const [editedValues, setEditedValues] = useState({});
-
-  const initialRows = contactData?.map((row) => ({
-    id: row.employeeId,
-    name: row.firstName || "",
-    employeeid: row.employeeId,
-    employmenttype: row?.employementType || "",
-    employeeTitle: row.employeeTitle || "",
-    account: row.companyName || "",
-  }));
-
-  // State to manage rows
-  const [rows, setRows] = useState(initialRows);
-
-  const columns = tableData.columns.map((col) => {
-    const fieldName = col.toLowerCase().replace(/\s+/g, "");
-
-    return {
-      field: fieldName,
-      headerName: col,
-      width: 200,
-      editable: true,
-      sortable: false,
-      cellClassName: (params) =>
-        editFields[params.id]?.[params.field] ? "edited-cell" : "",
-      ...(fieldName === "employmenttype" && {
-        renderEditCell: (params) => (
-          <Select
-            value={params.value || ""}
-            onChange={(event) => {
-              const newValue = event.target.value;
-              params.api.setEditCellValue(
-                { id: params.id, field: params.field, value: newValue },
-                event
-              );
-            }}
-            fullWidth
-          >
-            {employmentTypeOptions.map((option) => (
-              <MenuItem key={option} value={option}>
-                {option}
-              </MenuItem>
-            ))}
-          </Select>
-        ),
-      }),
-    };
-  });
-  const handleCellEditStart = () => {
-    setShowSaveCancelButtons(true);
-  };
-
-  const processRowUpdate = (newRow, oldRow) => {
-    const updatedFields = {
-      ...editFields,
-      [newRow.id]: { ...editFields[newRow.id], ...newRow },
-    };
-    setEditFields(updatedFields);
-
-    const updatedRows = rows.map((row) =>
-      row.id === newRow.id ? { ...row, ...newRow } : row
-    );
-    setRows(updatedRows);
-
-    return newRow;
-  };
 
   //000000000000000000000000
   // const employeeNavs = [
@@ -164,11 +100,21 @@ function Contacts(page, documentType = "", onApplyFilters) {
   //   { name: "Uploaded Sheets", isAuth: true }
   // ];
   const [selectedTab, setSelectedTab] = useState("All Employees");
+  const {
+    contactData,
+    fetchContactData,
+    contactFilterState,
+    setIsContactFilterApplied,
+    setCurrentState,
+    currentState,
+    loading,
+    setContactFilterState,
+    triggerContactClearFilters,
+  } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Employees": false,
     "Recently Viewed": false,
   });
-  console.log("contactData", contactData);
 
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
   const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
@@ -234,6 +180,19 @@ function Contacts(page, documentType = "", onApplyFilters) {
   //   }
   // };
 
+  const clearFilters = () => {
+    if (page === "Employees") {
+      setContactFilterState({
+        companyId: [],
+        company: [],
+        employeeTitles: [],
+        phones: [],
+      });
+      onApplyFilters({});
+      triggerContactClearFilters();
+      setIsContactFilterApplied(false);
+    }
+  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -452,21 +411,22 @@ function Contacts(page, documentType = "", onApplyFilters) {
         }
       });
       handleEmployeeUploadClose();
-      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "employees uploaded successfully");
     } catch (error) {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload employees sheet.");
+    } finally {
+      fetchEmployeesSheets();
     }
   };
 
   const handleUploadwages = async (values) => {
-    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/wages-upload`;
+    const apiUrl = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/${values.companyId}/upload-payroll-sheet`;
     const data = {
       companyId: values.companyId,
-      wages: values.file,
+      payroll: values.file,
     };
     toast.loading("Uploading wages sheet....");
     try {
@@ -479,23 +439,23 @@ function Contacts(page, documentType = "", onApplyFilters) {
         }
       });
       handleEmployeeUploadClose();
-      fetchEmployeesSheets();
       toast.dismiss();
       toast.success(response?.data?.message || "wages uploaded successfully");
     } catch (error) {
       console.error(error);
       toast.dismiss();
       toast.error(error?.response?.data?.message || "Failed to upload wages sheet.");
+    } finally {
+      fetchEmployeesSheets();
     }
   };
 
   const handleSubmit = (values) => {
-    console.log("values :", values);
-    // if (values.uploadFor === 'Employee') {
-    handleUploadEmployee(values);
-    // } else if (values.uploadFor === 'Wages') {
-    //   handleUploadwages(values);
-    // }
+    if (values.documentType === 'Employees') {
+      handleUploadEmployee(values);
+    } else if (values.documentType === 'Wages') {
+      handleUploadwages(values);
+    }
   };
 
   const handleFilterClick = () => {
@@ -512,27 +472,8 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const handleFilterClose = () => {
     setFilterPanelOpen(false);
   };
-  const handleColumnClick = (column) => {
-    if (sortField === column) {
-      if (sortOrder === "asc") {
-        setSortOrder("dsc");
-      } else if (sortOrder === "dsc") {
-        setSortOrder(null);
-        setSortField(null);
-      } else {
-        setSortOrder("asc");
-      }
-    } else {
-      setSortField(column);
-      setSortOrder("asc");
-    }
-  };
-  // const rows = data?.map((item, index) => ({
-  //   id: item.id || index,
-  //   ...item,
-  // }));
-  // console.log("rows", data);
-  console.log('Filtered Rows:', filteredRows);
+
+
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchContactData(filters);
@@ -553,46 +494,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
     return count;
   };
 
-  useEffect(() => {
-    console.log("Table Data Columns:", tableData.columns);
-    console.log("Rows:", rows);
-  }, [tableData, rows]);
-  console.log('Rows:', rows);
-  console.log('Contact Data:', contactData);
-
-
-  const handleSave = async () => {
-    const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem(
-      "userid"
-    )}/0/edit-project`;
-    const data = { editFields };
-
-    try {
-      const response = await axios.post(apiUrl, JSON.stringify(data), {
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token_obj.accessToken}`,
-        },
-      });
-
-      if (response?.data?.success) {
-        fetchContactData();
-      } else {
-        console.error("API call unsuccessful:", response?.data);
-      }
-
-      setEditFields({});
-      setShowSaveCancelButtons(false);
-    } catch (error) {
-      console.error("Error saving changes:", error);
-    }
-  };
-
-  const handleCancel = () => {
-    fetchContactData(); // Reset to initial data
-    setEditFields({});
-    setShowSaveCancelButtons(false);
-  };
 
   return (
     <>
@@ -723,45 +624,17 @@ function Contacts(page, documentType = "", onApplyFilters) {
                     borderTopLeftRadius: "20px",
                   }}
                 >
-                  <div
-                    style={{
-                      ...headerCellStyle,
-                      textAlign: "center",
-                      width: "100%",
-                      // height: rows?.length ? 0 : "auto",
-                    }}
-                  >
-                    <DataGrid
-                      columns={columns}
-                      rows={initialRows}
-                      hideFooter
-                      loading={false}
-                      disableColumnResize={true}
-                      processRowUpdate={processRowUpdate}
-                      // onProcessRowUpdateError={handleProcessRowUpdateError}
-                      onCellEditStart={handleCellEditStart}
-                      experimentalFeatures={{ newEditingApi: true }}
-                      components={{
-                        NoRowsOverlay: () => null,
-                      }}
-                      slots={{
-                        toolbar: () => (
-                          <CustomToolbar onColumnsClick={handleColumnClick} />
-                        ),
-                      }}
-                    // sx={{
-                    //   "& .MuiDataGrid-columnHeaders": {
-                    //     backgroundColor: "green !important",
-                    //     color: "white !important",
-                    //     fontWeight: "bold",
-                    //   },
-                    //   "& .MuiDataGrid-cell": {
-                    //     backgroundColor: "#FFCDD2",
-                    //     color: "#000",
-                    //   },
-                    // }}
-                    />
-                  </div>
+                  <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                    {/* <TableHeader tableData={tableData} page="contacts" data={currentData} /> */}
+                    <TableHeader tableData={tableData} page="contacts" />
+                    {!loading && (
+                      <ContactsTableBody
+                        data={currentData}
+                        currentPage={currentPage}
+                        itemsPerPage={itemsPerPage}
+                      />
+                    )}
+                  </Table>
                   {loading && (
                     <div
                       style={{
@@ -774,7 +647,7 @@ function Contacts(page, documentType = "", onApplyFilters) {
                       <CircularProgress sx={{ color: "#00A398" }} />
                     </div>
                   )}
-                  {rows?.length === 0 && (
+                  {currentData?.length === 0 && (
                     <div
                       style={{
                         display: "flex",
@@ -783,44 +656,19 @@ function Contacts(page, documentType = "", onApplyFilters) {
                         minHeight: "380px",
                       }}
                     >
-                      {/* No Employees found. */}
+                      No Employees found.
                     </div>
                   )}
                 </TableContainer>
               )}
+              {/* <CustomPagination
+                currentPage={currentPage}
+                totalPages={totalPages}
+                changePage={handleChangePage}
+                changeItemsPerPage={handleChangeItemsPerPage}
+                minRows={20}
+              /> */}
             </Box>
-            {showSaveCancelButtons && (
-              <Box
-                sx={{
-                  position: "fixed",
-                  bottom: 0,
-                  marginTop: -4,
-                  left: 0,
-                  width: "100%",
-                  display: "flex",
-                  gap: 2,
-                  justifyContent: "center",
-                  bgcolor: "background.paper",
-                  py: 1,
-                  boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
-                }}
-              >
-                <Button
-                  variant="contained"
-                  onClick={handleCancel}
-                  sx={{ bgcolor: "#9F9F9F", height: "2em", width: "5.5em", "&:hover": { bgcolor: "#9F9F9F" } }}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  variant="contained"
-                  onClick={handleSave}
-                  sx={{ bgcolor: "#00A398", height: "2em", "&:hover": { bgcolor: "#00A398" } }}
-                >
-                  Save
-                </Button>
-              </Box>
-            )}
           </Paper>
         )}
       </Box>

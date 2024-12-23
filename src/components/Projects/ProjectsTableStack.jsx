@@ -356,7 +356,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         if (params.field === "projectname" || params.field === "account" || params.field === "projectcode") {
           return (
             <Typography className='value-text' sx={{
-              color: "#00A398", textDecoration: "underline", fontSize: "13px", lineHeight: 1, // Adjust line height to control the vertical spacing
+              color: "#00A398", textDecoration: "underline", fontSize: "13px", lineHeight: 2.5,
               marginBottom: "0"
             }}>
               {params.value}
@@ -1163,7 +1163,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           minRows={20}
         /> */}
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "14px", marginTop: "-97px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "14px", marginTop: "-85px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -1276,6 +1276,10 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
                       '& .MuiMenuItem-root': {
                         padding: '6px 8px',
                       },
+                    },
+                    "& .MuiDataGrid-footerContainer": {
+                      backgroundColor: "#ececec",
+                      mt: "-10px"
                     },
                   }}
                 />
