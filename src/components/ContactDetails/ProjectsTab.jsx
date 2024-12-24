@@ -202,6 +202,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
           </Table>
         </TableContainer>
       </Box>
+      
     </>
   );
 }

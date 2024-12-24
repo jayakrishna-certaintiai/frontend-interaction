@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Box from '@mui/material/Box';
 
-const EditMultiLineText = ({ value, editable, inputRef }) => {
+const EditMultiLineText = ({ value, editable, inputRef="" }) => {
     return (
         <Box
             component="div"
