@@ -165,10 +165,12 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const [interactionStatusOptions, setInteractionStatusOptions] = useState([]);
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
-  const [highlightedFields, setHighlightedFields] = useState({});
+  const [highlightedRows, setHighlightedRows] = useState({});
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editFields, setEditFields] = useState({});
   const [highlightedColumn, setHighlightedColumn] = useState(null);
+  const [editedCells, setEditedCells] = useState([]);
+  const [editedValues, setEditedValues] = useState({});
   const initialRows = projects?.map((row) => ({
     id: row.projectId,
     companyid: row.companyId,
@@ -293,6 +295,18 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     setRows(sortedRows);
   }, [sortField, sortOrder]);
   const nonEditableFields = ["projectCode", "projectName", "companyName", "fiscalYear", "s_total_project_cost", "s_total_hours", "rndPotential"];
+  const handleEditValueChange = (event, params) => {
+    const newValue = event.target.value;
+    setEditedValues((prev) => ({
+      ...prev,
+      [`${params.id}-${params.field}`]: newValue, // Only update the specific cell's edited value
+    }));
+
+    // Update the cell value in the DataGrid directly
+    params.api.setEditCellValue({ id: params.id, field: params.field, value: newValue }, event);
+  };
+
+  // Define columns
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
@@ -319,6 +333,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       }
       fetchProjects();
     }
+
     return {
       field: fieldName,
       headerName: col,
@@ -353,17 +368,44 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         </Box>
       ),
       renderCell: (params) => {
-        if (params.field === "projectname" || params.field === "account" || params.field === "projectcode") {
+        const isEditingCell = editedCells.some(
+          (cell) => cell.rowId === params.row.id && cell.field === params.field
+        );
+        const cellStyle = {
+          backgroundColor: isEditingCell ? "#FBCEB1" : "transparent",
+          padding: "0px",
+        };
+
+        // When rendering the cell, show the edited value if it exists
+        const displayValue = editedValues[`${params.id}-${params.field}`] || params.value;
+
+        if (
+          params.field === "projectname" ||
+          params.field === "account" ||
+          params.field === "projectcode"
+        ) {
           return (
-            <Typography className='value-text' sx={{
-              color: "#00A398", textDecoration: "underline", fontSize: "13px", lineHeight: 2.5,
-              marginBottom: "0"
-            }}>
-              {params.value}
+            <Typography
+              className="value-text"
+              sx={{
+                color: "#00A398",
+                textDecoration: "underline",
+                fontSize: "13px",
+                lineHeight: 2.5,
+                marginBottom: "0",
+                ...cellStyle,
+              }}
+            >
+              {displayValue}
             </Typography>
           );
         }
-        return params.value;
+
+        return (
+          <div style={cellStyle}>
+            {displayValue}
+          </div>
+        );
       },
       ...(mappedField && {
         renderEditCell: (params) => {
@@ -405,31 +447,21 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
             default:
               break;
           }
+
           if (options.length === 0) {
             return (
               <TextField
-                value={params.value || ""}
-                onChange={(event) => {
-                  const newValue = event.target.value;
-                  params.api.setEditCellValue(
-                    { id: params.id, field: params.field, value: newValue },
-                    event
-                  );
-                }}
+                value={editedValues[`${params.id}-${params.field}`] || params.value || ""}
+                onChange={(event) => handleEditValueChange(event, params)}
                 fullWidth
               />
             );
           }
+
           return (
             <Select
-              value={params.value || ""}
-              onChange={(event) => {
-                const newValue = event.target.value;
-                params.api.setEditCellValue(
-                  { id: params.id, field: params.field, value: newValue },
-                  event
-                );
-              }}
+              value={editedValues[`${params.id}-${params.field}`] || params.value || ""}
+              onChange={(event) => handleEditValueChange(event, params)}
               fullWidth
             >
               {options.map((option) => (
@@ -478,14 +510,31 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       handleCompanyClick(params.row.companyid);
     }
   };
+  console.log("highlightedrows", highlightedRows);
 
-  const handleCellEditStart = () => {
+  const handleCellEditStart = (params) => {
+    console.log("Editing started for row ID:", params.id, "Field:", params.field);
     setShowSaveCancelButtons(true);
+
+    // Add the edited cell to the list (ensure it's an array)
+    setEditedCells((prev) => [...prev, { rowId: params.id, field: params.field }]);
+
+    // Set the initial edited value for the cell if it's not already set
+    if (!editedValues[`${params.id}-${params.field}`]) {
+      setEditedValues((prev) => ({
+        ...prev,
+        [`${params.id}-${params.field}`]: params.value,
+      }));
+    }
   };
+
+
 
   const processRowUpdate = (newRow, oldRow) => {
     const { id } = newRow;
-    const editedFields = Object.keys(newRow).filter((key) => newRow[key] !== oldRow[key]);
+    const editedFields = Object.keys(newRow).filter(
+      (key) => newRow[key] !== oldRow[key]
+    );
 
     if (editedFields.length > 0) {
       const updatedFields = {};
@@ -496,23 +545,30 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           updatedFields[backendField] = newRow[field];
         }
       });
+
       if (Object.keys(updatedFields).length > 0) {
-        setEditFields((prev) => {
-          return {
-            ...prev,
-            [id]: {
-              ...prev[id],
-              ...updatedFields,
-            },
-          };
-        });
+        setEditFields((prev) => ({
+          ...prev,
+          [id]: {
+            ...prev[id],
+            ...updatedFields,
+          },
+        }));
       }
-      setRows((prevRows) => {
-        return prevRows.map((row) =>
+
+      setRows((prevRows) =>
+        prevRows.map((row) =>
           row.id === id ? { ...row, ...newRow } : row
-        );
-      });
+        )
+      );
     }
+
+    // Remove highlight after processing
+    setHighlightedRows((prev) => ({
+      ...prev,
+      [id]: false,
+    }));
+
     return newRow;
   };
 
@@ -538,6 +594,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       }
 
       setEditFields({});
+      setEditedCells([]);
+      setEditedValues({});
       setShowSaveCancelButtons(false);
     } catch (error) {
       console.error("Error saving changes:", error);
@@ -568,6 +626,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const handleCancel = () => {
     fetchProjects();
     setEditFields({});
+    setEditedCells([]);
+    setEditedValues({});
     setShowSaveCancelButtons(false);
   };
   const projectNavs = [
@@ -1265,10 +1325,10 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
                       backgroundColor: "white",
                       borderRight: "1px solid #ccc",
                     },
-                    "& .MuiDataGrid-row": {
-                      "&:not(:last-child)": {
-                        borderBottom: "1px solid #ccc",
-                      },
+                    '& .MuiDataGrid-row': {
+                      backgroundColor: (params) =>
+                        highlightedRows[params.id] ? '#FFCDD2' : 'inherit', // Red background for edited rows
+                      transition: 'background-color 0.3s',
                     },
                     '& .MuiDataGrid-columnMenu': {
                       width: '150px',
