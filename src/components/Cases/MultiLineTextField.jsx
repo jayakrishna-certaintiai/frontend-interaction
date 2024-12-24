@@ -19,7 +19,18 @@ const MultiLineTextField = ({ onChange, value }) => {
                 value={value}
                 onChange={onChange}
                 width="100%"
-                sx={{ backgroundColor: "#29B1A81A" }}
+                sx={{ backgroundColor: "#29B1A81A", color: "black" }}
+                disabled={true}
+                InputProps={{
+                    style: {
+                        color: "black", // Text color
+                    },
+                }}
+                InputLabelProps={{
+                    style: {
+                        color: "black", // Label color (if needed)
+                    },
+                }}
             />
         </Box>
     )

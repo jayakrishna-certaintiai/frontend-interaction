@@ -42,6 +42,8 @@ import { formatFyscalYear } from "../../../utils/helper/FormatFiscalYear";
 import TechSummaryIcon from "./TechSummaryModal/TechSummaryIcon";
 import TechnicalSummary from "../TechnicalSummaryTab/TechnicalSummary";
 import TechSummaryModal from "./TechSummaryModal/TechSummaryModal";
+import SurveysIcon from "./SurveysModal/SurveysIcon";
+import SurveyModal from "./SurveysModal/SurveyModal";
 // import TechSummaryIcon from "./TechSummaryIcon";
 
 
@@ -181,20 +183,19 @@ const tableData = {
   columns: [
     "Project ID",
     "Project Name",
-    "Project Code",
-    "SPOC Name",
-    "SPOC Email",
-    "Information",
-    "Project Status",
+    "References",
+    "Project Cost - Total",
     "Project Cost - FTE",
     "Project Cost - Subcon",
-    "Project Cost - Total",
-    "Project Hours - FTE",
-    "Project Hours - Subcon",
-    "Project Hours - Total",
     "QRE (%) - Potential",
     "QRE (%) - Adjustment",
     "QRE (%) - Final",
+    "SPOC Name",
+    "SPOC Email",
+    "Project Status",
+    "Project Hours - FTE",
+    "Project Hours - Subcon",
+    "Project Hours - Total",
     "QRE - FTE",
     "QRE - Subcon",
     "QRE - Total",
@@ -271,11 +272,11 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
         sortField = "projectName";
         break;
       case "Project ID":
-        sortField = "projectId";
-        break;
-      case "Project Code":
         sortField = "projectCode";
         break;
+      // case "Project Code":
+      //   sortField = "projectCode";
+      //   break;
       case "Account":
         sortField = "companyName";
         break;
@@ -684,6 +685,10 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
     setShowTechSummary(false);
   };
 
+  const handleSurveyClose = () => {
+    setShowSurveys(false);
+  };
+
   const countActiveFilters = () => {
     let count = 0;
     if (projectFilterState?.company?.length > 0) count += 1;
@@ -838,6 +843,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   return (
     <>
       <TechSummaryModal open={showTechSummary} textFieldRef={textFieldRef} handleClose={handleTechSummaryClose} projectId={selectedProjectId} />
+      <SurveyModal open={showSurveys} handleClose={handleSurveyClose} projectId={selectedProjectId} />
       <CaseAddProjectModal
         open={open}
         company={company}
@@ -1076,33 +1082,37 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                       >
                         <DataProjectTableCell
                           id={row?.projectId}
-                          // name={`${row?.projectCode || ""}`}
-                          name={`${row?.projectId || ""}`}
+                          name={`${row?.projectCode || ""}`}
+                        // name={`${row?.projectId || ""}`}
                         />
                         <ProjectTableCell
                           id={row?.projectId}
                           name={`${row?.projectName}`}
                         />
-                        <DataProjectTableCell
-                          id={row?.projectId}
-                          name={`${row?.projectCode || ""}`}
-                        // name={`${row?.projectId || ""}`}
-                        />
-                        {/* <CompanyTableCell id={row?.companyId} name={row?.companyName} /> */}
-                        {/* <TableCell sx={{ ...styles?.cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell> */}
-                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {(row?.spocName || "")}
-                        </TableCell>
-                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {(row?.spocEmail || "")}
-                        </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle }} onClick={() => {
                           setSelectedProjectId(row?.projectId);
                         }}>
-                          <TechSummaryIcon showTechSummary={showTechSummary} setShowTechSummary={setShowTechSummary} />
+                          <Box
+                            sx={{
+                              display: 'flex',
+                              justifyContent: 'space-evenly', // Evenly space the icons
+                              alignItems: 'center',          // Center vertically
+                              width: '100%',                 // Ensure the box takes up the full width
+                            }}
+                          >
+                            <TechSummaryIcon showTechSummary={showTechSummary} setShowTechSummary={setShowTechSummary} />
+                            <SurveysIcon showSurvey={showSurveys} setShowSurvey={setShowSurveys} />
+                          </Box>
                         </TableCell>
+                        {/* <DataProjectTableCell
+                          id={row?.projectId}
+                          name={`${row?.projectCode || ""}`}
+                        // name={`${row?.projectId || ""}`}
+                        /> */}
+                        {/* <CompanyTableCell id={row?.companyId} name={row?.companyName} /> */}
+                        {/* <TableCell sx={{ ...styles?.cellStyle, textAlign: "center" }}>{row?.fiscalYear ? formatFyscalYear(row?.fiscalYear) : ""}</TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_project_status ? row?.s_project_status : ""}
+                          {row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}
                         </TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.s_fte_cost ? formatCurrency(row?.s_fte_cost, "en-US", row?.currency || "USD") : ""}
@@ -1112,19 +1122,6 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         </TableCell> */}
                         <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.s_subcon_cost ? formatCurrency(row?.s_subcon_cost, "en-US", row?.currency || "USD") : ""}
-                        </TableCell>
-                        <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}
-                        </TableCell>
-                        <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_fte_hours ? row?.s_fte_hours : ""}
-                        </TableCell>
-                        <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_subcon_hours ? row?.s_subcon_hours : ""}
-                        </TableCell>
-                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "right" }}>
-                          {(row?.s_total_hours || "")}
-
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "right" }}>
                           {row?.rndPotential !== null & row?.rndPotential !== undefined
@@ -1142,6 +1139,29 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "right" }}>
                           {(row?.rndFinal !== null & row?.rndFinal !== undefined) ? parseFloat(row?.rndFinal).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : ""}
                         </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {(row?.spocName || "")}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
+                          {(row?.spocEmail || "")}
+                        </TableCell>
+                        
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_project_status ? row?.s_project_status : ""}
+                        </TableCell>
+                        
+                        
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_fte_hours ? row?.s_fte_hours : ""}
+                        </TableCell>
+                        <TableCell sx={styles?.cellCurrencyStyle}>
+                          {row?.s_subcon_hours ? row?.s_subcon_hours : ""}
+                        </TableCell>
+                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "right" }}>
+                          {(row?.s_total_hours || "")}
+
+                        </TableCell>
+                        
 
 
                         {/* <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "left" }}>
@@ -1181,7 +1201,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         <TableCell sx={styles?.cellCurrencyStyle}>{row?.surveySentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>{row?.reminderSentDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
                         <TableCell sx={styles?.cellCurrencyStyle}>{row?.surveyResponseDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
-                        
+
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {row?.s_interaction_status || ""}
                         </TableCell>

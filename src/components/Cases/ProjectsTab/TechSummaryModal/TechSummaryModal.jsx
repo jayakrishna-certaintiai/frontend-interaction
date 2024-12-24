@@ -115,7 +115,7 @@ const styles = {
     },
 };
 
-const TechSummaryModal = ({ open, handleClose, projectId, technicalSummaryId, textFieldRef }) => {
+const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
     const [isVisible, setIsVisible] = useState(open);
     
     useEffect(() => {
@@ -131,7 +131,7 @@ const TechSummaryModal = ({ open, handleClose, projectId, technicalSummaryId, te
     return isVisible && (
         <Modal open={open} onClose={handleClose}
             sx={styles.modalStyle}
-            id="update-modal">
+            id="update-modal" >
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
                     <IconButton onClick={handleClose} sx={{ position: "absolute", top: "5px", right: "5px" }} aria-label="close">
