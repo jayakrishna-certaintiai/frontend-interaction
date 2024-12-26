@@ -168,52 +168,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const [highlightedRows, setHighlightedRows] = useState({});
   const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editFields, setEditFields] = useState({});
-  const [highlightedColumn, setHighlightedColumn] = useState(null);
   const [editedCells, setEditedCells] = useState([]);
   const [editedValues, setEditedValues] = useState({});
-  const initialRows = projects?.map((row) => ({
-    id: row.projectId,
-    companyid: row.companyId,
-    projectcode: row.projectCode,
-    projectname: row.projectName || "",
-    account: row.companyName || "",
-    fiscalyear: row?.fiscalYear || "",
-    spocname: row.spocName || "",
-    spocemail: row.spocEmail || "",
-    projectstatus: row.s_project_status,
-    projectcostfte: row?.s_fte_cost || "",
-    projectcostsubcon: row.s_subcon_cost || "",
-    projectcosttotal: row.s_total_project_cost || "",
-    projecthoursfte: row.s_fte_hours,
-    projecthourssubcon: row.s_subcon_hours,
-    projecthourstotal: row.s_total_hours,
-    qrepotential: row.rndPotential,
-    qreadjustment: row.s_rnd_adjustment,
-    qrefinal: row.rndFinal,
-    qrefte: row.s_fte_qre_cost,
-    qresubcon: row.s_subcon_qre_cost,
-    qretotal: row.s_qre_cost,
-    rdcredits: row.s_rd_credits,
-    datagathering: row.s_data_gathering,
-    pendingdata: row.s_pending_data,
-    timesheetstatus: row.s_timesheet_status,
-    coststatusemployee: row.s_fte_cost_status,
-    coststatussubcon: row.s_subcon_cost_status,
-    surveystatus: row.surveyStatus,
-    surveysentdate: row.surveySentDate,
-    surveyremindersentdate: row.reminderSentDate,
-    surveyresponsedate: row.surveyResponseDate,
-    interactionstatus: row.s_interaction_status,
-    technicalinterviewstatus: row.s_technical_interview_status,
-    technicalsummarystatus: row.s_technical_summary_status,
-    financialsummarystatus: row.s_financial_summary_status,
-    claimsformstatus: row.s_claims_form_status,
-    finalreviewstatus: row.s_final_review_status,
-    notes: row.s_notes,
-    lastupdateddate: row.s_last_updated_timestamp,
-    lastupdatedby: row.s_last_updated_by,
-    projectidentifier: row.projectIdentifier
-  }));
   const fieldNameMapping = {
     projectid: "projectCode",
     projectcode: "projectCode",
@@ -261,20 +217,90 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
-  const [rows, setRows] = useState(initialRows);
-  const handleColumnClick = (field) => {
-    const newSortOrder = sortParams.sortOrder === "asc" ? "dsc" : "asc";
-    setSortPrams({ ...sortParams, sortField: field, sortOrder: newSortOrder });
-    setHighlightedColumn(field); // Highlight the clicked column
-    console.log("Highlighted Column Set To:", field);
-  };;
+  const mappedRows = projects?.map((row) => {
+    const mappedRow = {};
+    Object.keys(fieldNameMapping).forEach((field) => {
+      const mappedField = fieldNameMapping[field];
+      mappedRow[field] = row[mappedField] || "";
+    });
+    mappedRow.id = row.projectId;
+    return mappedRow;
+  });
+  const [rows, setRows] = useState(mappedRows);
+  const handleColumnClick = (col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(mappedField);
+      setSortOrder("asc");
+    }
+  };
   useEffect(() => {
-    if (page === "projects") getProjectsSortParams({ sortField, sortOrder });
-    if (page === "project_details") {
-      const options = {};
+    if (page === "projects") {
+      getProjectsSortParams({ sortField, sortOrder });
+      const options = {
+        sortField,
+        sortOrder
+      };
       fetchProjects(options);
     }
   }, [sortField, sortOrder, page]);
+  const renderSortIcons = (column, index) => {
+    const fieldName = removeSpecialCharsAndLowerCase(column);
+    const mappedField = fieldNameMapping[fieldName];
+    let upColor = activeColor;
+    let downColor = activeColor;
+    let upOpacity = 0.6;
+    let downOpacity = 0.6;
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        upColor = "#FD5707";
+        downColor = inactiveColor;
+        upOpacity = 10.8;
+        downOpacity = 0.8;
+      } else if (sortOrder === "dsc") {
+        upColor = inactiveColor;
+        downColor = "#FD5707";
+        upOpacity = 0.2;
+        downOpacity = 0.8;
+      }
+    }
+
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: upColor,
+            opacity: upOpacity,
+            marginRight: -5,
+            fontSize: "17px",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: downColor,
+            opacity: downOpacity,
+            marginLeft: -5,
+            fontSize: "17px",
+            transform: "rotate(180deg)",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+      </Box>
+    );
+  };
   const sortRows = (rows) => {
     if (!sortField || !sortOrder) return rows;
     return [...rows].sort((a, b) => {
@@ -294,46 +320,22 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     const sortedRows = sortRows(rows);
     setRows(sortedRows);
   }, [sortField, sortOrder]);
-  const nonEditableFields = ["projectCode", "projectName", "companyName", "fiscalYear", "s_total_project_cost", "s_total_hours", "rndPotential"];
+  const nonEditableFields = ["projectCode", "projectName", "companyName", "fiscalYear", "s_total_project_cost", "s_total_hours", "rndPotential", "rndFinal", "s_qre_cost", "surveyStatus", "surveySentDate", "surveyremindersentdate", "surveyResponseDate", "s_last_updated_timestamp", "s_last_updated_by", "projectIdentifier"];
   const handleEditValueChange = (event, params) => {
     const newValue = event.target.value;
     setEditedValues((prev) => ({
       ...prev,
-      [`${params.id}-${params.field}`]: newValue, // Only update the specific cell's edited value
+      [`${params.id}-${params.field}`]: newValue,
     }));
 
-    // Update the cell value in the DataGrid directly
     params.api.setEditCellValue({ id: params.id, field: params.field, value: newValue }, event);
   };
 
-  // Define columns
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    const normalizedHighlightedColumn = highlightedColumn?.toLowerCase()?.trim();
-
-    const isActive = mappedField?.toLowerCase() === normalizedHighlightedColumn;
-    const iconColor = isActive ? "#FD5707" : "#404040";
-    let upColor = iconColor;
-    let downColor = iconColor;
-    let upOpacity = 0.6;
-    let downOpacity = 0.6;
-
-    if (sortField === mappedField) {
-      if (sortOrder === "asc") {
-        upColor = "#FD5707";
-        downColor = "#404040";
-        upOpacity = 10.8;
-        downOpacity = 0;
-      } else if (sortOrder === "dsc") {
-        upColor = "#404040";
-        downColor = "#FD5707";
-        upOpacity = 0.2;
-        downOpacity = 0.8;
-      }
-      fetchProjects();
-    }
-
+    // const normalizedHighlightedColumn = highlightedColumn?.toLowerCase()?.trim();
+    // const isActive = mappedField?.toLowerCase() === normalizedHighlightedColumn;
     return {
       field: fieldName,
       headerName: col,
@@ -344,45 +346,26 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       renderHeader: () => (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {col}
-          <StraightIcon
-            fontSize="small"
-            style={{
-              color: upColor,
-              opacity: upOpacity,
-              marginRight: -5,
-              fontSize: "17px",
-            }}
-            onClick={() => handleColumnClick(mappedField)}
-          />
-          <StraightIcon
-            fontSize="small"
-            style={{
-              color: downColor,
-              opacity: downOpacity,
-              marginLeft: -5,
-              fontSize: "17px",
-              transform: "rotate(180deg)",
-            }}
-            onClick={() => handleColumnClick(mappedField)}
-          />
+          {renderSortIcons(col, mappedField)}
         </Box>
       ),
       renderCell: (params) => {
         const isEditingCell = editedCells.some(
           (cell) => cell.rowId === params.row.id && cell.field === params.field
         );
+        const isFieldEdited = editFields[params.row.id]?.hasOwnProperty(mappedField);
         const cellStyle = {
-          backgroundColor: isEditingCell ? "#FBCEB1" : "transparent",
+          backgroundColor: isEditingCell || isFieldEdited ? "#FBCEB1" : "transparent",
           padding: "0px",
         };
 
-        // When rendering the cell, show the edited value if it exists
         const displayValue = editedValues[`${params.id}-${params.field}`] || params.value;
 
         if (
           params.field === "projectname" ||
           params.field === "account" ||
-          params.field === "projectcode"
+          params.field === "projectcode" ||
+          params.field === ""
         ) {
           return (
             <Typography
@@ -409,6 +392,20 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       },
       ...(mappedField && {
         renderEditCell: (params) => {
+          const handleCellEditStart = () => {
+            setEditedCells((prev) => {
+              const updatedCells = [...prev];
+              const cellIndex = updatedCells.findIndex(
+                (cell) => cell.rowId === params.row.id && cell.field === params.field
+              );
+
+              if (cellIndex === -1) {
+                updatedCells.push({ rowId: params.row.id, field: params.field });
+              }
+              return updatedCells;
+            });
+          };
+
           let options = [];
           switch (fieldName) {
             case "projectstatus":
@@ -447,7 +444,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
             default:
               break;
           }
-
           if (options.length === 0) {
             return (
               <TextField
@@ -457,7 +453,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
               />
             );
           }
-
           return (
             <Select
               value={editedValues[`${params.id}-${params.field}`] || params.value || ""}
@@ -475,7 +470,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       }),
     };
   });
-
   const activeColor = "#404040";
   const inactiveColor = "#ccc";
   let upColor = activeColor;
@@ -489,7 +483,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       downColor = inactiveColor;
     }
   }
-
   const handleProjectClick = (id) => {
     (async () => {
       await postRecentlyViewed(id, "projects");
@@ -510,16 +503,9 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       handleCompanyClick(params.row.companyid);
     }
   };
-  console.log("highlightedrows", highlightedRows);
-
   const handleCellEditStart = (params) => {
-    console.log("Editing started for row ID:", params.id, "Field:", params.field);
     setShowSaveCancelButtons(true);
-
-    // Add the edited cell to the list (ensure it's an array)
     setEditedCells((prev) => [...prev, { rowId: params.id, field: params.field }]);
-
-    // Set the initial edited value for the cell if it's not already set
     if (!editedValues[`${params.id}-${params.field}`]) {
       setEditedValues((prev) => ({
         ...prev,
@@ -528,14 +514,11 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     }
   };
 
-
-
   const processRowUpdate = (newRow, oldRow) => {
     const { id } = newRow;
     const editedFields = Object.keys(newRow).filter(
       (key) => newRow[key] !== oldRow[key]
     );
-
     if (editedFields.length > 0) {
       const updatedFields = {};
 
@@ -545,7 +528,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           updatedFields[backendField] = newRow[field];
         }
       });
-
       if (Object.keys(updatedFields).length > 0) {
         setEditFields((prev) => ({
           ...prev,
@@ -555,23 +537,18 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           },
         }));
       }
-
       setRows((prevRows) =>
         prevRows.map((row) =>
           row.id === id ? { ...row, ...newRow } : row
         )
       );
     }
-
-    // Remove highlight after processing
     setHighlightedRows((prev) => ({
       ...prev,
       [id]: false,
     }));
-
     return newRow;
   };
-
   const handleSave = async () => {
     const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
@@ -1298,7 +1275,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
               <ThemeProvider theme={theme}>
                 <DataGrid
                   columns={columns}
-                  rows={initialRows}
+                  rows={mappedRows}
+                  getRowId={(row) => row.projectid}
                   // hideFooter
                   loading={false}
                   disableColumnResize={true}
