@@ -29,6 +29,28 @@
   border-radius: 20px;
   border: 1px solid #f6f6f6;
 }
+.custom-toolbar .MuiButton-text {
+  visibility: hidden !important;
+}
+
+.custom-toolbar .MuiButton-startIcon {
+  visibility: visible !important; 
+  color: #f6f6f6 !important; 
+  z-index: 5 !important;
+  background-color: #00A398;
+  border-radius: 5px;
+  border: "none";
+  width: 21px; 
+  height: 17px; 
+  padding: 0px; 
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  margin-top: -20px; 
+}
+  .custom-toolbar .MuiCheckbox-root.Mui-checked {
+    color: 'red !important',
+  }
 
 /* css for only project larger name */
 /* .project-table-cell::-webkit-scrollbar {

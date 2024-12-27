@@ -746,7 +746,6 @@ function ProjectsInfo() {
                 selectedTab === "Interactions" && (
                   <Interaction usedfor={'project'} projectId={projectId} />
                 )}
-
               {useHasAccessToFeature("F021", "P000000003") &&
                 selectedTab === "Documents" && (
                   <Documents
