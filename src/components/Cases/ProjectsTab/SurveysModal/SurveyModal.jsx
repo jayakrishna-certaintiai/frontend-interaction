@@ -123,7 +123,6 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [questionAnswer, setQuestionAnswer] = useState([]);
     const [showSurveyDetail, setShowSurveyDetail] = useState(false);
-
     const [surveyDetails, setSurveyDetails] = useState({
         surveySentTo: "",
         surveySentOn: "",
@@ -160,6 +159,8 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
                 setLoading(false);
                 setShowSurveyDetail(false);
                 return;
+            } else {
+                setShowSurveyDetail(true);
             }
             const surveyDetails = res?.data?.data?.surveyDetails;
             setSurveyDetails({
@@ -173,6 +174,7 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
                 projectIdentifier: surveyDetails?.projectIdentifier,
                 questionAnswer: res?.data?.data?.questionAnswer,
             });
+            setQuestionAnswer(res?.data?.data?.questionAnswer)
             setLoading(false);
         } catch (err) {
             console.error(err);
@@ -247,9 +249,7 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
                         {loading ? <TypographyDemo /> : !showSurveyDetail ? (
                             <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "400px", flexDirection: "column", marginTop: "30px" }}>
                                 <img src={noSurveys} alt="No Surveys Available" style={{ width: "50%", borderRadius: "20px" }} />
-                                {/* <Typography sx={{ fontSize: "18px", color: "#555", marginTop: "20px" }}>
-                                    No survey available for this project!
-                                </Typography> */}
+                                
                             </Box>
                         ) : <>
                             <Box>
