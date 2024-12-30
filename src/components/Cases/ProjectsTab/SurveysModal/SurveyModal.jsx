@@ -6,6 +6,7 @@ import TypographyDemo from '../../../Common/TypographyDemo';
 import axios from 'axios';
 import { BaseURL } from '../../../../constants/Baseurl';
 import { Authorization_header } from '../../../../utils/helper/Constant';
+import noSurveys from '../../../../assets/No Surveys.webp';
 
 const styles = {
     paperStyle: {
@@ -120,6 +121,8 @@ const styles = {
 
 const SurveyModal = ({ open, handleClose, projectId }) => {
     const [isVisible, setIsVisible] = useState(open);
+    const [questionAnswer, setQuestionAnswer] = useState([]);
+    const [showSurveyDetail, setShowSurveyDetail] = useState(false);
 
     const [surveyDetails, setSurveyDetails] = useState({
         surveySentTo: "",
@@ -151,7 +154,13 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
         const queryParams = new URLSearchParams();
         try {
             queryParams.append("projectId", projectId);
-            const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/surveydetails?${queryParams}`, Authorization_header());
+            const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/dummy/surveydetails?${queryParams}`, Authorization_header());
+            console.log(res?.data?.data);
+            if (!res?.data?.data) {
+                setLoading(false);
+                setShowSurveyDetail(false);
+                return;
+            }
             const surveyDetails = res?.data?.data?.surveyDetails;
             setSurveyDetails({
                 surveySentTo: surveyDetails?.sentTo,
@@ -177,48 +186,48 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
         }
     }, [projectId, isVisible]);
 
-    const questionAnswer = [
-        {
-            "questionId": "752392a5-21b4-11ef-b0d5-6045bda9b613",
-            "question": "What is the main field of science or technology?",
-            "info": "Provide a brief description of the field of science or technology that the project relates to.The following terminology will help you complete the description.Science is the systematic study of the nature and behaviour of the physical and material universe.Work in the arts, humanities and social sciences, including economics, is not science for this purpose.From 1 April 2023 mathematical advances in themselves are treated as science for these purposes, whether or not they are advances in representing the nature and behaviour of the physical and material universe.",
-            "answer": "Salesforce Commerce Cloud (Composable) & Amplience CMS",
-            "lastSaved": "2024-10-08T13:44:42.000Z",
-            "sequence": 1
-        },
-        {
-            "questionId": "752395b3-21b4-11ef-b0d5-6045bda9b613",
-            "question": "What was the baseline level of science or technology that the company planned to advance?",
-            "info": "Describe the level of knowledge or capability that existed at the time the project started and which the company intended to advance, for example if the intention was to.Improve an existing material or device, what were its existing features and capabilities.Develop new knowledge in a particular area of science or technology, what was already known.",
-            "answer": "Creating an ecommerce website based on composable SFCC, paired with Amplience is still relatively rare, and a first for BORN.",
-            "lastSaved": "2024-10-08T13:44:42.000Z",
-            "sequence": 2
-        },
-        {
-            "questionId": "75239705-21b4-11ef-b0d5-6045bda9b613",
-            "question": "What advance in that scientific or technological knowledge did the company aim to achieve?",
-            "info": "Provide a description of the advance using the baseline level of science or technology in the previous answer as a comparison.The following information will help you complete the description.An advance in knowledge or capability in science or technology may have physical consequences or may be an increase in overall knowledge, but in either case, a competent professional working in that field would recognise it as an appreciable improvement.The improvements may include.Creating a process, material, device, product or service that increases overall knowledge or capability in a field of science or technology.Appreciably improving an existing process, material, device, product or service, for example to save costs or reduce waste (this refers to genuine non-trivial improvements which result in more than a minor or routine upgrade).Using science or technology to copy the effect of a current process, material, device, product or service in a new or improved way.",
-            "answer": "To deliver our first website with that mix of technologies",
-            "lastSaved": "2024-10-08T13:44:42.000Z",
-            "sequence": 3
-        },
-        {
-            "questionId": "752397c7-21b4-11ef-b0d5-6045bda9b613",
-            "question": "What are the scientific or technological uncertainties that the company faced?",
-            "info": "You must include only scientific or technological uncertainties, for example, the company.Does not know if it is possible to create or improve the product or process.Cannot readily deduce how to create or improve the product or process, for example you tried to build a medical diagnostic tool combining non-invasive testing technology, artificial intelligence (AI) and portability, but you’re not sure about the method to do this.Your description of the uncertainties should explain.What is stopping you from achieving the advance in scientific or technological knowledge (a problem is not an uncertainty if it can be resolved in a discussion with peers).Why is it a technological or scientific uncertainty for the industry, not just your company.If a competent professional working in the field would be uncertain as to how to achieve the advance, and explain why.",
-            "answer": "Lack of knowledge within BORN with regard to Amplience. Lack of knowledge within the industry about how to pair these technologies to work well together",
-            "lastSaved": "2024-10-08T13:44:42.000Z",
-            "sequence": 4
-        },
-        {
-            "questionId": "7523986b-21b4-11ef-b0d5-6045bda9b613",
-            "question": "How did your project seek to overcome these uncertainties?",
-            "info": "Provide more details about the direct R&D activities that try to resolve the scientific or technological uncertainties, as well as qualifying indirect activities.Describe the information in sufficient detail to tell us.How the R&D project was not straightforward.The methods planned or used to overcome the uncertainty.If the uncertainties were resolved, if yes how, and if no why not.Activities which directly contribute to R&D may include.Creating or adapting software, materials or equipment needed to resolve the uncertainty.Planning activities such as a detailed plan of how you will carry out the project.Designing, testing and analysis to resolve the scientific or technological uncertainty.",
-            "answer": "Detailed planning amongst the technical teams at SFCC, Amplience and BORN - determining where boundaries for the project are formed. In depth training with Amplience tech team. Detailed deployment planning and preparation designed to avoid risk when launching the site. Elevated levels of post deployment support - which did lead to uncovering an issue (which could only happen in the production environment) and subsequent resolution. ",
-            "lastSaved": "2024-10-08T13:44:42.000Z",
-            "sequence": 5
-        }
-    ]
+    // const questionAnswer = [
+    //     {
+    //         "questionId": "752392a5-21b4-11ef-b0d5-6045bda9b613",
+    //         "question": "What is the main field of science or technology?",
+    //         "info": "Provide a brief description of the field of science or technology that the project relates to.The following terminology will help you complete the description.Science is the systematic study of the nature and behaviour of the physical and material universe.Work in the arts, humanities and social sciences, including economics, is not science for this purpose.From 1 April 2023 mathematical advances in themselves are treated as science for these purposes, whether or not they are advances in representing the nature and behaviour of the physical and material universe.",
+    //         "answer": "Salesforce Commerce Cloud (Composable) & Amplience CMS",
+    //         "lastSaved": "2024-10-08T13:44:42.000Z",
+    //         "sequence": 1
+    //     },
+    //     {
+    //         "questionId": "752395b3-21b4-11ef-b0d5-6045bda9b613",
+    //         "question": "What was the baseline level of science or technology that the company planned to advance?",
+    //         "info": "Describe the level of knowledge or capability that existed at the time the project started and which the company intended to advance, for example if the intention was to.Improve an existing material or device, what were its existing features and capabilities.Develop new knowledge in a particular area of science or technology, what was already known.",
+    //         "answer": "Creating an ecommerce website based on composable SFCC, paired with Amplience is still relatively rare, and a first for BORN.",
+    //         "lastSaved": "2024-10-08T13:44:42.000Z",
+    //         "sequence": 2
+    //     },
+    //     {
+    //         "questionId": "75239705-21b4-11ef-b0d5-6045bda9b613",
+    //         "question": "What advance in that scientific or technological knowledge did the company aim to achieve?",
+    //         "info": "Provide a description of the advance using the baseline level of science or technology in the previous answer as a comparison.The following information will help you complete the description.An advance in knowledge or capability in science or technology may have physical consequences or may be an increase in overall knowledge, but in either case, a competent professional working in that field would recognise it as an appreciable improvement.The improvements may include.Creating a process, material, device, product or service that increases overall knowledge or capability in a field of science or technology.Appreciably improving an existing process, material, device, product or service, for example to save costs or reduce waste (this refers to genuine non-trivial improvements which result in more than a minor or routine upgrade).Using science or technology to copy the effect of a current process, material, device, product or service in a new or improved way.",
+    //         "answer": "To deliver our first website with that mix of technologies",
+    //         "lastSaved": "2024-10-08T13:44:42.000Z",
+    //         "sequence": 3
+    //     },
+    //     {
+    //         "questionId": "752397c7-21b4-11ef-b0d5-6045bda9b613",
+    //         "question": "What are the scientific or technological uncertainties that the company faced?",
+    //         "info": "You must include only scientific or technological uncertainties, for example, the company.Does not know if it is possible to create or improve the product or process.Cannot readily deduce how to create or improve the product or process, for example you tried to build a medical diagnostic tool combining non-invasive testing technology, artificial intelligence (AI) and portability, but you’re not sure about the method to do this.Your description of the uncertainties should explain.What is stopping you from achieving the advance in scientific or technological knowledge (a problem is not an uncertainty if it can be resolved in a discussion with peers).Why is it a technological or scientific uncertainty for the industry, not just your company.If a competent professional working in the field would be uncertain as to how to achieve the advance, and explain why.",
+    //         "answer": "Lack of knowledge within BORN with regard to Amplience. Lack of knowledge within the industry about how to pair these technologies to work well together",
+    //         "lastSaved": "2024-10-08T13:44:42.000Z",
+    //         "sequence": 4
+    //     },
+    //     {
+    //         "questionId": "7523986b-21b4-11ef-b0d5-6045bda9b613",
+    //         "question": "How did your project seek to overcome these uncertainties?",
+    //         "info": "Provide more details about the direct R&D activities that try to resolve the scientific or technological uncertainties, as well as qualifying indirect activities.Describe the information in sufficient detail to tell us.How the R&D project was not straightforward.The methods planned or used to overcome the uncertainty.If the uncertainties were resolved, if yes how, and if no why not.Activities which directly contribute to R&D may include.Creating or adapting software, materials or equipment needed to resolve the uncertainty.Planning activities such as a detailed plan of how you will carry out the project.Designing, testing and analysis to resolve the scientific or technological uncertainty.",
+    //         "answer": "Detailed planning amongst the technical teams at SFCC, Amplience and BORN - determining where boundaries for the project are formed. In depth training with Amplience tech team. Detailed deployment planning and preparation designed to avoid risk when launching the site. Elevated levels of post deployment support - which did lead to uncovering an issue (which could only happen in the production environment) and subsequent resolution. ",
+    //         "lastSaved": "2024-10-08T13:44:42.000Z",
+    //         "sequence": 5
+    //     }
+    // ]
 
     return isVisible && (
         <Modal open={open} onClose={handleClose}
@@ -235,7 +244,14 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
                                 Survey
                             </Typography>
                         </Box>
-                        {loading ? <TypographyDemo /> : <>
+                        {loading ? <TypographyDemo /> : !showSurveyDetail ? (
+                            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }}>
+                                <img src={noSurveys} alt="No Surveys Available" style={{ width: "50%" }} />
+                                {/* <Typography sx={{ fontSize: "18px", color: "#555", marginTop: "20px" }}>
+                                    No survey available for this project.
+                                </Typography> */}
+                            </Box>
+                        ) : <>
                             <Box>
                                 <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                                     <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{surveyDetails.projectIdentifier}</span></Typography>
