@@ -3,6 +3,9 @@ import { Box, IconButton, Modal, Paper, Typography } from '@mui/material';
 import React, { useEffect, useState } from 'react'
 import MultiLineTextField from '../../MultiLineTextField';
 import TypographyDemo from '../../../Common/TypographyDemo';
+import axios from 'axios';
+import { BaseURL } from '../../../../constants/Baseurl';
+import { Authorization_header } from '../../../../utils/helper/Constant';
 
 const styles = {
     paperStyle: {
@@ -117,7 +120,7 @@ const styles = {
 
 const SurveyModal = ({ open, handleClose, projectId }) => {
     const [isVisible, setIsVisible] = useState(open);
-    
+
     const [surveyDetails, setSurveyDetails] = useState({
         surveySentTo: "",
         surveySentOn: "",
@@ -142,6 +145,37 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
         const newAnswers = [];
         newAnswers[index].ans = e.target.value;
     };
+
+    const getSurveyDetails = async () => {
+        setLoading(true);
+        const queryParams = new URLSearchParams();
+        try {
+            queryParams.append("projectId", projectId);
+            const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/surveydetails?${queryParams}`, Authorization_header());
+            const surveyDetails = res?.data?.data?.surveyDetails;
+            setSurveyDetails({
+                surveySentTo: surveyDetails?.sentTo,
+                surveySentOn: surveyDetails?.sendOn,
+                surveyStatus: surveyDetails?.status,
+                surveyResponseDate: surveyDetails?.responseDate,
+                lastReminderDate: surveyDetails?.lastReminderDate,
+                surveyCode: surveyDetails?.surveyCode,
+                projectName: surveyDetails?.projectName,
+                projectIdentifier: surveyDetails?.projectIdentifier,
+                questionAnswer: res?.data?.data?.questionAnswer,
+            });
+            setLoading(false);
+        } catch (err) {
+            console.error(err);
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        if (isVisible) {
+            getSurveyDetails();
+        }
+    }, [projectId, isVisible]);
 
     const questionAnswer = [
         {
@@ -187,21 +221,21 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
     ]
 
     return isVisible && (
-        loading ? <TypographyDemo /> :
-            <Modal open={open} onClose={handleClose}
-                sx={styles.modalStyle}
-                id="update-modal" >
-                <Paper sx={styles.paperStyle}>
-                    <Box sx={{ ...styles.box1Style, py: 1 }}>
-                        <IconButton onClick={handleClose} sx={{ position: "absolute", top: "5px", right: "5px" }} aria-label="close">
-                            <Close />
-                        </IconButton>
-                        <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
-                            <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
-                                <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
-                                    Survey
-                                </Typography>
-                            </Box>
+        <Modal open={open} onClose={handleClose}
+            sx={styles.modalStyle}
+            id="update-modal" >
+            <Paper sx={styles.paperStyle}>
+                <Box sx={{ ...styles.box1Style, py: 1 }}>
+                    <IconButton onClick={handleClose} sx={{ position: "absolute", top: "5px", right: "5px" }} aria-label="close">
+                        <Close />
+                    </IconButton>
+                    <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
+                        <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
+                            <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
+                                Survey
+                            </Typography>
+                        </Box>
+                        {loading ? <TypographyDemo /> : <>
                             <Box>
                                 <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                                     <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{surveyDetails.projectIdentifier}</span></Typography>
@@ -231,10 +265,11 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
                                     </Box>
                                 ))}
                             </Box>
-                        </Box>
+                        </>}
                     </Box>
-                </Paper>
-            </Modal>
+                </Box>
+            </Paper>
+        </Modal>
     )
 }
 

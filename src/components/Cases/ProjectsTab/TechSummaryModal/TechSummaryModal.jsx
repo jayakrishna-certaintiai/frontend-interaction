@@ -3,6 +3,10 @@ import EditMultiLineText from "../../TechnicalSummaryTab/EditMultiLineText";
 import { useEffect, useState } from "react";
 import { Close } from "@mui/icons-material";
 import SummaryInfoboxTable from "../../TechnicalSummaryTab/SummaryInfoboxTable";
+import axios from "axios";
+import { BaseURL } from "../../../../constants/Baseurl";
+import { Authorization_header } from "../../../../utils/helper/Constant";
+import TypographyDemo from "../../../Common/TypographyDemo";
 
 const styles = {
     paperStyle: {
@@ -117,7 +121,8 @@ const styles = {
 
 const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
     const [isVisible, setIsVisible] = useState(open);
-    
+    const [isLoading, setIsLoading] = useState(false);
+
     useEffect(() => {
         setIsVisible(open);
     }, [open]);
@@ -125,6 +130,26 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
     const handleTextChange = () => {
         console.log("Text changed");
     }
+
+    const getSummaryDetails = async () => {
+        setIsLoading(true);
+        try {
+            const queryParams = new URLSearchParams();
+            queryParams.append("projectId", projectId);
+            const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/summary?${queryParams}`, Authorization_header());
+            console.log(response);
+            setIsLoading(false);
+        } catch (err) {
+            setIsLoading(false);
+            console.error(err);
+        }
+    };
+
+    useEffect(() => {
+        if (isVisible) {
+            getSummaryDetails();
+        }
+    }, [projectId, isVisible]);
 
     const textValue = "<h2>Lloyds Banking Group-Fraud Labs 2023</h2>\n<h3>Brief project description</h3>\n<p>No Information Available</p>\n<h3>Problem statement being addressed</h3>\n<p>No Information Available</p>\n<h3>Description of technology used or developed</h3>\n<p>No Information Available</p>\n<h3>Required Resources</h3>\n<p>No Information Available</p>\n<h3>Team Members and Roles</h3>\n<p>No Information Available</p>\n<h3>Milestones</h3>\n<p>No Information Available</p>\n<h3>Key Challenges and Focus Areas</h3>\n<p>No Information Available</p>\n<h3>Details of experimentation and documentation</h3>\n<p>No Information Available</p>\n<h3>Scalability and Future Growth</h3>\n<p>No Information Available</p>\n<h3>Progress Tracking and Reporting</h3>\n<p>No Information Available</p>\n<h3>Project Timeline</h3>\n<p>No Information Available</p>\n<h3>Commentary on research and development involved that can be established based on given information</h3>\n<p>No Information Available</p>\n";
 
@@ -143,16 +168,18 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
                                 Technical Summary
                             </Typography>
                         </Box>
-                        <SummaryInfoboxTable  />
-                        <Box sx={{ width: "96%", marginLeft: "15px", border: "none" }}>
-                            <EditMultiLineText
-                                width="20rem"
-                                editable={false}
-                                value={textValue}
-                                onChange={handleTextChange}
-                                inputRef={textFieldRef}
-                            />
-                        </Box>
+                        {isLoading ? <TypographyDemo /> : <>
+                            <SummaryInfoboxTable />
+                            <Box sx={{ width: "96%", marginLeft: "15px", border: "none" }}>
+                                <EditMultiLineText
+                                    width="20rem"
+                                    editable={false}
+                                    value={textValue}
+                                    onChange={handleTextChange}
+                                    inputRef={textFieldRef}
+                                />
+                            </Box>
+                        </>}
                     </Box>
                 </Box>
             </Paper>
