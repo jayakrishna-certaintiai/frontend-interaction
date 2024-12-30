@@ -6,7 +6,7 @@ import TypographyDemo from '../../../Common/TypographyDemo';
 import axios from 'axios';
 import { BaseURL } from '../../../../constants/Baseurl';
 import { Authorization_header } from '../../../../utils/helper/Constant';
-import noSurveys from '../../../../assets/No Surveys.webp';
+import noSurveys from '../../../../assets/No survey3.webp';
 
 const styles = {
     paperStyle: {
@@ -233,22 +233,22 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
         <Modal open={open} onClose={handleClose}
             sx={styles.modalStyle}
             id="update-modal" >
-            <Paper sx={styles.paperStyle}>
+            <Paper sx={ showSurveyDetail ? {...styles.paperStyle} : { ...styles.paperStyle, width: "800px" }}>
                 <Box sx={{ ...styles.box1Style, py: 1 }}>
                     <IconButton onClick={handleClose} sx={{ position: "absolute", top: "5px", right: "5px" }} aria-label="close">
                         <Close />
                     </IconButton>
-                    <Box sx={{ display: "flex", flexDirection: "column", width: "90%" }}>
+                    <Box sx={showSurveyDetail ? { display: "flex", flexDirection: "column", width: "90%" } : {display: "flex", flexDirection: "column", width: "90%"}}>
                         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", fontSize: "30px" }}>
                             <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
                                 Survey
                             </Typography>
                         </Box>
                         {loading ? <TypographyDemo /> : !showSurveyDetail ? (
-                            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100%" }}>
-                                <img src={noSurveys} alt="No Surveys Available" style={{ width: "50%" }} />
+                            <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "400px", flexDirection: "column", marginTop: "30px" }}>
+                                <img src={noSurveys} alt="No Surveys Available" style={{ width: "50%", borderRadius: "20px" }} />
                                 {/* <Typography sx={{ fontSize: "18px", color: "#555", marginTop: "20px" }}>
-                                    No survey available for this project.
+                                    No survey available for this project!
                                 </Typography> */}
                             </Box>
                         ) : <>
