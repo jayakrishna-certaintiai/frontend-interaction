@@ -5,7 +5,6 @@ import Tooltip from "@mui/material/Tooltip";
 
 const SurveysIcon = ({ width = 24, height = 16, className = "", showSurvey, setShowSurvey }) => {
   const handleClick = () => {
-    console.log("Surveys Popped");
     setShowSurvey(!showSurvey);
   };
   return (

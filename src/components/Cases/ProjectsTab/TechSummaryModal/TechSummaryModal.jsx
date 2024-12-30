@@ -7,7 +7,7 @@ import axios from "axios";
 import { BaseURL } from "../../../../constants/Baseurl";
 import { Authorization_header } from "../../../../utils/helper/Constant";
 import TypographyDemo from "../../../Common/TypographyDemo";
-import noTechSummary from "../../../../assets/No Tech Summary.webp";
+import noTechSummary from "../../../../assets/No TS.webp";
 
 const styles = {
     paperStyle: {
@@ -75,7 +75,7 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
     }, [open]);
 
     const handleTextChange = () => {
-        console.log("Text changed");
+        console.warn("Text changed");
     }
 
     const getSummaryDetails = async () => {
@@ -90,7 +90,6 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
             );
     
             const responseData = response?.data?.data;
-            console.log(responseData);
     
             if (responseData && responseData.length > 0) {
                 setSummaryDetails(responseData[0]);
@@ -179,7 +178,6 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
                                             inputRef={textFieldRef}
                                         />
                                     </Box>
-                                    {console.log("show tech summary", showTechSummary)}
                                 </>
                             ) : (
                                 <Box sx={styles.noTechSummaryContainer}>

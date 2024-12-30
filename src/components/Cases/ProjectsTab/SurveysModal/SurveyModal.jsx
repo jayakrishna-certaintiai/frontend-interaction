@@ -154,7 +154,6 @@ const SurveyModal = ({ open, handleClose, projectId }) => {
         try {
             queryParams.append("projectId", projectId);
             const res = await axios.get(`${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/dummy/surveydetails?${queryParams}`, Authorization_header());
-            console.log(res?.data?.data);
             if (!res?.data?.data) {
                 setLoading(false);
                 setShowSurveyDetail(false);

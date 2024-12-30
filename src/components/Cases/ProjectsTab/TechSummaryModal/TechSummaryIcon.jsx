@@ -5,7 +5,6 @@ import Tooltip from "@mui/material/Tooltip";
 
 const TechSummaryIcon = ({ width = 24, height = 24, className = "", showTechSummary, setShowTechSummary }) => {
   const handleClick = () => {
-    console.log("Technical summary Popped");
     setShowTechSummary(!showTechSummary);
   };
   return (
