@@ -28,6 +28,7 @@ import { useLocation } from "react-router-dom";
 import { Authorization_header } from "../../utils/helper/Constant";
 import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
+import RnDHistory from "../../components/Projects/RnDHistory";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -77,6 +78,7 @@ function ProjectsInfo() {
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
     { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
+    { name: "R&D History", isAuth: useHasAccessToFeature("F021", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -117,6 +119,7 @@ function ProjectsInfo() {
     "Recently Viewed": false,
   });
   const location = useLocation();
+  console.log("teamData", teamData);
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -124,7 +127,10 @@ function ProjectsInfo() {
 
     if (ProjectId) setProjectId(ProjectId);
   }, [location.search]);
+
   const getTeamSortParams = ({ sortField, sortOrder }) => {
+    console.log("sortFieldllllllll", sortField);
+
     switch (sortField) {
       case "Employee ID":
         sortField = "employeeId";
@@ -160,6 +166,8 @@ function ProjectsInfo() {
         sortField = null;
     }
     setTeamsSortParams({ sortField: sortField, sortOrder: sortOrder });
+    console.log("ortField: sortField", sortField);
+
   }
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
@@ -221,10 +229,14 @@ function ProjectsInfo() {
   // }, [projectId, shouldRefetch]);
 
   // Fetch Team Data Function
+  console.log("teamsSortParams?????", teamsSortParams);
+
   const fetchTeamData = async (filters = {}) => {
     try {
       const teamPayload = { headers: Authorization_header().headers };
       const queryParams = new URLSearchParams();
+      console.log("queryParams", queryParams);
+      console.log("teamsSortParams", teamsSortParams);
 
       // Add sorting parameters if present
       if (teamsSortParams?.sortField) { queryParams.append("sortField", teamsSortParams.sortField); }
@@ -365,6 +377,7 @@ function ProjectsInfo() {
   const handleApiCalls = async (filters = {}) => {
     switch (selectedTab) {
       case "Project Team":
+      case "R&D History":
         const teamData = await fetchTeamData(filters);
         break;
       case "Project Details":
@@ -759,6 +772,22 @@ function ProjectsInfo() {
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                     fetchDocuments={fetchDocuments}
+                  />
+                )}
+              {useHasAccessToFeature("F017", "P000000003") &&
+                selectedTab === "R&D History" && (
+                  // <RnDHistory />
+                  <RnDHistory
+                    projectId={projectId}
+                    symbol={symbol}
+                    // data={teamData}
+                    teamData={teamData}
+                    latestUpdateTime={latestTeamUpdateTime?.difference}
+                    modifiedBy={latestTeamUpdateTime?.modifiedBy}
+                    fetchTeamData={fetchTeamData}
+                    details={details?.overview[0]}
+                    getTeamSortParams={getTeamSortParams}
+                    page={"project"}
                   />
                 )}
             </Paper>
