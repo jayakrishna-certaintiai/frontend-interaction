@@ -6,7 +6,7 @@ import TypographyDemo from '../../../Common/TypographyDemo';
 import axios from 'axios';
 import { BaseURL } from '../../../../constants/Baseurl';
 import { Authorization_header } from '../../../../utils/helper/Constant';
-import noSurveys from '../../../../assets/No survey3.webp';
+import noSurveys from '../../../../assets/No surveys (2).webp';
 
 const styles = {
     paperStyle: {

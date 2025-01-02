@@ -7,7 +7,7 @@ import axios from "axios";
 import { BaseURL } from "../../../../constants/Baseurl";
 import { Authorization_header } from "../../../../utils/helper/Constant";
 import TypographyDemo from "../../../Common/TypographyDemo";
-import noTechSummary from "../../../../assets/No TS.webp";
+import noTechSummary from "../../../../assets/No tech summary (2).webp";
 
 const styles = {
     paperStyle: {
