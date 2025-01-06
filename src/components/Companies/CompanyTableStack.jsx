@@ -136,10 +136,10 @@ function CompanyTableStack({
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
   const [highlightedRows, setHighlightedRows] = useState({});
-  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
   const [editFields, setEditFields] = useState({});
   const [editedCells, setEditedCells] = useState([]);
   const [editedValues, setEditedValues] = useState({});
+  const [columnWidths, setColumnWidths] = useState({});
   const navigate = useNavigate();
 
   const fieldNameMapping = {
@@ -155,6 +155,16 @@ function CompanyTableStack({
     phone: "phone",
     emailaddress: "email",
   };
+  function formatCurrency(amount, locale, currency) {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+    let formattedAmount = formatter.format(amount);
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+    return formattedAmount;
+  }
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
@@ -166,7 +176,11 @@ function CompanyTableStack({
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
-          mappedRow[field] = row[mappedField] || "";
+          if (mappedField === "totalProjectCost" || mappedField === "totalRnDCost") {
+            mappedRow[field] = formatCurrency(row[mappedField], "en-US", row?.currency || "USD");
+          } else {
+            mappedRow[field] = row[mappedField] || "";
+          }
         });
         mappedRow.id = row.companyId || `generated-id-${Math.random()}`;
         return mappedRow;
@@ -389,16 +403,6 @@ function CompanyTableStack({
     }
     else if (params.field === "totalprojects") {
       handleCompanyClick(params.row.companyid);
-    }
-  };
-  const handleCellEditStart = (params) => {
-    setShowSaveCancelButtons(true);
-    setEditedCells((prev) => [...prev, { rowId: params.id, field: params.field }]);
-    if (!editedValues[`${params.id}-${params.field}`]) {
-      setEditedValues((prev) => ({
-        ...prev,
-        [`${params.id}-${params.field}`]: params.value,
-      }));
     }
   };
 
@@ -792,7 +796,6 @@ function CompanyTableStack({
                   loading={false}
                   disableColumnResize={true}
                   processRowUpdate={processRowUpdate}
-                  onCellEditStart={handleCellEditStart}
                   onCellClick={handleRowClick}
                   itemsPerPage={itemsPerPage}
                   experimentalFeatures={{ newEditingApi: true }}
@@ -813,11 +816,6 @@ function CompanyTableStack({
                     "& .MuiDataGrid-cell": {
                       backgroundColor: "white",
                       borderRight: "1px solid #ccc",
-                    },
-                    '& .MuiDataGrid-row': {
-                      backgroundColor: (params) =>
-                        highlightedRows[params.id] ? '#FFCDD2' : 'inherit',
-                      transition: 'background-color 0.3s',
                     },
                     '& .MuiDataGrid-columnMenu': {
                       width: '150px',
