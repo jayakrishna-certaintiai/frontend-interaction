@@ -4,10 +4,11 @@ import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import StraightIcon from '@mui/icons-material/Straight';
 const tableData = {
   columns: [
-    "Employee ID",
-    "Employee Name",
-    "Employement Type",
-    "Designation",
+    "S.No.",
+    "Type",
+    "Date",
+    "Contents",
+    "R&D Score"
   ],
 };
 
@@ -47,8 +48,8 @@ const theme = createTheme({
   },
 });
 function RnDHistory({
-  teamData,
-  fetchTeamData,
+  rndHistoryData,
+  fetchRnDHistoryData,
   getTeamSortParams,
   page
 }) {
@@ -60,11 +61,13 @@ function RnDHistory({
   const [sortOrder, setSortOrder] = useState(null);
 
   const fieldNameMapping = {
-    employeeid: "employeeId",
-    employeename: "firstName",
-    employementtype: "employementType",
-    designation: "employeeTitle",
+    sno: "serialNumber",
+    type: "type",
+    date: "date",
+    contents: "contents",
+    rdscrore: "rndScore"
   };
+  console.log("fieldNameMapping", fieldNameMapping);
 
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
@@ -72,10 +75,10 @@ function RnDHistory({
       .replace(/[^a-z0-9]+/g, "");
   };
 
-  // console.log("teamData", teamData);
+  // console.log("rndHistoryData", rndHistoryData);
 
-  const mappedRows = teamData?.length
-    ? teamData.map((row) => {
+  const mappedRows = rndHistoryData?.length
+    ? rndHistoryData.map((row) => {
       const mappedRow = {};
       Object.keys(fieldNameMapping).forEach((field) => {
         const mappedField = fieldNameMapping[field];
@@ -117,7 +120,7 @@ function RnDHistory({
         sortOrder,
       };
       console.log("options", options);
-      fetchTeamData(options);
+      fetchRnDHistoryData(options);
     }
   }, [sortField, sortOrder, page]);
 
@@ -187,7 +190,7 @@ function RnDHistory({
   const getDynamicWidth = () => {
     const screenWidth = window.innerWidth;
     if (screenWidth > 1200) {
-      return 304;
+      return 250;
     } else if (screenWidth > 768) {
       return 250;
     } else {
@@ -216,7 +219,7 @@ function RnDHistory({
   });
 
   useEffect(() => {
-    const filteredData = teamData?.filter(task => (
+    const filteredData = rndHistoryData?.filter(task => (
       task?.employeeId?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.firstName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.lastName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
@@ -230,7 +233,7 @@ function RnDHistory({
       task?.qreCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
     ));
     setFilteredRows(filteredData);
-  }, [search, teamData]);
+  }, [search, rndHistoryData]);
 
 
   useEffect(() => {

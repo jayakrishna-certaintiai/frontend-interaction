@@ -91,6 +91,7 @@ function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Project Details");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
+  const [rndHistoryData, setRndHistoryData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -119,7 +120,7 @@ function ProjectsInfo() {
     "Recently Viewed": false,
   });
   const location = useLocation();
-  console.log("teamData", teamData);
+
 
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
@@ -129,7 +130,6 @@ function ProjectsInfo() {
   }, [location.search]);
 
   const getTeamSortParams = ({ sortField, sortOrder }) => {
-    console.log("sortFieldllllllll", sortField);
 
     switch (sortField) {
       case "Employee ID":
@@ -166,7 +166,6 @@ function ProjectsInfo() {
         sortField = null;
     }
     setTeamsSortParams({ sortField: sortField, sortOrder: sortOrder });
-    console.log("ortField: sortField", sortField);
 
   }
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
@@ -229,14 +228,11 @@ function ProjectsInfo() {
   // }, [projectId, shouldRefetch]);
 
   // Fetch Team Data Function
-  console.log("teamsSortParams?????", teamsSortParams);
 
   const fetchTeamData = async (filters = {}) => {
     try {
       const teamPayload = { headers: Authorization_header().headers };
       const queryParams = new URLSearchParams();
-      console.log("queryParams", queryParams);
-      console.log("teamsSortParams", teamsSortParams);
 
       // Add sorting parameters if present
       if (teamsSortParams?.sortField) { queryParams.append("sortField", teamsSortParams.sortField); }
@@ -281,6 +277,22 @@ function ProjectsInfo() {
 
       const response = await axios.get(url, teamPayload);
       setTeamData(response?.data?.list);
+    } catch (error) {
+      console.error("Error fetching team data:", error);
+      return null;
+    }
+  };
+  const fetchRnDHistoryData = async (filters = {}) => {
+    try {
+      const teamPayload = { headers: Authorization_header().headers };
+      const queryParams = new URLSearchParams();
+
+      const projectIds = [projectId];
+      const queryString = queryParams.toString();
+      const url = `${BaseURL}/api/v1/projects/get-rnd-history?projectIds=${JSON.stringify(projectIds)}${queryString ? `&${queryString}` : ""}`;
+
+      const response = await axios.get(url, teamPayload);
+      setRndHistoryData(response?.data?.list);
     } catch (error) {
       console.error("Error fetching team data:", error);
       return null;
@@ -377,8 +389,10 @@ function ProjectsInfo() {
   const handleApiCalls = async (filters = {}) => {
     switch (selectedTab) {
       case "Project Team":
-      case "R&D History":
         const teamData = await fetchTeamData(filters);
+        break;
+      case "R&D History":
+        const rndHistoryData = await fetchRnDHistoryData(filters);
         break;
       case "Project Details":
         const details = await fetchProjectDetails(filters);
@@ -439,11 +453,13 @@ function ProjectsInfo() {
     setDetailLatestUpdateTime(timeDifference2);
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
+    const timeDifference6 = getTimeDifference(rndHistoryData, "modifiedTime");
+    setLatestTeamUpdateTime(timeDifference6);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
     setDocumentLatestUpdateTime(timeDifference5);
-  }, [projects, details, financialData, teamData, timesheetData]);
+  }, [projects, details, financialData, teamData, rndHistoryData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
   useEffect(() => {
     const pageName = "projects";
@@ -514,6 +530,7 @@ function ProjectsInfo() {
         ...(projectFilterState?.maxTotalHourlyrate?.length > 0 && { maxTotalHourlyrate: projectFilterState?.maxTotalHourlyrate, }),
       };
       fetchTeamData(filters);
+      fetchRnDHistoryData(filters);
     } else {
       // fetchTeamData();
     }
@@ -781,10 +798,10 @@ function ProjectsInfo() {
                     projectId={projectId}
                     symbol={symbol}
                     // data={teamData}
-                    teamData={teamData}
+                    rndHistoryData={rndHistoryData}
                     latestUpdateTime={latestTeamUpdateTime?.difference}
                     modifiedBy={latestTeamUpdateTime?.modifiedBy}
-                    fetchTeamData={fetchTeamData}
+                    fetchRnDHistoryData={fetchRnDHistoryData}
                     details={details?.overview[0]}
                     getTeamSortParams={getTeamSortParams}
                     page={"project"}
