@@ -4,10 +4,9 @@ import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import StraightIcon from '@mui/icons-material/Straight';
 const tableData = {
   columns: [
-    "S.No.",
     "Type",
     "Date",
-    "Contents",
+    // "Contents",
     "R&D Score"
   ],
 };
@@ -61,11 +60,11 @@ function RnDHistory({
   const [sortOrder, setSortOrder] = useState(null);
 
   const fieldNameMapping = {
-    sno: "serialNumber",
+    index: "code",
     type: "type",
     date: "date",
-    contents: "contents",
-    rdscrore: "rndScore"
+    // contents: "contents",
+    rdscore: "rd_score"
   };
   console.log("fieldNameMapping", fieldNameMapping);
 
@@ -78,16 +77,18 @@ function RnDHistory({
   // console.log("rndHistoryData", rndHistoryData);
 
   const mappedRows = rndHistoryData?.length
-    ? rndHistoryData.map((row) => {
+    ? rndHistoryData.map((row, index) => {
+      console.log("index", index);
       const mappedRow = {};
       Object.keys(fieldNameMapping).forEach((field) => {
         const mappedField = fieldNameMapping[field];
         mappedRow[field] = row[mappedField] || "";
       });
-      mappedRow.id = row.employeeId;
+      mappedRow.id = row.index;
       return mappedRow;
     })
     : [];
+
   const [rows, setRows] = useState(mappedRows);
   // console.log("sortField", sortField);
   // console.log("sortOrder...", sortOrder);
@@ -190,7 +191,7 @@ function RnDHistory({
   const getDynamicWidth = () => {
     const screenWidth = window.innerWidth;
     if (screenWidth > 1200) {
-      return 250;
+      return 400;
     } else if (screenWidth > 768) {
       return 250;
     } else {
@@ -220,7 +221,7 @@ function RnDHistory({
 
   useEffect(() => {
     const filteredData = rndHistoryData?.filter(task => (
-      task?.employeeId?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
+      task?.index?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.firstName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.lastName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       task?.employementType?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
@@ -320,7 +321,7 @@ function RnDHistory({
                 <DataGrid
                   columns={columns}
                   rows={mappedRows}
-                  getRowId={(row) => row.employeeid}
+                  getRowId={(row) => row.index}
                   loading={false}
                   disableColumnResize={true}
                   experimentalFeatures={{ newEditingApi: true }}

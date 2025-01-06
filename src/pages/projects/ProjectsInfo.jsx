@@ -282,17 +282,13 @@ function ProjectsInfo() {
       return null;
     }
   };
-  const fetchRnDHistoryData = async (filters = {}) => {
+  const fetchRnDHistoryData = async () => {
     try {
       const teamPayload = { headers: Authorization_header().headers };
-      const queryParams = new URLSearchParams();
-
-      const projectIds = [projectId];
-      const queryString = queryParams.toString();
-      const url = `${BaseURL}/api/v1/projects/get-rnd-history?projectIds=${JSON.stringify(projectIds)}${queryString ? `&${queryString}` : ""}`;
+      const url = `${BaseURL}/api/v1/projects/getRnDHistory?projectId=${projectId}`;
 
       const response = await axios.get(url, teamPayload);
-      setRndHistoryData(response?.data?.list);
+      setRndHistoryData(response?.data);
     } catch (error) {
       console.error("Error fetching team data:", error);
       return null;
