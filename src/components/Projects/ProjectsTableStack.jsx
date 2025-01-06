@@ -402,6 +402,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
                 marginBottom: "0",
                 ...cellStyle,
               }}
+              title={displayValue}
             >
               {displayValue}
             </Typography>
