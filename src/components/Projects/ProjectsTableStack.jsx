@@ -123,6 +123,7 @@ const theme = createTheme({
     },
   },
 });
+
 function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, latestUpdateTime, getSelectedTab, projectsSheets }) {
   const { projects, fetchProjects, projectFilterState, setCurrentState, currentState, loading, setProjectFilterState, sortParams,
     setSortPrams,
@@ -212,6 +213,16 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     lastupdatedby: "s_last_updated_by",
     projectidentifier: "projectIdentifier"
   };
+  function formatCurrency(amount, locale, currency) {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+    let formattedAmount = formatter.format(amount);
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+    return formattedAmount;
+  }
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
@@ -223,7 +234,11 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
-          mappedRow[field] = row[mappedField] || "";
+          if (mappedField === "s_fte_cost" || mappedField === "s_subcon_cost" || mappedField === "s_total_project_cost" || mappedField === "s_fte_qre_cost" || mappedField === "s_subcon_qre_cost" || mappedField === "s_qre_cost") {
+            mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
+          } else {
+            mappedRow[field] = row[mappedField] || "";
+          }
         });
         mappedRow.id = row.projectId || `generated-id-${Math.random()}`;
         return mappedRow;
@@ -243,6 +258,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       setFilteredRows([]);
     }
   }, [projects, search]);
+
   const mappedRows = projects?.map((row) => {
     const mappedRow = {};
     Object.keys(fieldNameMapping).forEach((field) => {
