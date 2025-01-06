@@ -217,6 +217,32 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
+  useEffect(() => {
+    if (projects) {
+      const mappedRows = projects.map((row) => {
+        const mappedRow = {};
+        Object.keys(fieldNameMapping).forEach((field) => {
+          const mappedField = fieldNameMapping[field];
+          mappedRow[field] = row[mappedField] || "";
+        });
+        mappedRow.id = row.projectId || `generated-id-${Math.random()}`;
+        return mappedRow;
+      });
+      const lowerCaseSearch = search?.toLowerCase();
+      const filteredData = search
+        ? mappedRows.filter((row) =>
+          Object.values(row)
+            .filter(Boolean)
+            .some((value) =>
+              value.toString().toLowerCase().includes(lowerCaseSearch)
+            )
+        )
+        : mappedRows;
+      setFilteredRows(filteredData);
+    } else {
+      setFilteredRows([]);
+    }
+  }, [projects, search]);
   const mappedRows = projects?.map((row) => {
     const mappedRow = {};
     Object.keys(fieldNameMapping).forEach((field) => {
@@ -334,12 +360,10 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    // const normalizedHighlightedColumn = highlightedColumn?.toLowerCase()?.trim();
-    // const isActive = mappedField?.toLowerCase() === normalizedHighlightedColumn;
     return {
       field: fieldName,
       headerName: col,
-      width: 200,
+      width: 250,
       editable: !nonEditableFields.includes(mappedField),
       sortable: false,
       headerAlign: 'center',
@@ -752,6 +776,9 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     (currentPageProjects - 1) * itemsPerPage,
     currentPageProjects * itemsPerPage
   );
+  console.log("mpapedData", mappedRows);
+  console.log("currentData", currentData);
+
 
   while (currentData?.length < itemsPerPage) {
     currentData?.push({});
@@ -799,66 +826,72 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     setSearch(input);
   };
 
-  useEffect(() => {
-    if (projects) {
-      const filteredData = projects?.filter(
-        (task) => {
-          return task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_project_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.surveyStatus?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task.s_fte_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_subcon_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_total_project_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_rnd_adjustment?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.rndFinal?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_fte_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_subcon_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task?.s_rd_credits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_timesheet_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task.s_fte_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_subcon_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.surveySentDate?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.reminderSentDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.surveyResponseDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.surveyResponse?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_technical_interview_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_technical_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_financial_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_claims_form_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task?.s_final_review_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_last_updated_timestamp?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task.s_last_updated_by?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_fte_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_subcon_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_interaction_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
-        })
+  // useEffect(() => {
+  //   if (projects && search) {
+  //     const lowerCaseSearch = search.toLowerCase(); // Convert search input to lowercase for comparison
+  //     const filteredData = projects.filter((task) =>
+  //       [
+  //         task.projectName,
+  //         task.projectId,
+  //         task.projectCode,
+  //         task.firstName,
+  //         task.lastName,
+  //         task.middleName,
+  //         task.companyName,
+  //         task.spocEmail,
+  //         task.spocName,
+  //         task.s_data_gathering,
+  //         task.companyId,
+  //         task.company,
+  //         task.accountingYear,
+  //         task.s_pending_data,
+  //         task.s_project_status,
+  //         task.surveyStatus,
+  //         task.s_fte_cost,
+  //         task.s_subcon_cost,
+  //         task.s_total_project_cost,
+  //         task.rndPotential,
+  //         task.s_rnd_adjustment,
+  //         task.rndFinal,
+  //         task.s_fte_qre_cost,
+  //         task.s_subcon_qre_cost,
+  //         task.s_qre_cost,
+  //         task.s_rd_credits,
+  //         task.s_timesheet_status,
+  //         task.s_fte_cost_status,
+  //         task.s_subcon_cost_status,
+  //         task.surveySentDate,
+  //         task.reminderSentDate,
+  //         task.surveyResponseDate,
+  //         task.surveyResponse,
+  //         task.s_technical_interview_status,
+  //         task.s_technical_summary_status,
+  //         task.s_financial_summary_status,
+  //         task.s_claims_form_status,
+  //         task.s_final_review_status,
+  //         task.s_last_updated_timestamp,
+  //         task.s_last_updated_by,
+  //         task.s_fte_hours,
+  //         task.s_subcon_hours,
+  //         task.s_total_hours,
+  //         task.s_notes,
+  //         task.s_interaction_status,
+  //         task.projectIdentifier,
+  //       ]
+  //         .filter(Boolean) // Remove null or undefined fields
+  //         .some((field) =>
+  //           field.toString().toLowerCase().includes(lowerCaseSearch)
+  //         )
+  //     );
 
-      setFilteredRows(filteredData);
-      setCurrentPageProjects(1);
-
-    } else {
-      setFilteredRows([]);
-    }
-  }, [projects, search]);
+  //     setFilteredRows(filteredData); // Update filtered rows
+  //     setCurrentPageProjects(1); // Reset pagination if applicable
+  //   } else {
+  //     setFilteredRows(projects || []); // Reset filtered rows when no search input
+  //   }
+  // }, [projects, search]);
+  // const displayedRows = search ? filteredRows : projects;
+  // console.log("filteredRows", filteredRows);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -1192,7 +1225,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           handleClose={handleModalClose}
           fetchProjectData={fetchProjects}
         />
-        {/* <CustomPagination
+        {/*<CustomPagination
           currentPage={currentPageProjects}
           totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
           changePage={handleChangePage}
@@ -1275,8 +1308,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
               <ThemeProvider theme={theme}>
                 <DataGrid
                   columns={columns}
-                  rows={mappedRows}
-                  getRowId={(row) => row.projectid}
+                  rows={filteredRows}
+                  getRowId={(row) => row.projectId || row.id}
                   // hideFooter
                   loading={false}
                   disableColumnResize={true}
@@ -1284,6 +1317,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
                   // onProcessRowUpdateError={handleProcessRowUpdateError}
                   onCellEditStart={handleCellEditStart}
                   onCellClick={handleRowClick}
+                  currentPage={currentPageProjects}
+                  itemsPerPage={itemsPerPage}
                   experimentalFeatures={{ newEditingApi: true }}
                   slots={{
                     toolbar: CustomToolbar,
