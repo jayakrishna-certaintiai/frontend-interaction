@@ -28,6 +28,7 @@ import { useLocation } from "react-router-dom";
 import { Authorization_header } from "../../utils/helper/Constant";
 import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
+import RnDHistory from "../../components/Projects/RnDHistory";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -77,6 +78,7 @@ function ProjectsInfo() {
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
     { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
+    { name: "R&D History", isAuth: useHasAccessToFeature("F021", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -89,6 +91,7 @@ function ProjectsInfo() {
   const [selectedTab, setSelectedTab] = useState("Project Details");
   const [selectedProject, setSelectedProject] = useState(null);
   const [teamData, setTeamData] = useState(null);
+  const [rndHistoryData, setRndHistoryData] = useState(null);
   const [timesheetData, setTimesheetData] = useState(null);
   // const [summaryDetails, setSummaryDetails] = useState(null);
   const [details, setDetails] = useState(null);
@@ -118,13 +121,16 @@ function ProjectsInfo() {
   });
   const location = useLocation();
 
+
   useEffect(() => {
     const queryParams = new URLSearchParams(location.search);
     const ProjectId = queryParams.get("projectId");
 
     if (ProjectId) setProjectId(ProjectId);
   }, [location.search]);
+
   const getTeamSortParams = ({ sortField, sortOrder }) => {
+
     switch (sortField) {
       case "Employee ID":
         sortField = "employeeId";
@@ -160,6 +166,7 @@ function ProjectsInfo() {
         sortField = null;
     }
     setTeamsSortParams({ sortField: sortField, sortOrder: sortOrder });
+
   }
   const getTimeSheetSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
@@ -221,6 +228,7 @@ function ProjectsInfo() {
   // }, [projectId, shouldRefetch]);
 
   // Fetch Team Data Function
+
   const fetchTeamData = async (filters = {}) => {
     try {
       const teamPayload = { headers: Authorization_header().headers };
@@ -269,6 +277,18 @@ function ProjectsInfo() {
 
       const response = await axios.get(url, teamPayload);
       setTeamData(response?.data?.list);
+    } catch (error) {
+      console.error("Error fetching team data:", error);
+      return null;
+    }
+  };
+  const fetchRnDHistoryData = async () => {
+    try {
+      const teamPayload = { headers: Authorization_header().headers };
+      const url = `${BaseURL}/api/v1/projects/getRnDHistory?projectId=${projectId}`;
+
+      const response = await axios.get(url, teamPayload);
+      setRndHistoryData(response?.data);
     } catch (error) {
       console.error("Error fetching team data:", error);
       return null;
@@ -367,6 +387,9 @@ function ProjectsInfo() {
       case "Project Team":
         const teamData = await fetchTeamData(filters);
         break;
+      case "R&D History":
+        const rndHistoryData = await fetchRnDHistoryData(filters);
+        break;
       case "Project Details":
         const details = await fetchProjectDetails(filters);
         break;
@@ -426,11 +449,13 @@ function ProjectsInfo() {
     setDetailLatestUpdateTime(timeDifference2);
     const timeDifference3 = getTimeDifference(teamData, "modifiedTime");
     setLatestTeamUpdateTime(timeDifference3);
+    const timeDifference6 = getTimeDifference(rndHistoryData, "modifiedTime");
+    setLatestTeamUpdateTime(timeDifference6);
     const timeDifference4 = getTimeDifference(timesheetData, "modifiedTime");
     const timeDifference5 = getTimeDifference(documents, "modifiedTime");
     setLatestTimesheetUpdateTime(timeDifference4);
     setDocumentLatestUpdateTime(timeDifference5);
-  }, [projects, details, financialData, teamData, timesheetData]);
+  }, [projects, details, financialData, teamData, rndHistoryData, timesheetData]);
   const { updateAlertCriteria } = useContext(NotificationContext);
   useEffect(() => {
     const pageName = "projects";
@@ -501,6 +526,7 @@ function ProjectsInfo() {
         ...(projectFilterState?.maxTotalHourlyrate?.length > 0 && { maxTotalHourlyrate: projectFilterState?.maxTotalHourlyrate, }),
       };
       fetchTeamData(filters);
+      fetchRnDHistoryData(filters);
     } else {
       // fetchTeamData();
     }
@@ -759,6 +785,22 @@ function ProjectsInfo() {
                     latestUpdateTime={latestDocumentUpdateTime?.difference}
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                     fetchDocuments={fetchDocuments}
+                  />
+                )}
+              {useHasAccessToFeature("F017", "P000000003") &&
+                selectedTab === "R&D History" && (
+                  // <RnDHistory />
+                  <RnDHistory
+                    projectId={projectId}
+                    symbol={symbol}
+                    // data={teamData}
+                    rndHistoryData={rndHistoryData}
+                    latestUpdateTime={latestTeamUpdateTime?.difference}
+                    modifiedBy={latestTeamUpdateTime?.modifiedBy}
+                    fetchRnDHistoryData={fetchRnDHistoryData}
+                    details={details?.overview[0]}
+                    getTeamSortParams={getTeamSortParams}
+                    page={"project"}
                   />
                 )}
             </Paper>
