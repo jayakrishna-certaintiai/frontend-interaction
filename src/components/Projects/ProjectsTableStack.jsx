@@ -229,12 +229,12 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       .replace(/[^a-z0-9]+/g, "");
   };
   useEffect(() => {
-    if (projects) {
+    if (Array.isArray(projects)) {
       const mappedRows = projects.map((row) => {
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
-          if (mappedField === "s_fte_cost" || mappedField === "s_subcon_cost" || mappedField === "s_total_project_cost" || mappedField === "s_fte_qre_cost" || mappedField === "s_subcon_qre_cost" || mappedField === "s_qre_cost") {
+          if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"].includes(mappedField)) {
             mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
           } else {
             mappedRow[field] = row[mappedField] || "";
@@ -243,6 +243,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         mappedRow.id = row.projectId || `generated-id-${Math.random()}`;
         return mappedRow;
       });
+
       const lowerCaseSearch = search?.toLowerCase();
       const filteredData = search
         ? mappedRows.filter((row) =>
@@ -716,12 +717,16 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     }
   }
   const filterSpocProjects = () => {
+    if (Array.isArray(projects)) {
+      const sp = projects.filter((p) => {
+        return (!p.spocName || !p.spocEmail || p.spocEmail === "" || p.spocName === "");
+      });
+      setSpocProjects(sp);
+    } else {
+      setSpocProjects([]);
+    }
+  };
 
-    const sp = projects?.filter((p) => {
-      return ((!p.spocName || !p.spocEmail || p.spocEmail === "" || p.spocName === ""))
-    })
-    setSpocProjects(sp);
-  }
 
   useEffect(() => {
     filterSpocProjects();
