@@ -123,7 +123,7 @@ function CompanyTableStack({
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const { clientFilters, setClientFilters, triggerClientClearFilters, setIsClientFilterApplied, getAccountsSortParams } = useContext(ClientContext);
+  const { clientFilters, setClientFilters, triggerClientClearFilters, fetchClientData, getAccountsSortParams } = useContext(ClientContext);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const { clientList } = useContext(FilterListContext);
@@ -220,30 +220,46 @@ function CompanyTableStack({
   const handleColumnClick = (col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
+
     if (sortField === mappedField) {
+      // Toggle the sort order (asc <-> dsc)
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
-        setSortOrder(null);
-        setSortField(null);
+        setSortOrder(null); // Reset sort order
+        setSortField(null); // Reset sort field to remove sorting
       } else {
-        setSortOrder("asc");
+        setSortOrder("asc"); // Set to ascending by default
       }
     } else {
+      // If it's a new column, apply sorting from ascending
       setSortField(mappedField);
-      setSortOrder("asc");
+      setSortOrder("asc"); // Default to ascending when switching columns
     }
   };
+
+
+
   useEffect(() => {
-    if (page === "accounts") {
-      getAccountsSortParams({ sortField, sortOrder });
-      const options = {
-        sortField,
-        sortOrder
-      };
-      // fetchProjects(options);
+    if (sortField && sortOrder !== null) { // Ensure both are valid
+      console.log("sortField:", sortField, "sortOrder:", sortOrder);
+
+      if (page === "accounts") {
+        getAccountsSortParams({ sortField, sortOrder });
+
+        const options = {
+          sortField,
+          sortOrder
+        };
+        fetchClientData(options);
+        console.log("API options:", options);
+      }
+    } else {
+      console.log("No sorting applied. Payload will not be sent.");
     }
   }, [sortField, sortOrder, page]);
+
+
   const renderSortIcons = (column, index) => {
     const fieldName = removeSpecialCharsAndLowerCase(column);
     const mappedField = fieldNameMapping[fieldName];
@@ -314,6 +330,8 @@ function CompanyTableStack({
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
+    console.log("mappedField", mappedField);
+
     return {
       field: fieldName,
       headerName: col,
@@ -323,7 +341,7 @@ function CompanyTableStack({
       renderHeader: () => (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {col}
-          {renderSortIcons(col)}
+          {renderSortIcons(col, mappedField)}
         </Box>
       ),
       renderCell: (params) => {
