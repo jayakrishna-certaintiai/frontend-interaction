@@ -88,6 +88,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
     const UpdatePurposeRef = useRef();
     UpdatePurposeRef.current = "Summary"
+    console.log("caseSummaryData", caseSummaryData);
 
     const handleOpen = () => {
         setShowUpdateSpocModal(true);
@@ -528,7 +529,7 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
                     open={showUpdateSpocModal}
                     handleClose={handleClose}
                     updatePurpose={UpdatePurposeRef.current}
-                    projects={caseSummaryData}
+                    projects={summaryDatas}
                     postUpdate={getSummaryListing}
                     usedfor="case"
                 />
