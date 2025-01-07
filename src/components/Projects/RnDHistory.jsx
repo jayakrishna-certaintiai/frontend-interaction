@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Box, Table, TableContainer, ThemeProvider, createTheme } from "@mui/material";
+import { Box, Table, TableContainer, ThemeProvider, Tooltip, Typography, createTheme } from "@mui/material";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import StraightIcon from '@mui/icons-material/Straight';
 const tableData = {
   columns: [
+    "Index",
     "Type",
     "Date",
     // "Contents",
@@ -60,13 +61,12 @@ function RnDHistory({
   const [sortOrder, setSortOrder] = useState(null);
 
   const fieldNameMapping = {
-    index: "code",
+    index: "index",
     type: "type",
     date: "date",
-    // contents: "contents",
+    // contents: "content",
     rdscore: "rd_score"
   };
-  console.log("fieldNameMapping", fieldNameMapping);
 
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
@@ -74,104 +74,18 @@ function RnDHistory({
       .replace(/[^a-z0-9]+/g, "");
   };
 
-  // console.log("rndHistoryData", rndHistoryData);
-
-  const mappedRows = rndHistoryData?.length
-    ? rndHistoryData.map((row, index) => {
-      console.log("index", index);
-      const mappedRow = {};
-      Object.keys(fieldNameMapping).forEach((field) => {
-        const mappedField = fieldNameMapping[field];
-        mappedRow[field] = row[mappedField] || "";
-      });
-      mappedRow.id = row.index;
-      return mappedRow;
-    })
-    : [];
+  const mappedRows = rndHistoryData?.map((row, index) => ({
+    id: `${row.type}-${row.date}`,
+    index: index + 1,
+    type: row.type || "",
+    date: row.date || "",
+    content: typeof row.content === "string"
+      ? row.content
+      : Object.values(row.content || {}).map(item => item.content).join("\n"),
+    rd_score: row.rd_score || "",
+  })) || [];
 
   const [rows, setRows] = useState(mappedRows);
-  // console.log("sortField", sortField);
-  // console.log("sortOrder...", sortOrder);
-
-  const handleColumnClick = (col) => {
-    const fieldName = removeSpecialCharsAndLowerCase(col);
-    const mappedField = fieldNameMapping[fieldName];
-    if (sortField === mappedField) {
-      if (sortOrder === "asc") {
-        setSortOrder("dsc");
-      } else if (sortOrder === "dsc") {
-        setSortOrder(null);
-        setSortField(null);
-      } else {
-        setSortOrder("asc");
-      }
-    } else {
-      setSortField(mappedField);
-      setSortOrder("asc");
-    }
-  };
-
-
-  useEffect(() => {
-    if (page === "project") {
-      getTeamSortParams({ sortField, sortOrder });
-      console.log("sortFieldvvv", sortField);
-      const options = {
-        sortField,
-        sortOrder,
-      };
-      console.log("options", options);
-      fetchRnDHistoryData(options);
-    }
-  }, [sortField, sortOrder, page]);
-
-  const renderSortIcons = (column) => {
-    const fieldName = removeSpecialCharsAndLowerCase(column);
-    const mappedField = fieldNameMapping[fieldName];
-    let upColor = "#404040";
-    let downColor = "#404040";
-    let upOpacity = 0.6;
-    let downOpacity = 0.6;
-    if (sortField === mappedField) {
-      if (sortOrder === "asc") {
-        upColor = "#FD5707";
-        downColor = "#ccc";
-        upOpacity = 1;
-        downOpacity = 0.8;
-      } else if (sortOrder === "dsc") {
-        upColor = "#ccc";
-        downColor = "#FD5707";
-        upOpacity = 0.8;
-        downOpacity = 1;
-      }
-    }
-
-    return (
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        {/* <StraightIcon
-          fontSize="small"
-          style={{
-            color: upColor,
-            opacity: upOpacity,
-            marginRight: -5,
-            fontSize: "17px",
-          }}
-          onClick={() => handleColumnClick(column)}
-        />
-        <StraightIcon
-          fontSize="small"
-          style={{
-            color: downColor,
-            opacity: downOpacity,
-            marginLeft: -5,
-            fontSize: "17px",
-            transform: "rotate(180deg)",
-          }}
-          onClick={() => handleColumnClick(column)}
-        /> */}
-      </Box>
-    );
-  };
 
   const sortRows = (rows) => {
     if (!Array.isArray(rows) || !sortField || !sortOrder) return rows || [];
@@ -201,23 +115,74 @@ function RnDHistory({
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
+
     return {
-      field: fieldName,
+      field: mappedField || fieldName,
       headerName: col,
-      width: getDynamicWidth(),
+      width: 250,
       sortable: false,
-      headerAlign: 'center',
+      headerAlign: "center",
       renderHeader: () => (
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           {col}
-          {renderSortIcons(col)}
         </Box>
       ),
-      renderCell: (params) => (
-        <div>{params.value}</div>
-      ),
+      renderCell: (params) => {
+        if (col === "Contents") {
+          return (
+            <Tooltip
+              title={
+                <Box
+                  sx={{
+                    backgroundColor: "#ececec", // Set background to red
+                    padding: "10px", // Add padding to make content more spacious
+                    borderRadius: "4px", // Optional: add border radius for rounded corners
+                    maxWidth: "300px",
+                    width: "auto",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      overflowY: "auto", // Allow scrolling if content overflows
+                      whiteSpace: "normal", // Ensure text wraps properly
+                      maxHeight: "150px",
+                    }}
+                  >
+                    {params.value || ""}
+                  </Typography>
+                </Box>
+              }
+              arrow
+              placement="top"
+              PopperProps={{
+                disableInteractive: true,
+                modifiers: [
+                  {
+                    name: "offset",
+                    options: {
+                      offset: [0, 2],
+                    },
+                  },
+                ],
+              }}
+            >
+              <Typography>
+                {params.value || ""}
+              </Typography>
+            </Tooltip>
+          );
+        }
+        return <div>{params.value}</div>;
+      },
     };
   });
+
 
   useEffect(() => {
     const filteredData = rndHistoryData?.filter(task => (
