@@ -259,15 +259,18 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     }
   }, [projects, search]);
 
-  const mappedRows = projects?.map((row) => {
-    const mappedRow = {};
-    Object.keys(fieldNameMapping).forEach((field) => {
-      const mappedField = fieldNameMapping[field];
-      mappedRow[field] = row[mappedField] || "";
-    });
-    mappedRow.id = row.projectId;
-    return mappedRow;
-  });
+  const mappedRows = Array.isArray(projects)
+    ? projects.map((row) => {
+      const mappedRow = {};
+      Object.keys(fieldNameMapping).forEach((field) => {
+        const mappedField = fieldNameMapping[field];
+        mappedRow[field] = row[mappedField] || "";
+      });
+      mappedRow.id = row.projectId;
+      return mappedRow;
+    })
+    : [];
+
   const [rows, setRows] = useState(mappedRows);
   const handleColumnClick = (col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
@@ -793,9 +796,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     (currentPageProjects - 1) * itemsPerPage,
     currentPageProjects * itemsPerPage
   );
-  console.log("mpapedData", mappedRows);
-  console.log("currentData", currentData);
-
 
   while (currentData?.length < itemsPerPage) {
     currentData?.push({});
