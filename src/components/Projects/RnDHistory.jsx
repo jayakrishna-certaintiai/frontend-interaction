@@ -119,7 +119,7 @@ function RnDHistory({
     return {
       field: mappedField || fieldName,
       headerName: col,
-      width: 250,
+      width: 305,
       sortable: false,
       headerAlign: "center",
       renderHeader: () => (
