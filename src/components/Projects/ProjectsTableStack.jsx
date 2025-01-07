@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Button, Select, MenuItem, TextField, Grid, Typography, IconButton, ThemeProvider, createTheme } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -13,7 +13,7 @@ import TableIntro from "../Common/TableIntro";
 import usePinnedData from "../CustomHooks/usePinnedData";
 import ProjectModal from "./ProjectModal";
 import ProjectsTableBody from "./ProjectsTableBody";
-import { Authorization_header } from "../../utils/helper/Constant";
+import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import SpocModalForm from "../Common/SpocModalForm";
 import ProjectsAddModal from "./ProjectsAddModal";
 import SheetsListing from "../Common/SheetsListing";
@@ -22,52 +22,21 @@ import { HiFilter } from "react-icons/hi";
 import ProjectsFilters from "./ProjectsFilters";
 import DownloadModalForm from "../Common/DownloadModalForm";
 import { ClientContext } from "../../context/ClientContext";
-import { useLocation } from "react-router-dom";
-
+import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import StraightIcon from '@mui/icons-material/Straight';
+import { useNavigate } from "react-router-dom";
 const tableData = {
   columns: [
-    "Project ID",
-    "Project Name",
-    "Account",
-    "Fiscal Year",
-    "SPOC Name",
-    "SPOC Email",
-    "Project Status",
-    "Project Cost - FTE",
-    "Project Cost - Subcon",
-    "Project Cost - Total",
-    "Project Hours - FTE",
-    "Project Hours - Subcon",
-    "Project Hours - Total",
-    "QRE (%) - Potential",
-    "QRE (%) - Adjustment",
-    "QRE (%) - Final",
-    "QRE - FTE",
-    "QRE - Subcon",
-    "QRE - Total",
-    "R&D Credits",
-    "Data Gathering",
-    "Pending Data",
-    "Timesheet Status",
-    "Cost Status - Employee",
-    "Cost Status - Subcon",
-    "Survey - Status",
-    "Survey - Sent Date",
-    "Survey - Reminder Sent Date",
-    "Survey - Response Date",
-    "Interaction - Status",
-    "Technical Interview Status",
-    "Technical Summary Status",
-    "Financial summary Status",
-    "Claims Form Status",
-    "Final Review Status",
-    "Notes",
-    "Last Updated Date",
-    "Last Updated By",
-    "Project Identifer",
+    "Project Code", "Project Name", "Account", "Fiscal Year", "SPOC Name", "SPOC Email", "Project Status", "Project Cost - FTE",
+    "Project Cost - Subcon", "Project Cost - Total", "Project Hours - FTE", "Project Hours - Subcon", "Project Hours - Total",
+    "QRE (%) - Potential", "QRE (%) - Adjustment", "QRE (%) - Final", "QRE - FTE", "QRE - Subcon", "QRE - Total", "R&D Credits",
+    "Data Gathering", "Pending Data", "Timesheet Status", "Cost Status - Employee", "Cost Status - Subcon", "Survey - Status",
+    "Survey - Sent Date", "Survey - Reminder Sent Date", "Survey - Response Date", "Interaction - Status", "Technical Interview Status",
+    "Technical Summary Status", "Financial summary Status", "Claims Form Status", "Final Review Status", "Notes",
+    "Last Updated Date", "Last Updated By", "Project Identifier",
   ],
 };
-
 const styles = {
   uploadButtonStyle: {
     borderRadius: "20px",
@@ -92,8 +61,14 @@ const styles = {
       backgroundColor: "#00A398",
     },
   },
+  editedCellStyle: {
+    backgroundColor: "red !important",
+    color: "white!important",
+  },
+  redText: {
+    color: "red",
+  },
 }
-
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -112,26 +87,49 @@ const styleConstants = {
   containerDimmed: {
   },
 };
+const headerCellStyle = {
+  fontSize: "13px",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  py: 0.8,
+  textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 10,
+  backgroundColor: "#ececec",
+  cursor: "pointer",
+};
+const theme = createTheme({
+  components: {
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: '#00A398 !important',
+          height: '-5em',
+        },
+        checked: {
+          color: '#00A398 !important',
 
-let editFields = [];
-function ProjectsTableStack({ onApplyFilters,
-  page,
-  documentType = "",
-  data,
-  latestUpdateTime,
-  getSelectedTab,
-  projectsSheets }) {
-  const {
-    projects,
-    projectId,
-    company,
-    fetchProjects,
-    projectFilterState,
-    setCurrentState,
-    currentState,
-    loading,
-    setProjectFilterState,
+        },
+        menu: {
+          sx: {
+            width: '150px',
+            fontSize: '12px',
+            padding: '4px 8px',
+          },
+        },
+      },
+    },
+  },
+});
+
+function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, latestUpdateTime, getSelectedTab, projectsSheets }) {
+  const { projects, fetchProjects, projectFilterState, setCurrentState, currentState, loading, setProjectFilterState, sortParams,
+    setSortPrams,
+    getProjectsSortParams,
   } = useContext(ProjectContext);
+  const navigate = useNavigate();
   const { clientData } = useContext(ClientContext);
   const [currentPageProjects, setCurrentPageProjects] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
@@ -153,10 +151,503 @@ function ProjectsTableStack({ onApplyFilters,
   const [spockEmail, setSpockEmail] = useState("");
   const [sheetsToBeShown, setSheetsToBeShown] = useState([]);
   const [filterClicked, setFilterClicked] = useState(false);
-  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [editFields, setEditFields] = useState([]);
   const [activeFilterCount, setActiveFilterCount] = useState(0);
+  const [dataGatheringOptions, setDataGatheringOptions] = useState([]);
+  const [projectStatusOptions, setProjectStatusOptions] = useState([]);
+  const [timesheetStatusOptions, setTimesheetStatusOptions] = useState([]);
+  const [fteSalaryStatusOptions, setFTESalaryStatusOptions] = useState([]);
+  const [subconSalaryStatusOptions, setSubconSalaryStatusOptions] = useState([]);
+  const [technicalInterviewStatusOptions, setTechnicalInterviewStatusOptions] = useState([]);
+  const [technicalSummaryStatusOptions, setTechnicalSummaryStatusOptions] = useState([]);
+  const [financialSummaryStatusOptions, setFinancialSummaryStatusOptions] = useState([]);
+  const [claimsFormStatusOptions, setClaimsFormStatusOptions] = useState([]);
+  const [finalReviewStatusOptions, setFinalReviewStatusOptions] = useState([]);
+  const [interactionStatusOptions, setInteractionStatusOptions] = useState([]);
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
+  const [highlightedRows, setHighlightedRows] = useState({});
+  const [showSaveCancelButtons, setShowSaveCancelButtons] = useState(false);
+  const [editFields, setEditFields] = useState({});
+  const [editedCells, setEditedCells] = useState([]);
+  const [editedValues, setEditedValues] = useState({});
+  const fieldNameMapping = {
+    projectid: "projectCode",
+    projectcode: "projectCode",
+    projectname: "projectName",
+    account: "companyName",
+    fiscalyear: "fiscalYear",
+    spocname: "spocName",
+    spocemail: "spocEmail",
+    projectstatus: "s_project_status",
+    projectcostfte: "s_fte_cost",
+    projectcostsubcon: "s_subcon_cost",
+    projectcosttotal: "s_total_project_cost",
+    projecthoursfte: "s_fte_hours",
+    projecthourssubcon: "s_subcon_hours",
+    projecthourstotal: "s_total_hours",
+    qrepotential: "rndPotential",
+    qreadjustment: "s_rnd_adjustment",
+    qrefinal: "rndFinal",
+    qrefte: "s_fte_qre_cost",
+    qresubcon: "s_subcon_qre_cost",
+    qretotal: "s_qre_cost",
+    rdcredits: "s_rd_credits",
+    datagathering: "s_data_gathering",
+    pendingdata: "s_pending_data",
+    timesheetstatus: "s_timesheet_status",
+    coststatusemployee: "s_fte_cost_status",
+    coststatussubcon: "s_subcon_cost_status",
+    surveystatus: "surveyStatus",
+    surveysentdate: "surveySentDate",
+    surveyremindersentdate: "reminderSentDate",
+    surveyresponsedate: "surveyResponseDate",
+    interactionstatus: "s_interaction_status",
+    technicalinterviewstatus: "s_technical_interview_status",
+    technicalsummarystatus: "s_technical_summary_status",
+    financialsummarystatus: "s_financial_summary_status",
+    claimsformstatus: "s_claims_form_status",
+    finalreviewstatus: "s_final_review_status",
+    notes: "s_notes",
+    lastupdateddate: "s_last_updated_timestamp",
+    lastupdatedby: "s_last_updated_by",
+    projectidentifier: "projectIdentifier"
+  };
+  function formatCurrency(amount, locale, currency) {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+    let formattedAmount = formatter.format(amount);
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+    return formattedAmount;
+  }
+  const removeSpecialCharsAndLowerCase = (str) => {
+    return str
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
+  };
+  useEffect(() => {
+    if (projects) {
+      const mappedRows = projects.map((row) => {
+        const mappedRow = {};
+        Object.keys(fieldNameMapping).forEach((field) => {
+          const mappedField = fieldNameMapping[field];
+          if (mappedField === "s_fte_cost" || mappedField === "s_subcon_cost" || mappedField === "s_total_project_cost" || mappedField === "s_fte_qre_cost" || mappedField === "s_subcon_qre_cost" || mappedField === "s_qre_cost") {
+            mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
+          } else {
+            mappedRow[field] = row[mappedField] || "";
+          }
+        });
+        mappedRow.id = row.projectId || `generated-id-${Math.random()}`;
+        return mappedRow;
+      });
+      const lowerCaseSearch = search?.toLowerCase();
+      const filteredData = search
+        ? mappedRows.filter((row) =>
+          Object.values(row)
+            .filter(Boolean)
+            .some((value) =>
+              value.toString().toLowerCase().includes(lowerCaseSearch)
+            )
+        )
+        : mappedRows;
+      setFilteredRows(filteredData);
+    } else {
+      setFilteredRows([]);
+    }
+  }, [projects, search]);
+
+  const mappedRows = projects?.map((row) => {
+    const mappedRow = {};
+    Object.keys(fieldNameMapping).forEach((field) => {
+      const mappedField = fieldNameMapping[field];
+      mappedRow[field] = row[mappedField] || "";
+    });
+    mappedRow.id = row.projectId;
+    return mappedRow;
+  });
+  const [rows, setRows] = useState(mappedRows);
+  const handleColumnClick = (col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(mappedField);
+      setSortOrder("asc");
+    }
+  };
+  useEffect(() => {
+    if (page === "projects") {
+      getProjectsSortParams({ sortField, sortOrder });
+      const options = {
+        sortField,
+        sortOrder
+      };
+      fetchProjects(options);
+    }
+  }, [sortField, sortOrder, page]);
+  const renderSortIcons = (column, index) => {
+    const fieldName = removeSpecialCharsAndLowerCase(column);
+    const mappedField = fieldNameMapping[fieldName];
+    let upColor = activeColor;
+    let downColor = activeColor;
+    let upOpacity = 0.6;
+    let downOpacity = 0.6;
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        upColor = "#FD5707";
+        downColor = inactiveColor;
+        upOpacity = 10.8;
+        downOpacity = 0.8;
+      } else if (sortOrder === "dsc") {
+        upColor = inactiveColor;
+        downColor = "#FD5707";
+        upOpacity = 0.2;
+        downOpacity = 0.8;
+      }
+    }
+
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: upColor,
+            opacity: upOpacity,
+            marginRight: -5,
+            fontSize: "17px",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: downColor,
+            opacity: downOpacity,
+            marginLeft: -5,
+            fontSize: "17px",
+            transform: "rotate(180deg)",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+      </Box>
+    );
+  };
+  const sortRows = (rows) => {
+    if (!sortField || !sortOrder) return rows;
+    return [...rows].sort((a, b) => {
+      const fieldA = a[sortField];
+      const fieldB = b[sortField];
+      if (fieldA < fieldB) {
+        return sortOrder === "asc" ? -1 : 1;
+      }
+      if (fieldA > fieldB) {
+        return sortOrder === "asc" ? 1 : -1;
+      }
+      return 0;
+    });
+  };
+
+  useEffect(() => {
+    const sortedRows = sortRows(rows);
+    setRows(sortedRows);
+  }, [sortField, sortOrder]);
+  const nonEditableFields = ["projectCode", "projectName", "companyName", "fiscalYear", "s_total_project_cost", "s_total_hours", "rndPotential", "rndFinal", "s_qre_cost", "surveyStatus", "surveySentDate", "surveyremindersentdate", "surveyResponseDate", "s_last_updated_timestamp", "s_last_updated_by", "projectIdentifier"];
+  const handleEditValueChange = (event, params) => {
+    const newValue = event.target.value;
+    setEditedValues((prev) => ({
+      ...prev,
+      [`${params.id}-${params.field}`]: newValue,
+    }));
+
+    params.api.setEditCellValue({ id: params.id, field: params.field, value: newValue }, event);
+  };
+
+  const columns = tableData.columns.map((col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    return {
+      field: fieldName,
+      headerName: col,
+      width: 250,
+      editable: !nonEditableFields.includes(mappedField),
+      sortable: false,
+      headerAlign: 'center',
+      renderHeader: () => (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {col}
+          {renderSortIcons(col, mappedField)}
+        </Box>
+      ),
+      renderCell: (params) => {
+        const isEditingCell = editedCells.some(
+          (cell) => cell.rowId === params.row.id && cell.field === params.field
+        );
+        const isFieldEdited = editFields[params.row.id]?.hasOwnProperty(mappedField);
+        const cellStyle = {
+          backgroundColor: isEditingCell || isFieldEdited ? "#FBCEB1" : "transparent",
+          padding: "0px",
+        };
+
+        const displayValue = editedValues[`${params.id}-${params.field}`] || params.value;
+
+        if (
+          params.field === "projectname" ||
+          params.field === "account" ||
+          params.field === "projectcode" ||
+          params.field === ""
+        ) {
+          return (
+            <Typography
+              className="value-text"
+              sx={{
+                color: "#00A398",
+                textDecoration: "underline",
+                fontSize: "13px",
+                lineHeight: 2.5,
+                marginBottom: "0",
+                ...cellStyle,
+              }}
+              title={displayValue}
+            >
+              {displayValue}
+            </Typography>
+          );
+        }
+
+        return (
+          <div style={cellStyle}>
+            {displayValue}
+          </div>
+        );
+      },
+      ...(mappedField && {
+        renderEditCell: (params) => {
+          const handleCellEditStart = () => {
+            setEditedCells((prev) => {
+              const updatedCells = [...prev];
+              const cellIndex = updatedCells.findIndex(
+                (cell) => cell.rowId === params.row.id && cell.field === params.field
+              );
+
+              if (cellIndex === -1) {
+                updatedCells.push({ rowId: params.row.id, field: params.field });
+              }
+              return updatedCells;
+            });
+          };
+
+          let options = [];
+          switch (fieldName) {
+            case "projectstatus":
+              options = projectStatusOptions;
+              break;
+            case "datagathering":
+              options = dataGatheringOptions;
+              break;
+            case "timesheetstatus":
+              options = timesheetStatusOptions;
+              break;
+            case "coststatusemployee":
+              options = fteSalaryStatusOptions;
+              break;
+            case "coststatussubcon":
+              options = subconSalaryStatusOptions;
+              break;
+            case "interactionstatus":
+              options = interactionStatusOptions;
+              break;
+            case "technicalinterviewstatus":
+              options = technicalInterviewStatusOptions;
+              break;
+            case "technicalsummarystatus":
+              options = technicalSummaryStatusOptions;
+              break;
+            case "financialsummarystatus":
+              options = financialSummaryStatusOptions;
+              break;
+            case "claimsformstatus":
+              options = claimsFormStatusOptions;
+              break;
+            case "finalreviewstatus":
+              options = finalReviewStatusOptions;
+              break;
+            default:
+              break;
+          }
+          if (options.length === 0) {
+            return (
+              <TextField
+                value={editedValues[`${params.id}-${params.field}`] || params.value || ""}
+                onChange={(event) => handleEditValueChange(event, params)}
+                fullWidth
+              />
+            );
+          }
+          return (
+            <Select
+              value={editedValues[`${params.id}-${params.field}`] || params.value || ""}
+              onChange={(event) => handleEditValueChange(event, params)}
+              fullWidth
+            >
+              {options.map((option) => (
+                <MenuItem key={option} value={option}>
+                  {option}
+                </MenuItem>
+              ))}
+            </Select>
+          );
+        },
+      }),
+    };
+  });
+  const activeColor = "#404040";
+  const inactiveColor = "#ccc";
+  let upColor = activeColor;
+  let downColor = activeColor;
+  if (sortField === columns) {
+    if (sortOrder === "asc") {
+      downColor = "#FD5707";
+      upColor = inactiveColor;
+    } else if (sortOrder === "dsc") {
+      upColor = "#FD5707";
+      downColor = inactiveColor;
+    }
+  }
+  const handleProjectClick = (id) => {
+    (async () => {
+      await postRecentlyViewed(id, "projects");
+      navigate(`/projects/info?projectId=${encodeURIComponent(id)}`);
+    })();
+  };
+  const handleCompanyClick = (companyid) => {
+    (async () => {
+      await postRecentlyViewed(companyid, "company");
+      navigate(`/accounts/info?companyId=${encodeURIComponent(companyid)}`);
+    })();
+  };
+  const handleRowClick = (params) => {
+    if (params.field === "projectcode" || params.field === "projectname") {
+      handleProjectClick(params.row.id);
+    }
+    else if (params.field === "account") {
+      handleCompanyClick(params.row.companyid);
+    }
+  };
+  const handleCellEditStart = (params) => {
+    setShowSaveCancelButtons(true);
+    setEditedCells((prev) => [...prev, { rowId: params.id, field: params.field }]);
+    if (!editedValues[`${params.id}-${params.field}`]) {
+      setEditedValues((prev) => ({
+        ...prev,
+        [`${params.id}-${params.field}`]: params.value,
+      }));
+    }
+  };
+
+  const processRowUpdate = (newRow, oldRow) => {
+    const { id } = newRow;
+    const editedFields = Object.keys(newRow).filter(
+      (key) => newRow[key] !== oldRow[key]
+    );
+    if (editedFields.length > 0) {
+      const updatedFields = {};
+
+      editedFields.forEach((field) => {
+        const backendField = fieldNameMapping[field];
+        if (backendField) {
+          updatedFields[backendField] = newRow[field];
+        }
+      });
+      if (Object.keys(updatedFields).length > 0) {
+        setEditFields((prev) => ({
+          ...prev,
+          [id]: {
+            ...prev[id],
+            ...updatedFields,
+          },
+        }));
+      }
+      setRows((prevRows) =>
+        prevRows.map((row) =>
+          row.id === id ? { ...row, ...newRow } : row
+        )
+      );
+    }
+    setHighlightedRows((prev) => ({
+      ...prev,
+      [id]: false,
+    }));
+    return newRow;
+  };
+  const handleSave = async () => {
+    const apiUrl = `${BaseURL}/api/v1/projects/${localStorage.getItem(
+      "userid"
+    )}/0/edit-project`;
+    const data = {
+      editFields: editFields
+    };
+    try {
+      const response = await axios.post(apiUrl, JSON.stringify(data), {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token_obj.accessToken}`,
+        },
+      });
+
+      if (response?.data?.success) {
+        fetchProjects();
+      } else {
+        console.error("API call unsuccessful:", response?.data);
+      }
+
+      setEditFields({});
+      setEditedCells([]);
+      setEditedValues({});
+      setShowSaveCancelButtons(false);
+    } catch (error) {
+      console.error("Error saving changes:", error);
+    }
+  };
+  useEffect(() => {
+    const fetchData = async () => {
+      const url = `${BaseURL}/api/v1/projects/get-project-field-options`;
+      try {
+        const response = await axios.get(url, Authorization_header());
+        setClaimsFormStatusOptions(response?.data?.data?.s_claims_form_status);
+        setFinalReviewStatusOptions(response?.data?.data?.s_final_review_status);
+        setFinancialSummaryStatusOptions(response?.data?.data?.s_financial_summary_status);
+        setTechnicalSummaryStatusOptions(response?.data?.data?.s_technical_summary_status);
+        setDataGatheringOptions(response?.data?.data?.s_data_gathering);
+        setProjectStatusOptions(response?.data?.data?.s_project_status);
+        setTimesheetStatusOptions(response?.data?.data?.s_timesheet_status);
+        setFTESalaryStatusOptions(response?.data?.data?.s_fte_cost_status);
+        setSubconSalaryStatusOptions(response?.data?.data?.s_subcon_cost_status);
+        setTechnicalInterviewStatusOptions(response?.data?.data?.s_technical_interview_status);
+        setInteractionStatusOptions(response?.data?.data?.s_interaction_status);
+      } catch (error) {
+        console.error("Failed to fetch Projects:", error);
+      }
+    };
+    fetchData();
+  }, []);
+  const handleCancel = () => {
+    fetchProjects();
+    setEditFields({});
+    setEditedCells([]);
+    setEditedValues({});
+    setShowSaveCancelButtons(false);
+  };
   const projectNavs = [
     { name: "All Projects", isAuth: true },
     { name: "Uploaded Sheets", isAuth: true }
@@ -171,8 +662,6 @@ function ProjectsTableStack({ onApplyFilters,
   const appliedFilters = {
     company: projectFilterState.company,
   };
-
-
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
     return () => {
@@ -223,8 +712,6 @@ function ProjectsTableStack({ onApplyFilters,
       console.error(error);
     }
   }
-
-
   const filterSpocProjects = () => {
 
     const sp = projects?.filter((p) => {
@@ -245,8 +732,6 @@ function ProjectsTableStack({ onApplyFilters,
     setPinStates(updatedPinStates);
   }, [pinnedObject.PROJ]);
 
-  const location = useLocation();
-
   useEffect(() => {
     const shouldFetchWithFiltersProjects =
       projectFilterState.companyIds?.length > 0 ||
@@ -256,10 +741,7 @@ function ProjectsTableStack({ onApplyFilters,
       projectFilterState.totalExpense?.length > 0 ||
       projectFilterState.rndExpense?.length > 0 ||
       projectFilterState.rndPotential?.length > 0;
-
-
     let projectOptions = {};
-
     if (shouldFetchWithFiltersProjects) {
       projectOptions = {
         ...(projectFilterState.companyIds?.length > 0 && {
@@ -290,58 +772,30 @@ function ProjectsTableStack({ onApplyFilters,
     }
   }, [projectFilterState, currentState]);
 
-  // useEffect(() => {
-  //   const queryParams = new URLSearchParams(location.search);
-  //   const companyId = queryParams.get("companyId");
-  //   let options = {};
-
-  //   const isFiltersCleared = Object.values(projectFilterState).every(
-  //     (value) =>
-  //       value === null || value === undefined || (Array.isArray(value) && value.length === 0)
-  //   );
-
-  //   if (isFiltersCleared) {
-  //     const savedFilters = localStorage.getItem("projectFilters");
-  //     if (savedFilters) {
-  //       options = JSON.parse(savedFilters);
-  //     }
-  //   } else {
-  //     const savedFilters = localStorage.getItem("projectFilters");
-  //     if (savedFilters) {
-  //       options = JSON.parse(savedFilters);
-  //     } else if (companyId) {
-  //       options = { companyIds: [companyId] }; 
-  //     }
-  //   }
-  //   fetchProjects(options);
-  // }, [projectFilterState, location.search]);
-
-
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
     } else {
-      // toast.error("Please select at least one filter.");
       fetchProjects(filters);
     }
   };
 
   const totalPagesProjects = Math.ceil(filteredRows?.length / itemsPerPage);
   const totalPagesSheets = Math.ceil(projectsSheets?.length / itemsPerPage);
-
   const handleChangePage = (newPage) => {
     setCurrentPageProjects(newPage);
   };
-
   const handleChangeItemsPerPage = (items) => {
     setItemsPerPage(items);
     setCurrentPageProjects(1);
   };
-
   const currentData = filteredRows?.slice(
     (currentPageProjects - 1) * itemsPerPage,
     currentPageProjects * itemsPerPage
   );
+  console.log("mpapedData", mappedRows);
+  console.log("currentData", currentData);
+
 
   while (currentData?.length < itemsPerPage) {
     currentData?.push({});
@@ -388,68 +842,6 @@ function ProjectsTableStack({ onApplyFilters,
   const handleSearch = (input) => {
     setSearch(input);
   };
-
-  useEffect(() => {
-    if (projects) {
-      const filteredData = projects?.filter(
-        (task) => {
-          return task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectCode?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task.firstName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.lastName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.middleName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.companyName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.spocEmail?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.spocName?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.company?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_project_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.surveyStatus?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task.s_fte_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_subcon_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_total_project_cost?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.s_data_gathering?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.rndPotential?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_rnd_adjustment?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.rndFinal?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_fte_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_subcon_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_qre_cost?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task?.s_rd_credits?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_timesheet_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task.s_fte_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_subcon_cost_status?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.surveySentDate?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.reminderSentDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.surveyResponseDate?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.surveyResponse?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_technical_interview_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_technical_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_financial_summary_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_claims_form_status?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task?.s_final_review_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_last_updated_timestamp?.toString()?.toLowerCase()?.includes(search?.toLocaleLowerCase()) ||
-            task.s_last_updated_by?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_fte_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task.s_subcon_hours?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-            task?.s_total_hours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_pending_data?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_notes?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.s_interaction_status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectIdentifier?.toString()?.includes(search?.toLowerCase());
-        })
-
-      setFilteredRows(filteredData);
-      setCurrentPageProjects(1);
-
-    } else {
-      setFilteredRows([]);
-    }
-  }, [projects, search]);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);
@@ -682,6 +1074,47 @@ function ProjectsTableStack({ onApplyFilters,
     localStorage.setItem("projectFilters", JSON.stringify(newFilters));
   };
 
+  const CustomToolbar = () => {
+    return (
+      <Box
+        className="custom-toolbar"
+        sx={{
+          position: 'absolute',
+          top: '10px',
+          left: '5px',
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          p: 0.5,
+        }}
+      >
+        <GridToolbarColumnsButton
+          componentsProps={{
+            menu: {
+              sx: {
+                height: "10px",
+                width: '150px',
+                fontSize: '12px',
+                padding: '4px 8px',
+              },
+            },
+          }}
+          sx={{
+            '& .MuiCheckbox-root': {
+              color: 'red !important',
+              height: '16px',
+              width: '16px',
+              padding: 0,
+            },
+            '& .Mui-checked': {
+              color: 'red !important',
+            },
+          }}
+        />
+      </Box>
+    );
+  };
 
   return (
     <>
@@ -742,15 +1175,15 @@ function ProjectsTableStack({ onApplyFilters,
           handleClose={handleModalClose}
           fetchProjectData={fetchProjects}
         />
-        <CustomPagination
+        {/*<CustomPagination
           currentPage={currentPageProjects}
           totalPages={selectedTab === "All Projects" ? totalPagesProjects : totalPagesSheets}
           changePage={handleChangePage}
           changeItemsPerPage={handleChangeItemsPerPage}
           minRows={20}
-        />
+        /> */}
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "14px", marginTop: "-85px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -799,7 +1232,6 @@ function ProjectsTableStack({ onApplyFilters,
             )}
           </Drawer>
         </Box>
-        {/** Add the projects upload modal Open here **/}
         <Box
           sx={{
             flexGrow: 1,
@@ -810,12 +1242,105 @@ function ProjectsTableStack({ onApplyFilters,
         >
           {selectedTab === "All Projects" && <TableContainer
             sx={{
-              maxHeight: "72vh",
+              maxHeight: "75vh",
               // overflowY: "auto",
+              position: 'relative',
               borderTopLeftRadius: "10px",
             }}>
-
-            <Table sx={{ minWidth: 650, borderBottomLeftRadius: "20px", }} aria-label="simple table">
+            <div
+              style={{
+                ...headerCellStyle,
+                textAlign: "center",
+                width: "100%",
+                height: "calc(101vh - 200px)",
+              }}
+            >
+              <ThemeProvider theme={theme}>
+                <DataGrid
+                  columns={columns}
+                  rows={filteredRows}
+                  getRowId={(row) => row.projectId || row.id}
+                  // hideFooter
+                  loading={false}
+                  disableColumnResize={true}
+                  processRowUpdate={processRowUpdate}
+                  // onProcessRowUpdateError={handleProcessRowUpdateError}
+                  onCellEditStart={handleCellEditStart}
+                  onCellClick={handleRowClick}
+                  currentPage={currentPageProjects}
+                  itemsPerPage={itemsPerPage}
+                  experimentalFeatures={{ newEditingApi: true }}
+                  slots={{
+                    toolbar: CustomToolbar,
+                  }}
+                  density="compact"
+                  sx={{
+                    backgroundColor: "white",
+                    "& .MuiDataGrid-columnHeader": {
+                      position: "sticky",
+                      left: 0,
+                      zIndex: 1,
+                      backgroundColor: "#ececec !important",
+                      borderTop: "1px solid #ddd",
+                      borderRight: "1px solid #ddd",
+                    },
+                    "& .MuiDataGrid-cell": {
+                      backgroundColor: "white",
+                      borderRight: "1px solid #ccc",
+                    },
+                    '& .MuiDataGrid-row': {
+                      backgroundColor: (params) =>
+                        highlightedRows[params.id] ? '#FFCDD2' : 'inherit', // Red background for edited rows
+                      transition: 'background-color 0.3s',
+                    },
+                    '& .MuiDataGrid-columnMenu': {
+                      width: '150px',
+                      fontSize: '12px',
+                      '& .MuiMenuItem-root': {
+                        padding: '6px 8px',
+                      },
+                    },
+                    "& .MuiDataGrid-footerContainer": {
+                      backgroundColor: "#ececec",
+                      mt: "-10px"
+                    },
+                  }}
+                />
+              </ThemeProvider>
+              {showSaveCancelButtons && (
+                <Box
+                  sx={{
+                    position: "fixed",
+                    bottom: 0,
+                    marginTop: -4,
+                    left: 0,
+                    width: "100%",
+                    display: "flex",
+                    gap: 2,
+                    justifyContent: "center",
+                    bgcolor: "background.paper",
+                    py: 1,
+                    boxShadow: "0 -2px 10px rgba(0, 0, 0, 0.1)",
+                  }}
+                >
+                  <Button
+                    variant="contained"
+                    onClick={handleCancel}
+                    sx={{ bgcolor: "#9F9F9F", height: "2em", width: "5.5em", "&:hover": { bgcolor: "#9F9F9F" } }}
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="contained"
+                    onClick={handleSave}
+                    sx={{ bgcolor: "#00A398", height: "2em", "&:hover": { bgcolor: "#00A398" } }}
+                  >
+                    Save
+                  </Button>
+                </Box>
+              )}
+            </div>
+            {/* <Table sx={{ minWidth: 650, borderBottomLeftRadius: "20px", }} aria-label="simple table">
               <TableHeader tableData={tableData} page="projects" />
               {!loading && <ProjectsTableBody
                 data={currentData}
@@ -826,7 +1351,7 @@ function ProjectsTableStack({ onApplyFilters,
                 editFields={editFields}
               />
               }
-            </Table>
+            </Table> */}
             {loading && (
               <div
                 style={{
