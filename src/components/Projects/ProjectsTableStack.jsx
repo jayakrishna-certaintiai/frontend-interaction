@@ -123,6 +123,7 @@ const theme = createTheme({
     },
   },
 });
+
 function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, latestUpdateTime, getSelectedTab, projectsSheets }) {
   const { projects, fetchProjects, projectFilterState, setCurrentState, currentState, loading, setProjectFilterState, sortParams,
     setSortPrams,
@@ -212,6 +213,16 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     lastupdatedby: "s_last_updated_by",
     projectidentifier: "projectIdentifier"
   };
+  function formatCurrency(amount, locale, currency) {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+    let formattedAmount = formatter.format(amount);
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+    return formattedAmount;
+  }
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
@@ -223,7 +234,11 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
-          mappedRow[field] = row[mappedField] || "";
+          if (mappedField === "s_fte_cost" || mappedField === "s_subcon_cost" || mappedField === "s_total_project_cost" || mappedField === "s_fte_qre_cost" || mappedField === "s_subcon_qre_cost" || mappedField === "s_qre_cost") {
+            mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
+          } else {
+            mappedRow[field] = row[mappedField] || "";
+          }
         });
         mappedRow.id = row.projectId || `generated-id-${Math.random()}`;
         return mappedRow;
@@ -243,6 +258,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       setFilteredRows([]);
     }
   }, [projects, search]);
+
   const mappedRows = projects?.map((row) => {
     const mappedRow = {};
     Object.keys(fieldNameMapping).forEach((field) => {
@@ -826,73 +842,6 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const handleSearch = (input) => {
     setSearch(input);
   };
-
-  // useEffect(() => {
-  //   if (projects && search) {
-  //     const lowerCaseSearch = search.toLowerCase(); // Convert search input to lowercase for comparison
-  //     const filteredData = projects.filter((task) =>
-  //       [
-  //         task.projectName,
-  //         task.projectId,
-  //         task.projectCode,
-  //         task.firstName,
-  //         task.lastName,
-  //         task.middleName,
-  //         task.companyName,
-  //         task.spocEmail,
-  //         task.spocName,
-  //         task.s_data_gathering,
-  //         task.companyId,
-  //         task.company,
-  //         task.accountingYear,
-  //         task.s_pending_data,
-  //         task.s_project_status,
-  //         task.surveyStatus,
-  //         task.s_fte_cost,
-  //         task.s_subcon_cost,
-  //         task.s_total_project_cost,
-  //         task.rndPotential,
-  //         task.s_rnd_adjustment,
-  //         task.rndFinal,
-  //         task.s_fte_qre_cost,
-  //         task.s_subcon_qre_cost,
-  //         task.s_qre_cost,
-  //         task.s_rd_credits,
-  //         task.s_timesheet_status,
-  //         task.s_fte_cost_status,
-  //         task.s_subcon_cost_status,
-  //         task.surveySentDate,
-  //         task.reminderSentDate,
-  //         task.surveyResponseDate,
-  //         task.surveyResponse,
-  //         task.s_technical_interview_status,
-  //         task.s_technical_summary_status,
-  //         task.s_financial_summary_status,
-  //         task.s_claims_form_status,
-  //         task.s_final_review_status,
-  //         task.s_last_updated_timestamp,
-  //         task.s_last_updated_by,
-  //         task.s_fte_hours,
-  //         task.s_subcon_hours,
-  //         task.s_total_hours,
-  //         task.s_notes,
-  //         task.s_interaction_status,
-  //         task.projectIdentifier,
-  //       ]
-  //         .filter(Boolean) // Remove null or undefined fields
-  //         .some((field) =>
-  //           field.toString().toLowerCase().includes(lowerCaseSearch)
-  //         )
-  //     );
-
-  //     setFilteredRows(filteredData); // Update filtered rows
-  //     setCurrentPageProjects(1); // Reset pagination if applicable
-  //   } else {
-  //     setFilteredRows(projects || []); // Reset filtered rows when no search input
-  //   }
-  // }, [projects, search]);
-  // const displayedRows = search ? filteredRows : projects;
-  // console.log("filteredRows", filteredRows);
 
   const handleSelectedHeaderItem = (item) => {
     setCurrentState(item);

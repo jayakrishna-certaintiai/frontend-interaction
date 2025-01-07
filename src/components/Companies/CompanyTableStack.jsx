@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, createTheme, Typography, TextField, ThemeProvider } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -14,6 +14,10 @@ import { FilterListContext } from "../../context/FiltersListContext";
 import { Authorization_header, token_obj } from "../../utils/helper/Constant";
 import { HiFilter } from "react-icons/hi";
 import AccountFilters from "./AccountFilters";
+import StraightIcon from '@mui/icons-material/Straight';
+import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
+import { useNavigate } from "react-router-dom";
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 
 const tableData = {
   columns: [
@@ -69,7 +73,41 @@ const styleConstants = {
     // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
-
+const headerCellStyle = {
+  fontSize: "13px",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  py: 0.8,
+  textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 10,
+  backgroundColor: "#ececec",
+  cursor: "pointer",
+};
+const theme = createTheme({
+  components: {
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: '#00A398 !important',
+          height: '-5em',
+        },
+        checked: {
+          color: '#00A398 !important',
+        },
+        menu: {
+          sx: {
+            width: '150px',
+            fontSize: '12px',
+            padding: '4px 8px',
+          },
+        },
+      },
+    },
+  },
+});
 function CompanyTableStack({
   data,
   latestUpdateTime,
@@ -85,7 +123,7 @@ function CompanyTableStack({
   const [modalOpen, setModalOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  const { clientFilters, setClientFilters, triggerClientClearFilters, setIsClientFilterApplied } = useContext(ClientContext);
+  const { clientFilters, setClientFilters, triggerClientClearFilters, setIsClientFilterApplied, getAccountsSortParams } = useContext(ClientContext);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const { clientList } = useContext(FilterListContext);
@@ -95,22 +133,355 @@ function CompanyTableStack({
     "Recently Viewed": false,
   });
   const { fetchUserDetails, fetchClientList } = useContext(FilterListContext);
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
+  const [highlightedRows, setHighlightedRows] = useState({});
+  const [editFields, setEditFields] = useState({});
+  const [editedCells, setEditedCells] = useState([]);
+  const [editedValues, setEditedValues] = useState({});
+  const [columnWidths, setColumnWidths] = useState({});
+  const navigate = useNavigate();
 
-  const clearFilters = () => {
-    if (page === "company") {
-      setClientFilters({
-        type: "",
-        projectsCount: [0, null],
-        billingCountry: [],
-        totalProjectCost: [0, null],
-        totalRnDCost: [0, null],
+  const fieldNameMapping = {
+    companyid: "companyId",
+    accountname: "companyName",
+    accountid: "companyIdentifier",
+    totalprojects: "projectsCount",
+    billingcountry: "billingCountry",
+    autosendinteraction: "autoSendInteractions",
+    totalexpense: "totalProjectCost",
+    totalqreexpense: "totalRnDCost",
+    primarycontact: "primaryContact",
+    phone: "phone",
+    emailaddress: "email",
+  };
+  function formatCurrency(amount, locale, currency) {
+    const formatter = new Intl.NumberFormat(locale, {
+      style: 'currency',
+      currency: currency,
+      minimumFractionDigits: 2
+    });
+    let formattedAmount = formatter.format(amount);
+    formattedAmount = formattedAmount.replace(/[a-zA-Z]/g, '').trim();
+    return formattedAmount;
+  }
+  const removeSpecialCharsAndLowerCase = (str) => {
+    return str
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
+  };
+  useEffect(() => {
+    if (data) {
+      const mappedRows = data.map((row) => {
+        const mappedRow = {};
+        Object.keys(fieldNameMapping).forEach((field) => {
+          const mappedField = fieldNameMapping[field];
+          if (mappedField === "totalProjectCost" || mappedField === "totalRnDCost") {
+            mappedRow[field] = formatCurrency(row[mappedField], "en-US", row?.currency || "USD");
+          } else {
+            mappedRow[field] = row[mappedField] || "";
+          }
+        });
+        mappedRow.id = row.companyId || `generated-id-${Math.random()}`;
+        return mappedRow;
       });
-      onApplyFilters({});
-      triggerClientClearFilters();
-      setIsClientFilterApplied(false);
+      setRows(mappedRows);
+    } else {
+      setRows([]);
+    }
+  }, [data]);
+
+  const mappedRows = data?.map((row) => {
+    const mappedRow = {};
+    Object.keys(fieldNameMapping).forEach((field) => {
+      const mappedField = fieldNameMapping[field];
+      mappedRow[field] = row[mappedField] || "";
+    });
+    mappedRow.id = row.companyId || `generated-id-${Math.random()}`;
+    return mappedRow;
+  });
+
+  const [rows, setRows] = useState(mappedRows);
+  useEffect(() => {
+    const lowerCaseSearch = search?.toLowerCase();
+    if (search) {
+      const filteredData = rows.filter((row) =>
+        Object.values(row)
+          .filter(Boolean)
+          .some((value) =>
+            value.toString().toLowerCase().includes(lowerCaseSearch)
+          )
+      );
+      setFilteredRows(filteredData);
+    } else {
+      setFilteredRows(rows);
+    }
+  }, [search, rows]);
+  const handleColumnClick = (col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(mappedField);
+      setSortOrder("asc");
+    }
+  };
+  useEffect(() => {
+    if (page === "accounts") {
+      getAccountsSortParams({ sortField, sortOrder });
+      const options = {
+        sortField,
+        sortOrder
+      };
+      // fetchProjects(options);
+    }
+  }, [sortField, sortOrder, page]);
+  const renderSortIcons = (column, index) => {
+    const fieldName = removeSpecialCharsAndLowerCase(column);
+    const mappedField = fieldNameMapping[fieldName];
+    let upColor = activeColor;
+    let downColor = activeColor;
+    let upOpacity = 0.6;
+    let downOpacity = 0.6;
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        upColor = "#FD5707";
+        downColor = inactiveColor;
+        upOpacity = 10.8;
+        downOpacity = 0.8;
+      } else if (sortOrder === "dsc") {
+        upColor = inactiveColor;
+        downColor = "#FD5707";
+        upOpacity = 0.2;
+        downOpacity = 0.8;
+      }
+    }
+
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: upColor,
+            opacity: upOpacity,
+            marginRight: -5,
+            fontSize: "17px",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: downColor,
+            opacity: downOpacity,
+            marginLeft: -5,
+            fontSize: "17px",
+            transform: "rotate(180deg)",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+      </Box>
+    );
+  };
+  const sortRows = (rows) => {
+    if (!sortField || !sortOrder) return rows;
+    return [...rows].sort((a, b) => {
+      const fieldA = a[sortField];
+      const fieldB = b[sortField];
+      if (fieldA < fieldB) {
+        return sortOrder === "asc" ? -1 : 1;
+      }
+      if (fieldA > fieldB) {
+        return sortOrder === "asc" ? 1 : -1;
+      }
+      return 0;
+    });
+  };
+
+  useEffect(() => {
+    const sortedRows = sortRows(rows);
+    setRows(sortedRows);
+  }, [sortField, sortOrder]);
+
+  const columns = tableData.columns.map((col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    return {
+      field: fieldName,
+      headerName: col,
+      width: 300,
+      sortable: false,
+      headerAlign: 'center',
+      renderHeader: () => (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {col}
+          {renderSortIcons(col)}
+        </Box>
+      ),
+      renderCell: (params) => {
+        const isEditingCell = editedCells.some(
+          (cell) => cell.rowId === params.row.id && cell.field === params.field
+        );
+        const isFieldEdited = editFields[params.row.id]?.hasOwnProperty(mappedField);
+        const cellStyle = {
+          backgroundColor: isEditingCell || isFieldEdited ? "#FBCEB1" : "transparent",
+          padding: "0px",
+        };
+
+        const displayValue = editedValues[`${params.id}-${params.field}`] || params.value;
+
+        if (
+          params.field === "accountname" ||
+          params.field === "totalprojects" ||
+          params.field === ""
+        ) {
+          return (
+            <Typography
+              className="value-text"
+              sx={{
+                color: "#00A398",
+                textDecoration: "underline",
+                fontSize: "13px",
+                lineHeight: 2.5,
+                marginBottom: "0",
+                ...cellStyle,
+              }}
+              title={displayValue}
+            >
+              {displayValue}
+            </Typography>
+          );
+        }
+
+        return (
+          <div style={cellStyle}>
+            {displayValue}
+          </div>
+        );
+      }
+    };
+  });
+
+
+  const activeColor = "#404040";
+  const inactiveColor = "#ccc";
+  let upColor = activeColor;
+  let downColor = activeColor;
+  if (sortField === columns) {
+    if (sortOrder === "asc") {
+      downColor = "#FD5707";
+      upColor = inactiveColor;
+    } else if (sortOrder === "dsc") {
+      upColor = "#FD5707";
+      downColor = inactiveColor;
+    }
+  }
+  const handleProjectClick = (id) => {
+    console.log("id,id", id);
+    (async () => {
+      await postRecentlyViewed(id, "company");
+      navigate(`/accounts/info?companyId=${encodeURIComponent(id)}`);
+    })();
+  };
+  const handleCompanyClick = (id) => {
+    (async () => {
+      await postRecentlyViewed(id, "company");
+      navigate(`/projects?companyId=${id}`);
+    })();
+  };
+  const handleRowClick = (params) => {
+    if (params.field === "accountname") {
+      handleProjectClick(params.row.companyid);
+    }
+    else if (params.field === "totalprojects") {
+      handleCompanyClick(params.row.companyid);
     }
   };
 
+  const processRowUpdate = (newRow, oldRow) => {
+    const { id } = newRow;
+    const editedFields = Object.keys(newRow).filter(
+      (key) => newRow[key] !== oldRow[key]
+    );
+    if (editedFields.length > 0) {
+      const updatedFields = {};
+
+      editedFields.forEach((field) => {
+        const backendField = fieldNameMapping[field];
+        if (backendField) {
+          updatedFields[backendField] = newRow[field];
+        }
+      });
+      if (Object.keys(updatedFields).length > 0) {
+        setEditFields((prev) => ({
+          ...prev,
+          [id]: {
+            ...prev[id],
+            ...updatedFields,
+          },
+        }));
+      }
+      setRows((prevRows) =>
+        prevRows.map((row) =>
+          row.id === id ? { ...row, ...newRow } : row
+        )
+      );
+    }
+    setHighlightedRows((prev) => ({
+      ...prev,
+      [id]: false,
+    }));
+    return newRow;
+  };
+  const CustomToolbar = () => {
+    return (
+      <Box
+        className="custom-toolbar"
+        sx={{
+          position: 'absolute',
+          top: '10px',
+          left: '5px',
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          p: 0.5,
+        }}
+      >
+        <GridToolbarColumnsButton
+          componentsProps={{
+            menu: {
+              sx: {
+                height: "10px",
+                width: '150px',
+                fontSize: '12px',
+                padding: '4px 8px',
+              },
+            },
+          }}
+          sx={{
+            '& .MuiCheckbox-root': {
+              color: 'red !important',
+              height: '16px',
+              width: '16px',
+              padding: 0,
+            },
+            '& .Mui-checked': {
+              color: 'red !important',
+            },
+          }}
+        />
+      </Box>
+    );
+  };
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
     return () => {
@@ -188,32 +559,6 @@ function CompanyTableStack({
     setSearch(input);
   };
 
-  useEffect(() => {
-    if (data) {
-      const filteredData = data?.filter(
-        (task) => {
-
-          const id = task.companyIdentifier;
-          return task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            (task?.companyIdentifier + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            (task?.projectsCount + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.primaryContact
-              ?.toLowerCase()
-              ?.includes(search?.toLowerCase()) ||
-            (task?.phone + "")?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.billingCity?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            (task?.totalProjectCost + "")?.toLowerCase()?.includes((search)?.toLowerCase()) ||
-            (task?.totalRnDCost + "")?.toLowerCase()?.includes((search)?.toLowerCase())
-        }
-      );
-      setFilteredRows(filteredData);
-      setCurrentPage(1);
-    }
-  }, [data, search]);
-
   const handleSelectedHeaderItem = (item) => {
     // setCurrentState(item);
   };
@@ -269,7 +614,7 @@ function CompanyTableStack({
       url: `${BaseURL}/api/v1/users/${localStorage.getItem(
         "userid"
       )}/edit-user`,
-      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj.accessToken}` },
+      headers: { "Content-Type": "application/json", 'Authorization': `Bearer ${token_obj?.accessToken}` },
       data: JSON.stringify({ pin: pinString }),
     };
 
@@ -366,14 +711,14 @@ function CompanyTableStack({
           handleClose={handleModalClose}
           getData={getData}
         />
-        <CustomPagination
+        {/* <CustomPagination
           currentPage={currentPage}
           totalPages={totalPages}
           changePage={handleChangePage}
           changeItemsPerPage={handleChangeItemsPerPage}
-        />
+        /> */}
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-75px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -430,6 +775,103 @@ function CompanyTableStack({
         >
           <TableContainer
             sx={{
+              maxHeight: "75vh",
+              // overflowY: "auto",
+              position: 'relative',
+              borderTopLeftRadius: "10px",
+            }}>
+            <div
+              style={{
+                ...headerCellStyle,
+                textAlign: "center",
+                width: "100%",
+                height: "calc(101vh - 200px)",
+              }}
+            >
+              <ThemeProvider theme={theme}>
+                <DataGrid
+                  columns={columns}
+                  rows={filteredRows}
+                  getRowId={(row) => row.companyId || row.id}
+                  loading={false}
+                  disableColumnResize={true}
+                  processRowUpdate={processRowUpdate}
+                  onCellClick={handleRowClick}
+                  itemsPerPage={itemsPerPage}
+                  experimentalFeatures={{ newEditingApi: true }}
+                  slots={{
+                    toolbar: CustomToolbar,
+                  }}
+                  density="compact"
+                  sx={{
+                    backgroundColor: "white",
+                    "& .MuiDataGrid-columnHeader": {
+                      position: "sticky",
+                      left: 0,
+                      zIndex: 1,
+                      backgroundColor: "#ececec !important",
+                      borderTop: "1px solid #ddd",
+                      borderRight: "1px solid #ddd",
+                    },
+                    "& .MuiDataGrid-cell": {
+                      backgroundColor: "white",
+                      borderRight: "1px solid #ccc",
+                    },
+                    '& .MuiDataGrid-columnMenu': {
+                      width: '150px',
+                      fontSize: '12px',
+                      '& .MuiMenuItem-root': {
+                        padding: '6px 8px',
+                      },
+                    },
+                    "& .MuiDataGrid-footerContainer": {
+                      backgroundColor: "#ececec",
+                      mt: "-10px"
+                    },
+                  }}
+                />
+              </ThemeProvider>
+            </div>
+            {/* <Table sx={{ minWidth: 650, borderBottomLeftRadius: "20px", }} aria-label="simple table">
+              <TableHeader tableData={tableData} page="projects" />
+              {!loading && <ProjectsTableBody
+                data={currentData}
+                currentPage={currentPageProjects}
+                itemsPerPage={itemsPerPage}
+                projectId={projectId}
+                fetchProjects={fetchProjects}
+                editFields={editFields}
+              />
+              }
+            </Table> */}
+            {loading && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                <CircularProgress sx={{ color: "#00A398" }} />
+              </div>
+            )}
+
+            {currentData?.length === 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  marginTop: "50px",
+                  minHeight: "380px",
+                }}
+              >
+                No accounts found.
+              </div>
+            )}
+          </TableContainer>
+          {/* <TableContainer
+            sx={{
               maxHeight: "82vh",
               overflowY: "auto",
               borderTopLeftRadius: "20px",
@@ -466,7 +908,7 @@ function CompanyTableStack({
                 No Account found.
               </div>
             )}
-          </TableContainer>
+          </TableContainer> */}
         </Box>
       </Box>
 
