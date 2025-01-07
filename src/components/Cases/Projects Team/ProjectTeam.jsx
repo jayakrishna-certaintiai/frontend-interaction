@@ -94,7 +94,6 @@ const ProjectTeam = ({ caseId }) => {
   const [triggerClear, setTriggerClear] = useState({});
 
   const fetchFilters = (filterParams) => {
-    console.log("The filter params :",filterParams);
     setFilterParams(filterParams);
     setTriggerFetch(true);
   };

@@ -119,7 +119,6 @@ export const ClientProvider = ({ children }) => {
   }
 
   const getClientData = async () => {
-    console.log(clientFilterOptions);
     const queryParams = new URLSearchParams();
     if (clientFilterOptions?.companyId) queryParams.append("companyIds", JSON.stringify(clientFilterOptions?.companyId));
     if (clientFilterOptions.sendInteractions != null) queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
