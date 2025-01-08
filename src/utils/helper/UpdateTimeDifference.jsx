@@ -18,36 +18,40 @@ export const updateTimeDifference = (data, fieldName) => {
 
 export const getTimeDifference = (data, fieldName) => {
   function sortByModifiedDate(data) {
-    return data?.sort((a, b) => {
-      const dateA = new Date(a?.[fieldName]);
-      const dateB = new Date(b?.[fieldName]);
-      return dateB - dateA; 
-    });
+    if (Array.isArray(data)) {
+      return data.sort((a, b) => {
+        const dateA = new Date(a?.[fieldName]);
+        const dateB = new Date(b?.[fieldName]);
+        return dateB - dateA;
+      });
+    } else {
+      return [];
+    }
   }
-  
+
   const sortedData = sortByModifiedDate(data);
 
   if (sortedData && sortedData?.length > 0 && sortedData[0][fieldName]) {
     let latestDate;
-    if(moment(sortedData[0][fieldName], "YYYY-MM-DD", true).isValid()){
-      latestDate = moment(sortedData[0][fieldName] , "YYYY-MM-DD")
-    } else{
+    if (moment(sortedData[0][fieldName], "YYYY-MM-DD", true).isValid()) {
+      latestDate = moment(sortedData[0][fieldName], "YYYY-MM-DD")
+    } else {
       latestDate = moment(sortedData[0][fieldName])
     }
 
-    if(latestDate.isValid()){
+    if (latestDate.isValid()) {
       return {
         difference: latestDate.fromNow(),
         modifiedBy: sortedData[0]["modifiedBy"]
       };
-    } else{
+    } else {
       return {
         difference: "Invalid date",
         modifiedBy: sortedData[0]["modifiedBy"]
       };
-    } 
+    }
   } else {
-    return "No data available"; 
+    return "No data available";
   }
 }
 
@@ -74,7 +78,7 @@ export const getDateWithTime = (dateString = new Date()) => {
   // return moment(dateString)?.format("DD/MM/YYYY HH:mm:ss");
   const date = new Date(dateString);
   const formattedDate = `${("0" + date.getDate()).slice(-2)}/${("0" + (date.getMonth() + 1)).slice(-2)}/${date.getFullYear()} ${("0" + date.getHours()).slice(-2)}:${("0" + date.getMinutes()).slice(-2)}:${("0" + date.getSeconds()).slice(-2)}`;
-  return formattedDate; 
+  return formattedDate;
 };
 export const getMonthYear = (date = new Date()) => {
   return moment(date)?.format("DD/MM");

@@ -149,8 +149,8 @@ function TableIntro({
       color: "#9F9F9F",
       ml: 2,
       fontWeight: 500,
-      mb: -5,
-      mt: 2
+      mb: 0,
+      mt: 0
     },
     projectStyle: {
       fontSize: "13px",
