@@ -70,4 +70,3 @@ const EditMultiLineText = ({ value, editable, inputRef }) => {
 }
 
 export default EditMultiLineText;
-
