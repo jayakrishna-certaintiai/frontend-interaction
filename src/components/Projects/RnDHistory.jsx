@@ -1,17 +1,29 @@
-import React, { useEffect, useState } from "react";
-import { Box, Table, TableContainer, ThemeProvider, Tooltip, Typography, createTheme } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { Box, Table, TableCell, TableContainer, ThemeProvider, Tooltip, Typography, createTheme } from "@mui/material";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import StraightIcon from '@mui/icons-material/Straight';
+import TechSummaryIcon from "../Cases/ProjectsTab/TechSummaryModal/TechSummaryIcon";
+import TechSummaryModal from "../Cases/ProjectsTab/TechSummaryModal/TechSummaryModal";
+import ContentModal from "./ContentModal";
+import ContentIcon from "./ContentIcon";
 const tableData = {
   columns: [
     "Index",
     "Type",
     "Date",
-    // "Contents",
+    "Contents",
     "R&D Score"
   ],
 };
-
+const styles = {
+  cellStyle: {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "left",
+    fontSize: "13px",
+    py: 1,
+  },
+}
 const headerCellStyle = {
   fontSize: "13px",
   borderRight: "1px solid #ddd",
@@ -51,7 +63,8 @@ function RnDHistory({
   rndHistoryData,
   fetchRnDHistoryData,
   getTeamSortParams,
-  page
+  page,
+  projectId
 }) {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [filteredProjectTeam, setFilteredProjectTeam] = useState([]);
@@ -59,20 +72,26 @@ function RnDHistory({
   const [filteredRow, setFilteredRows] = useState([]);
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
+  const [showTechSummary, setShowTechSummary] = useState(false);
+  const textFieldRef = useRef(null);
+  const [selectedProjectId, setSelectedProjectId] = useState(null);
 
   const fieldNameMapping = {
     index: "index",
     type: "type",
     date: "date",
-    // contents: "content",
+    contents: "content",
     rdscore: "rd_score"
   };
-
+  const handleTechSummaryClose = () => {
+    setShowTechSummary(false);
+  };
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
+  console.log("projectId", projectId);
 
   const mappedRows = rndHistoryData?.map((row, index) => ({
     id: `${row.type}-${row.date}`,
@@ -119,7 +138,7 @@ function RnDHistory({
     return {
       field: mappedField || fieldName,
       headerName: col,
-      width: 305,
+      width: 250,
       sortable: false,
       headerAlign: "center",
       renderHeader: () => (
@@ -136,52 +155,27 @@ function RnDHistory({
       renderCell: (params) => {
         if (col === "Contents") {
           return (
-            <Tooltip
-              title={
-                <Box
-                  sx={{
-                    backgroundColor: "#ececec", // Set background to red
-                    padding: "10px", // Add padding to make content more spacious
-                    borderRadius: "4px", // Optional: add border radius for rounded corners
-                    maxWidth: "300px",
-                    width: "auto",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      overflowY: "auto", // Allow scrolling if content overflows
-                      whiteSpace: "normal", // Ensure text wraps properly
-                      maxHeight: "150px",
-                    }}
-                  >
-                    {params.value || ""}
-                  </Typography>
-                </Box>
-              }
-              arrow
-              placement="top"
-              PopperProps={{
-                disableInteractive: true,
-                modifiers: [
-                  {
-                    name: "offset",
-                    options: {
-                      offset: [0, 2],
-                    },
-                  },
-                ],
+            <Box
+              sx={{
+                display: 'flex',
+                justifyContent: 'space-evenly',
+                alignItems: 'center',
+                width: '100%',
               }}
             >
-              <Typography>
-                {params.value || ""}
-              </Typography>
-            </Tooltip>
+              <ContentIcon
+                sx={{ width: "10px", padding: 10, pb: "-10px" }}
+                showTechSummary={showTechSummary}
+                setShowTechSummary={setShowTechSummary}
+              />
+            </Box>
           );
         }
         return <div>{params.value}</div>;
       },
     };
   });
+
 
 
   useEffect(() => {
@@ -258,6 +252,7 @@ function RnDHistory({
   };
   return (
     <>
+      <ContentModal open={showTechSummary} textFieldRef={textFieldRef} handleClose={handleTechSummaryClose} projectId={projectId} />
       <Box
         sx={{
           borderTop: "1px solid #E4E4E4",
