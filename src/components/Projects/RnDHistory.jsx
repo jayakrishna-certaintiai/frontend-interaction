@@ -8,11 +8,11 @@ import ContentModal from "./ContentModal";
 import ContentIcon from "./ContentIcon";
 const tableData = {
   columns: [
-    "Index",
+    "Sequence",
     "Type",
-    "Date",
     "Contents",
-    "R&D Score"
+    "QRE (%) - Score",
+    "Date",
   ],
 };
 const styles = {
@@ -77,11 +77,11 @@ function RnDHistory({
   const [selectedProjectId, setSelectedProjectId] = useState(null);
 
   const fieldNameMapping = {
-    index: "index",
+    sequence: "index",
     type: "type",
     date: "date",
     contents: "content",
-    rdscore: "rd_score"
+    qrescore: "rd_score"
   };
   const handleTechSummaryClose = () => {
     setShowTechSummary(false);
@@ -138,7 +138,7 @@ function RnDHistory({
     return {
       field: mappedField || fieldName,
       headerName: col,
-      width: 250,
+      width: 255.,
       sortable: false,
       headerAlign: "center",
       renderHeader: () => (
@@ -153,14 +153,18 @@ function RnDHistory({
         </Box>
       ),
       renderCell: (params) => {
+        const isCentered = ["index", "date"].includes(params.field);
+        const isRightAligned = params.field === "rd_score";
+        const isRdScore = params.field === "rd_score";
+
         if (col === "Contents") {
           return (
             <Box
               sx={{
-                display: 'flex',
-                justifyContent: 'space-evenly',
-                alignItems: 'center',
-                width: '100%',
+                display: "flex",
+                justifyContent: "space-evenly",
+                alignItems: "center",
+                width: "100%",
               }}
             >
               <ContentIcon
@@ -171,10 +175,32 @@ function RnDHistory({
             </Box>
           );
         }
-        return <div>{params.value}</div>;
+
+        return (
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: isCentered
+                ? "center"
+                : isRightAligned
+                  ? "flex-end"
+                  : "flex-start",
+              alignItems: "center",
+              height: "100%",
+              width: "100%",
+              padding: "0 10px",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              color: isRdScore ? "#FD5707" : "inherit",
+            }}
+          >
+            {params.value || ""}
+          </Box>
+        );
       },
     };
   });
+
 
 
 
@@ -285,9 +311,9 @@ function RnDHistory({
                   loading={false}
                   disableColumnResize={true}
                   experimentalFeatures={{ newEditingApi: true }}
-                  slots={{
-                    toolbar: CustomToolbar,
-                  }}
+                  // slots={{
+                  //   toolbar: CustomToolbar,
+                  // }}
                   density="compact"
                   sx={{
                     backgroundColor: "white",
