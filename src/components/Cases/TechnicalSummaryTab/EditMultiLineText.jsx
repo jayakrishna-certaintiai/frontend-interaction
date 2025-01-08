@@ -1,13 +1,13 @@
 import * as React from 'react';
 import Box from '@mui/material/Box';
 
-const EditMultiLineText = ({ value, editable, inputRef }) => {
+const EditMultiLineText = ({ value, editable, inputRef="" }) => {
     return (
         <Box
             component="div"
             sx={{
                 width: '100%',
-                height: '500px', // Adjust height as needed
+                height: "min(60%, 500px)", // Adjust height as needed
                 padding: '16px',
                 marginBottom: "16px",
                 border: editable ? '1.5px solid #E4E4E4' : '1.5px solid #E4E4E4',

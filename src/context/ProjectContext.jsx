@@ -339,6 +339,7 @@ export const ProjectProvider = ({ children }) => {
 
   const getProjects = async () => {
 
+
     const queryParams = new URLSearchParams();
 
     if (projectsFilterOptions?.companyId || projectFilterState?.companyId?.length > 0)
@@ -384,14 +385,11 @@ export const ProjectProvider = ({ children }) => {
     if (projectsFilterOptions.maxRnDPotential != null && projectsFilterOptions.maxRnDPotential < 100) {
       queryParams.append("maxRnDPotential", projectsFilterOptions.maxRnDPotential);
     }
-
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
     }
-
     const queryString = queryParams.toString();
-
     const url = `${BaseURL}/api/v1/projects/${localStorage.getItem(
       "userid"
     )}/projects${queryString ? `?${queryString}` : ""}`;
@@ -942,7 +940,9 @@ export const ProjectProvider = ({ children }) => {
         loading,
         getProjectsSortParams,
         projectsFilterFields,
-        projectsSortFields
+        projectsSortFields,
+        setSortPrams,
+        sortParams,
       }}
     >
       {children}
