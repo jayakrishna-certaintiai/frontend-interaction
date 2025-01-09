@@ -1107,7 +1107,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           >
                             <TechSummaryIcon showTechSummary={showTechSummary} setShowTechSummary={setShowTechSummary} />
                             <SurveysIcon showSurvey={showSurveys} setShowSurvey={setShowSurveys} />
-                            <InteractionIcon showInteractions={showInteraction} setShowInteractions={setShowInteraction} />
+                            {/* <InteractionIcon showInteractions={showInteraction} setShowInteractions={setShowInteraction} /> */}
                           </Box>
                         </TableCell>
                         {/* <DataProjectTableCell
