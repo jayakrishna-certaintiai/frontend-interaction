@@ -1,16 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Box, Table, TableCell, TableContainer, ThemeProvider, Tooltip, Typography, createTheme } from "@mui/material";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
-import StraightIcon from '@mui/icons-material/Straight';
-import TechSummaryIcon from "../Cases/ProjectsTab/TechSummaryModal/TechSummaryIcon";
-import TechSummaryModal from "../Cases/ProjectsTab/TechSummaryModal/TechSummaryModal";
 import ContentModal from "./ContentModal";
 import ContentIcon from "./ContentIcon";
 const tableData = {
   columns: [
     "Sequence",
     "Type",
-    "Contents",
+    // "Contents",
     "QRE (%) - Score",
     "Date",
   ],
@@ -74,7 +71,6 @@ function RnDHistory({
   const [sortOrder, setSortOrder] = useState(null);
   const [showTechSummary, setShowTechSummary] = useState(false);
   const textFieldRef = useRef(null);
-  const [selectedProjectId, setSelectedProjectId] = useState(null);
 
   const fieldNameMapping = {
     sequence: "index",
@@ -138,7 +134,7 @@ function RnDHistory({
     return {
       field: mappedField || fieldName,
       headerName: col,
-      width: 255.,
+      flex: 1,
       sortable: false,
       headerAlign: "center",
       renderHeader: () => (
@@ -156,6 +152,12 @@ function RnDHistory({
         const isCentered = ["index", "date"].includes(params.field);
         const isRightAligned = params.field === "rd_score";
         const isRdScore = params.field === "rd_score";
+
+        // Format `rd_score` to always show two decimal places
+        const formattedValue =
+          isRdScore && params.value != null
+            ? Number(params.value).toFixed(2)
+            : params.value;
 
         if (col === "Contents") {
           return (
@@ -194,16 +196,12 @@ function RnDHistory({
               color: isRdScore ? "#FD5707" : "inherit",
             }}
           >
-            {params.value || ""}
+            {formattedValue || ""}
           </Box>
         );
       },
     };
   });
-
-
-
-
   useEffect(() => {
     const filteredData = rndHistoryData?.filter(task => (
       task?.index?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
@@ -289,8 +287,8 @@ function RnDHistory({
       >
         <TableContainer sx={{
           maxHeight: "82vh",
-          overflowY: "auto",
-          borderTopLeftRadius: "20px",
+          // overflowY: "auto",
+          borderRadius: "20px",
           height: 300,
           position: 'relative',
         }}>
