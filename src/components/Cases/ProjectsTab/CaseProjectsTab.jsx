@@ -44,6 +44,7 @@ import TechnicalSummary from "../TechnicalSummaryTab/TechnicalSummary";
 import TechSummaryModal from "./TechSummaryModal/TechSummaryModal";
 import SurveysIcon from "./SurveysModal/SurveysIcon";
 import SurveyModal from "./SurveysModal/SurveyModal";
+import InteractionIcon from "./InteractionsModal/InteractionsIcon";
 // import TechSummaryIcon from "./TechSummaryIcon";
 
 
@@ -689,6 +690,10 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
     setShowSurveys(false);
   };
 
+  const handleInteractionClose = () => {
+    setShowInteraction(false);
+  }
+
   const countActiveFilters = () => {
     let count = 0;
     if (projectFilterState?.company?.length > 0) count += 1;
@@ -1102,6 +1107,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           >
                             <TechSummaryIcon showTechSummary={showTechSummary} setShowTechSummary={setShowTechSummary} />
                             <SurveysIcon showSurvey={showSurveys} setShowSurvey={setShowSurveys} />
+                            {/* <InteractionIcon showInteractions={showInteraction} setShowInteractions={setShowInteraction} /> */}
                           </Box>
                         </TableCell>
                         {/* <DataProjectTableCell
@@ -1123,25 +1129,6 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         <TableCell sx={styles?.cellCurrencyStyle}>
                           {row?.s_subcon_cost ? formatCurrency(row?.s_subcon_cost, "en-US", row?.currency || "USD") : ""}
                         </TableCell>
-
-                        {/* <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.rndPotential ? `${currencySymbol}` + new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(row?.rndPotential) : ""}
-                        </TableCell> */}
-                        <TableCell sx={styles?.cellCurrencyStyle}>
-
-                          {row?.s_total_project_cost ? formatCurrency(row?.s_total_project_cost, "en-US", row?.currency || "USD") : ""}
-                        </TableCell>
-                        <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_fte_hours ? row?.s_fte_hours : ""}
-                        </TableCell>
-                        <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_subcon_hours ? row?.s_subcon_hours : ""}
-                        </TableCell>
-                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "right" }}>
-                          {(row?.s_total_hours || "")}
-
-                        </TableCell>
-
                         <TableCell sx={{ ...styles?.cellCurrencyStyle, textAlign: "right" }}>
                           {row?.rndPotential !== null & row?.rndPotential !== undefined
                             ? parseFloat(row?.rndPotential).toFixed(2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -1199,7 +1186,6 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {row?.s_pending_data || ""}
-
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {row?.s_timesheet_status || ""}
@@ -1337,4 +1323,4 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   );
 };
 
-export default CaseProjectsTab;
+export default CaseProjectsTab

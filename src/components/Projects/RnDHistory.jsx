@@ -1,17 +1,26 @@
-import React, { useEffect, useState } from "react";
-import { Box, Table, TableContainer, ThemeProvider, Tooltip, Typography, createTheme } from "@mui/material";
+import React, { useEffect, useRef, useState } from "react";
+import { Box, Table, TableCell, TableContainer, ThemeProvider, Tooltip, Typography, createTheme } from "@mui/material";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
-import StraightIcon from '@mui/icons-material/Straight';
+import ContentModal from "./ContentModal";
+import ContentIcon from "./ContentIcon";
 const tableData = {
   columns: [
-    "Index",
+    "Sequence",
     "Type",
-    "Date",
     // "Contents",
-    "R&D Score"
+    "QRE (%) - Score",
+    "Date",
   ],
 };
-
+const styles = {
+  cellStyle: {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "left",
+    fontSize: "13px",
+    py: 1,
+  },
+}
 const headerCellStyle = {
   fontSize: "13px",
   borderRight: "1px solid #ddd",
@@ -51,7 +60,8 @@ function RnDHistory({
   rndHistoryData,
   fetchRnDHistoryData,
   getTeamSortParams,
-  page
+  page,
+  projectId
 }) {
   const [rowsPerPage, setRowsPerPage] = useState(10);
   const [filteredProjectTeam, setFilteredProjectTeam] = useState([]);
@@ -59,20 +69,25 @@ function RnDHistory({
   const [filteredRow, setFilteredRows] = useState([]);
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
+  const [showTechSummary, setShowTechSummary] = useState(false);
+  const textFieldRef = useRef(null);
 
   const fieldNameMapping = {
-    index: "index",
+    sequence: "index",
     type: "type",
     date: "date",
-    // contents: "content",
-    rdscore: "rd_score"
+    contents: "content",
+    qrescore: "rd_score"
   };
-
+  const handleTechSummaryClose = () => {
+    setShowTechSummary(false);
+  };
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
+  console.log("projectId", projectId);
 
   const mappedRows = rndHistoryData?.map((row, index) => ({
     id: `${row.type}-${row.date}`,
@@ -119,7 +134,7 @@ function RnDHistory({
     return {
       field: mappedField || fieldName,
       headerName: col,
-      width: 305,
+      flex: 1,
       sortable: false,
       headerAlign: "center",
       renderHeader: () => (
@@ -134,56 +149,59 @@ function RnDHistory({
         </Box>
       ),
       renderCell: (params) => {
+        const isCentered = ["index", "date"].includes(params.field);
+        const isRightAligned = params.field === "rd_score";
+        const isRdScore = params.field === "rd_score";
+
+        // Format `rd_score` to always show two decimal places
+        const formattedValue =
+          isRdScore && params.value != null
+            ? Number(params.value).toFixed(2)
+            : params.value;
+
         if (col === "Contents") {
           return (
-            <Tooltip
-              title={
-                <Box
-                  sx={{
-                    backgroundColor: "#ececec", // Set background to red
-                    padding: "10px", // Add padding to make content more spacious
-                    borderRadius: "4px", // Optional: add border radius for rounded corners
-                    maxWidth: "300px",
-                    width: "auto",
-                  }}
-                >
-                  <Typography
-                    sx={{
-                      overflowY: "auto", // Allow scrolling if content overflows
-                      whiteSpace: "normal", // Ensure text wraps properly
-                      maxHeight: "150px",
-                    }}
-                  >
-                    {params.value || ""}
-                  </Typography>
-                </Box>
-              }
-              arrow
-              placement="top"
-              PopperProps={{
-                disableInteractive: true,
-                modifiers: [
-                  {
-                    name: "offset",
-                    options: {
-                      offset: [0, 2],
-                    },
-                  },
-                ],
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-evenly",
+                alignItems: "center",
+                width: "100%",
               }}
             >
-              <Typography>
-                {params.value || ""}
-              </Typography>
-            </Tooltip>
+              <ContentIcon
+                sx={{ width: "10px", padding: 10, pb: "-10px" }}
+                showTechSummary={showTechSummary}
+                setShowTechSummary={setShowTechSummary}
+              />
+            </Box>
           );
         }
-        return <div>{params.value}</div>;
+
+        return (
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: isCentered
+                ? "center"
+                : isRightAligned
+                  ? "flex-end"
+                  : "flex-start",
+              alignItems: "center",
+              height: "100%",
+              width: "100%",
+              padding: "0 10px",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              color: isRdScore ? "#FD5707" : "inherit",
+            }}
+          >
+            {formattedValue || ""}
+          </Box>
+        );
       },
     };
   });
-
-
   useEffect(() => {
     const filteredData = rndHistoryData?.filter(task => (
       task?.index?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
@@ -258,6 +276,7 @@ function RnDHistory({
   };
   return (
     <>
+      <ContentModal open={showTechSummary} textFieldRef={textFieldRef} handleClose={handleTechSummaryClose} projectId={projectId} />
       <Box
         sx={{
           borderTop: "1px solid #E4E4E4",
@@ -268,8 +287,8 @@ function RnDHistory({
       >
         <TableContainer sx={{
           maxHeight: "82vh",
-          overflowY: "auto",
-          borderTopLeftRadius: "20px",
+          // overflowY: "auto",
+          borderRadius: "20px",
           height: 300,
           position: 'relative',
         }}>
@@ -290,9 +309,9 @@ function RnDHistory({
                   loading={false}
                   disableColumnResize={true}
                   experimentalFeatures={{ newEditingApi: true }}
-                  slots={{
-                    toolbar: CustomToolbar,
-                  }}
+                  // slots={{
+                  //   toolbar: CustomToolbar,
+                  // }}
                   density="compact"
                   sx={{
                     backgroundColor: "white",
