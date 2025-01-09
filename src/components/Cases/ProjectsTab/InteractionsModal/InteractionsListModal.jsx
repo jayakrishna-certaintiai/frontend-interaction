@@ -120,6 +120,7 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [interactions, setInteractions] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [showSurveyDetail, setShowSurveyDetail] = useState(false);
 
     useEffect(() => {
         setIsVisible(open);
@@ -127,12 +128,33 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
 
     const getInteractions = async () => {
         setLoading(true);
+        const queryParams = new URLSearchParams();
         try {
-            const res = await axios.get(`${BaseURL}/api/v1/cases/${localStorage.getItem("userid")}/interactions`, Authorization_header);
-            setInteractions(res.data);
+            queryParams.append("projectIdentifier", projectId);
+            const res = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/interaction-list?${queryParams}`, Authorization_header);
+            setInteractions(res.data.data);
         } catch (error) {
             console.log(error);
         }
         setLoading(false);
     };
+
+    useEffect(() => {
+        isVisible && getInteractions();
+    }, [projectId, isVisible]);
+
+    return isVisible && (
+        <Modal open={open} onClose={handleClose} sx={styles.modalStyle} id="update-modal">
+            <Paper sx={showSurveyDetail ? { ...styles.paperStyle } : { ...styles.paperStyle, width: "800px" }}>
+                <Box sx={{ ...styles.box1Style, py: 1 }}>
+                    <IconButton onClick={handleClose} sx={{ position: "absolute", top: "5px", right: "5px" }} aria-label="close">
+                        <Close />
+                    </IconButton>
+                    <Box sx={show ? { display: "flex", flexDirection: "column", width: "90%" } : {display: "flex", flexDirection: "column", width: "90%"}}>
+
+                    </Box>
+                </Box>
+            </Paper>
+        </Modal>
+    )
 }
