@@ -36,7 +36,7 @@ const layoutBoxStyle = {
   gap: "20px",
 };
 
-function Projects() {
+function Projects(page) {
   const location = useLocation();
   const { projects, fetchProjects, projectFilterState, setIsProjectFilterApplied, currentState, setCurrentState, loading, projectId, fetchDropdown, } = useContext(ProjectContext);
   const [projectRnD, setProjectRnd] = useState(null);
@@ -101,11 +101,10 @@ function Projects() {
     MinTotalProjectCost: projectFilterState.s_total_project_cost ? projectFilterState.s_total_project_cost[0] : null,
     MaxTotalProjectCost: projectFilterState.s_total_project_cost ? projectFilterState.s_total_project_cost[1] : null,
   };
-
   const applyFiltersAndFetch = (filters) => {
     if (areFiltersApplied(appliedFilters)) {
       fetchProjects(filters);
-      // fetchDropdown();
+      fetchDropdown();
     } else {
       toast.error("Please select at least one filter.");
     }
@@ -193,6 +192,7 @@ function Projects() {
             onApplyFilters={applyFiltersAndFetch}
             appliedFilters={appliedFilters}
             projectId={projectId}
+            page="projects"
           />
         </Paper>
       )}

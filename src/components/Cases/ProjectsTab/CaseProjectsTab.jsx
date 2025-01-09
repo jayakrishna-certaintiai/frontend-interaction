@@ -1317,4 +1317,4 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   );
 };
 
-export default CaseProjectsTab;
+export default CaseProjectsTab

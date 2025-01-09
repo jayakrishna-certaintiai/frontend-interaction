@@ -29,7 +29,7 @@ const layoutBoxStyle = {
   gap: "20px",
 };
 
-function Companies() {
+function Companies(page) {
   const { pinnedObject } = usePinnedData();
   const [data, setData] = useState(null);
   const [uncertainHrs, setUncertainHrs] = useState(null);
@@ -162,6 +162,7 @@ function Companies() {
             latestUpdateTime={latestUpdateTime}
             onApplyFilters={applyFiltersAndFetch}
             appliedFilters={appliedFilters}
+            page="accounts"
           />
         </Paper>
       )}
