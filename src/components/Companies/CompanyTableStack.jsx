@@ -241,24 +241,15 @@ function CompanyTableStack({
 
 
   useEffect(() => {
-    if (sortField && sortOrder !== null) { // Ensure both are valid
-      console.log("sortField:", sortField, "sortOrder:", sortOrder);
-
-      if (page === "accounts") {
-        getAccountsSortParams({ sortField, sortOrder });
-
-        const options = {
-          sortField,
-          sortOrder
-        };
-        fetchClientList(options);
-        console.log("API options:", options);
-      }
-    } else {
-      console.log("No sorting applied. Payload will not be sent.");
+    if (page === "accounts") {
+      getAccountsSortParams({ sortField, sortOrder });
+      const options = {
+        sortField,
+        sortOrder
+      };
+      fetchClientList(options);
     }
   }, [sortField, sortOrder, page]);
-
 
   const renderSortIcons = (column, index) => {
     const fieldName = removeSpecialCharsAndLowerCase(column);
