@@ -44,6 +44,7 @@ import TechnicalSummary from "../TechnicalSummaryTab/TechnicalSummary";
 import TechSummaryModal from "./TechSummaryModal/TechSummaryModal";
 import SurveysIcon from "./SurveysModal/SurveysIcon";
 import SurveyModal from "./SurveysModal/SurveyModal";
+import InteractionIcon from "./InteractionsModal/InteractionsIcon";
 // import TechSummaryIcon from "./TechSummaryIcon";
 
 
@@ -689,6 +690,10 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
     setShowSurveys(false);
   };
 
+  const handleInteractionClose = () => {
+    setShowInteraction(false);
+  }
+
   const countActiveFilters = () => {
     let count = 0;
     if (projectFilterState?.company?.length > 0) count += 1;
@@ -1095,13 +1100,14 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           <Box
                             sx={{
                               display: 'flex',
-                              justifyContent: 'space-evenly', // Evenly space the icons
+                              justifyContent: 'space-between', // Evenly space the icons
                               alignItems: 'center',          // Center vertically
                               width: '100%',                 // Ensure the box takes up the full width
                             }}
                           >
                             <TechSummaryIcon showTechSummary={showTechSummary} setShowTechSummary={setShowTechSummary} />
                             <SurveysIcon showSurvey={showSurveys} setShowSurvey={setShowSurveys} />
+                            <InteractionIcon showInteractions={showInteraction} setShowInteractions={setShowInteraction} />
                           </Box>
                         </TableCell>
                         {/* <DataProjectTableCell
