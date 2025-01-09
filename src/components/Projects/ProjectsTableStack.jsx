@@ -395,6 +395,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         </Box>
       ),
       renderCell: (params) => {
+        const isCentered = ["fiscalyear"].includes(params.field);
+        const isRightAligned = ["projectcostfte", "projectcostsubcon", "projectcosttotal", "projecthoursfte", "projecthourssubcon", "projecthourstotal", "qrepotential", "qreadjustment", "qrefinal", "qrefte", "qresubcon", "qretotal", "rdcredits", "projectidentifier"].includes(params.field);
         const isEditingCell = editedCells.some(
           (cell) => cell.rowId === params.row.id && cell.field === params.field
         );
@@ -402,6 +404,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         const cellStyle = {
           backgroundColor: isEditingCell || isFieldEdited ? "#FBCEB1" : "transparent",
           padding: "0px",
+          textAlign: isRightAligned ? 'right' : isCentered ? 'center' : 'left',
         };
 
         const displayValue = editedValues[`${params.id}-${params.field}`] || params.value;
@@ -416,6 +419,9 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
             <Typography
               className="value-text"
               sx={{
+                display: "flex",
+                justifyContent: isCentered ? "center" : "flex-start", // Center fiscalyear
+                alignItems: "center",
                 color: "#00A398",
                 textDecoration: "underline",
                 fontSize: "13px",
@@ -516,6 +522,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       }),
     };
   });
+
+
   const activeColor = "#404040";
   const inactiveColor = "#ccc";
   let upColor = activeColor;
