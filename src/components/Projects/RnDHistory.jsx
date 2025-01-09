@@ -7,7 +7,7 @@ const tableData = {
   columns: [
     "Sequence",
     "Type",
-    "Contents",
+    // "Contents",
     "QRE (%) - Score",
     "Date",
   ],
