@@ -23,8 +23,10 @@ const styles = {
         position: "absolute",
     },
     titleStyle: {
-        mx: -0,
-        textAlign: "left",
+        // mx: -1,
+        mt: 2,
+        mb: -4,
+        textAlign: "center",
         fontWeight: 600,
         fontSize: "13px",
     },
@@ -32,19 +34,13 @@ const styles = {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        overflowY: "auto",
+        // overflowY: "auto",
     },
     contentContainer: {
-        flex: 1, // Fill available space
-        overflowY: "auto", // Enable scrolling for content
-        padding: "16px", // Add padding for better readability
+        flex: 1,
+        padding: "18px",
     },
     box1Style: {
-        display: "flex",
-        flexDirection: "column",
-        p: 2,
-        // borderBottom: "1px solid #E4E4E4",
-        alignItems: "center",
     },
     noTechSummaryContainer: {
         display: "flex",
@@ -73,19 +69,6 @@ const ContentModal = ({ open, handleClose, projectId, textFieldRef }) => {
     const handleTextChange = () => {
         console.warn("Text changed");
     }
-
-    // const fetchRnDHistoryData = async () => {
-    //     try {
-    //         const teamPayload = { headers: Authorization_header().headers };
-    //         const url = `${BaseURL}/api/v1/projects/getRnDHistory?projectId=${projectId}`;
-
-    //         const response = await axios.get(url, teamPayload);
-    //         setRndHistoryData(response?.data);
-    //     } catch (error) {
-    //         console.error("Error fetching team data:", error);
-    //         return null;
-    //     }
-    // };
 
     const getSummaryDetails = async () => {
         setIsLoading(true);
@@ -132,7 +115,7 @@ const ContentModal = ({ open, handleClose, projectId, textFieldRef }) => {
                 id="update-modal"
             >
                 <Paper sx={styles.paperStyle}>
-                    <Box sx={{ ...styles.box1Style, py: 1 }}>
+                    <Box sx={{ py: 1 }}>
                         <IconButton
                             onClick={handleClose}
                             sx={{ position: "absolute", top: "5px", right: "5px" }}
@@ -142,8 +125,8 @@ const ContentModal = ({ open, handleClose, projectId, textFieldRef }) => {
                         </IconButton>
                         <Box
                             sx={{
-                                display: "flex",
-                                flexDirection: "column",
+                                // display: "flex",
+                                // flexDirection: "column",
                                 width: "100%",
                             }}
                         >

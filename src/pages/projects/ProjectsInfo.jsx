@@ -78,7 +78,7 @@ function ProjectsInfo() {
     { name: "Technical Summary", isAuth: useHasAccessToFeature("F022", "P000000003") },
     { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
-    { name: "R&D History", isAuth: useHasAccessToFeature("F021", "P000000003") },
+    { name: "QRE (%) - History", isAuth: useHasAccessToFeature("F021", "P000000003") },
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -387,7 +387,7 @@ function ProjectsInfo() {
       case "Project Team":
         const teamData = await fetchTeamData(filters);
         break;
-      case "R&D History":
+      case "QRE (%) - History":
         const rndHistoryData = await fetchRnDHistoryData(filters);
         break;
       case "Project Details":
@@ -788,7 +788,7 @@ function ProjectsInfo() {
                   />
                 )}
               {useHasAccessToFeature("F017", "P000000003") &&
-                selectedTab === "R&D History" && (
+                selectedTab === "QRE (%) - History" && (
                   // <RnDHistory />
                   <RnDHistory
                     projectId={projectId}
