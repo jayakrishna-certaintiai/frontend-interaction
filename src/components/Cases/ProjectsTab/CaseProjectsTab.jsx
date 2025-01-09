@@ -1100,7 +1100,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           <Box
                             sx={{
                               display: 'flex',
-                              justifyContent: 'space-between', // Evenly space the icons
+                              justifyContent: 'space-evenly', // Evenly space the icons
                               alignItems: 'center',          // Center vertically
                               width: '100%',                 // Ensure the box takes up the full width
                             }}
