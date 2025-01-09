@@ -214,6 +214,12 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     lastupdatedby: "s_last_updated_by",
     projectidentifier: "projectIdentifier"
   };
+  const formatFiscalYear = (fiscalYear) => {
+    const currentYear = fiscalYear;
+    const previousYear = currentYear - 1;
+    return `${previousYear}-${currentYear.toString().slice(-2)}`;
+  };
+
   function formatCurrency(amount, locale, currency) {
     const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
@@ -235,7 +241,10 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
-          if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"].includes(mappedField)) {
+          if (mappedField === "fiscalYear") {
+            mappedRow[field] = formatFiscalYear(row[mappedField]);
+          }
+          else if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"].includes(mappedField)) {
             mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
           } else {
             mappedRow[field] = row[mappedField] || "";
@@ -420,7 +429,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
               className="value-text"
               sx={{
                 display: "flex",
-                justifyContent: isCentered ? "center" : "flex-start", // Center fiscalyear
+                justifyContent: isCentered ? "center" : "flex-start",
                 alignItems: "center",
                 color: "#00A398",
                 textDecoration: "underline",
