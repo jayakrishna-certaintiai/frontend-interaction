@@ -135,4 +135,5 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
         }
         setLoading(false);
     };
+    
 }
