@@ -28,9 +28,10 @@ import StraightIcon from '@mui/icons-material/Straight';
 import { useNavigate } from "react-router-dom";
 const tableData = {
   columns: [
-    "Project Code", "Project Name", "Account", "Fiscal Year", "SPOC Name", "SPOC Email", "Project Status", "Project Cost - FTE",
-    "Project Cost - Subcon", "Project Cost - Total", "Project Hours - FTE", "Project Hours - Subcon", "Project Hours - Total",
-    "QRE (%) - Potential", "QRE (%) - Adjustment", "QRE (%) - Final", "QRE - FTE", "QRE - Subcon", "QRE - Total", "R&D Credits",
+    "Project Code", "Project Name", "Account", "Fiscal Year", "Project Cost - FTE",
+    "Project Cost - Subcon", "Project Cost - Total", "QRE (%) - Potential", "QRE (%) - Adjustment", "QRE (%) - Final",
+    "SPOC Name", "SPOC Email", "Project Status", "Project Hours - FTE", "Project Hours - Subcon", "Project Hours - Total",
+    "QRE - FTE", "QRE - Subcon", "QRE - Total", "R&D Credits",
     "Data Gathering", "Pending Data", "Timesheet Status", "Cost Status - Employee", "Cost Status - Subcon", "Survey - Status",
     "Survey - Sent Date", "Survey - Reminder Sent Date", "Survey - Response Date", "Interaction - Status", "Technical Interview Status",
     "Technical Summary Status", "Financial summary Status", "Claims Form Status", "Final Review Status", "Notes",
