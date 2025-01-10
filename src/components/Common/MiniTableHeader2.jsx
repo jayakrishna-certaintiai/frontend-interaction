@@ -9,9 +9,10 @@ const headerCellStyle = {
   py: 1,
   textAlign: "center",
   backgroundColor: "#ececec",
-  position: "sticky", // Make the header sticky
-  top: 0, // Position it at the top
-  zIndex: 1, // Ensure the header is above other content
+  position: "sticky", 
+  top: 0, 
+  zIndex: 1,
+  width: "auto", // Allow flexible column widths
 };
 
 const headerCheckboxStyle = {
@@ -23,8 +24,7 @@ const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
 };
 
-function MiniTableHeader2({ tableData, fetchSortParams }) {
-
+function MiniTableHeader2({ tableData }) {
   
   return (
     <>
