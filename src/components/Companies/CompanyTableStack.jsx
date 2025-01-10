@@ -355,57 +355,6 @@ function CompanyTableStack({
     setDialogOpen(true)
   };
 
-
-  const handleDialogClose = async (confirm) => {
-    const dataCompanyIds = data.map(item => item.companyId); // Extract all companyIds from data
-    console.log("com dataCompanyIds ", dataCompanyIds);
-
-    setDialogOpen(false);
-
-    // Determine the toggle state based on user confirmation
-    const updatedToggleState = confirm ? 1 : 0; // If confirm is true (Yes), set it to 1, else 0
-    setCurrentToggleState(updatedToggleState); // Update the current toggle state
-
-    // If confirmed (Yes), we send the toggle state to the backend and update the switch
-    if (confirm) {
-      const querryData = {
-        toggle: updatedToggleState.toString(), // Pass the toggle state as a string for the API
-      };
-
-      try {
-        const res = await axios.post(
-          `${BaseURL}/api/v1/company/${dataCompanyIds}/${updatedToggleState}/toggle-auto-interactions`,
-          querryData,
-          Authorization_header()
-        );
-        setSnackbarMessage(`Automatic interactions turned ${updatedToggleState === 1 ? "on" : "off"} successfully.`);
-
-        // Update toggleStates to reflect the new state after the successful API call
-        setToggleStates((prevStates) => ({
-          ...prevStates,
-          ...data.reduce((acc, item) => {
-            acc[item.companyId] = updatedToggleState;
-            return acc;
-          }, {}),
-        }));
-
-      } catch (error) {
-        // console.error("Error sending interactions:", error);
-        // setSnackbarMessage("Error sending interactions. Please try again.");
-      } finally {
-        setSnackbarOpen(true);
-      }
-    } else {
-      setToggleStates((prevStates) => ({
-        ...prevStates,
-        ...data.reduce((acc, item) => {
-          acc[item.companyId] = 0;
-          return acc;
-        }, {}),
-      }));
-    }
-  };
-
   const handleSnackbarClose = () => {
     setSnackbarOpen(false);
   };
@@ -437,95 +386,13 @@ function CompanyTableStack({
 
         if (params.field === "autosendinteraction") {
           console.log("companyId", companyId);
-
           return (
             <>
-              {/* Loop through data and check if the companyId matches */}
-              {data.map((item) => {
-                console.log("item", item.companyId);
-
-                console.log("params", params.id);
-                console.log("toggleStates", toggleStates);
-
-                // Check if the row's companyId matches the current item
-                if (params.id === item.companyId) {
-                  // Set the switch checked state based on the toggleStates for that companyId
-                  const isChecked = toggleStates[item.companyId] || false;
-                  return (
-                    <div key={item.companyId} style={{ marginBottom: "10px" }}>
-                      <Switch
-                        checked={isChecked}
-                        onChange={(e) => handleToggleChange(e, item)}
-                      />
-                    </div>
-                  );
-                }
-                return null;
-              })}
-
-              {/* Dialog and Snackbar logic remains unchanged */}
-              <Dialog
-                open={dialogOpen}
-                onClose={() => handleDialogClose(false)}
-                aria-labelledby="confirmation-dialog-title"
-                aria-describedby="confirmation-dialog-description"
-                BackdropProps={{
-                  style: { backgroundColor: 'rgba(0, 0, 0, 0)', boxShadow: 'none' },
-                }}
-                PaperProps={{
-                  style: {
-                    boxShadow: 'none',
-                    borderRadius: '10px',
-                    overflow: 'visible',
-                    border: '2px solid #00A398',
-                  }
-                }}
-              >
-                <DialogTitle id="confirmation-dialog-title">
-                  <h6>Confirm Action</h6>
-                </DialogTitle>
-                <DialogContent>
-                  Do you want to turn {currentToggleState ? "on" : "off"} auto-send interactions for all projects?
-                </DialogContent>
-                <DialogActions>
-                  <Button
-                    onClick={() => handleDialogClose(false)}
-                    variant="contained"
-                    sx={{
-                      color: "white",
-                      backgroundColor: "#9F9F9F",
-                      "&:hover": { backgroundColor: "#9F9F9F" },
-                      borderRadius: "20px",
-                      mr: 2,
-                    }}
-                  >
-                    No
-                  </Button>
-                  <Button
-                    onClick={() => handleDialogClose(true)}
-                    variant="contained"
-                    sx={{
-                      color: "white",
-                      backgroundColor: "#00A398",
-                      "&:hover": { backgroundColor: "#00A398" },
-                      borderRadius: "20px",
-                    }}
-                    autoFocus
-                  >
-                    Yes
-                  </Button>
-                </DialogActions>
-              </Dialog>
-              <Snackbar
-                open={snackbarOpen}
-                autoHideDuration={6000}
-                onClose={handleSnackbarClose}
-                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
-              >
-                <Alert onClose={handleSnackbarClose} severity="info" sx={{ width: '100%' }}>
-                  {snackbarMessage}
-                </Alert>
-              </Snackbar>
+              <CompanyTableBody
+                filledRows={data}
+                currentPage={currentPage}
+                itemsPerPage={itemsPerPage}
+              />
             </>
           );
         }
