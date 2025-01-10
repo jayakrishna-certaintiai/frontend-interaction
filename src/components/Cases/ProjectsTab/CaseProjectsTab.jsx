@@ -45,6 +45,7 @@ import TechSummaryModal from "./TechSummaryModal/TechSummaryModal";
 import SurveysIcon from "./SurveysModal/SurveysIcon";
 import SurveyModal from "./SurveysModal/SurveyModal";
 import InteractionIcon from "./InteractionsModal/InteractionsIcon";
+import InteractionsListModal from "./InteractionsModal/InteractionsListModal";
 // import TechSummaryIcon from "./TechSummaryIcon";
 
 
@@ -849,6 +850,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
     <>
       <TechSummaryModal open={showTechSummary} textFieldRef={textFieldRef} handleClose={handleTechSummaryClose} projectId={selectedProjectId} />
       <SurveyModal open={showSurveys} handleClose={handleSurveyClose} projectId={selectedProjectId} />
+      <InteractionsListModal open={showInteraction} handleClose={handleInteractionClose} projectId={selectedProjectId} />
       <CaseAddProjectModal
         open={open}
         company={company}
