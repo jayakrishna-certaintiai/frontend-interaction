@@ -8,6 +8,8 @@ import { Authorization_header } from '../../../../utils/helper/Constant';
 import TypographyDemo from '../../../Common/TypographyDemo';
 import MiniTableHeader2 from '../../../Common/MiniTableHeader2';
 import InteractionModalTableBody from './InteractionModalTableBody';
+import InteractionDetailsBody from './InteractionDetailsBody';
+import toast from 'react-hot-toast';
 
 const styles = {
     paperStyle: {
@@ -23,6 +25,7 @@ const styles = {
         height: "auto",
         position: "relative",
         backgroundColor: "#fff",
+        minWidth: "600px"
     },
     titleStyle: {
         textAlign: "left",
@@ -76,7 +79,8 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [interactions, setInteractions] = useState([]);
     const [loading, setLoading] = useState(false);
-    const [showSurveyDetail, setShowSurveyDetail] = useState(false);
+    const [selectedInteractionID, setSelectedInteractionID] = useState("");
+    const [openInteractionDetails, setOpenInteractionDetails] = useState(false);
 
     useEffect(() => {
         if (open) {
@@ -85,9 +89,17 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
         setIsVisible(open);
     }, [open]);
 
+    function getSelectedInteractiondetails(id) {
+        setSelectedInteractionID(id);
+        setOpenInteractionDetails(true);
+    }
+
+    function handleInteractionDetailsClose() {
+        setOpenInteractionDetails(false);
+    }
+
     const getInteractions = async () => {
         setLoading(true);
-        const queryParams = new URLSearchParams();
         try {
             const queryParams = new URLSearchParams({
                 projectIdentifier: projectId,
@@ -100,6 +112,7 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
 
         } catch (error) {
             console.error("Error fetching interactions:", error);
+            toast("Error fetching interactions");
         } finally {
             setLoading(false);
         }
@@ -110,26 +123,29 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
     };
 
     return (
-        <Modal open={isVisible} onClose={handleClose} sx={styles.modalStyle}>
-            <Paper sx={styles.paperStyle}>
-                <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px" }}>
-                    <Typography variant="h6" sx={styles.titleStyle}>
-                        Interactions
-                    </Typography>
-                    <IconButton onClick={handleClose} aria-label="close">
-                        <Close />
-                    </IconButton>
-                </Box>
-                {loading ? (
-                    <TypographyDemo />
-                ) : (
-                    <TableContainer sx={styles.tableContainerStyle}>
-                        <MiniTableHeader2 tableData={tableData} />
-                        <InteractionModalTableBody rowData={interactions} />
-                    </TableContainer>
-                )}
-            </Paper>
-        </Modal>
+        <>
+        {openInteractionDetails && <InteractionDetailsBody open={openInteractionDetails} handleClose={handleInteractionDetailsClose} interactionId={selectedInteractionID} />}
+            <Modal open={isVisible} onClose={handleClose} sx={styles.modalStyle}>
+                <Paper sx={styles.paperStyle}>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px" }}>
+                        <Typography variant="h6" sx={styles.titleStyle}>
+                            Interactions
+                        </Typography>
+                        <IconButton onClick={handleClose} aria-label="close">
+                            <Close />
+                        </IconButton>
+                    </Box>
+                    {loading ? (
+                        <TypographyDemo />
+                    ) : (
+                        <TableContainer sx={styles.tableContainerStyle}>
+                            <MiniTableHeader2 tableData={tableData} />
+                            <InteractionModalTableBody rowData={interactions} getSelectedInteractiondetails={getSelectedInteractiondetails} />
+                        </TableContainer>
+                    )}
+                </Paper>
+            </Modal>
+        </>
     );
 };
 

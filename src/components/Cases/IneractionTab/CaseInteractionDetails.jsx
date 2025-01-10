@@ -97,7 +97,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                             style={{ color: "#29B1A8", cursor: "pointer", }}
                             onMouseEnter={(e) => e.target.style.textDecoration = 'underline'}
                             onMouseLeave={(e) => e.target.style.textDecoration = 'none'}
-                        >Interactions{">"}
+                        >Interactions{" > "}
                         </span>
                         {intrIndentifier}
                     </Typography>

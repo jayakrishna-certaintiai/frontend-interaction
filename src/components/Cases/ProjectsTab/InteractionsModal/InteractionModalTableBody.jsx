@@ -1,5 +1,5 @@
 import { TableBody, TableCell, TableRow } from '@mui/material'
-import React, { useState } from 'react';
+import React from 'react';
 import FormatDatetime from '../../../../utils/helper/FormatDatetime';
 
 const cellStyle = {
@@ -18,19 +18,16 @@ const cellLinkStyle = {
     textAlign: "left"
 };
 
-const InteractionModalTableBody = ({ rowData }) => {
-    const [showInteractionDetails, setShowInteractionDetails] = useState(false);
-    const [interactionId, setInteractionId] = useState("");
+const InteractionModalTableBody = ({ rowData, getSelectedInteractiondetails }) => {
     const handleClick = (interactionId) => {
-        setInteractionId(interactionId);
-        setShowInteractionDetails(true);
+        getSelectedInteractiondetails(interactionId, true);
     }
     return (
         <>
             <TableBody>
                 {rowData?.map((row) => (
                     <TableRow key={row?.interactionsIdentifier}>
-                        <TableCell sx={cellLinkStyle} onClick={handleClick}>
+                        <TableCell sx={cellLinkStyle} onClick={() => handleClick(row.interactionId)}>
                             {row?.interactionsIdentifier || ""}
                         </TableCell>
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>

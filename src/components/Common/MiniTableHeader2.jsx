@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { TableCell, TableHead, TableRow, Checkbox } from "@mui/material";
+import React from "react";
+import { TableCell, TableHead, TableRow } from "@mui/material";
 
 const headerCellStyle = {
   fontSize: "12px",
@@ -15,10 +15,7 @@ const headerCellStyle = {
   width: "auto", // Allow flexible column widths
 };
 
-const headerCheckboxStyle = {
-  color: "#00A398",
-  "&.Mui-checked": { color: "#00A398" },
-};
+
 
 const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
