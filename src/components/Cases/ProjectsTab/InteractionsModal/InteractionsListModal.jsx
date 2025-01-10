@@ -76,6 +76,7 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [interactions, setInteractions] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [showSurveyDetail, setShowSurveyDetail] = useState(false);
 
     useEffect(() => {
         if (open) {
@@ -86,6 +87,7 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
 
     const getInteractions = async () => {
         setLoading(true);
+        const queryParams = new URLSearchParams();
         try {
             const queryParams = new URLSearchParams({
                 projectIdentifier: projectId,
@@ -95,6 +97,7 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
                 Authorization_header()
             );
             setInteractions(res?.data?.data || []);
+
         } catch (error) {
             console.error("Error fetching interactions:", error);
         } finally {
@@ -131,3 +134,5 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
 };
 
 export default InteractionsListModal;
+
+
