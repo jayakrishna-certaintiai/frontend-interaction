@@ -850,6 +850,10 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     setShowDownloadModal(true);
   }
 
+  const handleDownloadClick2 = () => {
+    console.log("Download sheet");
+  }
+
   const handleShowSendUpdates = () => {
     setShowSendupdates(!showSendUpdates);
   }
@@ -1171,6 +1175,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           onUploadClick2={handleSendUpdatesClick}
           onUploadClick3={handleProjectsUploadClick}
           onDownloadClick={handleDownloadClick}
+          onDownloadClick2={handleDownloadClick2}
           onSearch={handleSearch}
           items={["All Projects", "Recently Viewed"]}
           latestUpdateTime={latestUpdateTime}

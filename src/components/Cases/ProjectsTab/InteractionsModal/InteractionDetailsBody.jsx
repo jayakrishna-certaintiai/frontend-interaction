@@ -115,7 +115,7 @@ const InteractionDetailsBody = ({ open, handleClose, interactionId }) => {
             <Paper sx={styles.paperStyle}>
                 <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px" }}>
                     <Typography variant="h6" sx={styles.titleStyle}>
-                        {`Interaction ${interactionDetail?.interactionIdentifier ? `{: ${interactionDetail?.interactionIdentifier}}` : ""} `}
+                        {`Interaction ${interactionDetail?.interactionIdentifier ? `: IN0${interactionDetail?.interactionIdentifier}` : ""} `}
                     </Typography>
                     <IconButton onClick={handleClose} aria-label="close">
                         <Close />
