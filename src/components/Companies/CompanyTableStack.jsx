@@ -1,4 +1,4 @@
-import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, createTheme, Typography, TextField, ThemeProvider } from "@mui/material";
+import { CircularProgress, Table, TableContainer, Box, Drawer, Badge, Tooltip, DialogContent, DialogActions, createTheme, Typography, TextField, ThemeProvider, Dialog, DialogTitle, Button, Switch, TableCell, Snackbar, Alert } from "@mui/material";
 import React, { useContext, useEffect, useState } from "react";
 import { ClientContext } from "../../context/ClientContext";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
@@ -73,6 +73,14 @@ const styleConstants = {
     // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
+const cellStyle1 = {
+  whiteSpace: "nowrap",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",  // Added
+  textAlign: "center",
+  fontSize: "13px",
+  py: 0,
+};
 const headerCellStyle = {
   fontSize: "13px",
   borderRight: "1px solid #ddd",
@@ -140,6 +148,13 @@ function CompanyTableStack({
   const [editedCells, setEditedCells] = useState([]);
   const [editedValues, setEditedValues] = useState({});
   const [columnWidths, setColumnWidths] = useState({});
+  // Add missing states
+  const [toggleStates, setToggleStates] = useState({});
+  const [companyId, setCurrentCompanyId] = useState(null);
+  const [currentToggleState, setCurrentToggleState] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [snackbarMessage, setSnackbarMessage] = useState("");
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
   const navigate = useNavigate();
 
   const fieldNameMapping = {
@@ -192,6 +207,8 @@ function CompanyTableStack({
   }, [data]);
 
   const mappedRows = data?.map((row) => {
+    // console.log("row", row.companyId);
+
     const mappedRow = {};
     Object.keys(fieldNameMapping).forEach((field) => {
       const mappedField = fieldNameMapping[field];
@@ -222,24 +239,19 @@ function CompanyTableStack({
     const mappedField = fieldNameMapping[fieldName];
 
     if (sortField === mappedField) {
-      // Toggle the sort order (asc <-> dsc)
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
-        setSortOrder(null); // Reset sort order
-        setSortField(null); // Reset sort field to remove sorting
+        setSortOrder(null);
+        setSortField(null);
       } else {
-        setSortOrder("asc"); // Set to ascending by default
+        setSortOrder("asc");
       }
     } else {
-      // If it's a new column, apply sorting from ascending
       setSortField(mappedField);
-      setSortOrder("asc"); // Default to ascending when switching columns
+      setSortOrder("asc");
     }
   };
-
-
-
   useEffect(() => {
     if (page === "accounts") {
       getAccountsSortParams({ sortField, sortOrder });
@@ -317,12 +329,67 @@ function CompanyTableStack({
     const sortedRows = sortRows(rows);
     setRows(sortedRows);
   }, [sortField, sortOrder]);
+  console.log("currentData", filteredRows);
 
+  useEffect(() => {
+    // Only update if `toggleStates` has not been set yet
+    if (Object.keys(toggleStates).length === 0 && mappedRows.length > 0) {
+      const initialToggleStates = {};
+      mappedRows.forEach(row => {
+        initialToggleStates[row.companyid] = row?.autosendinteraction === 1;
+      });
+      setToggleStates(initialToggleStates);
+    }
+  }, [mappedRows, toggleStates]); // D
+
+  const handleToggleChange = (e, companyId) => {
+    const newState = { ...toggleStates, [data[0].companyId]: e.target.checked };
+    setCurrentCompanyId(data[0].companyId);
+    setCurrentToggleState(newState);
+    setDialogOpen(true);
+  };
+
+
+
+  const handleDialogClose = async (confirm, row) => {
+    // console.log("gatat", data[0].companyId);
+
+    // console.log("companyId", row);
+
+    setDialogOpen(false);
+    if (confirm) {
+      const querryData = {
+        toggle: currentToggleState ? "1" : "0",
+      };
+      console.log("currentToggleState", currentToggleState);
+
+      try {
+        const res = await axios.post(
+          `${BaseURL}/api/v1/company/${data[0]?.companyId}/${currentToggleState ? "1" : "0"}/toggle-auto-interactions`,
+          querryData,
+          Authorization_header()
+        );
+        setSnackbarMessage(`Automatic interactions turned ${currentToggleState ? "on" : "off"} successfully.`);
+        setToggleStates((prevStates) => ({
+          ...prevStates,
+          [data[0]?.companyId]: currentToggleState,
+        }));
+
+      } catch (error) {
+        console.error("Error sending interactions:", error);
+        setSnackbarMessage("Error sending interactions. Please try again.");
+      }
+      finally {
+        setSnackbarOpen(true);
+      }
+    }
+  };
+  const handleSnackbarClose = () => {
+    setSnackbarOpen(false);
+  };
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    console.log("mappedField", mappedField);
-
     return {
       field: fieldName,
       headerName: col,
@@ -344,7 +411,86 @@ function CompanyTableStack({
           backgroundColor: isEditingCell || isFieldEdited ? "#FBCEB1" : "transparent",
           padding: "0px",
         };
+        // console.log("toggleStates", toggleStates);
 
+        if (params.field === "autosendinteraction") {
+          return (
+            <>
+              {mappedRows.map((row) => (
+                <div key={row.companyid}>
+                  <Switch
+                    checked={toggleStates[row.companyid] || false}  // Each switch's state is controlled independently
+                    onChange={(e) => handleToggleChange(e, row.companyid)}  // Opens the dialog for that specific switch
+                  />
+                </div>
+              ))}
+
+              <Dialog
+                open={dialogOpen}
+                onClose={() => handleDialogClose(false)}
+                aria-labelledby="confirmation-dialog-title"
+                aria-describedby="confirmation-dialog-description"
+                BackdropProps={{
+                  style: { backgroundColor: 'rgba(0, 0, 0, 0)', boxShadow: 'none' },
+                }}
+                PaperProps={{
+                  style: {
+                    boxShadow: 'none',
+                    borderRadius: '10px',
+                    overflow: 'visible',
+                    border: '2px solid #00A398',
+                  }
+                }}
+              >
+                <DialogTitle id="confirmation-dialog-title">
+                  <h6>Confirm Action</h6>
+                </DialogTitle>
+                <DialogContent>
+                  Do you want to turn {currentToggleState ? "on" : "off"} auto-send interactions for all projects?
+                </DialogContent>
+                <DialogActions>
+                  <Button
+                    onClick={() => handleDialogClose(false)}
+                    variant="contained"
+                    sx={{
+                      color: "white",
+                      backgroundColor: "#9F9F9F",
+                      "&:hover": { backgroundColor: "#9F9F9F" },
+                      borderRadius: "20px",
+                      mr: 2,
+                    }}
+                  >
+                    No
+                  </Button>
+                  <Button
+                    onClick={() => handleDialogClose(true)}
+                    variant="contained"
+                    sx={{
+                      color: "white",
+                      backgroundColor: "#00A398",
+                      "&:hover": { backgroundColor: "#00A398" },
+                      borderRadius: "20px",
+                    }}
+                    autoFocus
+                  >
+                    Yes
+                  </Button>
+                </DialogActions>
+              </Dialog>
+              <Snackbar
+                open={snackbarOpen}
+                autoHideDuration={6000}
+                onClose={handleSnackbarClose}
+                anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+              >
+                <Alert onClose={handleSnackbarClose} severity="info" sx={{ width: '100%' }}>
+                  {snackbarMessage}
+                </Alert>
+              </Snackbar>
+            </>
+          );
+        }
+        const isCentered = ["autosendinteraction"].includes(params.field);
         const displayValue = editedValues[`${params.id}-${params.field}`] || params.value;
 
         if (
@@ -356,6 +502,9 @@ function CompanyTableStack({
             <Typography
               className="value-text"
               sx={{
+                justifyContent: isCentered
+                  ? "center"
+                  : "flex-start",
                 display: "flex",
                 alignItems: "center",
                 height: "100%",
@@ -504,7 +653,14 @@ function CompanyTableStack({
       document.body.style.overflow = "";
     };
   }, [filterPanelOpen]);
+  const currentData = filteredRows?.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
 
+  while (currentData?.length < itemsPerPage) {
+    currentData?.push({});
+  }
   let clientOptions;
   useEffect(() => {
     const shouldFetchWithFiltersClient =
@@ -553,15 +709,6 @@ function CompanyTableStack({
     setItemsPerPage(parseInt(event.target.value, 10));
     setCurrentPage(0);
   };
-
-  const currentData = filteredRows?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
-
-  while (currentData?.length < itemsPerPage) {
-    currentData?.push({});
-  }
 
   const handleUploadClick = () => {
     setModalOpen(true);
