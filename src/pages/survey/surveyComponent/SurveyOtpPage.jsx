@@ -7,6 +7,7 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
     const [otpError, setOtpError] = useState(false);
     const [resendDisabled, setResendDisabled] = useState(true);
     const [timer, setTimer] = useState(30);
+    const [disclaimerContent, setDisclaimerContent] = useState("");
 
     useEffect(() => {
         let interval;
@@ -24,6 +25,24 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
         }
         return () => clearInterval(interval);
     }, [isOtpSend]);
+    useEffect(() => {
+        if (pageDetails?.disclaimer) {
+            const parser = new DOMParser();
+            const doc = parser.parseFromString(pageDetails.disclaimer, "text/html");
+            const emTags = doc.querySelectorAll("em");
+            emTags.forEach((em) => {
+                em.style.color = "#FD5707";
+            });
+            // Apply styles to <h1> tags (font size change)
+            const h1Tags = doc.querySelectorAll("h1");
+            h1Tags.forEach((h1) => {
+                h1.style.fontSize = "18px";
+                h1.style.marginLeft = "-15px"
+            });
+            const bodyContent = doc.body.innerHTML;
+            setDisclaimerContent(bodyContent);
+        }
+    }, [pageDetails?.disclaimer]);
 
     const handleOtp = (value) => {
         if (value.length === 6) {
@@ -31,7 +50,6 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
         }
         setOtp(value);
     };
-
     const handle_Submit = () => {
         if (otp.length === 6) {
             handleSubmit(otp);
@@ -47,13 +65,13 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
     }
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1em', marginTop: '10%', paddingBottom: '15%' }}>
-            <div style={{ marginBottom: '0.5em' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1em', marginTop: '10%', paddingBottom: '20%' }}>
+            <div style={{ marginBottom: '0.2em', marginTop: "-60px" }}>
                 <Typography variant="body1" sx={{ marginBottom: '2em' }}>Hello {pageDetails?.name}!</Typography>
-                <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>This {pageName} is sent by 
-                &nbsp;<span style={{ fontWeight: 'bold' }}>{pageDetails?.company}</span> for projectId
-                &nbsp;<span style={{ fontWeight: 'bold' }}>{pageDetails?.projectId}</span> and projectName
-                &nbsp;<span style={{ fontWeight: 'bold' }}>{pageDetails?.projectName}</span>.
+                <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>This {pageName} is sent by
+                    &nbsp;<span style={{ fontWeight: 'bold', color: "#FD5707" }}>{pageDetails?.company}</span> for projectId
+                    &nbsp;<span style={{ fontWeight: 'bold', color: "#28B1A8" }}>{pageDetails?.projectId}</span> and projectName
+                    &nbsp;<span style={{ fontWeight: 'bold', color: "#28B1A8" }}>{pageDetails?.projectName}</span>.
                 </Typography>
                 {!isOtpSend ?
                     <Typography variant="body1" sx={{ marginBottom: '0.5em' }}>
@@ -66,7 +84,6 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
                 }
             </div>
             {!isOtpSend ?
-
                 <Button
                     variant="contained"
                     onClick={handleGenarateOtp}
@@ -74,7 +91,6 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
                 >
                     Generate Otp
                 </Button>
-
                 :
                 <div style={{ display: 'flex', alignItems: 'center', maxWidth: '500px' }}>
                     <OTPInput
@@ -128,6 +144,17 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
                     Resend OTP {resendDisabled && `(${timer})`}
                 </Button>
             )}
+            {pageDetails?.disclaimer && (<Typography
+                variant="body1"
+                sx={{
+                    marginTop: "7em",
+                    marginLeft: "50%",
+                    width: "51%",
+                    marginBottom: "-15em",
+                    fontSize: "14.5px"
+                }}
+                dangerouslySetInnerHTML={{ __html: disclaimerContent }}
+            ></Typography>)}
         </div>
     )
 }

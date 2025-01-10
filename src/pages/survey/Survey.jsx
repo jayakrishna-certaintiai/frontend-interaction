@@ -177,7 +177,7 @@ const Survey = () => {
 
             :
             <div>
-                <header style={{ top: 0, zIndex: 100, padding: '1em', width: '100%', textAlign: 'center' }}>
+                <header style={{ top: 0, zIndex: 100, padding: '2em', width: '100%', textAlign: 'center' }}>
                     <img src={CompanyLogo || defaultCompanyLogo} alt="RESDEV Logo" style={{ width: '150px' }} />
                     {isValidate &&
                         <>
@@ -224,7 +224,16 @@ const Survey = () => {
                 }
 
                 <Divider style={{ borderColor: '#29B1A8', }} />
-                <footer style={{ zIndex: 100, bottom: 0, left: 0, right: 0, padding: '1em', width: '100%' }}>
+                <footer style={{
+                    position: 'sticky',
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    padding: '1em',
+                    width: '100%',
+                    backgroundColor: '#fff', // Optional: Add background color for visibility
+                    zIndex: 100
+                }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <div style={{ display: 'flex', alignItems: 'center' }}>
                             <span style={{ paddingRight: '4px', fontSize: '10px' }}> Powered by </span>
