@@ -155,6 +155,7 @@ function CompanyTableStack({
   const [dialogOpen, setDialogOpen] = useState(false);
   const [snackbarMessage, setSnackbarMessage] = useState("");
   const [snackbarOpen, setSnackbarOpen] = useState(false);
+
   const navigate = useNavigate();
 
   const fieldNameMapping = {
@@ -329,7 +330,6 @@ function CompanyTableStack({
     const sortedRows = sortRows(rows);
     setRows(sortedRows);
   }, [sortField, sortOrder]);
-  console.log("currentData", filteredRows);
 
   useEffect(() => {
     // Only update if `toggleStates` has not been set yet
@@ -337,53 +337,75 @@ function CompanyTableStack({
       const initialToggleStates = {};
       mappedRows.forEach(row => {
         initialToggleStates[row.companyid] = row?.autosendinteraction === 1;
+        console.log("initialToggleStates", initialToggleStates);
+
       });
       setToggleStates(initialToggleStates);
     }
   }, [mappedRows, toggleStates]); // D
+  const handleToggleChange = (e, item) => {
+    // Get the updated checked state (true or false)
+    const updatedState = e.target.checked;
 
-  const handleToggleChange = (e, companyId) => {
-    const newState = { ...toggleStates, [data[0].companyId]: e.target.checked };
-    setCurrentCompanyId(data[0].companyId);
-    setCurrentToggleState(newState);
-    setDialogOpen(true);
+    // Update the toggleStates object with the new state for the corresponding companyId
+    setToggleStates((prevState) => ({
+      ...prevState,
+      [item.companyId]: updatedState,  // Set the state based on companyId
+    }));
+    setDialogOpen(true)
   };
 
 
-
-  const handleDialogClose = async (confirm, row) => {
-    // console.log("gatat", data[0].companyId);
-
-    // console.log("companyId", row);
+  const handleDialogClose = async (confirm) => {
+    const dataCompanyIds = data.map(item => item.companyId); // Extract all companyIds from data
+    console.log("com dataCompanyIds ", dataCompanyIds);
 
     setDialogOpen(false);
+
+    // Determine the toggle state based on user confirmation
+    const updatedToggleState = confirm ? 1 : 0; // If confirm is true (Yes), set it to 1, else 0
+    setCurrentToggleState(updatedToggleState); // Update the current toggle state
+
+    // If confirmed (Yes), we send the toggle state to the backend and update the switch
     if (confirm) {
       const querryData = {
-        toggle: currentToggleState ? "1" : "0",
+        toggle: updatedToggleState.toString(), // Pass the toggle state as a string for the API
       };
-      console.log("currentToggleState", currentToggleState);
 
       try {
         const res = await axios.post(
-          `${BaseURL}/api/v1/company/${data[0]?.companyId}/${currentToggleState ? "1" : "0"}/toggle-auto-interactions`,
+          `${BaseURL}/api/v1/company/${dataCompanyIds}/${updatedToggleState}/toggle-auto-interactions`,
           querryData,
           Authorization_header()
         );
-        setSnackbarMessage(`Automatic interactions turned ${currentToggleState ? "on" : "off"} successfully.`);
+        setSnackbarMessage(`Automatic interactions turned ${updatedToggleState === 1 ? "on" : "off"} successfully.`);
+
+        // Update toggleStates to reflect the new state after the successful API call
         setToggleStates((prevStates) => ({
           ...prevStates,
-          [data[0]?.companyId]: currentToggleState,
+          ...data.reduce((acc, item) => {
+            acc[item.companyId] = updatedToggleState;
+            return acc;
+          }, {}),
         }));
 
       } catch (error) {
-        console.error("Error sending interactions:", error);
-        setSnackbarMessage("Error sending interactions. Please try again.");
-      }
-      finally {
+        // console.error("Error sending interactions:", error);
+        // setSnackbarMessage("Error sending interactions. Please try again.");
+      } finally {
         setSnackbarOpen(true);
       }
+    } else {
+      setToggleStates((prevStates) => ({
+        ...prevStates,
+        ...data.reduce((acc, item) => {
+          acc[item.companyId] = 0;
+          return acc;
+        }, {}),
+      }));
     }
   };
+
   const handleSnackbarClose = () => {
     setSnackbarOpen(false);
   };
@@ -414,17 +436,34 @@ function CompanyTableStack({
         // console.log("toggleStates", toggleStates);
 
         if (params.field === "autosendinteraction") {
+          console.log("companyId", companyId);
+
           return (
             <>
-              {mappedRows.map((row) => (
-                <div key={row.companyid}>
-                  <Switch
-                    checked={toggleStates[row.companyid] || false}  // Each switch's state is controlled independently
-                    onChange={(e) => handleToggleChange(e, row.companyid)}  // Opens the dialog for that specific switch
-                  />
-                </div>
-              ))}
+              {/* Loop through data and check if the companyId matches */}
+              {data.map((item) => {
+                console.log("item", item.companyId);
 
+                console.log("params", params.id);
+                console.log("toggleStates", toggleStates);
+
+                // Check if the row's companyId matches the current item
+                if (params.id === item.companyId) {
+                  // Set the switch checked state based on the toggleStates for that companyId
+                  const isChecked = toggleStates[item.companyId] || false;
+                  return (
+                    <div key={item.companyId} style={{ marginBottom: "10px" }}>
+                      <Switch
+                        checked={isChecked}
+                        onChange={(e) => handleToggleChange(e, item)}
+                      />
+                    </div>
+                  );
+                }
+                return null;
+              })}
+
+              {/* Dialog and Snackbar logic remains unchanged */}
               <Dialog
                 open={dialogOpen}
                 onClose={() => handleDialogClose(false)}
@@ -490,6 +529,7 @@ function CompanyTableStack({
             </>
           );
         }
+
         const isCentered = ["autosendinteraction"].includes(params.field);
         const displayValue = editedValues[`${params.id}-${params.field}`] || params.value;
 
