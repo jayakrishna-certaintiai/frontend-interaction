@@ -18,6 +18,7 @@ import StraightIcon from '@mui/icons-material/Straight';
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import { useNavigate } from "react-router-dom";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import SendInteractionBody from "./SendInteractionBody";
 
 const tableData = {
   columns: [
@@ -171,6 +172,8 @@ function CompanyTableStack({
     phone: "phone",
     emailaddress: "email",
   };
+  console.log("fieldNameMapping", data?.autoSendInteractions);
+
   function formatCurrency(amount, locale, currency) {
     const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
@@ -388,10 +391,9 @@ function CompanyTableStack({
           console.log("companyId", companyId);
           return (
             <>
-              <CompanyTableBody
+              <SendInteractionBody
                 filledRows={data}
-                currentPage={currentPage}
-                itemsPerPage={itemsPerPage}
+                mappedRows={mappedRows}
               />
             </>
           );

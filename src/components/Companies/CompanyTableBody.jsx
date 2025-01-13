@@ -10,8 +10,8 @@ import FilterAccountProjectCell from "../Common/FilterAccountProjectCell";
 
 const cellStyle = {
   whiteSpace: "nowrap",
-  // borderRight: "1px solid #ddd",
-  // borderLeft: "1px solid #ddd",  
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",  // Added
   textAlign: "left",
   fontSize: "13px",
   py: 0,
@@ -19,8 +19,8 @@ const cellStyle = {
 
 const cellStyle1 = {
   whiteSpace: "nowrap",
-  // borderRight: "1px solid #ddd",
-  // borderLeft: "1px solid #ddd",  // Added
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",  // Added
   textAlign: "center",
   fontSize: "13px",
   py: 0,
@@ -28,8 +28,8 @@ const cellStyle1 = {
 
 const currencyCellStyle = {
   whiteSpace: "nowrap",
-  // borderRight: "1px solid #ddd",
-  // borderLeft: "1px solid #ddd",  // Added
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",  // Added
   textAlign: "right",
   fontSize: "13px",
   py: 0,
@@ -131,8 +131,8 @@ function CompanyTableBody({ filledRows }) {
       <TableBody>
         {filledRows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            {/* <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
-            <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell> */}
+            <CompanyTableCell id={row?.companyId} name={row?.companyName} sCase={row} />
+            <TableCell sx={cellStyle}>{row?.companyIdentifier || ""}</TableCell>
             {/* <TableCell sx={{ ...cellLinkStyle, textAlign: "center" }}>
               <Link to={`/projects?companyId=${row.companyId}`}>
                 <span
@@ -142,8 +142,8 @@ function CompanyTableBody({ filledRows }) {
                 </span>
               </Link>
             </TableCell> */}
-            {/* <FilterAccountProjectCell id={row?.companyId ? [row?.companyId] : []} name={row?.projectsCount} sCase={row} />
-            <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell> */}
+            <FilterAccountProjectCell id={row?.companyId ? [row?.companyId] : []} name={row?.projectsCount} sCase={row} />
+            <TableCell sx={cellStyle}>{row?.billingCountry || ""}</TableCell>
             <TableCell sx={cellStyle1}>
               {row?.companyId && (
                 <Tooltip>
@@ -155,7 +155,7 @@ function CompanyTableBody({ filledRows }) {
                 </Tooltip>
               )}
             </TableCell>
-            {/* <TableCell sx={currencyCellStyle}>
+            <TableCell sx={currencyCellStyle}>
               {row?.totalProjectCost ? formatCurrency(row?.totalProjectCost, "en-US", row?.currency || "USD") : ""}
             </TableCell>
             <TableCell sx={currencyCellStyle}>
@@ -167,7 +167,7 @@ function CompanyTableBody({ filledRows }) {
             <TableCell sx={cellStyle}>{row?.phone || ""}</TableCell>
             <TableCell sx={cellStyle}>
               {row?.email || ""}
-            </TableCell> */}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
