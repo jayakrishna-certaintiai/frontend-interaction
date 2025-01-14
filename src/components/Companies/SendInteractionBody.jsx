@@ -38,14 +38,15 @@ function SendInteractionBody({ filledRows, mappedRows }) {
         return formattedAmount;
     }
     useEffect(() => {
-        if (Object.keys(toggleStates).length === 0 && mappedRows.length > 0) {
+        if (mappedRows.length > 0) {
             const initialToggleStates = {};
             filledRows.forEach(row => {
-                initialToggleStates[row.companyid] = row?.autoSendInteractions === 1;
+                initialToggleStates[row.companyId] = row?.autoSendInteractions === 1;
             });
             setToggleStates(initialToggleStates);
         }
     }, [filledRows]);
+
 
     const handleToggleChange = (companyId) => async (event) => {
         const newState = event.target.checked;
@@ -94,12 +95,10 @@ function SendInteractionBody({ filledRows, mappedRows }) {
                     <TableRow key={rowIndex}>
                         <TableCell sx={{ ...cellStyle1, textAlign: "center" }}>
                             {row?.companyId && (
-                                console.log("row?.companyId", row.companyId),
-
                                 <Tooltip>
                                     <Switch
-                                        checked={toggleStates[row?.companyId] || false}
-                                        onChange={(e) => handleToggleChange(row?.companyId)(e)} y
+                                        checked={toggleStates[row.companyId] || false}
+                                        onChange={handleToggleChange(row.companyId)}
                                         color="warning"
                                     />
                                 </Tooltip>

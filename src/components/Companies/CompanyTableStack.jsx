@@ -148,15 +148,8 @@ function CompanyTableStack({
   const [editFields, setEditFields] = useState({});
   const [editedCells, setEditedCells] = useState([]);
   const [editedValues, setEditedValues] = useState({});
-  const [columnWidths, setColumnWidths] = useState({});
-  // Add missing states
   const [toggleStates, setToggleStates] = useState({});
   const [companyId, setCurrentCompanyId] = useState(null);
-  const [currentToggleState, setCurrentToggleState] = useState(false);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [snackbarMessage, setSnackbarMessage] = useState("");
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
-
   const navigate = useNavigate();
 
   const fieldNameMapping = {
@@ -334,33 +327,6 @@ function CompanyTableStack({
     setRows(sortedRows);
   }, [sortField, sortOrder]);
 
-  useEffect(() => {
-    // Only update if `toggleStates` has not been set yet
-    if (Object.keys(toggleStates).length === 0 && mappedRows.length > 0) {
-      const initialToggleStates = {};
-      mappedRows.forEach(row => {
-        initialToggleStates[row.companyid] = row?.autosendinteraction === 1;
-        console.log("initialToggleStates", initialToggleStates);
-
-      });
-      setToggleStates(initialToggleStates);
-    }
-  }, [mappedRows, toggleStates]); // D
-  const handleToggleChange = (e, item) => {
-    // Get the updated checked state (true or false)
-    const updatedState = e.target.checked;
-
-    // Update the toggleStates object with the new state for the corresponding companyId
-    setToggleStates((prevState) => ({
-      ...prevState,
-      [item.companyId]: updatedState,  // Set the state based on companyId
-    }));
-    setDialogOpen(true)
-  };
-
-  const handleSnackbarClose = () => {
-    setSnackbarOpen(false);
-  };
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
@@ -385,9 +351,9 @@ function CompanyTableStack({
           backgroundColor: isEditingCell || isFieldEdited ? "#FBCEB1" : "transparent",
           padding: "0px",
         };
-        // console.log("toggleStates", toggleStates);
-
         if (params.field === "autosendinteraction") {
+          console.log("data", data);
+
           console.log("companyId", companyId);
           return (
             <>
@@ -562,62 +528,6 @@ function CompanyTableStack({
       document.body.style.overflow = "";
     };
   }, [filterPanelOpen]);
-  const currentData = filteredRows?.slice(
-    (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
-  );
-
-  while (currentData?.length < itemsPerPage) {
-    currentData?.push({});
-  }
-  let clientOptions;
-  useEffect(() => {
-    const shouldFetchWithFiltersClient =
-      clientFilters.billingCountry?.length > 0 ||
-      clientFilters.projectsCount?.length > 0 ||
-      clientFilters.totalProjectCost?.length > 0 ||
-      clientFilters.totalRnDCost?.length > 0;
-    if (shouldFetchWithFiltersClient) {
-      clientOptions = {
-        ...(clientFilters.billingCountry && {
-          billingCountry: clientFilters.billingCountry,
-        }),
-        ...(clientFilters.projectsCount && {
-          minProjectsCount: clientFilters.projectsCount[0],
-        }),
-        ...(clientFilters.projectsCount && {
-          maxProjectsCount: clientFilters.projectsCount[1],
-        }),
-        ...(clientFilters.totalProjectCost && {
-          minTotalExpense: clientFilters.totalProjectCost[0],
-        }),
-        ...(clientFilters.totalProjectCost && {
-          maxTotalExpense: clientFilters.totalProjectCost[1],
-        }),
-        ...(clientFilters.totalRnDCost && {
-          minTotalRnDExpense: clientFilters.totalRnDCost[0],
-        }),
-        ...(clientFilters.totalRnDCost && {
-          maxTotalRnDExpense: clientFilters.totalRnDCost[1],
-        }),
-      };
-    }
-  }, [clientFilters]);
-
-  const totalPages = Math.ceil(data?.length / itemsPerPage);
-
-  const handleChangePage = (newPage) => {
-    setCurrentPage(newPage);
-  };
-
-  const handleChangeItemsPerPage = (items) => {
-    setItemsPerPage(items);
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    setItemsPerPage(parseInt(event.target.value, 10));
-    setCurrentPage(0);
-  };
 
   const handleUploadClick = () => {
     setModalOpen(true);
@@ -929,7 +839,7 @@ function CompanyTableStack({
               </div>
             )}
 
-            {currentData?.length === 0 && (
+            {data?.length === 0 && (
               <div
                 style={{
                   display: "flex",
