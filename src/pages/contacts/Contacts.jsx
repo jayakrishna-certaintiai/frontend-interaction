@@ -152,31 +152,41 @@ function Contacts(page = "Employees", documentType = "") {
   };
   useEffect(() => {
     if (Array.isArray(contactData)) {
+      // Map the rows to ensure proper structure and ID
       const mappedRows = contactData.map((row) => {
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
           mappedRow[field] = row[mappedField] || "";
         });
-        mappedRow.id = row.contactid || `generated-id-${Math.random()}`;
+        // Use the actual contactId for the row's ID
+        mappedRow.id = row.contactId || `generated-id-${row.contactId}`;
         return mappedRow;
       });
 
-      const lowerCaseSearch = search?.toLowerCase();
-      const filteredData = search
-        ? mappedRows.filter((row) =>
+      // Handle search functionality
+      if (search) {
+        const lowerCaseSearch = search.toLowerCase();
+        const filteredData = mappedRows.filter((row) =>
           Object.values(row)
             .filter(Boolean)
             .some((value) =>
-              value.toString().toLowerCase().includes(lowerCaseSearch)
+              removeSpecialCharsAndLowerCase(value.toString()).includes(removeSpecialCharsAndLowerCase(lowerCaseSearch))
             )
-        )
-        : mappedRows;
-      setFilteredRows(filteredData);
+        );
+        setFilteredRows(filteredData.length > 0 ? filteredData : []);
+      } else {
+        // When search is cleared, reset to the original rows (mappedRows)
+        setFilteredRows(mappedRows);
+      }
+
+      console.log("mappedRows", mappedRows);
+      console.log("filteredRows", filteredRows);
     } else {
-      setFilteredRows([]);
+      setFilteredRows([]); // If no data available, reset the filtered rows
     }
   }, [contactData, search]);
+
   const mappedRows = Array.isArray(contactData)
     ? contactData.map((row) => {
       const mappedRow = {};
@@ -354,10 +364,6 @@ function Contacts(page = "Employees", documentType = "") {
   let upColor = activeColor;
   let downColor = activeColor;
   if (sortField === columns) {
-    console.log("sortField", sortField);
-    console.log("sortOrder", sortOrder);
-
-
     if (sortOrder === "asc") {
       downColor = "#FD5707";
       upColor = inactiveColor;
@@ -585,26 +591,6 @@ function Contacts(page = "Employees", documentType = "") {
 
   };
 
-  // useEffect(() => {
-  //   if (contactData) {
-  //     const filteredData = contactData?.filter(
-  //       (task) => {
-
-  //         return task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
-  //           task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.companyIds?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-  //           task?.companyName?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-  //           task?.employeeTitle?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-  //           task?.employeeId?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-  //           task?.employementType?.toString()?.toLowerCase()?.includes(search.toLowerCase())
-  //       }
-  //     );
-  //     setFilteredRows(filteredData);
-  //     setCurrentPage(1);
-  //   }
-  // }, [contactData, search]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(contactData, "modifiedTime");
