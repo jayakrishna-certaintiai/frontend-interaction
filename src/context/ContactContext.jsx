@@ -34,9 +34,15 @@ export const ContactProvider = ({ children }) => {
   );
   const { logout } = useAuthContext();
 
+  // useEffect(() => {
+  //   getContactData();
+  // }, [sortParams]);
+
   useEffect(() => {
-    getContactData();
-  }, [sortParams]);
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      getContactData();
+    }
+  }, [sortParams])
 
   const triggerContactClearFilters = () => {
     setClearContactFilterCounter((prevCounter) => prevCounter + 1);
@@ -116,6 +122,7 @@ export const ContactProvider = ({ children }) => {
     setLoading(true);
     if (options.companyIds) queryParams.append("companyIds", JSON.stringify(options.companyIds));
     if (options.employementType) queryParams.append("employementType", options.employementType);
+    if (options.employementType) queryParams.append("name", options.name);
     if (options.companyId && options.companyId.length > 0)
       queryParams.append("companyIds", JSON.stringify(options.companyId));
 

@@ -93,7 +93,7 @@ const theme = createTheme({
     },
   },
 });
-function Contacts(page, documentType = "") {
+function Contacts(page = "Employees", documentType = "") {
   const navigate = useNavigate();
   const { pinnedObject } = usePinnedData();
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
@@ -104,7 +104,7 @@ function Contacts(page, documentType = "") {
   const [filteredRows, setFilteredRows] = useState([]);
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const { fetchEmployeesSheets, employeesSheets, getEmployeeSortParams, getContactData } = useContext(EmployeeContext);
+  const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
   // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -117,7 +117,9 @@ function Contacts(page, documentType = "") {
   const {
     contactData,
     fetchContactData,
+    getEmployeeSortParams,
     contactFilterState,
+    getContactData,
     setIsContactFilterApplied,
     setCurrentState,
     currentState,
@@ -135,6 +137,15 @@ function Contacts(page, documentType = "") {
     employeetitle: "employeeTitle",
     account: "companyName",
     companyid: "companyId",
+  };
+  const sortFieldUiMapping = {
+    name: "name",
+    employeeId: "employeeId",
+    contactId: "contactId",
+    employementType: "employementType",
+    employeeTitle: "employeeTitle",
+    companyName: "companyName",
+    companyId: "companyId",
   };
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
@@ -181,10 +192,16 @@ function Contacts(page, documentType = "") {
     : [];
 
   const [rows, setRows] = useState(mappedRows);
+  console.log("fieldNameMapping", fieldNameMapping);
+  console.log("sortFieldUiMapping", sortFieldUiMapping);
+
+
   const handleColumnClick = (col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
-    const mappedField = fieldNameMapping[fieldName];
+    const mappedField = sortFieldUiMapping[fieldName];
     if (sortField === mappedField) {
+      console.log("sortOrder", sortOrder);
+      console.log("sortField", sortField);
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
@@ -198,23 +215,20 @@ function Contacts(page, documentType = "") {
       setSortOrder("asc");
     }
   };
-
   useEffect(() => {
-    if (page === "contacts") {
-      console.log("page", page);
-
+    if (Object.keys(page).length === 0) {
       getEmployeeSortParams({ sortField, sortOrder });
       const options = {
         sortField,
-        sortOrder
+        sortOrder,
       };
-      getContactData(options);
+      fetchContactData(options);
     }
   }, [sortField, sortOrder, page]);
 
   const renderSortIcons = (column, index) => {
     const fieldName = removeSpecialCharsAndLowerCase(column);
-    const mappedField = fieldNameMapping[fieldName];
+    const mappedField = sortFieldUiMapping[fieldName];
     let upColor = activeColor;
     let downColor = activeColor;
     let upOpacity = 0.6;
