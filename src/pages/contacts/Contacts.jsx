@@ -140,12 +140,10 @@ function Contacts(page = "Employees", documentType = "") {
   };
   const sortFieldUiMapping = {
     name: "name",
-    employeeId: "employeeId",
-    contactId: "contactId",
-    employementType: "employementType",
-    employeeTitle: "employeeTitle",
-    companyName: "companyName",
-    companyId: "companyId",
+    employeeid: "employeeId",
+    employementtype: "employementType",
+    employeetitle: "employeeTitle",
+    account: "companyName",
   };
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
@@ -190,12 +188,7 @@ function Contacts(page = "Employees", documentType = "") {
       return mappedRow;
     })
     : [];
-
   const [rows, setRows] = useState(mappedRows);
-  console.log("fieldNameMapping", fieldNameMapping);
-  console.log("sortFieldUiMapping", sortFieldUiMapping);
-
-
   const handleColumnClick = (col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = sortFieldUiMapping[fieldName];
@@ -411,15 +404,6 @@ function Contacts(page = "Employees", documentType = "") {
           updatedFields[backendField] = newRow[field];
         }
       });
-      if (Object.keys(updatedFields).length > 0) {
-        setEditFields((prev) => ({
-          ...prev,
-          [id]: {
-            ...prev[id],
-            ...updatedFields,
-          },
-        }));
-      }
       setRows((prevRows) =>
         prevRows.map((row) =>
           row.id === id ? { ...row, ...newRow } : row
