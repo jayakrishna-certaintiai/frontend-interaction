@@ -10,14 +10,15 @@ const EditMultiLineText = ({ value, editable, inputRef }) => {
                 height: '400px', // Adjust height as needed
                 padding: '16px',
                 marginBottom: "16px",
-                border: '1.5px solid #E4E4E4',
+                border: editable ? '1.5px solid #E4E4E4' : '1.5px solid #E4E4E4',
                 borderRadius: '10px',
                 backgroundColor: 'transparent',
                 overflowY: 'auto', // Enable vertical scrolling
                 fontFamily: 'Poppins',
                 fontSize: '1rem',
                 lineHeight: '1.5',
-                color: '#E4E4E4',
+                color: "E4E4E4",
+                // whiteSpace: 'pre-wrap', // Preserves line breaks
                 '& .formatted-text': {
                     width: '100%',
                 },
@@ -25,19 +26,19 @@ const EditMultiLineText = ({ value, editable, inputRef }) => {
                     fontSize: '1.5rem',
                     fontWeight: 'bold',
                     margin: '0 0 10px',
-                    color: '#E4E4E4',
+                    color: "E4E4E4",
                 },
                 '& .formatted-text h2': {
                     fontSize: '1.25rem',
                     fontWeight: 'bold',
                     margin: '0 0 8px',
-                    color: '#E4E4E4',
+                    color: "E4E4E4",
                 },
                 '& .formatted-text h3': {
                     fontSize: '1rem',
                     fontWeight: 'bold',
                     margin: '0 0 6px',
-                    color: '#E4E4E4',
+                    color: "E4E4E4",
                 },
                 '& .formatted-text p': {
                     margin: '0 0 10px', // Spacing between paragraphs
@@ -55,31 +56,15 @@ const EditMultiLineText = ({ value, editable, inputRef }) => {
                 },
                 '& .formatted-text a:hover': {
                     textDecoration: 'underline',
-                },
+                }
             }}
             ref={inputRef}
         >
-            {value ? (
-                <Box
-                    className="formatted-text"
-                    dangerouslySetInnerHTML={{ __html: value }}
-                />
-            ) : (
-                <Box
-                    sx={{
-                        width: '100%',
-                        height: '100%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: '#888888', // Placeholder text color
-                        fontSize: '1rem',
-                        fontStyle: 'italic',
-                    }}
-                >
-                    No Content
-                </Box>
-            )}
+            {/* Render HTML content safely */}
+            <Box
+                className="formatted-text"
+                dangerouslySetInnerHTML={{ __html: value }}
+            />
         </Box>
     );
 }

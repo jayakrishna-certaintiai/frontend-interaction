@@ -24,7 +24,6 @@ const styles = {
         position: "absolute",
     },
     titleStyle: {
-        // mx: -1,
         mt: 2,
         mb: -4,
         textAlign: "center",
@@ -35,14 +34,12 @@ const styles = {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        // overflowY: "auto",
     },
     contentContainer: {
         flex: 1,
         padding: "18px",
     },
-    box1Style: {
-    },
+    box1Style: {},
     noTechSummaryContainer: {
         display: "flex",
         flexDirection: "column",
@@ -55,13 +52,11 @@ const styles = {
     },
 };
 
-
 const ContentModal = ({ open, handleClose, projectId, Sequence, textFieldRef }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [isLoading, setIsLoading] = useState(false);
     const [showTechSummary, setShowTechSummary] = useState(false);
     const [textValue, setTextValue] = useState("");
-    const [summaryDetails, setSummaryDetails] = useState({});
 
     useEffect(() => {
         setIsVisible(open);
@@ -69,39 +64,49 @@ const ContentModal = ({ open, handleClose, projectId, Sequence, textFieldRef }) 
 
     const handleTextChange = () => {
         console.warn("Text changed");
-    }
+    };
 
     const getSummaryDetails = async () => {
         setIsLoading(true);
         try {
             const queryParams = new URLSearchParams();
-            queryParams.append("projectId", projectId);
             queryParams.append("sequence_no", Sequence);
+            queryParams.append("projectId", projectId);
 
             const response = await axios.get(
-                `${BaseURL}/api/v1/projects/getRnDHistory?${queryParams}`,
+                `${BaseURL}/api/v1/projects/getRnDContentBySequence?${queryParams}`,
                 Authorization_header()
             );
 
-            const responseData = response?.data;
-            if (responseData && responseData.length > 0) {
-                setSummaryDetails(responseData[0]);
-                console.log("Sequence", Sequence);
+            // Log the full response object for debugging
+            console.log("API Response:", response);
 
-                setTextValue(responseData[0]?.content || "");
-                setShowTechSummary(true);
+            // Extract content from the response
+            const responseData = response?.data?.content;
+
+            // Log the content to verify what is coming through
+            console.log("Response Content:", responseData);
+
+            // Check if content is available and has any non-whitespace characters
+            if (responseData && responseData.trim().length > 0) {
+                // Handle new lines if needed
+                const formattedContent = responseData.replace(/\n/g, "<br />");
+
+                setTextValue(formattedContent || "");
+                setShowTechSummary(true); // Show summary if content is valid
             } else {
-                setSummaryDetails({});
                 setTextValue("");
-                setShowTechSummary(false);
+                setShowTechSummary(false); // Show no content available
             }
 
             setIsLoading(false);
         } catch (err) {
             setIsLoading(false);
-            console.error(err);
+            console.error("Error fetching data:", err);
+            setShowTechSummary(false); // In case of error, no content should be shown
         }
     };
+
 
     useEffect(() => {
         if (isVisible) {
@@ -109,14 +114,12 @@ const ContentModal = ({ open, handleClose, projectId, Sequence, textFieldRef }) 
         }
     }, [projectId, isVisible]);
 
+    console.log("textValue", textValue);
+    console.log("showTechSummary", showTechSummary);
+
     return (
         isVisible && (
-            <Modal
-                open={open}
-                onClose={handleClose}
-                sx={styles.modalStyle}
-                id="update-modal"
-            >
+            <Modal open={open} onClose={handleClose} sx={styles.modalStyle} id="update-modal">
                 <Paper sx={styles.paperStyle}>
                     <Box sx={{ py: 1 }}>
                         <IconButton
@@ -126,17 +129,8 @@ const ContentModal = ({ open, handleClose, projectId, Sequence, textFieldRef }) 
                         >
                             <Close />
                         </IconButton>
-                        <Box
-                            sx={{
-                                // display: "flex",
-                                // flexDirection: "column",
-                                width: "100%",
-                            }}
-                        >
-                            <Typography
-                                variant="h6"
-                                sx={{ ...styles.titleStyle, fontSize: "20px" }}
-                            >
+                        <Box sx={{ width: "100%" }}>
+                            <Typography variant="h6" sx={{ ...styles.titleStyle, fontSize: "20px" }}>
                                 Project Content
                             </Typography>
                         </Box>
@@ -157,7 +151,8 @@ const ContentModal = ({ open, handleClose, projectId, Sequence, textFieldRef }) 
                                 <Typography variant="body1" sx={{ mb: 2 }}>
                                     No Content Available
                                 </Typography>
-                                <img
+                                {/* You can uncomment and use this to show an image */}
+                                {/* <img
                                     src={noTechSummary}
                                     alt="No Content"
                                     style={{
@@ -169,9 +164,8 @@ const ContentModal = ({ open, handleClose, projectId, Sequence, textFieldRef }) 
                                         e.target.onerror = null; // Prevent infinite loop
                                         e.target.src = "fallback-image-url.webp"; // Replace with a fallback image URL
                                     }}
-                                />
+                                /> */}
                             </Box>
-
                         )}
                     </Box>
                 </Paper>

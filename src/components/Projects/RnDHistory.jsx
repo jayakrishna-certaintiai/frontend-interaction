@@ -140,8 +140,6 @@ function RnDHistory({
 
   const dynamicIndex = rows.length > 0 ? getDynamicIndex() : 0;
   console.log("dynamicIndex:", dynamicIndex);
-
-
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
