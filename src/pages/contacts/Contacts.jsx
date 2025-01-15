@@ -25,9 +25,7 @@ import StraightIcon from '@mui/icons-material/Straight';
 import { useNavigate } from "react-router-dom";
 
 const tableData = {
-
   columns: ["Employee ID", "Name", "Employement Type", "Employee Title", "Account"],
-
   rows: [
     {
       id: 1,
@@ -41,7 +39,6 @@ const tableData = {
     },
   ],
 };
-const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -105,14 +102,9 @@ function Contacts(page = "Employees", documentType = "") {
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
-  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
-  const [editFields, setEditFields] = useState({});
-  const [editedCells, setEditedCells] = useState([]);
-  const [editedValues, setEditedValues] = useState({});
   const [selectedTab, setSelectedTab] = useState("All Employees");
   const {
     contactData,
@@ -129,6 +121,8 @@ function Contacts(page = "Employees", documentType = "") {
     "All Employees": false,
     "Recently Viewed": false,
   });
+  console.log("filteredRows", filteredRows);
+
   const fieldNameMapping = {
     employeeid: "employeeId",
     contactid: "contactId",
@@ -152,19 +146,15 @@ function Contacts(page = "Employees", documentType = "") {
   };
   useEffect(() => {
     if (Array.isArray(contactData)) {
-      // Map the rows to ensure proper structure and ID
       const mappedRows = contactData.map((row) => {
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
           mappedRow[field] = row[mappedField] || "";
         });
-        // Use the actual contactId for the row's ID
         mappedRow.id = row.contactId || `generated-id-${row.contactId}`;
         return mappedRow;
       });
-
-      // Handle search functionality
       if (search) {
         const lowerCaseSearch = search.toLowerCase();
         const filteredData = mappedRows.filter((row) =>
@@ -176,17 +166,12 @@ function Contacts(page = "Employees", documentType = "") {
         );
         setFilteredRows(filteredData.length > 0 ? filteredData : []);
       } else {
-        // When search is cleared, reset to the original rows (mappedRows)
         setFilteredRows(mappedRows);
       }
-
-      console.log("mappedRows", mappedRows);
-      console.log("filteredRows", filteredRows);
     } else {
-      setFilteredRows([]); // If no data available, reset the filtered rows
+      setFilteredRows([]);
     }
   }, [contactData, search]);
-
   const mappedRows = Array.isArray(contactData)
     ? contactData.map((row) => {
       const mappedRow = {};
@@ -302,7 +287,7 @@ function Contacts(page = "Employees", documentType = "") {
     return {
       field: fieldName,
       headerName: col,
-      width: 300,
+      width: 270,
       sortable: false,
       headerAlign: 'center',
       renderHeader: () => (
@@ -852,15 +837,16 @@ function Contacts(page = "Employees", documentType = "") {
               onAddContact={handleAddContact}
               clients={clientList}
             />
-            <CustomPagination
+            {/* <CustomPagination
               currentPage={currentPage}
               totalPages={totalPages}
               changePage={handleChangePage}
               changeItemsPerPage={handleChangeItemsPerPage}
               minRows={20}
-            />
+            /> */}
+
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-70px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -921,6 +907,8 @@ function Contacts(page = "Employees", documentType = "") {
                     maxHeight: "82vh",
                     overflowY: "auto",
                     borderTopLeftRadius: "20px",
+                    position: 'relative',
+                    paddingTop: "1.5em"
                   }}
                 >
                   {/* <Table sx={{ minWidth: 650 }} aria-label="simple table">

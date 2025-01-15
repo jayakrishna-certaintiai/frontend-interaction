@@ -7,7 +7,8 @@ import axios from "axios";
 import { BaseURL } from "../../constants/Baseurl";
 import { Authorization_header } from "../../utils/helper/Constant";
 import TypographyDemo from "../Common/TypographyDemo";
-// import noTechSummary from "../../../../assets/No tech summary (2).webp";
+import { useLocation } from "react-router-dom";
+import noTechSummary from "../../assets/No tech summary (2).webp";
 
 const styles = {
     paperStyle: {
@@ -55,7 +56,7 @@ const styles = {
 };
 
 
-const ContentModal = ({ open, handleClose, projectId, textFieldRef }) => {
+const ContentModal = ({ open, handleClose, projectId, Sequence, textFieldRef }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [isLoading, setIsLoading] = useState(false);
     const [showTechSummary, setShowTechSummary] = useState(false);
@@ -75,16 +76,18 @@ const ContentModal = ({ open, handleClose, projectId, textFieldRef }) => {
         try {
             const queryParams = new URLSearchParams();
             queryParams.append("projectId", projectId);
+            queryParams.append("sequence_no", Sequence);
 
             const response = await axios.get(
-                `${BaseURL}/api/v1/projects/getRnDHistory?projectId=${projectId}`,
+                `${BaseURL}/api/v1/projects/getRnDHistory?${queryParams}`,
                 Authorization_header()
             );
 
             const responseData = response?.data;
-
             if (responseData && responseData.length > 0) {
                 setSummaryDetails(responseData[0]);
+                console.log("Sequence", Sequence);
+
                 setTextValue(responseData[0]?.content || "");
                 setShowTechSummary(true);
             } else {
@@ -100,12 +103,12 @@ const ContentModal = ({ open, handleClose, projectId, textFieldRef }) => {
         }
     };
 
-
     useEffect(() => {
         if (isVisible) {
             getSummaryDetails();
         }
     }, [projectId, isVisible]);
+
     return (
         isVisible && (
             <Modal
@@ -152,9 +155,23 @@ const ContentModal = ({ open, handleClose, projectId, textFieldRef }) => {
                         ) : (
                             <Box sx={styles.noTechSummaryContainer}>
                                 <Typography variant="body1" sx={{ mb: 2 }}>
-                                    No Content is available.
+                                    No Content Available
                                 </Typography>
+                                <img
+                                    src={noTechSummary}
+                                    alt="No Content"
+                                    style={{
+                                        maxWidth: "100%",
+                                        height: "auto",
+                                        borderRadius: "10px",
+                                    }}
+                                    onError={(e) => {
+                                        e.target.onerror = null; // Prevent infinite loop
+                                        e.target.src = "fallback-image-url.webp"; // Replace with a fallback image URL
+                                    }}
+                                />
                             </Box>
+
                         )}
                     </Box>
                 </Paper>

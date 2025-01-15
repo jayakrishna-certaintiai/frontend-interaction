@@ -7,7 +7,7 @@ const tableData = {
   columns: [
     "Sequence",
     "Type",
-    // "Contents",
+    "Contents",
     "QRE (%) - Score",
     "Date",
   ],
@@ -58,8 +58,6 @@ const theme = createTheme({
 });
 function RnDHistory({
   rndHistoryData,
-  fetchRnDHistoryData,
-  getTeamSortParams,
   page,
   projectId
 }) {
@@ -70,37 +68,53 @@ function RnDHistory({
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
   const [showTechSummary, setShowTechSummary] = useState(false);
+  const [selectedSequence, setSelectedSequence] = useState(null);  // This stores the selected sequence
   const textFieldRef = useRef(null);
 
   const fieldNameMapping = {
-    sequence: "index",
+    sequence: "sequence_no",
     type: "type",
     date: "date",
     contents: "content",
     qrescore: "rd_score"
   };
+
   const handleTechSummaryClose = () => {
     setShowTechSummary(false);
+    // Do not reset the selectedSequence when closing the modal, unless necessary
   };
+
+  const handleSelectSequence = (index) => {
+    const sequence = rows[index]?.sequence;
+    // Your logic to handle the sequence
+    console.log("Selected sequence:", sequence);
+  };
+  console.log("handleSelectSequence", handleSelectSequence);
+  console.log("sequenceNo", fieldNameMapping.sequence);
+
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
-  console.log("projectId", projectId);
 
-  const mappedRows = rndHistoryData?.map((row, index) => ({
-    id: `${row.type}-${row.date}`,
-    index: index + 1,
+  const mappedRows = rndHistoryData?.map((row, sequence_no) => ({
+    id: `${row.type}-${row.date}-${row.sequence_no}`,
+    sequence: row.sequence_no,
     type: row.type || "",
     date: row.date || "",
     content: typeof row.content === "string"
       ? row.content
       : Object.values(row.content || {}).map(item => item.content).join("\n"),
     rd_score: row.rd_score || "",
+    sequence_no: row.sequence_no || "",
   })) || [];
 
   const [rows, setRows] = useState(mappedRows);
+  console.log("rows", rows);
+  console.log("mapped", mappedRows);
+
+  console.log("rows", mappedRows[3]?.sequence);
 
   const sortRows = (rows) => {
     if (!Array.isArray(rows) || !sortField || !sortOrder) return rows || [];
@@ -117,19 +131,21 @@ function RnDHistory({
     const sortedRows = sortRows(rows);
     setRows(sortedRows);
   }, [sortField, sortOrder]);
-  const getDynamicWidth = () => {
-    const screenWidth = window.innerWidth;
-    if (screenWidth > 1200) {
-      return 400;
-    } else if (screenWidth > 768) {
-      return 250;
-    } else {
-      return 200;
-    }
+
+  const getDynamicIndex = () => {
+    const index = Math.floor(Math.random() * rows.length);
+    console.log("Generated index:", index);
+    return index;
   };
+
+  const dynamicIndex = rows.length > 0 ? getDynamicIndex() : 0;
+  console.log("dynamicIndex:", dynamicIndex);
+
+
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
+    console.log("rows[dynamicIndex]?.sequence", mappedRows[dynamicIndex]?.sequence);
 
     return {
       field: mappedField || fieldName,
@@ -149,16 +165,15 @@ function RnDHistory({
         </Box>
       ),
       renderCell: (params) => {
-        const isCentered = ["index", "date"].includes(params.field);
+
+        const isCentered = ["sequence", "date"].includes(params.field);
         const isRightAligned = params.field === "rd_score";
         const isRdScore = params.field === "rd_score";
 
-        // Format `rd_score` to always show two decimal places
-        const formattedValue =
-          isRdScore && params.value != null
-            ? Number(params.value).toFixed(2)
-            : params.value;
-
+        const formattedValue = isRdScore && params.value != null
+          ? Number(params.value).toFixed(2)
+          : params.value;
+        const rowIndex = rows.findIndex(row => row.id === params.row.id);
         if (col === "Contents") {
           return (
             <Box
@@ -173,6 +188,7 @@ function RnDHistory({
                 sx={{ width: "10px", padding: 10, pb: "-10px" }}
                 showTechSummary={showTechSummary}
                 setShowTechSummary={setShowTechSummary}
+                onClick={() => handleSelectSequence(params.row.sequences)}
               />
             </Box>
           );
@@ -199,84 +215,20 @@ function RnDHistory({
             {formattedValue || ""}
           </Box>
         );
-      },
+      }
     };
   });
-  useEffect(() => {
-    const filteredData = rndHistoryData?.filter(task => (
-      task?.index?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.firstName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.lastName?.toString()?.trim()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
-      task?.employementType?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.employeeTitle?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.totalHours?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.hourlyRate?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.totalCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.rndPotential?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.rndCredits?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.qreCost?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
-    ));
-    setFilteredRows(filteredData);
-  }, [search, rndHistoryData]);
+  console.log("{rows[dynamicIndex]?.sequence}", rows[dynamicIndex]?.sequence);
 
-
-  useEffect(() => {
-    if (filteredRow) {
-      const filteredData = filteredRow?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
-      setFilteredProjectTeam(filteredData);
-    }
-  }, [filteredRow, page, rowsPerPage]);
-
-  useEffect(() => {
-    if (filteredRow) {
-      const filteredData = filteredRow?.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage)
-      setFilteredProjectTeam(filteredData);
-    }
-  }, [filteredRow, page, rowsPerPage]);
-  const CustomToolbar = () => {
-    return (
-      <Box
-        className="custom-toolbar"
-        sx={{
-          position: 'absolute',
-          top: '10px',
-          left: '5px',
-          zIndex: 2,
-          display: 'flex',
-          justifyContent: 'flex-start',
-          alignItems: 'center',
-          p: 0.5,
-        }}
-      >
-        <GridToolbarColumnsButton
-          componentsProps={{
-            menu: {
-              sx: {
-                height: "10px",
-                width: '150px',
-                fontSize: '12px',
-                padding: '4px 8px',
-              },
-            },
-          }}
-          sx={{
-            '& .MuiCheckbox-root': {
-              color: 'red !important',
-              height: '16px',
-              width: '16px',
-              padding: 0,
-            },
-            '& .Mui-checked': {
-              color: 'red !important',
-            },
-          }}
-        />
-      </Box>
-    );
-  };
   return (
     <>
-      <ContentModal open={showTechSummary} textFieldRef={textFieldRef} handleClose={handleTechSummaryClose} projectId={projectId} />
+      <ContentModal
+        Sequence={mappedRows[dynamicIndex]?.sequence}
+        open={showTechSummary}
+        textFieldRef={textFieldRef}
+        handleClose={handleTechSummaryClose}
+        projectId={projectId}
+      />
       <Box
         sx={{
           borderTop: "1px solid #E4E4E4",
@@ -285,13 +237,7 @@ function RnDHistory({
           px: 2,
         }}
       >
-        <TableContainer sx={{
-          maxHeight: "82vh",
-          // overflowY: "auto",
-          borderRadius: "20px",
-          height: 300,
-          position: 'relative',
-        }}>
+        <TableContainer sx={{ maxHeight: "82vh", borderRadius: "20px", height: 300 }}>
           <Table stickyHeader aria-label="simple table">
             <div
               style={{
@@ -305,13 +251,8 @@ function RnDHistory({
                 <DataGrid
                   columns={columns}
                   rows={mappedRows}
-                  getRowId={(row) => row.index}
+                  getRowId={(row) => row.id}
                   loading={false}
-                  disableColumnResize={true}
-                  experimentalFeatures={{ newEditingApi: true }}
-                  // slots={{
-                  //   toolbar: CustomToolbar,
-                  // }}
                   density="compact"
                   sx={{
                     backgroundColor: "white",
@@ -350,3 +291,4 @@ function RnDHistory({
 }
 
 export default RnDHistory;
+
