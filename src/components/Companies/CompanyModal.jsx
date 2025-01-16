@@ -11,6 +11,7 @@ import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry 
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
 import { Authorization_header } from "../../utils/helper/Constant";
+import YearPicker from "../Common/YearPicker";
 
 const validationSchema = yup.object({
   companyName: yup
@@ -35,6 +36,7 @@ const styles = {
     "&::-webkit-scrollbar": {
       display: "none", // For WebKit browsers like Chrome and Safari
     },
+    padding: "10px"
   },
   titleStyle: {
     borderBottom: "1px solid #E4E4E4",
@@ -100,7 +102,15 @@ const styles = {
   },
 };
 
-const countries = ["United States", "Canada"];
+const countries = [
+  "Australia",
+  "Canada",
+  "Ireland",
+  "Romania",
+  "Sweden",
+  "United Kingdom",
+  "United States"
+];
 
 const CompanyModal = ({ open, handleClose, getData }) => {
   const [isSameAddress, setIsSameAddress] = useState(false);
@@ -148,6 +158,8 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         });
     },
   });
+
+  const currentYear = new Date().getFullYear();
 
   const addCompany = async (values) => {
     toast.promise(
@@ -276,12 +288,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 formik={addCompanyFormik}
                 required={true}
               />
-              <InputBox
-                label="Number of Location"
-                name="noOfLocation"
-                formik={addCompanyFormik}
-                type="number"
-              />
+
               <SelectBox
                 label="Parent Account"
                 name="parentCompanyId"
@@ -290,15 +297,52 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                   id: item?.companyId,
                   name: item?.companyName,
                 }))}
-                required={true}
+                required={false}
               />
             </Box>
+
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
-                label="Industry"
-                name="industry"
+              <SelectBox
+                label="Billing Country"
+                name="billingCountry"
                 formik={addCompanyFormik}
+                required={true}
+                selectOptions={countries?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
+              <InputBox
+                label="Annual Revenue"
+                name="annualRevenue"
+                formik={addCompanyFormik}
+                type="number"
+              />
+            </Box>
+
+          </Box>
+
+          <Box sx={styles.flexBox}>
+
+
+            <Box sx={styles.flexBoxItem}>
+
+              {/* <InputBox
+                label="Number of Location"
+                name="noOfLocation"
+                formik={addCompanyFormik}
+                type="number"
+              /> */}
+              <YearPicker label="Fiscal Year" startYear={currentYear - 5} endYear={currentYear + 1} name="year" formik={addCompanyFormik} required={true} />
+              <InputBox
+                label="Number of Employees"
+                name="employeesCount"
+                formik={addCompanyFormik}
+                type="number"
+              />
+
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox
                 label="Phone"
                 name="phone"
@@ -311,139 +355,11 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 name="email"
                 formik={addCompanyFormik}
                 type="email"
-                required={true}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
-                label="Annual Revenue"
-                name="annualRevenue"
-                formik={addCompanyFormik}
-                type="number"
-              />
-              <InputBox
-                label="Employees"
-                name="employeesCount"
-                formik={addCompanyFormik}
-                type="number"
-              />
-              <InputBox
-                label="Status"
-                name="status"
-                formik={addCompanyFormik}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox label="SLA" name="SLA" formik={addCompanyFormik} />
-              <InputBox
-                label="SLA Serial Number"
-                name="SLASerialNumber"
-                formik={addCompanyFormik}
-                type="number"
-              />
-              <InputBox
-                label="SLA Expiration"
-                name="SLAExpiration"
-                formik={addCompanyFormik}
-                type="date"
+                required={false}
               />
             </Box>
           </Box>
-          {/* Contact */}
-          <Box sx={styles.flexBox}>
-            <Typography sx={{ fontWeight: 600, px: 2 }}>
-              Billing Address
-            </Typography>
 
-            <Box sx={styles.flexBoxItem}>
-              <SelectBox
-                label="Country"
-                name="billingCountry"
-                formik={addCompanyFormik}
-                selectOptions={countries?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-              <SelectBox
-                label="State"
-                name="billingState"
-                formik={addCompanyFormik}
-                selectOptions={countryStates?.map((item) => ({
-                  id: item?.name,
-                  name: item?.name,
-                }))}
-              />
-              <SelectBox
-                label="City"
-                name="billingCity"
-                formik={addCompanyFormik}
-                selectOptions={cities?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
-              <InputBox
-                label="Address Line"
-                name="billingAddress"
-                formik={addCompanyFormik}
-              />
-
-              {/* <InputBox label="Zip Code" name="billingZipCode" formik={addCompanyFormik} /> */}
-            </Box>
-          </Box>
-          <Box sx={styles.flexBox}>
-            <Typography sx={{ fontWeight: 600, px: 2 }}>
-              Shipping Address
-            </Typography>
-            <Typography sx={{ display: "flex", alignItems: "center", ml: 1 }}>
-              <Checkbox
-                checked={isSameAddress}
-                onChange={handleCheckboxChange}
-                sx={{ color: "#00A398", "&.Mui-checked": { color: "#00A398" } }}
-              />{" "}
-              Same as Billing Address
-            </Typography>
-            <Box sx={styles.flexBoxItem}>
-              <SelectBox
-                label="Country"
-                name="shippingCountry"
-                formik={addCompanyFormik}
-                selectOptions={countries?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-              <SelectBox
-                label="State"
-                name="shippingState"
-                formik={addCompanyFormik}
-                selectOptions={countryShippingStates?.map((item) => ({
-                  id: item?.name,
-                  name: item?.name,
-                }))}
-              />
-              <SelectBox
-                label="City"
-                name="shippingCity"
-                formik={addCompanyFormik}
-                selectOptions={shippingCities?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
-              <InputBox
-                label="Address Line"
-                name="shippingAddress"
-                formik={addCompanyFormik}
-              />
-              {/* <InputBox label="Zip Code" name="shippingZipCode" formik={addCompanyFormik} /> */}
-            </Box>
-          </Box>
 
           <Box sx={styles.buttonBox}>
             <Button
