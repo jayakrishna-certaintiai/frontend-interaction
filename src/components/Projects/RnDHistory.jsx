@@ -68,11 +68,12 @@ function RnDHistory({
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
   const [showTechSummary, setShowTechSummary] = useState(false);
-  const [selectedSequence, setSelectedSequence] = useState(null);  // This stores the selected sequence
+  const [selectedSequence, setSelectedSequence] = useState(null);
   const textFieldRef = useRef(null);
 
   const fieldNameMapping = {
     sequence: "sequence_no",
+    contectid: "id",
     type: "type",
     date: "date",
     contents: "content",
@@ -84,13 +85,13 @@ function RnDHistory({
     // Do not reset the selectedSequence when closing the modal, unless necessary
   };
 
-  const handleSelectSequence = (index) => {
-    const sequence = rows[index]?.sequence;
-    // Your logic to handle the sequence
-    console.log("Selected sequence:", sequence);
+  const handleSelectSequence = (id) => {
+    console.log("Clicked row ID:", id);  // This should log the ID of the row you clicked
+    const selectedRow = rows.find(row => row.id === id);
+    console.log("Selected row:", selectedRow);
   };
-  console.log("handleSelectSequence", handleSelectSequence);
-  console.log("sequenceNo", fieldNameMapping.sequence);
+
+
 
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
@@ -98,9 +99,8 @@ function RnDHistory({
       .replace(/[^a-z0-9]+/g, "");
   };
 
-  const mappedRows = rndHistoryData?.map((row, sequence_no) => ({
-    id: `${row.type}-${row.date}-${row.sequence_no}`,
-    sequence: row.sequence_no,
+  const mappedRows = rndHistoryData?.map((row) => ({
+    id: `${row.id}`,  // Ensure the row id is correctly used
     type: row.type || "",
     date: row.date || "",
     content: typeof row.content === "string"
@@ -108,13 +108,14 @@ function RnDHistory({
       : Object.values(row.content || {}).map(item => item.content).join("\n"),
     rd_score: row.rd_score || "",
     sequence_no: row.sequence_no || "",
-  })) || [];
+  })) || [];  // Remove sequence_no or index from here
 
-  const [rows, setRows] = useState(mappedRows);
-  console.log("rows", rows);
-  console.log("mapped", mappedRows);
+  const [rows, setRows] = useState(mappedRows);  // Use the updated rows without indices
 
-  console.log("rows", mappedRows[3]?.sequence);
+  console.log("rows", mappedRows);
+  // console.log("mapped", mappedRows);
+
+  // console.log("rows", mappedRows[3]?.sequence);
 
   const sortRows = (rows) => {
     if (!Array.isArray(rows) || !sortField || !sortOrder) return rows || [];
@@ -132,9 +133,10 @@ function RnDHistory({
     setRows(sortedRows);
   }, [sortField, sortOrder]);
 
-  const getDynamicIndex = () => {
-    const index = Math.floor(Math.random() * rows.length);
-    console.log("Generated index:", index);
+  const getDynamicIndex = (row) => {
+    // const index = Math.floor(Math.random() * rows.length);
+    const index = row.id;
+    // console.log("Generated index:", index);
     return index;
   };
 
@@ -142,10 +144,7 @@ function RnDHistory({
   console.log("dynamicIndex:", dynamicIndex);
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
-    const mappedField = fieldNameMapping[fieldName];
-    console.log("rows[dynamicIndex]?.sequence", mappedRows[dynamicIndex]?.sequence);
-
-    return {
+    const mappedField = fieldNameMapping[fieldName]; return {
       field: mappedField || fieldName,
       headerName: col,
       flex: 1,
@@ -172,6 +171,8 @@ function RnDHistory({
           ? Number(params.value).toFixed(2)
           : params.value;
         const rowIndex = rows.findIndex(row => row.id === params.row.id);
+        console.log(";;;;", params.row.id);
+
         if (col === "Contents") {
           return (
             <Box
@@ -186,7 +187,7 @@ function RnDHistory({
                 sx={{ width: "10px", padding: 10, pb: "-10px" }}
                 showTechSummary={showTechSummary}
                 setShowTechSummary={setShowTechSummary}
-                onClick={() => handleSelectSequence(params.row.sequences)}
+                onClick={() => handleSelectSequence(params.row.id)}
               />
             </Box>
           );
@@ -216,12 +217,12 @@ function RnDHistory({
       }
     };
   });
-  console.log("{rows[dynamicIndex]?.sequence}", rows[dynamicIndex]?.sequence);
+  console.log("rows[dynamicIndex]?.id", rows[dynamicIndex]?.id);
 
   return (
     <>
       <ContentModal
-        Sequence={mappedRows[dynamicIndex]?.sequence}
+        id={rows[dynamicIndex]?.id}
         open={showTechSummary}
         textFieldRef={textFieldRef}
         handleClose={handleTechSummaryClose}
