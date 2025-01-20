@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../context/AuthProvider";
 
 // const Authorization_header() = {headers: { Authorization: `Bearer ${token_obj.accessToken}`}};
