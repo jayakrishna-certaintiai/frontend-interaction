@@ -13,7 +13,7 @@ import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { AddTeamModal } from "./AddTeamModal";
 import TeamFilter from "./TeamFilterModal";
-import { Authorization_header } from "../../utils/helper/Constant";
+import { Authorization_header, Authorization_header2, token_obj } from "../../utils/helper/Constant";
 
 const styleConstants = {
     filterDownloadStyle: {
@@ -79,11 +79,33 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
     };
 
-    const handleDownloadSheet = async () => {
-        const result = await axios.get(`${BaseURL}/api/v1/contacts/download-team-member-report`, Authorization_header());
-        console.log(result);
+    // const handleDownloadSheet = async () => {
+    //     const result = await axios.get(`${BaseURL}/api/v1/contacts/download-team-member-report`, Authorization_header());
+    //     console.log(result);
         
-    }
+    // }
+
+    const handleDownloadSheet = async () => {
+        try {
+          const response = await axios.get(
+            `${BaseURL}/api/v1/contacts/download-team-member-report`,
+            {
+                headers: 
+                    Authorization_header2()
+                ,
+              responseType: "blob", // Important to handle the response as binary data
+            }
+          );
+     
+          // Create a link element to download the file
+          const link = document.createElement("a");
+          link.href = window.URL.createObjectURL(new Blob([response.data]));
+          link.download = "TeamMembersSheet.xlsx"; // You can change the filename here
+          link.click(); // Trigger the download
+        } catch (error) {
+          console.error("Error downloading the file:", error);
+        }
+      };
 
     const updatePinState = async (newState) => {
         const newPinnedObject = {
