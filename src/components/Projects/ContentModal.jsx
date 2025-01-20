@@ -145,6 +145,11 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
 
 export default ContentModal;
 
+
+
+
+
+
 // import { Box, IconButton, Modal, Paper, Typography } from "@mui/material";
 // import EditMultiLineText from "../Cases/TechnicalSummaryTab/EditMultiLineText";
 // import { useEffect, useState } from "react";

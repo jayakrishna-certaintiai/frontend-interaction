@@ -147,7 +147,7 @@ const SurveyOtpPage = ({ pageDetails, handleSubmit, handleGenarateOtp, isOtpSend
             {pageDetails?.disclaimer && (<Typography
                 variant="body1"
                 sx={{
-                    marginTop: "7em",
+                    marginTop: "7.5em",
                     marginLeft: "50%",
                     width: "51%",
                     marginBottom: "-15em",
