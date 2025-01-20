@@ -1,22 +1,52 @@
-import { Box, Button, Checkbox, Modal, Paper, Typography } from "@mui/material";
+import { Box, Button, Modal, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import { default as React, useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { FilterListContext } from "../../context/FiltersListContext";
-import { fetchCitiesForStateAndCountry } from "../../utils/helper/FetchCitiesForStateAndCountry ";
-import { fetchStatesForCountry } from "../../utils/helper/FetchStatesForCountry ";
+import { Authorization_header } from "../../utils/helper/Constant";
 import InputBox from "../Common/InputBox";
 import SelectBox from "../Common/SelectBox";
-import { Authorization_header } from "../../utils/helper/Constant";
+import YearPicker from "../Common/YearPicker";
 
 const validationSchema = yup.object({
   companyName: yup
     .string("Enter your Account Name")
     .required("Account Name is required"),
+  billingCountry: yup
+    .string("Select a Billing Country")
+    .required("Billing Country is required"),
+  year: yup
+    .number("Select a Fiscal Year")
+    .typeError("Fiscal Year must be a number")
+    .required("Fiscal Year is required"),
+  parentCompanyId: yup.string().nullable(), // Optional field
+  annualRevenue: yup
+    .number("Enter Annual Revenue")
+    .typeError("Annual Revenue must be a number")
+    .positive("Annual Revenue must be positive")
+    .nullable(), // Optional field
+  employeesCount: yup
+    .number("Enter Number of Employees")
+    .typeError("Number of Employees must be a number")
+    .positive("Number of Employees must be positive")
+    .integer("Number of Employees must be an integer")
+    .nullable(), // Optional field
+  phone: yup
+    .string("Enter your Phone Number")
+    .matches(
+      /^[0-9]{10}$/,
+      "Phone Number must be exactly 10 digits"
+    )
+    .nullable(), // Optional field
+  email: yup
+    .string("Enter your Email Address")
+    .email("Enter a valid Email Address")
+    .nullable(), // Optional field
 });
+
 
 const styles = {
   paperStyle: {
@@ -35,6 +65,7 @@ const styles = {
     "&::-webkit-scrollbar": {
       display: "none", // For WebKit browsers like Chrome and Safari
     },
+    padding: "10px"
   },
   titleStyle: {
     borderBottom: "1px solid #E4E4E4",
@@ -100,54 +131,43 @@ const styles = {
   },
 };
 
-const countries = ["United States", "Canada"];
+const countries = [
+  "Australia",
+  "Canada",
+  "Ireland",
+  "Romania",
+  "Sweden",
+  "United Kingdom",
+  "United States"
+];
 
 const CompanyModal = ({ open, handleClose, getData }) => {
-  const [isSameAddress, setIsSameAddress] = useState(false);
-  const [cities, setCities] = useState([]);
-  const [shippingCities, setShippingCities] = useState([]);
-  const [countryStates, setCountryStates] = useState([]);
-  const [countryShippingStates, setCountryShippingStates] = useState([]);
   const { clientList } = useContext(FilterListContext);
-  const addCompanyFormik = useFormik({
+  const formik = useFormik({
     initialValues: {
-      companyId: "",
-      parentCompanyId: "",
       companyName: "",
-      billingAddress: "",
-      billingState: "",
+      parentCompanyId: "",
       billingCountry: "",
-      billingCity: "",
-      shippingAddress: "",
-      shippingCity: "",
-      shippingState: "",
-      shippingCountry: "",
-      industry: "",
-      email: "",
-      phone: "",
-      employeesCount: "",
-      status: "",
       annualRevenue: "",
-      SLA: "",
-      SLASerialNumber: "",
-      SLAExpiration: "",
-      noOfLocation: "",
+      employeesCount: "",
+      year: "",
+      phone: "",
+      email: "",
     },
     validationSchema: validationSchema,
+    validateOnBlur: false,
+    validateOnChange: false,
     onSubmit: (values) => {
-      if (values.parentCompanyId === "") {
-        toast.error("Parent Account is required");
+      const errors = validationSchema.validateSync(values, { abortEarly: false });
+      if (errors.inner && errors.inner.length > 0) {
+        toast.error(errors.inner[0].message);
         return;
       }
-      addCompany(values)
-        .then(() => {
-          addCompanyFormik.resetForm();
-        })
-        .catch((error) => {
-          console.error("Error adding company:", error);
-        });
+      addCompany(values);
     },
   });
+
+  const currentYear = new Date().getFullYear();
 
   const addCompany = async (values) => {
     toast.promise(
@@ -157,11 +177,13 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             `${BaseURL}/api/v1/company/${localStorage.getItem(
               "userid"
             )}/create-company`,
-            values, Authorization_header()
+            values,
+            Authorization_header()
           );
           if (response.data.success) {
             handleClose();
             getData();
+            formik.resetForm();
           }
           return response;
         } catch (error) {
@@ -172,93 +194,18 @@ const CompanyModal = ({ open, handleClose, getData }) => {
       })(),
       {
         loading: "Adding New Account...",
-        success: (response) => {
-          return response.data.message || "Account added successfully";
-        },
-        error: (error) => {
-          console.error("first error: ", error);
-          return error?.data?.error?.message || "Failed to add new Account.";
-        },
+        success: "Account added successfully",
+        error: (error) =>
+          error?.data?.error?.message || "Failed to add new Account.",
       }
     );
   };
 
-  const handleCheckboxChange = (event) => {
-    setIsSameAddress(event.target.checked);
-    if (event.target.checked) {
-      const { billingAddress, billingCity, billingState, billingCountry } =
-        addCompanyFormik.values;
-      addCompanyFormik.setValues({
-        ...addCompanyFormik.values,
-        shippingAddress: billingAddress,
-        shippingCity: billingCity,
-        shippingState: billingState,
-        shippingCountry: billingCountry,
-      });
-    } else {
-      addCompanyFormik.setValues({
-        ...addCompanyFormik.values,
-        shippingAddress: "",
-        shippingCity: "",
-        shippingState: "",
-        shippingCountry: "",
-      });
-    }
+  const handleModalClose = () => {
+    formik.resetForm(); // Clear form fields and errors
+    handleClose(); // Trigger parent `handleClose`
   };
 
-  useEffect(() => {
-    if (addCompanyFormik.values?.billingCountry) {
-      fetchStatesForCountry(addCompanyFormik.values?.billingCountry).then(
-        (statesArray) => {
-          setCountryStates(statesArray);
-        }
-      );
-    }
-  }, [addCompanyFormik.values?.billingCountry]);
-
-  useEffect(() => {
-    if (addCompanyFormik.values?.shippingCountry) {
-      fetchStatesForCountry(addCompanyFormik.values?.shippingCountry).then(
-        (statesArray) => {
-          setCountryShippingStates(statesArray);
-        }
-      );
-    }
-  }, [addCompanyFormik.values?.shippingCountry]);
-
-  useEffect(() => {
-    if (
-      addCompanyFormik.values?.billingCountry &&
-      addCompanyFormik.values?.billingState
-    ) {
-      fetchCitiesForStateAndCountry(
-        addCompanyFormik.values?.billingCountry,
-        addCompanyFormik.values?.billingState
-      ).then((citiesArray) => {
-        setCities(citiesArray);
-      });
-    }
-  }, [
-    addCompanyFormik.values?.billingCountry,
-    addCompanyFormik.values?.billingState,
-  ]);
-
-  useEffect(() => {
-    if (
-      addCompanyFormik.values?.shippingCountry &&
-      addCompanyFormik.values?.shippingState
-    ) {
-      fetchCitiesForStateAndCountry(
-        addCompanyFormik.values?.shippingCountry,
-        addCompanyFormik.values?.shippingState
-      ).then((citiesArray) => {
-        setShippingCities(citiesArray);
-      });
-    }
-  }, [
-    addCompanyFormik.values?.shippingCountry,
-    addCompanyFormik.values?.shippingState,
-  ]);
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -266,190 +213,81 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         <Typography variant="h6" sx={styles.titleStyle}>
           Add New Account
         </Typography>
-        <form onSubmit={addCompanyFormik.handleSubmit}>
+        <form onSubmit={formik.handleSubmit}>
           <Box sx={styles.flexBox}>
             <Typography sx={{ fontWeight: 600, px: 2 }}>General</Typography>
             <Box sx={styles.flexBoxItem}>
               <InputBox
                 label="Account Name"
                 name="companyName"
-                formik={addCompanyFormik}
+                formik={formik}
                 required={true}
-              />
-              <InputBox
-                label="Number of Location"
-                name="noOfLocation"
-                formik={addCompanyFormik}
-                type="number"
               />
               <SelectBox
                 label="Parent Account"
                 name="parentCompanyId"
-                formik={addCompanyFormik}
+                formik={formik}
                 selectOptions={clientList?.map((item) => ({
                   id: item?.companyId,
                   name: item?.companyName,
                 }))}
-                required={true}
+                required={false}
               />
             </Box>
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
-                label="Industry"
-                name="industry"
-                formik={addCompanyFormik}
+              <SelectBox
+                label="Billing Country"
+                name="billingCountry"
+                formik={formik}
+                required={true}
+                selectOptions={countries?.map((item) => ({
+                  id: item,
+                  name: item,
+                }))}
               />
+              <InputBox
+                label="Annual Revenue"
+                name="annualRevenue"
+                formik={formik}
+                type="number"
+              />
+            </Box>
+          </Box>
+          <Box sx={styles.flexBox}>
+            <Box sx={styles.flexBoxItem}>
+              <YearPicker label="Fiscal Year" startYear={currentYear - 5} endYear={currentYear + 1} name="year" formik={formik} required={true} />
+              <InputBox
+                label="Number of Employees"
+                name="employeesCount"
+                formik={formik}
+                type="number"
+              />
+
+            </Box>
+            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox
                 label="Phone"
                 name="phone"
-                formik={addCompanyFormik}
+                formik={formik}
                 type="tel"
                 inputProps={{ pattern: "[0-9]{10}" }}
               />
               <InputBox
                 label="Email Address"
                 name="email"
-                formik={addCompanyFormik}
+                formik={formik}
                 type="email"
-                required={true}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox
-                label="Annual Revenue"
-                name="annualRevenue"
-                formik={addCompanyFormik}
-                type="number"
-              />
-              <InputBox
-                label="Employees"
-                name="employeesCount"
-                formik={addCompanyFormik}
-                type="number"
-              />
-              <InputBox
-                label="Status"
-                name="status"
-                formik={addCompanyFormik}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
-              <InputBox label="SLA" name="SLA" formik={addCompanyFormik} />
-              <InputBox
-                label="SLA Serial Number"
-                name="SLASerialNumber"
-                formik={addCompanyFormik}
-                type="number"
-              />
-              <InputBox
-                label="SLA Expiration"
-                name="SLAExpiration"
-                formik={addCompanyFormik}
-                type="date"
+                required={false}
               />
             </Box>
           </Box>
-          {/* Contact */}
-          <Box sx={styles.flexBox}>
-            <Typography sx={{ fontWeight: 600, px: 2 }}>
-              Billing Address
-            </Typography>
 
-            <Box sx={styles.flexBoxItem}>
-              <SelectBox
-                label="Country"
-                name="billingCountry"
-                formik={addCompanyFormik}
-                selectOptions={countries?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-              <SelectBox
-                label="State"
-                name="billingState"
-                formik={addCompanyFormik}
-                selectOptions={countryStates?.map((item) => ({
-                  id: item?.name,
-                  name: item?.name,
-                }))}
-              />
-              <SelectBox
-                label="City"
-                name="billingCity"
-                formik={addCompanyFormik}
-                selectOptions={cities?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
-              <InputBox
-                label="Address Line"
-                name="billingAddress"
-                formik={addCompanyFormik}
-              />
-
-              {/* <InputBox label="Zip Code" name="billingZipCode" formik={addCompanyFormik} /> */}
-            </Box>
-          </Box>
-          <Box sx={styles.flexBox}>
-            <Typography sx={{ fontWeight: 600, px: 2 }}>
-              Shipping Address
-            </Typography>
-            <Typography sx={{ display: "flex", alignItems: "center", ml: 1 }}>
-              <Checkbox
-                checked={isSameAddress}
-                onChange={handleCheckboxChange}
-                sx={{ color: "#00A398", "&.Mui-checked": { color: "#00A398" } }}
-              />{" "}
-              Same as Billing Address
-            </Typography>
-            <Box sx={styles.flexBoxItem}>
-              <SelectBox
-                label="Country"
-                name="shippingCountry"
-                formik={addCompanyFormik}
-                selectOptions={countries?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-              <SelectBox
-                label="State"
-                name="shippingState"
-                formik={addCompanyFormik}
-                selectOptions={countryShippingStates?.map((item) => ({
-                  id: item?.name,
-                  name: item?.name,
-                }))}
-              />
-              <SelectBox
-                label="City"
-                name="shippingCity"
-                formik={addCompanyFormik}
-                selectOptions={shippingCities?.map((item) => ({
-                  id: item,
-                  name: item,
-                }))}
-              />
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1, justifyContent: "left" }}>
-              <InputBox
-                label="Address Line"
-                name="shippingAddress"
-                formik={addCompanyFormik}
-              />
-              {/* <InputBox label="Zip Code" name="shippingZipCode" formik={addCompanyFormik} /> */}
-            </Box>
-          </Box>
 
           <Box sx={styles.buttonBox}>
             <Button
               variant="contained"
               sx={styles.buttonStyle}
-              onClick={handleClose}
+              onClick={handleModalClose}
             >
               Cancel
             </Button>

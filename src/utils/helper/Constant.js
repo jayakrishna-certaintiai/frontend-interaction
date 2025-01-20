@@ -1,9 +1,24 @@
 import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../context/AuthProvider";
+import { useEffect } from "react";
 
-const tokens = localStorage.getItem('tokens');
-const token_obj = JSON.parse(tokens);
 // const Authorization_header() = {headers: { Authorization: `Bearer ${token_obj.accessToken}`}};
+let tokens = localStorage.getItem('tokens');
+let token_obj = JSON.parse(tokens);
+
+// useEffect(() => {
+//     tokens = localStorage.getItem('tokens');
+//     token_obj = JSON.parse(tokens);
+// }, [])
+
+function Authorization_header2()  {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+  
+    return (
+         { Authorization: `Bearer ${token_obj.accessToken}` }
+    )
+}
 
 function Authorization_header(){
     const tokens = localStorage.getItem('tokens');
@@ -21,7 +36,7 @@ const Check_Authorised = (message) => {
     }
 }
 
-export { Authorization_header,token_obj, Check_Authorised};
+export { Authorization_header, Authorization_header2,token_obj, Check_Authorised};
 
 // function Authorization_header() {
 //     const tokens = localStorage.getItem('tokens');
