@@ -71,11 +71,10 @@ const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
 };
 
-// Define colors
 const activeColor = "#404040";
 const inactiveColor = "#ccc";
 
-function MiniTableHeader({ tableData, fetchSortParams }) {
+function MiniTableHeader({ page, tableData, fetchSortParams }) {
   const [sortField, setSortField] = useState("");
   const [sortOrder, setSortOrder] = useState("");
 
@@ -100,6 +99,9 @@ function MiniTableHeader({ tableData, fetchSortParams }) {
   };
 
   const renderSortIcons = (column) => {
+    if (page === "rndhistory") {
+      return null;
+    }
     let upColor = activeColor;
     let downColor = activeColor;
 

@@ -78,9 +78,6 @@ function NewRndHistory({
     const [search, setSearch] = useState("");
     const [filteredRow, setFilteredRows] = useState([]);
     const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-    const [showTechSummary, setShowTechSummary] = useState(false);
-    const [selectedSequence, setSelectedSequence] = useState(null);
-    const textFieldRef = useRef(null);
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
         return () => {
@@ -119,10 +116,6 @@ function NewRndHistory({
         }
     }, [filteredRow, page, rowsPerPage]);
 
-    const handleTechSummaryClose = () => {
-        setShowTechSummary(false);
-        // Do not reset the selectedSequence when closing the modal, unless necessary
-    };
     return (
         <>
             <Box
@@ -143,7 +136,6 @@ function NewRndHistory({
                                 <SearchIcon sx={styleConstants.searchIconStyle} />
                             </InputAdornment>
                         }
-                        // sx={styleConstants.inputStyle}
                         sx={{
                             ...styles.inputBase,
                             width: "30%",
@@ -169,7 +161,7 @@ function NewRndHistory({
                     height: 300,
                 }}>
                     <Table stickyHeader aria-label="simple table">
-                        <MiniTableHeader tableData={tableData} fetchSortParams={getTeamSortParams} />
+                        <MiniTableHeader tableData={tableData} fetchSortParams={getTeamSortParams} page="rndhistory" />
                         <NewRnDHistoryTableBody filledRows={filteredProjectTeam} rowsPerPage={rowsPerPage} symbol={symbol} />
                     </Table>
                 </TableContainer>

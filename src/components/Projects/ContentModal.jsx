@@ -19,7 +19,7 @@ const styles = {
         borderRadius: "20px",
         margin: "auto",
         maxWidth: "90%",
-        width: 1000,
+        width: 800,
         maxHeight: "80vh",
         position: "absolute",
     },
@@ -77,7 +77,17 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
             );
             const responseData = response?.data?.content;
             if (responseData && responseData.trim().length > 0) {
-                const formattedContent = responseData.replace(/\n/g, "<br />");
+                const formattedContent = responseData
+                    .replace(/\n/g, "<br />")
+                    .replace(
+                        /(Q\).*?)(?=<br \/>)/g,
+                        '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
+                    )
+                    .replace(
+                        /(Ans\).*?)(?=<br \/>|$)/g,
+                        '<span style="display: block; margin-top: -19px;">$1</span>'
+                    );
+
                 setTextValue(formattedContent || "");
                 setShowTechSummary(true);
             } else {
@@ -92,8 +102,6 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
             setShowTechSummary(false);
         }
     };
-
-
     useEffect(() => {
         if (isVisible) {
             getSummaryDetails();

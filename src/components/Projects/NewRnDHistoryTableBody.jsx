@@ -27,7 +27,7 @@ const styles = {
     flexBoxItem: {
         display: "flex",
         justifyContent: "space-between",
-        px: 2,
+        px: 1,
     },
     label: {
         color: "#404040",
@@ -43,14 +43,7 @@ const styles = {
     },
 }
 
-const cellLinkStyle = {
-    ...cellStyle,
-    color: "#00A398",
-    textDecoration: "underline",
-    cursor: "pointer",
-};
-
-function NewRnDHistoryTableBody({ filledRows, rowsPerPage, symbol }) {
+function NewRnDHistoryTableBody({ filledRows, rowsPerPage }) {
     const [showTechSummary, setShowTechSummary] = useState(false);
     const textFieldRef = useRef(null);
     const [selectedId, setselectedId] = useState(null);
@@ -70,7 +63,7 @@ function NewRnDHistoryTableBody({ filledRows, rowsPerPage, symbol }) {
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
                             {row?.type}
                         </TableCell>
-                        <TableCell sx={{ ...styles?.cellStyle }} onClick={() => {
+                        <TableCell sx={{ ...styles?.cellStyle, p: 1 }} onClick={() => {
                             if (row?.id) {
                                 setselectedId(row?.id);
                             }
@@ -88,8 +81,8 @@ function NewRnDHistoryTableBody({ filledRows, rowsPerPage, symbol }) {
                                 )}
                             </Box>
                         </TableCell>
-                        <TableCell sx={{ ...cellStyle, textAlign: "left" }}>{row?.rd_score}</TableCell>
-                        <TableCell sx={currencyCellStyle}>{row?.date}</TableCell>
+                        <TableCell sx={{ ...cellStyle, textAlign: "right", color: "#FD5707" }}>{row?.rd_score}</TableCell>
+                        <TableCell sx={{ ...currencyCellStyle, textAlign: "center" }}>{row?.date}</TableCell>
                     </TableRow>
                 ))}
             </TableBody>
