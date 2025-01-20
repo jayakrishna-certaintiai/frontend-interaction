@@ -232,7 +232,7 @@ const Survey = () => {
                     right: 0,
                     padding: '1em',
                     width: '100%',
-                    backgroundColor: '#fff',
+                    // backgroundColor: '#fff',
                     zIndex: 100
                 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
