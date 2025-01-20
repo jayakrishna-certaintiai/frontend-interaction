@@ -13,6 +13,7 @@ import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { AddTeamModal } from "./AddTeamModal";
 import TeamFilter from "./TeamFilterModal";
+import { Authorization_header, Authorization_header2, token_obj } from "../../utils/helper/Constant";
 
 const styleConstants = {
     filterDownloadStyle: {
@@ -77,6 +78,32 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
     const onApplyFilters = (filters) => {
 
     };
+
+    // const handleDownloadSheet = async () => {
+    //     const result = await axios.get(`${BaseURL}/api/v1/contacts/download-team-member-report`, Authorization_header());
+    //     console.log(result);
+        
+    // }
+
+    const handleDownloadSheet = async () => {
+        try {
+          const response = await axios.get(
+            `${BaseURL}/api/v1/contacts/download-team-member-report`,
+            {
+                headers: Authorization_header2(),
+              responseType: "blob", 
+            }
+          );
+     
+          // Create a link element to download the file
+          const link = document.createElement("a");
+          link.href = window.URL.createObjectURL(new Blob([response.data]));
+          link.download = "TeamMembersSheet.xlsx";
+          link.click();
+        } catch (error) {
+          console.error("Error downloading the file:", error);
+        }
+      };
 
     const updatePinState = async (newState) => {
         const newPinnedObject = {
@@ -246,7 +273,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                 }}
             >
                 <TableIntro
-                    heading="All Team Members"
+                    heading="Members"
                     page={"projectTeam"}
                     data={teamMembers}
                     totalItems={filteredRows?.length || 0}
@@ -262,6 +289,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     onSelectedItem={handleSelectedHeaderItem}
                     isPinnedState={pinStates[currentState]}
                     onPinClicked={() => togglePinState(currentState)}
+                    onDownloadClick2={handleDownloadSheet}
                 />
 
                 <AddTeamModal open={modalOpen} handleClose={handleModalClose} type="upload" />
@@ -321,7 +349,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                                 handleClose={handleFilterPanelClose}
                                 onApplyFilters={onApplyFilters}
                             />
-
                         )}
                     </Drawer>
                 </Box>

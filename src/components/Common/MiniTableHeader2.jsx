@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { TableCell, TableHead, TableRow, Checkbox } from "@mui/material";
+import React from "react";
+import { TableCell, TableHead, TableRow } from "@mui/material";
 
 const headerCellStyle = {
   fontSize: "12px",
@@ -9,22 +9,19 @@ const headerCellStyle = {
   py: 1,
   textAlign: "center",
   backgroundColor: "#ececec",
-  position: "sticky", // Make the header sticky
-  top: 0, // Position it at the top
-  zIndex: 1, // Ensure the header is above other content
+  position: "sticky", 
+  top: 0, 
+  zIndex: 1,
+  width: "auto", // Allow flexible column widths
 };
 
-const headerCheckboxStyle = {
-  color: "#00A398",
-  "&.Mui-checked": { color: "#00A398" },
-};
+
 
 const headerRowStyle = {
   backgroundColor: "rgba(64, 64, 64, 0.1)",
 };
 
-function MiniTableHeader2({ tableData, fetchSortParams }) {
-
+function MiniTableHeader2({ tableData }) {
   
   return (
     <>
