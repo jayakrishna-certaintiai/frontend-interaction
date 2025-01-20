@@ -55,6 +55,7 @@ function TableIntro({
   onUploadClickX,
   onUploadClick2,
   onDownloadClick,
+  onDownloadClick2,
   onUploadClick3,
   handleSelectedTab,
   selectedTab,
@@ -611,7 +612,16 @@ function TableIntro({
         >
           {!(page === "workbench" || page === "alerts") && createPermission && (
             <>
-
+              {(page === "projectTeam") && (
+                <>
+                  {<Tooltip
+                    title={page === "projectTeam" ? "Download Sample Sheet" : "Perform action"}> <Button variant="contained" sx={{
+                      ...styleConstants.downloadButtonStyle,
+                      minWidth: 42,
+                      padding: "4px 8px",
+                    }} onClick={onDownloadClick2}> <Download sx={{ height: 20 }} />{btnNameD}</Button> </Tooltip>}
+                </>
+              )}
               {(page === "project") &&
                 (<>
                   {selectedTab === "All Projects" && <Tooltip
