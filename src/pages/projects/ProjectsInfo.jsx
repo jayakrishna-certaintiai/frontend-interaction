@@ -29,6 +29,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader";
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import RnDHistory from "../../components/Projects/RnDHistory";
+import NewRndHistory from "../../components/Projects/NewRnDHistory";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -286,7 +287,6 @@ function ProjectsInfo() {
     try {
       const teamPayload = { headers: Authorization_header().headers };
       const url = `${BaseURL}/api/v1/projects/getRnDHistory?projectId=${projectId}`;
-
       const response = await axios.get(url, teamPayload);
       setRndHistoryData(response?.data);
     } catch (error) {
@@ -790,7 +790,7 @@ function ProjectsInfo() {
               {useHasAccessToFeature("F017", "P000000003") &&
                 selectedTab === "QRE (%) - History" && (
                   // <RnDHistory />
-                  <RnDHistory
+                  <NewRndHistory
                     projectId={projectId}
                     symbol={symbol}
                     // data={teamData}

@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge, ThemeProvider, Typography, createTheme } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -19,11 +19,13 @@ import ContactAddModal from "../../components/Contacts/ContactAddModal";
 import { EmployeeContext } from "../../context/EmployeeContext";
 import { HiFilter } from "react-icons/hi";
 import ContactFilters from "../../components/Contacts/ContactFilters";
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
+import StraightIcon from '@mui/icons-material/Straight';
+import { useNavigate } from "react-router-dom";
 
 const tableData = {
-
   columns: ["Employee ID", "Name", "Employement Type", "Employee Title", "Account"],
-
   rows: [
     {
       id: 1,
@@ -35,33 +37,8 @@ const tableData = {
       emailAddress: "adam.smith@apple.com",
       rndExpense: "$ 12,213.59",
     },
-    // ...add more rows as needed
   ],
 };
-// const tableData2 = {
-//   columns: ["Sheet ID", "Sheet Name", "Related To", "Uploaded By", "Uploaded On", "Status", "Note"],
-//   rows: [
-//     {
-//       sheetID: "SH_0001",
-//       sheetName: "Employees Sheet",
-//       relatedTo: "Employees",
-//       UploadedBy: "Manisha",
-//       UploadedOn: "19/08/2024 1:06:04",
-//       Status: "Uploaded",
-//       Note: "Uploaded successfully"
-//     },
-//     {
-//       sheetID: "SH_0002",
-//       sheetName: "infotech_Sheet",
-//       relatedTo: "Wages",
-//       UploadedBy: "Manisha",
-//       UploadedOn: "12/08/2024 1:06:04",
-//       Status: "Uploaded",
-//       Note: "Uploaded successfully"
-//     },
-//   ],
-// };
-const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -78,8 +55,43 @@ const styleConstants = {
     // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`, 
   },
 };
-
-function Contacts(page, documentType = "", onApplyFilters) {
+const headerCellStyle = {
+  fontSize: "13px",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  py: 0.8,
+  textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 10,
+  backgroundColor: "#ececec",
+  cursor: "pointer",
+};
+const theme = createTheme({
+  components: {
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: '#00A398 !important',
+          height: '-5em',
+        },
+        checked: {
+          color: '#00A398 !important',
+        },
+        menu: {
+          sx: {
+            width: '150px',
+            fontSize: '12px',
+            padding: '4px 8px',
+          },
+        },
+      },
+    },
+  },
+});
+function Contacts(page = "Employees", documentType = "") {
+  const navigate = useNavigate();
   const { pinnedObject } = usePinnedData();
   const { clientList, fetchUserDetails } = useContext(FilterListContext);
   const [currentPage, setCurrentPage] = useState(1);
@@ -90,32 +102,348 @@ function Contacts(page, documentType = "", onApplyFilters) {
   const [showAddEmployeeModal, setShowAddEmployeeModal] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
   const { fetchEmployeesSheets, employeesSheets } = useContext(EmployeeContext);
-  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-
-  //000000000000000000000000
-  // const employeeNavs = [
-  //   { name: "All Employees", isAuth: true },
-  //   { name: "Uploaded Sheets", isAuth: true }
-  // ];
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
   const [selectedTab, setSelectedTab] = useState("All Employees");
   const {
     contactData,
     fetchContactData,
+    getEmployeeSortParams,
     contactFilterState,
+    getContactData,
     setIsContactFilterApplied,
     setCurrentState,
     currentState,
     loading,
-    setContactFilterState,
-    triggerContactClearFilters,
   } = useContext(ContactContext);
   const [pinStates, setPinStates] = useState({
     "All Employees": false,
     "Recently Viewed": false,
   });
+  console.log("filteredRows", filteredRows);
 
+  const fieldNameMapping = {
+    employeeid: "employeeId",
+    contactid: "contactId",
+    name: "firstName",
+    employementtype: "employementType",
+    employeetitle: "employeeTitle",
+    account: "companyName",
+    companyid: "companyId",
+  };
+  const sortFieldUiMapping = {
+    name: "name",
+    employeeid: "employeeId",
+    employementtype: "employementType",
+    employeetitle: "employeeTitle",
+    account: "companyName",
+  };
+  const removeSpecialCharsAndLowerCase = (str) => {
+    return str
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
+  };
+  useEffect(() => {
+    if (Array.isArray(contactData)) {
+      const mappedRows = contactData.map((row) => {
+        const mappedRow = {};
+        Object.keys(fieldNameMapping).forEach((field) => {
+          const mappedField = fieldNameMapping[field];
+          mappedRow[field] = row[mappedField] || "";
+        });
+        mappedRow.id = row.contactId || `generated-id-${row.contactId}`;
+        return mappedRow;
+      });
+      if (search) {
+        const lowerCaseSearch = search.toLowerCase();
+        const filteredData = mappedRows.filter((row) =>
+          Object.values(row)
+            .filter(Boolean)
+            .some((value) =>
+              removeSpecialCharsAndLowerCase(value.toString()).includes(removeSpecialCharsAndLowerCase(lowerCaseSearch))
+            )
+        );
+        setFilteredRows(filteredData.length > 0 ? filteredData : []);
+      } else {
+        setFilteredRows(mappedRows);
+      }
+    } else {
+      setFilteredRows([]);
+    }
+  }, [contactData, search]);
+  const mappedRows = Array.isArray(contactData)
+    ? contactData.map((row) => {
+      const mappedRow = {};
+      Object.keys(fieldNameMapping).forEach((field) => {
+        const mappedField = fieldNameMapping[field];
+        mappedRow[field] = row[mappedField] || "";
+      });
+      mappedRow.id = row.contactid;
+      return mappedRow;
+    })
+    : [];
+  const [rows, setRows] = useState(mappedRows);
+  const handleColumnClick = (col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = sortFieldUiMapping[fieldName];
+    if (sortField === mappedField) {
+      console.log("sortOrder", sortOrder);
+      console.log("sortField", sortField);
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(mappedField);
+      setSortOrder("asc");
+    }
+  };
+  useEffect(() => {
+    if (Object.keys(page).length === 0) {
+      getEmployeeSortParams({ sortField, sortOrder });
+      const options = {
+        sortField,
+        sortOrder,
+      };
+      fetchContactData(options);
+    }
+  }, [sortField, sortOrder, page]);
+
+  const renderSortIcons = (column, index) => {
+    const fieldName = removeSpecialCharsAndLowerCase(column);
+    const mappedField = sortFieldUiMapping[fieldName];
+    let upColor = activeColor;
+    let downColor = activeColor;
+    let upOpacity = 0.6;
+    let downOpacity = 0.6;
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        upColor = "#FD5707";
+        downColor = inactiveColor;
+        upOpacity = 10.8;
+        downOpacity = 0.8;
+      } else if (sortOrder === "dsc") {
+        upColor = inactiveColor;
+        downColor = "#FD5707";
+        upOpacity = 0.2;
+        downOpacity = 0.8;
+      }
+    }
+
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: upColor,
+            opacity: upOpacity,
+            marginRight: -5,
+            fontSize: "17px",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: downColor,
+            opacity: downOpacity,
+            marginLeft: -5,
+            fontSize: "17px",
+            transform: "rotate(180deg)",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+      </Box>
+    );
+  };
+  const sortRows = (rows) => {
+    if (!sortField || !sortOrder) return rows;
+    return [...rows].sort((a, b) => {
+      const fieldA = a[sortField];
+      const fieldB = b[sortField];
+      if (fieldA < fieldB) {
+        return sortOrder === "asc" ? -1 : 1;
+      }
+      if (fieldA > fieldB) {
+        return sortOrder === "asc" ? 1 : -1;
+      }
+      return 0;
+    });
+  };
+
+  useEffect(() => {
+    const sortedRows = sortRows(rows);
+    setRows(sortedRows);
+  }, [sortField, sortOrder]);
+
+  const columns = tableData.columns.map((col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    return {
+      field: fieldName,
+      headerName: col,
+      width: 270,
+      sortable: false,
+      headerAlign: 'center',
+      renderHeader: () => (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {col}
+          {renderSortIcons(col, mappedField)}
+        </Box>
+      ),
+      renderCell: (params) => {
+        const cellStyle = {
+          backgroundColor: "transparent",
+          padding: "0px",
+        };
+        const isCentered = ["autosendinteraction"].includes(params.field);
+        const displayValue = params.value;
+
+        if (
+          params.field === "employeeid" ||
+          params.field === "account" ||
+          params.field === ""
+        ) {
+          return (
+            <Typography
+              className="value-text"
+              sx={{
+                justifyContent: isCentered ? "center" : "flex-start",
+                display: "flex",
+                alignItems: "center",
+                height: "100%",
+                width: "100%",
+                padding: "0 10px",
+                textOverflow: "ellipsis",
+                overflow: "hidden",
+                color: "#00A398",
+                textDecoration: "underline",
+                fontSize: "13px",
+                lineHeight: 2.5,
+                marginBottom: "0",
+                ...cellStyle,
+              }}
+              title={displayValue}
+            >
+              {displayValue}
+            </Typography>
+          );
+        }
+
+        return (
+          <div style={cellStyle}>
+            {displayValue}
+          </div>
+        );
+      }
+    };
+  });
+
+  const activeColor = "#404040";
+  const inactiveColor = "#ccc";
+  let upColor = activeColor;
+  let downColor = activeColor;
+  if (sortField === columns) {
+    if (sortOrder === "asc") {
+      downColor = "#FD5707";
+      upColor = inactiveColor;
+    } else if (sortOrder === "dsc") {
+      upColor = "#FD5707";
+      downColor = inactiveColor;
+    }
+  }
+  const handleProjectClick = (id) => {
+    console.log("id,id", id);
+    (async () => {
+      await postRecentlyViewed(id, "employee");
+      navigate(`/employees/info?contactId=${encodeURIComponent(id)}`);
+    })();
+  };
+  const handleCompanyClick = (companyId) => {
+    (async () => {
+      await postRecentlyViewed(companyId, "company");
+      navigate(`/accounts/info?companyId=${encodeURIComponent(companyId)}`);
+    })();
+  };
+  const handleRowClick = (params) => {
+    console.log("params", params);
+
+    if (params.field === "employeeid") {
+      handleProjectClick(params.row.contactid);
+    }
+    else if (params.field === "account") {
+      handleCompanyClick(params.row.companyid);
+    }
+  };
+
+  const processRowUpdate = (newRow, oldRow) => {
+    const { id } = newRow;
+    const editedFields = Object.keys(newRow).filter(
+      (key) => newRow[key] !== oldRow[key]
+    );
+    if (editedFields.length > 0) {
+      const updatedFields = {};
+
+      editedFields.forEach((field) => {
+        const backendField = fieldNameMapping[field];
+        if (backendField) {
+          updatedFields[backendField] = newRow[field];
+        }
+      });
+      setRows((prevRows) =>
+        prevRows.map((row) =>
+          row.id === id ? { ...row, ...newRow } : row
+        )
+      );
+    }
+    return newRow;
+  };
+  const CustomToolbar = () => {
+    return (
+      <Box
+        className="custom-toolbar"
+        sx={{
+          position: 'absolute',
+          top: '10px',
+          left: '5px',
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          p: 0.5,
+        }}
+      >
+        <GridToolbarColumnsButton
+          componentsProps={{
+            menu: {
+              sx: {
+                height: "10px",
+                width: '150px',
+                fontSize: '12px',
+                padding: '4px 8px',
+              },
+            },
+          }}
+          sx={{
+            '& .MuiCheckbox-root': {
+              color: 'red !important',
+              height: '16px',
+              width: '16px',
+              padding: 0,
+            },
+            '& .Mui-checked': {
+              color: 'red !important',
+            },
+          }}
+        />
+      </Box>
+    );
+  };
   const totalPages = Math.ceil(contactData?.length / itemsPerPage);
   const totalPagesForSheets = Math.ceil(employeesSheets?.length / itemsPerPage);
 
@@ -169,30 +497,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
       // fetchEmployeesSheets();
     }
   }, [currentState, Authorization_header]);
-
-  // const applyFiltersAndFetch = (filters) => {
-  //   if (areFiltersApplied(appliedFilters)) {
-  //     fetchContactData(filters);
-  //     fetchEmployeesSheets(filters);
-  //     setIsContactFilterApplied(true);
-  //   } else {
-  //     toast.error("Please select at least one filter.");
-  //   }
-  // };
-
-  const clearFilters = () => {
-    if (page === "Employees") {
-      setContactFilterState({
-        companyId: [],
-        company: [],
-        employeeTitles: [],
-        phones: [],
-      });
-      onApplyFilters({});
-      triggerContactClearFilters();
-      setIsContactFilterApplied(false);
-    }
-  };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -272,26 +576,6 @@ function Contacts(page, documentType = "", onApplyFilters) {
 
   };
 
-  useEffect(() => {
-    if (contactData) {
-      const filteredData = contactData?.filter(
-        (task) => {
-
-          return task?.firstName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.lastName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            // task.employeeTitle.toLowerCase().includes(search.toLowerCase()) ||
-            task?.email?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyIds?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-            task?.companyName?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-            task?.employeeTitle?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-            task?.employeeId?.toString()?.toLowerCase()?.includes(search.toLowerCase()) ||
-            task?.employementType?.toString()?.toLowerCase()?.includes(search.toLowerCase())
-        }
-      );
-      setFilteredRows(filteredData);
-      setCurrentPage(1);
-    }
-  }, [contactData, search]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(contactData, "modifiedTime");
@@ -553,15 +837,16 @@ function Contacts(page, documentType = "", onApplyFilters) {
               onAddContact={handleAddContact}
               clients={clientList}
             />
-            <CustomPagination
+            {/* <CustomPagination
               currentPage={currentPage}
               totalPages={totalPages}
               changePage={handleChangePage}
               changeItemsPerPage={handleChangeItemsPerPage}
               minRows={20}
-            />
+            /> */}
+
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-70px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -622,10 +907,11 @@ function Contacts(page, documentType = "", onApplyFilters) {
                     maxHeight: "82vh",
                     overflowY: "auto",
                     borderTopLeftRadius: "20px",
+                    position: 'relative',
+                    paddingTop: "1.5em"
                   }}
                 >
-                  <Table sx={{ minWidth: 650 }} aria-label="simple table">
-                    {/* <TableHeader tableData={tableData} page="contacts" data={currentData} /> */}
+                  {/* <Table sx={{ minWidth: 650 }} aria-label="simple table">
                     <TableHeader tableData={tableData} page="contacts" />
                     {!loading && (
                       <ContactsTableBody
@@ -634,7 +920,59 @@ function Contacts(page, documentType = "", onApplyFilters) {
                         itemsPerPage={itemsPerPage}
                       />
                     )}
-                  </Table>
+                  </Table> */}
+                  <div
+                    style={{
+                      ...headerCellStyle,
+                      textAlign: "center",
+                      width: "100%",
+                      height: "calc(101vh - 200px)",
+                    }}
+                  >
+                    <ThemeProvider theme={theme}>
+                      <DataGrid
+                        columns={columns}
+                        rows={filteredRows}
+                        getRowId={(row) => row.contactid || row.id}
+                        loading={false}
+                        disableColumnResize={true}
+                        processRowUpdate={processRowUpdate}
+                        onCellClick={handleRowClick}
+                        itemsPerPage={itemsPerPage}
+                        experimentalFeatures={{ newEditingApi: true }}
+                        slots={{
+                          toolbar: CustomToolbar,
+                        }}
+                        density="compact"
+                        sx={{
+                          backgroundColor: "white",
+                          "& .MuiDataGrid-columnHeader": {
+                            position: "sticky",
+                            left: 0,
+                            zIndex: 1,
+                            backgroundColor: "#ececec !important",
+                            borderTop: "1px solid #ddd",
+                            borderRight: "1px solid #ddd",
+                          },
+                          "& .MuiDataGrid-cell": {
+                            backgroundColor: "white",
+                            borderRight: "1px solid #ccc",
+                          },
+                          '& .MuiDataGrid-columnMenu': {
+                            width: '150px',
+                            fontSize: '12px',
+                            '& .MuiMenuItem-root': {
+                              padding: '6px 8px',
+                            },
+                          },
+                          "& .MuiDataGrid-footerContainer": {
+                            backgroundColor: "#ececec",
+                            mt: "-10px"
+                          },
+                        }}
+                      />
+                    </ThemeProvider>
+                  </div>
                   {loading && (
                     <div
                       style={{
