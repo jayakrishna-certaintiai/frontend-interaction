@@ -110,7 +110,7 @@ function Timesheets(page, documentType = "") {
       document.body.style.overflow = "";
     };
   }, [filterPanelOpen]);
-  
+
   const handleFilterClick = () => {
     setFilterPanelOpen(!filterPanelOpen);
     if (!filterPanelOpen) {
@@ -494,6 +494,7 @@ function Timesheets(page, documentType = "") {
                   maxHeight: "82vh",
                   overflowY: "auto",
                   borderTopLeftRadius: "20px",
+                  mt: -2.2
 
                 }}>
                 <Table sx={{ minWidth: 650 }} aria-label="simple table">
