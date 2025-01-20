@@ -90,18 +90,16 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
           const response = await axios.get(
             `${BaseURL}/api/v1/contacts/download-team-member-report`,
             {
-                headers: 
-                    Authorization_header2()
-                ,
-              responseType: "blob", // Important to handle the response as binary data
+                headers: Authorization_header2(),
+              responseType: "blob", 
             }
           );
      
           // Create a link element to download the file
           const link = document.createElement("a");
           link.href = window.URL.createObjectURL(new Blob([response.data]));
-          link.download = "TeamMembersSheet.xlsx"; // You can change the filename here
-          link.click(); // Trigger the download
+          link.download = "TeamMembersSheet.xlsx";
+          link.click();
         } catch (error) {
           console.error("Error downloading the file:", error);
         }
