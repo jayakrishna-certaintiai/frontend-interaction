@@ -246,6 +246,18 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
           }
           else if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"].includes(mappedField)) {
             mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
+          }
+          else if (["surveySentDate", "reminderSentDate", "surveyResponseDate"].includes(mappedField)) {
+            const rawDate = row[mappedField];
+            mappedRow[field] = rawDate
+              ? rawDate.split("T")[0]
+              : "";
+          }
+          else if (["s_last_updated_timestamp"].includes(mappedField)) {
+            const rawDate = row[mappedField];
+            mappedRow[field] = rawDate
+              ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
+              : "";
           } else {
             mappedRow[field] = row[mappedField] || "";
           }
@@ -404,8 +416,8 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
         </Box>
       ),
       renderCell: (params) => {
-        const isCentered = ["fiscalyear"].includes(params.field);
-        const isRightAligned = ["projectcostfte", "projectcostsubcon", "projectcosttotal", "projecthoursfte", "projecthourssubcon", "projecthourstotal", "qrepotential", "qreadjustment", "qrefinal", "qrefte", "qresubcon", "qretotal", "rdcredits", "projectidentifier"].includes(params.field);
+        const isCentered = ["fiscalyear", "surveysentdate", "surveyremindersentdate", "surveyresponsedate", "lastupdateddate", "projectidentifier"].includes(params.field);
+        const isRightAligned = ["projectcostfte", "projectcostsubcon", "projectcosttotal", "projecthoursfte", "projecthourssubcon", "projecthourstotal", "qrepotential", "qreadjustment", "qrefinal", "qrefte", "qresubcon", "qretotal", "rdcredits"].includes(params.field);
         const isEditingCell = editedCells.some(
           (cell) => cell.rowId === params.row.id && cell.field === params.field
         );
