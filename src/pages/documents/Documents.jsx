@@ -375,8 +375,24 @@ function Documents(page) {
         if (fieldName === "qrepotential" && displayValue !== "") {
           displayValue = parseFloat(displayValue).toFixed(2);
         }
+        if (fieldName === "account") {
+          return (
+            <Typography
+              className="value-text"
+              sx={{
+                textDecoration: "underline",
+                color: "#00A398",
+                fontSize: "13px",
+                lineHeight: 2.5,
+                padding: "0 10px",
+              }}
+              title={params.value}
+            >
+              {params.value}
+            </Typography>
+          );
+        }
         const isSpecialField = fieldName === "documentname";
-
         return (
           <Typography
             className="value-text"
