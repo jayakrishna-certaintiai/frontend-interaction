@@ -140,6 +140,7 @@ function Timesheets(page, documentType = "") {
     uploadedon: "uploadedOn",
     uploadedby: "uploadedBy",
     totalhours: "totalhours",
+    companyid: "companyId",
   };
   const formatFiscalYear = (accountingYear) => {
     const currentYear = accountingYear;
@@ -372,21 +373,23 @@ function Timesheets(page, documentType = "") {
   const handleProjectClick = (id) => {
     console.log("id,id", id);
     (async () => {
-      await postRecentlyViewed(id, "employee");
-      navigate(`/employees/info?contactId=${encodeURIComponent(id)}`);
+      await postRecentlyViewed(id, "timesheet");
+      navigate(`/timesheets/details?timesheetId=${encodeURIComponent(id)}`);
     })();
   };
   const handleCompanyClick = (companyId) => {
+    console.log("companyId", companyId);
+
     (async () => {
       await postRecentlyViewed(companyId, "company");
       navigate(`/accounts/info?companyId=${encodeURIComponent(companyId)}`);
     })();
   };
   const handleRowClick = (params) => {
-    console.log("params", params);
+    console.log("params", params.field);
 
-    if (params.field === "employeeid") {
-      handleProjectClick(params.row.timesheetId);
+    if (params.field === "timesheetname") {
+      handleProjectClick(params.row.timesheetid);
     }
     else if (params.field === "account") {
       handleCompanyClick(params.row.companyid);
