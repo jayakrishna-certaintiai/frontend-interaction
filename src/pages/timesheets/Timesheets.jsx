@@ -304,7 +304,7 @@ function Timesheets(page, documentType = "") {
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    const isCentered = ["fiscalyear", "uploadedOn"].includes(fieldName);
+    const isCentered = ["fiscalyear", "uploadedon"].includes(fieldName);
     const isRightAligned = ["totalhours"].includes(fieldName);
     const alignmentStyle = isCentered
       ? { justifyContent: "center", textAlign: "center" }
