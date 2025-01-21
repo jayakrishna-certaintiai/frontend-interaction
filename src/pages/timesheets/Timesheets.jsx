@@ -101,7 +101,7 @@ const theme = createTheme({
     },
   },
 });
-function Timesheets(page, documentType = "") {
+function Timesheets(page = "Timesheets", documentType = "") {
   const { pinnedObject } = usePinnedData();
   const {
     timesheets,
@@ -110,6 +110,7 @@ function Timesheets(page, documentType = "") {
     currentState,
     setCurrentState,
     getTimeSheetsortParams,
+    getTimeSheets,
     loading
   } = useContext(TimesheetContext);
   const { clientList, fetchUserDetails, fetchClientList } = useContext(FilterListContext);
@@ -128,9 +129,6 @@ function Timesheets(page, documentType = "") {
     "All Timesheets": false,
     "Recently Viewed": false,
   });
-  console.log("timesheets", timesheets);
-  console.log("filteredRows", filteredRows);
-
   const fieldNameMapping = {
     timesheetid: "timesheetId",
     timesheetname: "originalFileName",
@@ -171,8 +169,6 @@ function Timesheets(page, documentType = "") {
           }
         });
         mappedRow.id = row.timesheetId || `generated-id-${row.timesheetId}`;
-        console.log("mappedRow.id", mappedRow.id);
-
         return mappedRow;
       });
       if (search) {
@@ -224,12 +220,18 @@ function Timesheets(page, documentType = "") {
     }
   };
   useEffect(() => {
+    console.log("page", page);
+
     if (Object.keys(page).length === 0) {
       getTimeSheetsortParams({ sortField, sortOrder });
+      console.log("getTimeSheetsortParams", sortField);
+
       const options = {
         sortField,
         sortOrder,
       };
+      console.log("options", options);
+
       fetchTimesheets(options);
     }
   }, [sortField, sortOrder, page]);
@@ -371,23 +373,18 @@ function Timesheets(page, documentType = "") {
     }
   }
   const handleProjectClick = (id) => {
-    console.log("id,id", id);
     (async () => {
       await postRecentlyViewed(id, "timesheet");
       navigate(`/timesheets/details?timesheetId=${encodeURIComponent(id)}`);
     })();
   };
   const handleCompanyClick = (companyId) => {
-    console.log("companyId", companyId);
-
     (async () => {
       await postRecentlyViewed(companyId, "company");
       navigate(`/accounts/info?companyId=${encodeURIComponent(companyId)}`);
     })();
   };
   const handleRowClick = (params) => {
-    console.log("params", params.field);
-
     if (params.field === "timesheetname") {
       handleProjectClick(params.row.timesheetid);
     }
