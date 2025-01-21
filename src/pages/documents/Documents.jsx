@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer, Box, Drawer, Badge, createTheme, Typography, ThemeProvider } from "@mui/material";
+import { Paper, Table, TableContainer, Box, Drawer, Badge, createTheme, Typography, ThemeProvider, Tooltip } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -24,6 +24,7 @@ import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import StraightIcon from '@mui/icons-material/Straight';
 import { useNavigate } from "react-router-dom";
+import CloudDownloadOutlinedIcon from '@mui/icons-material/CloudDownloadOutlined';
 
 const tableData = {
   columns: [
@@ -105,7 +106,42 @@ const theme = createTheme({
   },
 });
 const documentType = ["SOW", "Technical Documents", "Project Status Reports", "JIRA Dumps", "Minutes of Meetings (MOMs)"];
+async function downloadDocument(documentName) {
+  console.log("APIdocumentName", documentName);
 
+  function getAccessToken() {
+    const tokens = localStorage.getItem('tokens');
+    const token_obj = JSON.parse(tokens);
+    return token_obj?.accessToken || '';
+  }
+  try {
+    const response = await axios.get(
+      `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/${documentName}/download`,
+      {
+        headers: {
+          Authorization: `Bearer ${getAccessToken()}`,
+        },
+        responseType: 'blob',
+      }
+    );
+
+    if (response.data) {
+      const blob = new Blob([response.data], { type: response.headers['content-type'] });
+      const blobUrl = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = documentName;
+      document.body.appendChild(link);
+      link.click();
+      window.URL.revokeObjectURL(blobUrl);
+      link.remove();
+    } else {
+      console.error('File download failed: No data in response');
+    }
+  } catch (error) {
+    console.error('Error downloading file:', error.message);
+  }
+}
 function Documents(page) {
   const { documents, setCurrentState, fetchDocuments, docFilterState, currentState, getDocumentsSortParams } =
     useContext(DocumentContext);
@@ -121,6 +157,7 @@ function Documents(page) {
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
+  const [downloaded, setDownloaded] = useState(false);
   const navigate = useNavigate();
   const [pinStates, setPinStates] = useState({
     "All Documents": false,
@@ -129,6 +166,7 @@ function Documents(page) {
 
 
   const fieldNameMapping = {
+    blobname: "blobName",
     documentid: "documentId",
     documentname: "documentName",
     account: "companyName",
@@ -312,19 +350,33 @@ function Documents(page) {
       headerName: col,
       width: 270,
       sortable: false,
-      headerAlign: 'center',
+      headerAlign: "center",
       renderHeader: () => (
-        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           {col}
           {renderSortIcons(col, mappedField)}
         </Box>
       ),
       renderCell: (params) => {
+        const handleDownloadClick = async (documentName) => {
+          console.log("documentName", documentName);
+          setDownloaded(true);
+          await downloadDocument(documentName);
+        };
+        // console.log("data", documents);
+
         let displayValue = params.value;
         if (fieldName === "qrepotential" && displayValue !== "") {
           displayValue = parseFloat(displayValue).toFixed(2);
         }
-        const isSpecialField = ["documentname", "account"].includes(fieldName);
+        const isSpecialField = fieldName === "documentname";
+
         return (
           <Typography
             className="value-text"
@@ -345,6 +397,21 @@ function Documents(page) {
             }}
             title={displayValue}
           >
+            {isSpecialField && (
+              console.log("params.row.blobName", params.row.blobname),
+              <Tooltip title={downloaded ? "Downloaded!" : "Download"}>
+                <CloudDownloadOutlinedIcon
+                  style={{
+                    fontSize: "20px",
+                    marginRight: "5px",
+                    marginLeft: "-5px",
+                    color: "#00A398",
+                    cursor: "pointer",
+                  }}
+                  onClick={() => handleDownloadClick(params.row.blobname)}
+                />
+              </Tooltip>
+            )}
             {displayValue}
           </Typography>
         );
