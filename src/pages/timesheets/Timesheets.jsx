@@ -772,15 +772,15 @@ function Timesheets(page, documentType = "") {
               type={"upload"}
               clients={clientList}
             />
-            <CustomPagination
+            {/* <CustomPagination
               currentPage={currentPage}
               totalPages={totalPages}
               changePage={handleChangePage}
               changeItemsPerPage={handleChangeItemsPerPage}
               minRows={20}
-            />
+            /> */}
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-70px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -840,7 +840,7 @@ function Timesheets(page, documentType = "") {
                   maxHeight: "82vh",
                   overflowY: "auto",
                   borderTopLeftRadius: "20px",
-                  mt: -2.2
+                  // mt: -2.2
 
                 }}>
                 <div
