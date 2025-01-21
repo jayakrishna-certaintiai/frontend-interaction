@@ -16,7 +16,7 @@ const styles = {
   flexBox: {
     display: "flex",
     justifyContent: "space-between",
-    mb: -8
+    mb: -0
   },
   paddingLeftBox: {
     p: 1,
@@ -36,8 +36,8 @@ const styles = {
     fontSize: "23px",
     fontWeight: 600,
     color: "#FD5707",
-    mt: -12,
-    mb: -50
+    mt: -2,
+    // mb: -50
   },
   lanIcon: {
     borderRadius: "50%",
@@ -53,7 +53,7 @@ const styles = {
   buttonGroup: {
     display: "flex",
     alignItems: "center",
-    mt: -20,
+    mt: -4,
     p: 1,
     pb: -5,
   },

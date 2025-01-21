@@ -1,6 +1,4 @@
-import { useNavigate } from "react-router-dom";
 import { useAuthContext } from "../../context/AuthProvider";
-import { useEffect } from "react";
 
 // const Authorization_header() = {headers: { Authorization: `Bearer ${token_obj.accessToken}`}};
 let tokens = localStorage.getItem('tokens');

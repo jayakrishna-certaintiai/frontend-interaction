@@ -408,16 +408,15 @@ function TimesheetProject({ timesheetId, search, page, onApplyFilters, documentT
             </Box>
             <Box
                 sx={{
-                    flexGrow: 1,
+                    // flexGrow: 1,
                     marginLeft: filterPanelOpen ? '300px' : '0',
-                    // maxHeight: "82vh",
-                    overflowY: "auto",
+                    // maxHeight: "85vh",
+                    // overflowY: "auto",
                 }}
             >
                 <TableContainer
                     sx={{
-                        maxHeight: "82vh",
-                        // overflowY: "auto",
+                        maxHeight: "70vh",
                         borderTopLeftRadius: "20px",
                     }}>
                     <Table sx={{ minWidth: 650 }} aria-label="simple table">
