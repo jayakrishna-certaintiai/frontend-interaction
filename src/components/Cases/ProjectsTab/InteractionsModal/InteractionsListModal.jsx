@@ -1,138 +1,154 @@
+
 import { Close } from '@mui/icons-material';
-import { Box, IconButton, Modal, Paper, Typography } from '@mui/material';
-import React, { useEffect, useState } from 'react'
+import { Box, IconButton, Modal, Paper, TableContainer, Typography } from '@mui/material';
+import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { BaseURL } from '../../../../constants/Baseurl';
 import { Authorization_header } from '../../../../utils/helper/Constant';
+import TypographyDemo from '../../../Common/TypographyDemo';
+import MiniTableHeader2 from '../../../Common/MiniTableHeader2';
+import InteractionModalTableBody from './InteractionModalTableBody';
+import InteractionDetailsBody from './InteractionDetailsBody';
+import toast from 'react-hot-toast';
 
 const styles = {
     paperStyle: {
-        boxShadow: "0px 3px 6px #0000001F",
+        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
         display: "flex",
         flexDirection: "column",
-        gap: 2,
-        borderRadius: "20px",
-        margin: "auto",
-        maxWidth: "90%",
-        width: 1200,
-        height: "800",
-        position: "absolute",
-        transform: "translate(-0%, -0%)",
+        gap: "16px",
+        borderRadius: "16px",
+        margin: "10%",
+        padding: "1%",
+        maxWidth: "80%",
+        // width: "1000px",
+        height: "auto",
+        position: "relative",
+        backgroundColor: "#fff",
+        minWidth: "600px"
     },
     titleStyle: {
-        mx: -6,
         textAlign: "left",
         fontWeight: 600,
-        fontSize: "13px",
+        fontSize: "18px",
+        color: "#333",
     },
     buttonStyle: {
-        mr: 1,
         borderRadius: "20px",
         textTransform: "capitalize",
         backgroundColor: "#9F9F9F",
-        "&:hover": { backgroundColor: "#9F9F9F" },
-    },
-    uploadButtonStyle: {
-        borderRadius: "20px",
-        textTransform: "capitalize",
-        backgroundColor: "#00A398",
-        "&:hover": { backgroundColor: "#00A398" },
+        color: "#fff",
+        "&:hover": { backgroundColor: "#7F7F7F" },
     },
     modalStyle: {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        backgroundColor: "rgba(0, 0, 0, 0.5)",
     },
     buttonBox: {
-        mt: 1,
+        marginTop: "16px",
         display: "flex",
         justifyContent: "flex-end",
-        px: 2,
-        mb: 2,
+        padding: "16px",
     },
     flexBox: {
         display: "flex",
         flexDirection: "column",
         borderBottom: "1px solid #E4E4E4",
+        padding: "16px",
     },
-    flexBoxItem: {
-        display: "flex",
-        justifyContent: "space-between",
-        mt: 1,
-        gap: 2,
-        px: 2,
-    },
-    label: {
-        color: "#404040",
-        fontSize: "14px",
-    },
-    inputBase: {
-        borderRadius: "20px",
-        height: "40px",
-        border: "1px solid #E4E4E4",
-        pl: 1,
-        mb: 0.5,
-    },
-    expandMoreIcon: {
-        borderRadius: "50%",
-        fontSize: "15px",
-        backgroundColor: "#404040",
-        color: "white",
-        mr: 1,
-        transition: "transform 0.3s ease",
-    },
-    sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
-    box1Style: {
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-        p: 2,
-        borderBottom: "1px solid #E4E4E4",
-        alignItems: "center",
-    },
-    radioStyle: {
-        "& .MuiSvgIcon-root": {
-            fontSize: 20,
-            color: "#00A398",
-        },
-    },
-    labelStyle: { fontSize: "13px", fontWeight: 600 },
-    divStyle: {
-        display: "flex",
-        padding: "0 20px",
-        alignItems: "center",
-        justifyContent: "space-between",
-        marginBottom: "20px",
-    },
-    divTitleStyle: { fontSize: "13px", fontWeight: "600" },
-    selStyle: {
-        border: "1px solid #E4E4E4",
-        px: 2,
-        py: 0.5,
-        borderRadius: "20px",
-        fontSize: "13px",
-        width: "180px",
-        textAlign: "center",
+    tableContainerStyle: {
+        maxHeight: "200px",
+        overflowY: "auto",
+        borderRadius: "5px",
+        marginTop: "2px",
+        border: "1px solid #ddd",
     },
 };
+
+const columns = [
+    "Interaction ID",
+    "Status",
+    "Sent Date",
+    "Response Date",
+    "Sent To",
+];
 
 const InteractionsListModal = ({ open, handleClose, projectId }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [interactions, setInteractions] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [selectedInteractionID, setSelectedInteractionID] = useState("");
+    const [openInteractionDetails, setOpenInteractionDetails] = useState(false);
 
     useEffect(() => {
+        if (open) {
+            getInteractions();
+        }
         setIsVisible(open);
     }, [open]);
+
+    function getSelectedInteractiondetails(id) {
+        setSelectedInteractionID(id);
+        setOpenInteractionDetails(true);
+    }
+
+    function handleInteractionDetailsClose() {
+        setOpenInteractionDetails(false);
+    }
 
     const getInteractions = async () => {
         setLoading(true);
         try {
-            const res = await axios.get(`${BaseURL}/api/v1/cases/${localStorage.getItem("userid")}/interactions`, Authorization_header);
-            setInteractions(res.data);
+            const queryParams = new URLSearchParams({
+                projectIdentifier: projectId,
+            });
+            const res = await axios.get(
+                `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/interaction-list?${queryParams}`,
+                Authorization_header()
+            );
+            setInteractions(res?.data?.data || []);
+
         } catch (error) {
-            console.log(error);
+            console.error("Error fetching interactions:", error);
+            toast("Error fetching interactions");
+        } finally {
+            setLoading(false);
         }
-        setLoading(false);
     };
-}
+
+    const tableData = {
+        columns: columns,
+    };
+
+    return (
+        <>
+        {openInteractionDetails && <InteractionDetailsBody open={openInteractionDetails} handleClose={handleInteractionDetailsClose} interactionId={selectedInteractionID} />}
+            <Modal open={isVisible} onClose={handleClose} sx={styles.modalStyle}>
+                <Paper sx={styles.paperStyle}>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px" }}>
+                        <Typography variant="h6" sx={styles.titleStyle}>
+                            Interactions
+                        </Typography>
+                        <IconButton onClick={handleClose} aria-label="close">
+                            <Close />
+                        </IconButton>
+                    </Box>
+                    {loading ? (
+                        <TypographyDemo />
+                    ) : (
+                        <TableContainer sx={styles.tableContainerStyle}>
+                            <MiniTableHeader2 tableData={tableData} />
+                            <InteractionModalTableBody rowData={interactions} getSelectedInteractiondetails={getSelectedInteractiondetails} />
+                        </TableContainer>
+                    )}
+                </Paper>
+            </Modal>
+        </>
+    );
+};
+
+export default InteractionsListModal;
+
+

@@ -3,7 +3,7 @@ import { useContext, useEffect, useState } from "react";
 import TableIntro from "../Common/TableIntro";
 import TableHeader from "../Common/TableHeader";
 import ProjectsTeamTableBody from "./ProjectsTeamTableBody";
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import CustomPagination from "../Common/CustomPagination";
 import usePinnedData from "../CustomHooks/usePinnedData";
@@ -13,6 +13,7 @@ import axios from "axios";
 import { HiFilter } from "react-icons/hi";
 import { AddTeamModal } from "./AddTeamModal";
 import TeamFilter from "./TeamFilterModal";
+import { Authorization_header2 } from "../../utils/helper/Constant";
 
 const styleConstants = {
     filterDownloadStyle: {
@@ -76,6 +77,36 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
 
     const onApplyFilters = (filters) => {
 
+    };
+
+    // const handleDownloadSheet = async () => {
+    //     const result = await axios.get(`${BaseURL}/api/v1/contacts/download-team-member-report`, Authorization_header());
+    //     console.log(result);
+
+    // }
+
+    const handleDownloadSheet = async () => {
+        try {
+            const response = await axios.get(
+                `${BaseURL}/api/v1/contacts/download-team-member-report`,
+                {
+                    headers: Authorization_header2(),
+                    responseType: "blob",
+                }
+            );
+
+            // Create a link element to download the file
+            const link = document.createElement("a");
+            link.href = window.URL.createObjectURL(new Blob([response.data]));
+            link.download = "TeamMembersSheet.xlsx";
+            link.click();
+            const successMessage = response.headers['x-success-message'] || "";
+            console.log(response);
+            successMessage && toast.success(successMessage);
+        } catch (error) {
+            console.error("Error downloading the file:", error);
+            toast.error("Failed to download the file. Please try again.");
+        }
     };
 
     const updatePinState = async (newState) => {
@@ -246,7 +277,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                 }}
             >
                 <TableIntro
-                    heading="All Team Members"
+                    heading="Members"
                     page={"projectTeam"}
                     data={teamMembers}
                     totalItems={filteredRows?.length || 0}
@@ -262,6 +293,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                     onSelectedItem={handleSelectedHeaderItem}
                     isPinnedState={pinStates[currentState]}
                     onPinClicked={() => togglePinState(currentState)}
+                    onDownloadClick2={handleDownloadSheet}
                 />
 
                 <AddTeamModal open={modalOpen} handleClose={handleModalClose} type="upload" />
@@ -321,7 +353,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
                                 handleClose={handleFilterPanelClose}
                                 onApplyFilters={onApplyFilters}
                             />
-
                         )}
                     </Drawer>
                 </Box>

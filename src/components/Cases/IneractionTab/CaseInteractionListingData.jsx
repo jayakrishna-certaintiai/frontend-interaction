@@ -2,7 +2,6 @@
 import { TableBody, TableCell, TableRow } from '@mui/material'
 import React from 'react';
 import ProjectTableCell from '../../Common/ProjectTableCell';
-import { Link } from "react-router-dom";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import NavigationWithId from '../../Common/NavigationWithId';
 import FormatDatetime from '../../../utils/helper/FormatDatetime';
@@ -44,14 +43,12 @@ const CaseInteractionListingData = ({ rowData, handleShowInteractionListing, han
                         <ProjectTableCell id={row.projectId} name={row?.projectName || ""} />
                         <DataProjectTableCell id={row.projectId} name={row?.projectCode} tabName={""} />
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-
                             {row?.status
                                 ? row?.status
                                     .toLowerCase()
                                     .replace(/(^\w|[^a-zA-Z0-9]+(\w))/g, (match, p1, chr) => ' ' + p1.toUpperCase())
                                     .trim()
                                 : ""}
-
                         </TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.sentDate) || ""}</TableCell>
                         <TableCell sx={cellStyle}>{FormatDatetime(row?.responseDate) || ""}</TableCell>

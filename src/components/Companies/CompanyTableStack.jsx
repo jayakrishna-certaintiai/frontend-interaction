@@ -373,7 +373,7 @@ function CompanyTableStack({
           changeItemsPerPage={handleChangeItemsPerPage}
         />
         <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-          <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
+          <Box sx={{ marginLeft: "9px", marginTop: "-120px", display: "flex", alignItems: "center" }}>
             {!(page === "alerts") && (
               <Badge
                 badgeContent={countActiveFilters()}
@@ -426,6 +426,7 @@ function CompanyTableStack({
           sx={{
             flexGrow: 1,
             marginLeft: filterPanelOpen ? '300px' : '0',
+            mt: "-1px"
           }}
         >
           <TableContainer
