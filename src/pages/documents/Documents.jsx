@@ -126,7 +126,7 @@ function Documents(page) {
     "All Documents": false,
     "Recently Viewed": false,
   });
-  console.log("documents", documents);
+
 
   const fieldNameMapping = {
     documentid: "documentId",
@@ -321,7 +321,7 @@ function Documents(page) {
       ),
       renderCell: (params) => {
         let displayValue = params.value;
-        if (fieldName === "qrepotential" && !isNaN(displayValue)) {
+        if (fieldName === "qrepotential" && displayValue !== "") {
           displayValue = parseFloat(displayValue).toFixed(2);
         }
         const isSpecialField = ["documentname", "account"].includes(fieldName);

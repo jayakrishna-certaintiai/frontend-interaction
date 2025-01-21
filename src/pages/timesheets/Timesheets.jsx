@@ -328,7 +328,7 @@ function Timesheets(page = "Timesheets", documentType = "") {
       ),
       renderCell: (params) => {
         let displayValue = params.value;
-        if (fieldName === "totalhours" && !isNaN(displayValue)) {
+        if (fieldName === "totalhours" && displayValue !== "") {
           displayValue = parseFloat(displayValue).toFixed(2);
         }
         const isSpecialField = ["timesheetname", "account"].includes(fieldName);
