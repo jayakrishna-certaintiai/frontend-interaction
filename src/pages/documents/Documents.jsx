@@ -299,8 +299,8 @@ function Documents(page) {
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    const isCentered = ["fiscalyear", "uploadedon"].includes(fieldName);
-    const isRightAligned = ["totalhours"].includes(fieldName);
+    const isCentered = ["category", "status", "uploadedon"].includes(fieldName);
+    const isRightAligned = ["qrepotential"].includes(fieldName);
     const alignmentStyle = isCentered
       ? { justifyContent: "center", textAlign: "center" }
       : isRightAligned
@@ -321,7 +321,7 @@ function Documents(page) {
       ),
       renderCell: (params) => {
         let displayValue = params.value;
-        if (fieldName === "totalhours" && !isNaN(displayValue)) {
+        if (fieldName === "qrepotential" && !isNaN(displayValue)) {
           displayValue = parseFloat(displayValue).toFixed(2);
         }
         const isSpecialField = ["documentname", "account"].includes(fieldName);
