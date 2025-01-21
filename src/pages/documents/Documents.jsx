@@ -1,4 +1,4 @@
-import { Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
+import { Paper, Table, TableContainer, Box, Drawer, Badge, createTheme, Typography, ThemeProvider } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
@@ -20,10 +20,13 @@ import { HiFilter } from "react-icons/hi";
 import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
 import ContactFilters from "../../components/Contacts/ContactFilters";
 import DocumentFilters from "../../components/Documents/DocumentFilters";
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
+import StraightIcon from '@mui/icons-material/Straight';
+import { useNavigate } from "react-router-dom";
 
 const tableData = {
   columns: [
-
     "Document Name",
     "Account",
     "Category",
@@ -50,10 +53,8 @@ const tableData = {
       uploadedOn: "19/12/2023",
       uploadedBy: "Prabhu Balakrishnan",
     },
-    // ...add more rows as needed
   ],
 };
-const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -68,9 +69,46 @@ const styleConstants = {
     borderLeft: "1px solid #E4E4E4",
   },
 };
+const headerCellStyle = {
+  fontSize: "13px",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  py: 0.8,
+  textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 10,
+  backgroundColor: "#ececec",
+  cursor: "pointer",
+};
+const theme = createTheme({
+  components: {
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: '#00A398 !important',
+          height: '-5em',
+        },
+        checked: {
+          color: '#00A398 !important',
+        },
+        menu: {
+          sx: {
+            width: '150px',
+            fontSize: '12px',
+            padding: '4px 8px',
+          },
+        },
+      },
+    },
+  },
+});
 const documentType = ["SOW", "Technical Documents", "Project Status Reports", "JIRA Dumps", "Minutes of Meetings (MOMs)"];
 
 function Documents(page) {
+  const { documents, setCurrentState, fetchDocuments, docFilterState, currentState, getDocumentsSortParams } =
+    useContext(DocumentContext);
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [modalOpen, setModalOpen] = useState(false);
@@ -81,13 +119,327 @@ function Documents(page) {
   const [documentData, setDocumentdata] = useState(null);
   const { pinnedObject } = usePinnedData();
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null);
+  const navigate = useNavigate();
   const [pinStates, setPinStates] = useState({
     "All Documents": false,
     "Recently Viewed": false,
   });
+  console.log("documents", documents);
 
-  const { documents, setCurrentState, fetchDocuments, docFilterState, currentState } =
-    useContext(DocumentContext);
+  const fieldNameMapping = {
+    documentid: "documentId",
+    documentname: "documentName",
+    account: "companyName",
+    category: "documentType",
+    qrepotential: "rd_score",
+    status: "aistatus",
+    projectname: "projectName",
+    uploadedby: "createdBy",
+    uploadedon: "createdTime",
+    companyid: "companyId",
+  };
+
+  const removeSpecialCharsAndLowerCase = (str) => {
+    return str
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
+  };
+  useEffect(() => {
+    if (Array.isArray(documents)) {
+      const mappedRows = documents.map((row) => {
+        const mappedRow = {};
+        Object.keys(fieldNameMapping).forEach((field) => {
+          const mappedField = fieldNameMapping[field];
+          if (mappedField === "createdTime") {
+            const rawDate = row[mappedField];
+            mappedRow[field] = rawDate
+              ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
+              : "";
+          } else {
+            mappedRow[field] = row[mappedField] || "";
+          }
+        });
+        mappedRow.id = row.documentId || `generated-id-${row.documentId}`;
+        return mappedRow;
+      });
+      if (search) {
+        const lowerCaseSearch = search.toLowerCase();
+        const filteredData = mappedRows.filter((row) =>
+          Object.values(row)
+            .filter(Boolean)
+            .some((value) =>
+              removeSpecialCharsAndLowerCase(value.toString()).includes(removeSpecialCharsAndLowerCase(lowerCaseSearch))
+            )
+        );
+        setFilteredRows(filteredData.length > 0 ? filteredData : []);
+      } else {
+        setFilteredRows(mappedRows);
+      }
+    } else {
+      setFilteredRows([]);
+    }
+  }, [documents, search]);
+  const mappedRows = Array.isArray(documents)
+    ? documents.map((row) => {
+      const mappedRow = {};
+      Object.keys(fieldNameMapping).forEach((field) => {
+        const mappedField = fieldNameMapping[field];
+        mappedRow[field] = row[mappedField] || "";
+      });
+      mappedRow.id = row.documentid;
+      return mappedRow;
+    })
+    : [];
+  const [rows, setRows] = useState(mappedRows);
+  const handleColumnClick = (col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    if (sortField === mappedField) {
+      console.log("sortOrder", sortOrder);
+      console.log("sortField", sortField);
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(mappedField);
+      setSortOrder("asc");
+    }
+  };
+  useEffect(() => {
+    console.log("page", page);
+
+    if (Object.keys(page).length === 0) {
+      getDocumentsSortParams({ sortField, sortOrder });
+      console.log("getDocumentsSortParams", sortField);
+
+      const options = {
+        sortField,
+        sortOrder,
+      };
+      console.log("options", options);
+
+      fetchDocuments(options);
+    }
+  }, [sortField, sortOrder, page]);
+
+  const renderSortIcons = (column, index) => {
+    const fieldName = removeSpecialCharsAndLowerCase(column);
+    const mappedField = fieldNameMapping[fieldName];
+    let upColor = activeColor;
+    let downColor = activeColor;
+    let upOpacity = 0.6;
+    let downOpacity = 0.6;
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        upColor = "#FD5707";
+        downColor = inactiveColor;
+        upOpacity = 10.8;
+        downOpacity = 0.8;
+      } else if (sortOrder === "dsc") {
+        upColor = inactiveColor;
+        downColor = "#FD5707";
+        upOpacity = 0.2;
+        downOpacity = 0.8;
+      }
+    }
+
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: upColor,
+            opacity: upOpacity,
+            marginRight: -5,
+            fontSize: "17px",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: downColor,
+            opacity: downOpacity,
+            marginLeft: -5,
+            fontSize: "17px",
+            transform: "rotate(180deg)",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+      </Box>
+    );
+  };
+  const sortRows = (rows) => {
+    if (!sortField || !sortOrder) return rows;
+    return [...rows].sort((a, b) => {
+      const fieldA = a[sortField];
+      const fieldB = b[sortField];
+      if (fieldA < fieldB) {
+        return sortOrder === "asc" ? -1 : 1;
+      }
+      if (fieldA > fieldB) {
+        return sortOrder === "asc" ? 1 : -1;
+      }
+      return 0;
+    });
+  };
+
+  useEffect(() => {
+    const sortedRows = sortRows(rows);
+    setRows(sortedRows);
+  }, [sortField, sortOrder]);
+
+  const columns = tableData.columns.map((col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    const isCentered = ["fiscalyear", "uploadedon"].includes(fieldName);
+    const isRightAligned = ["totalhours"].includes(fieldName);
+    const alignmentStyle = isCentered
+      ? { justifyContent: "center", textAlign: "center" }
+      : isRightAligned
+        ? { justifyContent: "flex-end", textAlign: "right" }
+        : { justifyContent: "flex-start", textAlign: "left" };
+
+    return {
+      field: fieldName,
+      headerName: col,
+      width: 270,
+      sortable: false,
+      headerAlign: 'center',
+      renderHeader: () => (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {col}
+          {renderSortIcons(col, mappedField)}
+        </Box>
+      ),
+      renderCell: (params) => {
+        let displayValue = params.value;
+        if (fieldName === "totalhours" && !isNaN(displayValue)) {
+          displayValue = parseFloat(displayValue).toFixed(2);
+        }
+        const isSpecialField = ["documentname", "account"].includes(fieldName);
+        return (
+          <Typography
+            className="value-text"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              height: "100%",
+              width: "100%",
+              padding: "0 10px",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              fontSize: "13px",
+              lineHeight: 2.5,
+              marginBottom: "0",
+              color: isSpecialField ? "#00A398" : "inherit",
+              textDecoration: isSpecialField ? "underline" : "none",
+              ...alignmentStyle,
+            }}
+            title={displayValue}
+          >
+            {displayValue}
+          </Typography>
+        );
+      },
+    };
+  });
+
+  const activeColor = "#404040";
+  const inactiveColor = "#ccc";
+  let upColor = activeColor;
+  let downColor = activeColor;
+  if (sortField === columns) {
+    if (sortOrder === "asc") {
+      downColor = "#FD5707";
+      upColor = inactiveColor;
+    } else if (sortOrder === "dsc") {
+      upColor = "#FD5707";
+      downColor = inactiveColor;
+    }
+  }
+  const handleCompanyClick = (companyId) => {
+    (async () => {
+      await postRecentlyViewed(companyId, "company");
+      navigate(`/accounts/info?companyId=${encodeURIComponent(companyId)}`);
+    })();
+  };
+  const handleRowClick = (params) => {
+    if (params.field === "account") {
+      handleCompanyClick(params.row.companyid);
+    }
+  };
+
+  const processRowUpdate = (newRow, oldRow) => {
+    const { id } = newRow;
+    const editedFields = Object.keys(newRow).filter(
+      (key) => newRow[key] !== oldRow[key]
+    );
+    if (editedFields.length > 0) {
+      const updatedFields = {};
+
+      editedFields.forEach((field) => {
+        const backendField = fieldNameMapping[field];
+        if (backendField) {
+          updatedFields[backendField] = newRow[field];
+        }
+      });
+      setRows((prevRows) =>
+        prevRows.map((row) =>
+          row.id === id ? { ...row, ...newRow } : row
+        )
+      );
+    }
+    return newRow;
+  };
+  const CustomToolbar = () => {
+    return (
+      <Box
+        className="custom-toolbar"
+        sx={{
+          position: 'absolute',
+          top: '10px',
+          left: '5px',
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          p: 0.5,
+        }}
+      >
+        <GridToolbarColumnsButton
+          componentsProps={{
+            menu: {
+              sx: {
+                height: "10px",
+                width: '150px',
+                fontSize: '12px',
+                padding: '4px 8px',
+              },
+            },
+          }}
+          sx={{
+            '& .MuiCheckbox-root': {
+              color: 'red !important',
+              height: '16px',
+              width: '16px',
+              padding: 0,
+            },
+            '& .Mui-checked': {
+              color: 'red !important',
+            },
+          }}
+        />
+      </Box>
+    );
+  };
   const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   useEffect(() => {
@@ -195,29 +547,29 @@ function Documents(page) {
     setSearch(input);
   };
 
-  useEffect(() => {
-    if (documents) {
-      const filteredData = documents?.filter(
-        (task) => {
-          return task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.rd_score?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            formattedDate(task?.createdTime)
-              ?.toLowerCase()
-              ?.includes(search?.toLowerCase())
-        }
-      );
-      setFilteredRows(filteredData);
-      setCurrentPage(1);
-    }
-  }, [documents, search]);
+  // useEffect(() => {
+  //   if (documents) {
+  //     const filteredData = documents?.filter(
+  //       (task) => {
+  //         return task?.relatedTo?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.documentName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.documentType?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.createdBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.RnDScope?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.status?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.companyName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.rd_score?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.projectName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           formattedDate(task?.createdTime)
+  //             ?.toLowerCase()
+  //             ?.includes(search?.toLowerCase())
+  //       }
+  //     );
+  //     setFilteredRows(filteredData);
+  //     setCurrentPage(1);
+  //   }
+  // }, [documents, search]);
 
   useEffect(() => {
     const timeDifference = getTimeDifference(documents, "createdTime");
@@ -390,18 +742,66 @@ function Documents(page) {
                   overflowY: "auto",
                   borderTopLeftRadius: "20px",
                 }}>
-                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                <div
+                  style={{
+                    ...headerCellStyle,
+                    textAlign: "center",
+                    width: "100%",
+                    height: "calc(101vh - 200px)",
+                  }}
+                >
+                  <ThemeProvider theme={theme}>
+                    <DataGrid
+                      columns={columns}
+                      rows={filteredRows}
+                      getRowId={(row) => {
+                        const id = row.documentid;
+                        return id;
+                      }}
+                      loading={false}
+                      disableColumnResize={true}
+                      processRowUpdate={processRowUpdate}
+                      onCellClick={handleRowClick}
+                      itemsPerPage={itemsPerPage}
+                      experimentalFeatures={{ newEditingApi: true }}
+                      slots={{
+                        toolbar: CustomToolbar,
+                      }}
+                      density="compact"
+                      sx={{
+                        backgroundColor: "white",
+                        "& .MuiDataGrid-columnHeader": {
+                          position: "sticky",
+                          left: 0,
+                          zIndex: 1,
+                          backgroundColor: "#ececec !important",
+                          borderTop: "1px solid #ddd",
+                          borderRight: "1px solid #ddd",
+                        },
+                        "& .MuiDataGrid-cell": {
+                          backgroundColor: "white",
+                          borderRight: "1px solid #ccc",
+                        },
+                        '& .MuiDataGrid-columnMenu': {
+                          width: '150px',
+                          fontSize: '12px',
+                          '& .MuiMenuItem-root': {
+                            padding: '6px 8px',
+                          },
+                        },
+                        "& .MuiDataGrid-footerContainer": {
+                          backgroundColor: "#ececec",
+                          mt: "-10px"
+                        },
+                      }}
+                    />
+                  </ThemeProvider>
+                </div>
+                {/* <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHeader2 tableData={tableData} page={"document"} />
                   <DocumentsTableBody data={currentData} />
-                </Table>
+                </Table> */}
               </TableContainer>
-              {/* <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-                minRows={20}
-              /> */}
             </Box>
           </Paper>
         )}
