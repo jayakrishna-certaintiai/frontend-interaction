@@ -219,8 +219,8 @@ function Documents(page) {
       setFilteredRows([]);
     }
   }, [documents, search]);
-  const mappedRows = Array.isArray(documents)
-    ? documents.map((row) => {
+  const mappedRows = Array.isArray(filteredRows)
+    ? filteredRows.map((row) => {
       const mappedRow = {};
       Object.keys(fieldNameMapping).forEach((field) => {
         const mappedField = fieldNameMapping[field];
@@ -235,8 +235,6 @@ function Documents(page) {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
     if (sortField === mappedField) {
-      console.log("sortOrder", sortOrder);
-      console.log("sortField", sortField);
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
@@ -251,8 +249,6 @@ function Documents(page) {
     }
   };
   useEffect(() => {
-    console.log("page", page);
-
     if (Object.keys(page).length === 0) {
       getDocumentsSortParams({ sortField, sortOrder });
       console.log("getDocumentsSortParams", sortField);
@@ -314,25 +310,6 @@ function Documents(page) {
       </Box>
     );
   };
-  const sortRows = (rows) => {
-    if (!sortField || !sortOrder) return rows;
-    return [...rows].sort((a, b) => {
-      const fieldA = a[sortField];
-      const fieldB = b[sortField];
-      if (fieldA < fieldB) {
-        return sortOrder === "asc" ? -1 : 1;
-      }
-      if (fieldA > fieldB) {
-        return sortOrder === "asc" ? 1 : -1;
-      }
-      return 0;
-    });
-  };
-
-  useEffect(() => {
-    const sortedRows = sortRows(rows);
-    setRows(sortedRows);
-  }, [sortField, sortOrder]);
 
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
@@ -523,7 +500,6 @@ function Documents(page) {
       </Box>
     );
   };
-  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
