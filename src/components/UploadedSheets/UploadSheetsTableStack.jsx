@@ -116,10 +116,10 @@ const UploadSheetsTableStack = () => {
       }, [search, sheets]);
       
 
-    const mappedRows = Array.isArray(sheets) ? sheets.map((row) => {
-        const mappedRow = {};
-        
-    })
+    // const mappedRows = Array.isArray(sheets) ? sheets.map((row) => {
+    //     const mappedRow = {};
+
+    // })
 
 
 
