@@ -121,8 +121,6 @@ function Contacts(page = "Employees", documentType = "") {
     "All Employees": false,
     "Recently Viewed": false,
   });
-  console.log("filteredRows", filteredRows);
-
   const fieldNameMapping = {
     employeeid: "employeeId",
     contactid: "contactId",
@@ -999,13 +997,6 @@ function Contacts(page = "Employees", documentType = "") {
                   )}
                 </TableContainer>
               )}
-              {/* <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-                minRows={20}
-              /> */}
             </Box>
           </Paper>
         )}
