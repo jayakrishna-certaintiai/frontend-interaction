@@ -1,4 +1,4 @@
-import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge } from "@mui/material";
+import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge, Typography, createTheme, ThemeProvider } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
 import CustomPagination from "../../components/Common/CustomPagination";
@@ -19,6 +19,10 @@ import { HiFilter } from "react-icons/hi";
 import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
 import ContactFilters from "../../components/Contacts/ContactFilters";
 import { formattedDate } from "../../utils/helper/FormatDatetime";
+import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
+import StraightIcon from '@mui/icons-material/Straight';
+import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
+import { useNavigate } from "react-router-dom";
 
 const tableData = {
   columns: [
@@ -48,7 +52,6 @@ const tableData = {
     },
   ],
 };
-const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -58,27 +61,47 @@ const styleConstants = {
     padding: "5px",
     marginRight: "16px",
     cursor: "pointer",
-    // opacity: opacityValue,
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
-  },
-  overlay: {
-    // position: 'fixed',
-    // top: 0,
-    // left: 0,
-    // width: '100%',
-    // height: '100%',
-    // backgroundColor: `rgba(0, 0, 0, ${opacityValue})`, // Adjust opacity as needed
-    // zIndex: 1100, // Ensure it's above other content but below the drawer/modal
-  },
-  containerDimmed: {
-    // opacity: -10.5,  // Adjust opacity as needed
-    // transition: 'opacity 0s ease-in-out',  // Smooth transition
   },
 };
-function Timesheets(page, documentType = "") {
+const headerCellStyle = {
+  fontSize: "13px",
+  borderRight: "1px solid #ddd",
+  borderLeft: "1px solid #ddd",
+  whiteSpace: "nowrap",
+  py: 0.8,
+  textAlign: "left",
+  position: "sticky",
+  top: 0,
+  zIndex: 10,
+  backgroundColor: "#ececec",
+  cursor: "pointer",
+};
+const theme = createTheme({
+  components: {
+    MuiCheckbox: {
+      styleOverrides: {
+        root: {
+          color: '#00A398 !important',
+          height: '-5em',
+        },
+        checked: {
+          color: '#00A398 !important',
+        },
+        menu: {
+          sx: {
+            width: '150px',
+            fontSize: '12px',
+            padding: '4px 8px',
+          },
+        },
+      },
+    },
+  },
+});
+function Timesheets(page = "Timesheets", documentType = "") {
   const { pinnedObject } = usePinnedData();
   const {
     timesheets,
@@ -86,6 +109,8 @@ function Timesheets(page, documentType = "") {
     timesheetFilterState,
     currentState,
     setCurrentState,
+    getTimeSheetsortParams,
+    getTimeSheets,
     loading
   } = useContext(TimesheetContext);
   const { clientList, fetchUserDetails, fetchClientList } = useContext(FilterListContext);
@@ -95,15 +120,342 @@ function Timesheets(page, documentType = "") {
   const [itemsPerPage, setItemsPerPage] = useState(20);
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
-  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
+  const [sortField, setSortField] = useState(null);
+  const [sortOrder, setSortOrder] = useState(null)
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-
+  const navigate = useNavigate();
   const [pinStates, setPinStates] = useState({
     "All Timesheets": false,
     "Recently Viewed": false,
   });
+  const fieldNameMapping = {
+    timesheetid: "timesheetId",
+    timesheetname: "originalFileName",
+    fiscalyear: "accountingYear",
+    account: "companyName",
+    status: "status",
+    uploadedon: "uploadedOn",
+    uploadedby: "uploadedBy",
+    totalhours: "totalhours",
+    companyid: "companyId",
+  };
+  const formatFiscalYear = (accountingYear) => {
+    const currentYear = accountingYear;
+    const previousYear = currentYear - 1;
+    return `${previousYear}-${currentYear.toString().slice(-2)}`;
+  };
 
+  const removeSpecialCharsAndLowerCase = (str) => {
+    return str
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "");
+  };
+  useEffect(() => {
+    if (Array.isArray(timesheets)) {
+      const mappedRows = timesheets.map((row) => {
+        const mappedRow = {};
+        Object.keys(fieldNameMapping).forEach((field) => {
+          const mappedField = fieldNameMapping[field];
+          if (mappedField === "accountingYear") {
+            mappedRow[field] = formatFiscalYear(row[mappedField])
+          } else if (mappedField === "uploadedOn") {
+            const rawDate = row[mappedField];
+            mappedRow[field] = rawDate
+              ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
+              : "";
+          } else {
+            mappedRow[field] = row[mappedField] || "";
+          }
+        });
+        mappedRow.id = row.timesheetId || `generated-id-${row.timesheetId}`;
+        return mappedRow;
+      });
+      if (search) {
+        const lowerCaseSearch = search.toLowerCase();
+        const filteredData = mappedRows.filter((row) =>
+          Object.values(row)
+            .filter(Boolean)
+            .some((value) =>
+              removeSpecialCharsAndLowerCase(value.toString()).includes(removeSpecialCharsAndLowerCase(lowerCaseSearch))
+            )
+        );
+        setFilteredRows(filteredData.length > 0 ? filteredData : []);
+      } else {
+        setFilteredRows(mappedRows);
+      }
+    } else {
+      setFilteredRows([]);
+    }
+  }, [timesheets, search]);
+  const mappedRows = Array.isArray(timesheets)
+    ? timesheets.map((row) => {
+      const mappedRow = {};
+      Object.keys(fieldNameMapping).forEach((field) => {
+        const mappedField = fieldNameMapping[field];
+        mappedRow[field] = row[mappedField] || "";
+      });
+      mappedRow.id = row.timesheetid;
+      return mappedRow;
+    })
+    : [];
+  const [rows, setRows] = useState(mappedRows);
+  const handleColumnClick = (col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    if (sortField === mappedField) {
+      console.log("sortOrder", sortOrder);
+      console.log("sortField", sortField);
+      if (sortOrder === "asc") {
+        setSortOrder("dsc");
+      } else if (sortOrder === "dsc") {
+        setSortOrder(null);
+        setSortField(null);
+      } else {
+        setSortOrder("asc");
+      }
+    } else {
+      setSortField(mappedField);
+      setSortOrder("asc");
+    }
+  };
+  useEffect(() => {
+    console.log("page", page);
+
+    if (Object.keys(page).length === 0) {
+      getTimeSheetsortParams({ sortField, sortOrder });
+      console.log("getTimeSheetsortParams", sortField);
+
+      const options = {
+        sortField,
+        sortOrder,
+      };
+      console.log("options", options);
+
+      fetchTimesheets(options);
+    }
+  }, [sortField, sortOrder, page]);
+
+  const renderSortIcons = (column, index) => {
+    const fieldName = removeSpecialCharsAndLowerCase(column);
+    const mappedField = fieldNameMapping[fieldName];
+    let upColor = activeColor;
+    let downColor = activeColor;
+    let upOpacity = 0.6;
+    let downOpacity = 0.6;
+    if (sortField === mappedField) {
+      if (sortOrder === "asc") {
+        upColor = "#FD5707";
+        downColor = inactiveColor;
+        upOpacity = 10.8;
+        downOpacity = 0.8;
+      } else if (sortOrder === "dsc") {
+        upColor = inactiveColor;
+        downColor = "#FD5707";
+        upOpacity = 0.2;
+        downOpacity = 0.8;
+      }
+    }
+
+    return (
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: upColor,
+            opacity: upOpacity,
+            marginRight: -5,
+            fontSize: "17px",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+        <StraightIcon
+          fontSize="small"
+          style={{
+            color: downColor,
+            opacity: downOpacity,
+            marginLeft: -5,
+            fontSize: "17px",
+            transform: "rotate(180deg)",
+          }}
+          onClick={() => handleColumnClick(column)}
+        />
+      </Box>
+    );
+  };
+  const sortRows = (rows) => {
+    if (!sortField || !sortOrder) return rows;
+    return [...rows].sort((a, b) => {
+      const fieldA = a[sortField];
+      const fieldB = b[sortField];
+      if (fieldA < fieldB) {
+        return sortOrder === "asc" ? -1 : 1;
+      }
+      if (fieldA > fieldB) {
+        return sortOrder === "asc" ? 1 : -1;
+      }
+      return 0;
+    });
+  };
+
+  useEffect(() => {
+    const sortedRows = sortRows(rows);
+    setRows(sortedRows);
+  }, [sortField, sortOrder]);
+
+  const columns = tableData.columns.map((col) => {
+    const fieldName = removeSpecialCharsAndLowerCase(col);
+    const mappedField = fieldNameMapping[fieldName];
+    const isCentered = ["fiscalyear", "uploadedon"].includes(fieldName);
+    const isRightAligned = ["totalhours"].includes(fieldName);
+    const alignmentStyle = isCentered
+      ? { justifyContent: "center", textAlign: "center" }
+      : isRightAligned
+        ? { justifyContent: "flex-end", textAlign: "right" }
+        : { justifyContent: "flex-start", textAlign: "left" };
+
+    return {
+      field: fieldName,
+      headerName: col,
+      width: 270,
+      sortable: false,
+      headerAlign: 'center',
+      renderHeader: () => (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          {col}
+          {renderSortIcons(col, mappedField)}
+        </Box>
+      ),
+      renderCell: (params) => {
+        let displayValue = params.value;
+        if (fieldName === "totalhours" && displayValue !== "") {
+          displayValue = parseFloat(displayValue).toFixed(2);
+        }
+        const isSpecialField = ["timesheetname", "account"].includes(fieldName);
+        return (
+          <Typography
+            className="value-text"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              height: "100%",
+              width: "100%",
+              padding: "0 10px",
+              textOverflow: "ellipsis",
+              overflow: "hidden",
+              fontSize: "13px",
+              lineHeight: 2.5,
+              marginBottom: "0",
+              color: isSpecialField ? "#00A398" : "inherit",
+              textDecoration: isSpecialField ? "underline" : "none",
+              ...alignmentStyle,
+            }}
+            title={displayValue}
+          >
+            {displayValue}
+          </Typography>
+        );
+      },
+    };
+  });
+
+  const activeColor = "#404040";
+  const inactiveColor = "#ccc";
+  let upColor = activeColor;
+  let downColor = activeColor;
+  if (sortField === columns) {
+    if (sortOrder === "asc") {
+      downColor = "#FD5707";
+      upColor = inactiveColor;
+    } else if (sortOrder === "dsc") {
+      upColor = "#FD5707";
+      downColor = inactiveColor;
+    }
+  }
+  const handleProjectClick = (id) => {
+    (async () => {
+      await postRecentlyViewed(id, "timesheet");
+      navigate(`/timesheets/details?timesheetId=${encodeURIComponent(id)}`);
+    })();
+  };
+  const handleCompanyClick = (companyId) => {
+    (async () => {
+      await postRecentlyViewed(companyId, "company");
+      navigate(`/accounts/info?companyId=${encodeURIComponent(companyId)}`);
+    })();
+  };
+  const handleRowClick = (params) => {
+    if (params.field === "timesheetname") {
+      handleProjectClick(params.row.timesheetid);
+    }
+    else if (params.field === "account") {
+      handleCompanyClick(params.row.companyid);
+    }
+  };
+
+  const processRowUpdate = (newRow, oldRow) => {
+    const { id } = newRow;
+    const editedFields = Object.keys(newRow).filter(
+      (key) => newRow[key] !== oldRow[key]
+    );
+    if (editedFields.length > 0) {
+      const updatedFields = {};
+
+      editedFields.forEach((field) => {
+        const backendField = fieldNameMapping[field];
+        if (backendField) {
+          updatedFields[backendField] = newRow[field];
+        }
+      });
+      setRows((prevRows) =>
+        prevRows.map((row) =>
+          row.id === id ? { ...row, ...newRow } : row
+        )
+      );
+    }
+    return newRow;
+  };
+  const CustomToolbar = () => {
+    return (
+      <Box
+        className="custom-toolbar"
+        sx={{
+          position: 'absolute',
+          top: '10px',
+          left: '5px',
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'center',
+          p: 0.5,
+        }}
+      >
+        <GridToolbarColumnsButton
+          componentsProps={{
+            menu: {
+              sx: {
+                height: "10px",
+                width: '150px',
+                fontSize: '12px',
+                padding: '4px 8px',
+              },
+            },
+          }}
+          sx={{
+            '& .MuiCheckbox-root': {
+              color: 'red !important',
+              height: '16px',
+              width: '16px',
+              padding: 0,
+            },
+            '& .Mui-checked': {
+              color: 'red !important',
+            },
+          }}
+        />
+      </Box>
+    );
+  };
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
     return () => {
@@ -151,27 +503,21 @@ function Timesheets(page, documentType = "") {
   };
 
   const appliedFilters = {};
-
   if (timesheetFilterState.company) {
     appliedFilters.company = timesheetFilterState.company;
   }
-
   if (timesheetFilterState.accYear) {
     appliedFilters.accYear = timesheetFilterState.accYear;
   }
-
   if (timesheetFilterState.totalhours && timesheetFilterState.totalhours[0] !== undefined) {
     appliedFilters.MinimumTotalHours = timesheetFilterState.totalhours[0];
   }
-
   if (timesheetFilterState.totalhours && timesheetFilterState.totalhours[1] < 2000000) {
     appliedFilters.MaximumTotalHours = timesheetFilterState.totalhours[1];
   }
-
   if (timesheetFilterState.sortField) {
     appliedFilters.SortField = timesheetFilterState.sortField;
   }
-
   if (timesheetFilterState.sortOrder) {
     appliedFilters.sortOrder = timesheetFilterState.sortOrder;
   }
@@ -263,28 +609,25 @@ function Timesheets(page, documentType = "") {
     setSearch(input);
   };
 
-  useEffect(() => {
-    if (timesheets) {
-      const filteredData = timesheets?.filter(
-        (task) => {
-          return task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            // `${task?.month} ${task?.year}`
-            //   ?.toLowerCase()
-            //   ?.includes(search?.toLowerCase())
-            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            formattedDate(task?.uploadedOn)?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
-        }
-      );
-      setFilteredRows(filteredData);
-      setCurrentPage(1);
-    }
-  }, [timesheets, search]);
+  // useEffect(() => {
+  //   if (timesheets) {
+  //     const filteredData = timesheets?.filter(
+  //       (task) => {
+  //         return task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           formattedDate(task?.uploadedOn)?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+  //       }
+  //     );
+  //     setFilteredRows(filteredData);
+  //     setCurrentPage(1);
+  //   }
+  // }, [timesheets, search]);
 
   useEffect(() => {
     const timeDifference = updateTimeDifference(timesheets, "uploadedOn");
@@ -426,15 +769,15 @@ function Timesheets(page, documentType = "") {
               type={"upload"}
               clients={clientList}
             />
-            <CustomPagination
+            {/* <CustomPagination
               currentPage={currentPage}
               totalPages={totalPages}
               changePage={handleChangePage}
               changeItemsPerPage={handleChangeItemsPerPage}
               minRows={20}
-            />
+            /> */}
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-70px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -494,10 +837,65 @@ function Timesheets(page, documentType = "") {
                   maxHeight: "82vh",
                   overflowY: "auto",
                   borderTopLeftRadius: "20px",
-                  mt: -2.2
+                  // mt: -2.2
 
                 }}>
-                <Table sx={{ minWidth: 650 }} aria-label="simple table">
+                <div
+                  style={{
+                    ...headerCellStyle,
+                    textAlign: "center",
+                    width: "100%",
+                    height: "calc(101vh - 200px)",
+                  }}
+                >
+                  <ThemeProvider theme={theme}>
+                    <DataGrid
+                      columns={columns}
+                      rows={filteredRows}
+                      getRowId={(row) => {
+                        const id = row.timesheetid;
+                        return id;
+                      }}
+                      loading={false}
+                      disableColumnResize={true}
+                      processRowUpdate={processRowUpdate}
+                      onCellClick={handleRowClick}
+                      itemsPerPage={itemsPerPage}
+                      experimentalFeatures={{ newEditingApi: true }}
+                      slots={{
+                        toolbar: CustomToolbar,
+                      }}
+                      density="compact"
+                      sx={{
+                        backgroundColor: "white",
+                        "& .MuiDataGrid-columnHeader": {
+                          position: "sticky",
+                          left: 0,
+                          zIndex: 1,
+                          backgroundColor: "#ececec !important",
+                          borderTop: "1px solid #ddd",
+                          borderRight: "1px solid #ddd",
+                        },
+                        "& .MuiDataGrid-cell": {
+                          backgroundColor: "white",
+                          borderRight: "1px solid #ccc",
+                        },
+                        '& .MuiDataGrid-columnMenu': {
+                          width: '150px',
+                          fontSize: '12px',
+                          '& .MuiMenuItem-root': {
+                            padding: '6px 8px',
+                          },
+                        },
+                        "& .MuiDataGrid-footerContainer": {
+                          backgroundColor: "#ececec",
+                          mt: "-10px"
+                        },
+                      }}
+                    />
+                  </ThemeProvider>
+                </div>
+                {/* <Table sx={{ minWidth: 650 }} aria-label="simple table">
                   <TableHeader tableData={tableData} page="timeSheet" />
                   {!loading && <TimesheetTableBody
                     data={currentData}
@@ -505,7 +903,7 @@ function Timesheets(page, documentType = "") {
                     itemsPerPage={itemsPerPage}
                   />
                   }
-                </Table>
+                </Table> */}
                 {loading && (
                   <div
                     style={{
@@ -531,13 +929,6 @@ function Timesheets(page, documentType = "") {
                   </div>
                 )}
               </TableContainer>
-              {/* <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-                minRows={20}
-              /> */}
             </Box>
           </Paper>
         )}
