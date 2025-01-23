@@ -11,17 +11,16 @@ import SurveyInfoboxTable from "./SurveyInfoboxTable";
 import SearchIcon from "@mui/icons-material/Search";
 import { Authorization_header } from "../../../utils/helper/Constant";
 import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
-import FormatDatetime, { formattedDate } from "../../../utils/helper/FormatDatetime";
+import FormatDatetime from "../../../utils/helper/FormatDatetime";
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
 import CaseSurveyFilters from "../../FilterComponents/CaseSurveyFilters";
 import { TimesheetContext } from "../../../context/TimesheetContext";
 import UploadModalForm from "./UploadModalForm";
-import { Edit, Info, Send, UploadFile } from "@mui/icons-material";
+import { Download, Edit, Send, UploadFile } from "@mui/icons-material";
 import NavigationWithId from "../../Common/NavigationWithId";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
-import { color } from "highcharts";
-
+import CaseSurveyDownload from "../../Common/CaseSurveyDownload";
 
 const styles = {
     inputBase: {
@@ -151,7 +150,6 @@ const tableData = {
 
 const iconStyle = {
     fontSize: "30px",
-    // color: "#FD5707",
     color: "#9F9F9F",
     mb: -2.5
 };
@@ -184,6 +182,11 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const [selectedSurveyType, setSelectedSurveyType] = useState("");
     const [surveySortParams, setSurveySortParams] = useState({ sortField: null, sortOrder: null });
     const [showUpdateSurveyModal, setShowUpdateSurveyModal] = useState(false);
+    const [showUpdateDownloadModal, setShowUpdateDownloadModal] = useState(false);
+    const [surveyData, setSurveyData] = useState([]);
+    UpdatePurposeRef.current = "Surveys"
+
+    console.log("caseSurveysList", caseSurveysList);
 
     const getSurveySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
@@ -242,9 +245,9 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
         return () => {
-          document.body.style.overflow = "";
+            document.body.style.overflow = "";
         };
-      }, [filterPanelOpen]);
+    }, [filterPanelOpen]);
 
     const handleSelectedSurveyType = (value) => {
         setSelectedSurveyType(value);
@@ -322,7 +325,15 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     }
     const handleModalClose = () => {
         setShowUpdateSurveyModal(false);
+        setShowUpdateDownloadModal(false);
     };
+    const handleDownlaodOpen = () => {
+        setShowUpdateDownloadModal(true);
+    };
+    useEffect(() => {
+        setSurveyData(filterCaseSurveysList);
+    }, [filterCaseSurveysList]);
+
     const fetchAddedCaseProjects = async () => {
         setCaseProjects([]);
         try {
@@ -406,6 +417,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         fetchSurveyList();
         // fetchAddedCaseProjects();
     }, [detailedCase?.caseId]);
+    console.log("fetchSurveyList", fetchSurveyList);
 
     useEffect(() => {
         setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);
@@ -469,7 +481,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
             const filteredData = caseSurveysList?.filter((task) => {
 
                 const values = Object.values(task);
-            
+
                 const bools = values?.filter((value) => {
                     return ((value?.toLocaleString()?.trim()?.toLowerCase()?.toString()?.includes(searchText?.trim()?.toLowerCase())) || FormatDatetime(task?.sendDate).toString().toLowerCase().trim().includes(search?.toLowerCase()));
                 });
@@ -755,6 +767,24 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                             }}
                         />
                         <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
+                            <Tooltip title="Download Survey">
+                                <Button
+                                    variant="contained"
+                                    sx={{
+                                        borderRadius: "10px",
+                                        backgroundColor: "#00A398",
+                                        height: "2.2em",
+                                        minWidth: "5px",
+                                        padding: "0 0.5em",
+                                        "&:hover": {
+                                            backgroundColor: "#00A398",
+                                        },
+                                    }}
+                                    onClick={handleDownlaodOpen}
+                                >
+                                    <Download sx={{ height: 20 }} />
+                                </Button>
+                            </Tooltip>
                             <NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
                                 <Tooltip title="Upload Survey List">
                                     <OpenInNewIcon sx={iconStyle} />
@@ -877,6 +907,14 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                     />
                 </Box>
             </Box>
+            <CaseSurveyDownload
+                open={showUpdateDownloadModal}
+                handleClose={handleModalClose}
+                updatePurpose={UpdatePurposeRef.current}
+                projects={caseSurveysList}
+                postUpdate={fetchSurveyList}
+                usedfor="case"
+            />
             <UploadModalForm
                 open={showUpdateSurveyModal}
                 handleClose={handleModalClose}

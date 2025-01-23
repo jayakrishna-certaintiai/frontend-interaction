@@ -141,7 +141,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
 
     useEffect(() => {
         setInteractionData(projectInteractionData);
-    },[projectInteractionData]);
+    }, [projectInteractionData]);
 
     useEffect(() => {
         document.body.style.overflow = filterPanelOpen ? "hidden" : "";
@@ -622,7 +622,7 @@ const CaseInteractionListing = ({ onApplyFilters, documentType = "", handleShowI
                         </Tooltip>
                     </Box> */}
                     <Box sx={{ display: "flex", justifyContent: "flex-end", gap: "1rem", width: "40%" }}>
-                        <Tooltip title="Download Summary">
+                        <Tooltip title="Download Intraction">
                             <Button
                                 variant="contained"
                                 sx={{
