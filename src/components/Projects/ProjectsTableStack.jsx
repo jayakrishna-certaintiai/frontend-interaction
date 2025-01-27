@@ -217,7 +217,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const formatFiscalYear = (fiscalYear) => {
     const currentYear = fiscalYear;
     const previousYear = currentYear - 1;
-    return `${previousYear}-${currentYear.toString().slice(-2)}`;
+    return `${previousYear}-${currentYear?.toString().slice(-2)}`;
   };
 
   function formatCurrency(amount, locale, currency) {
