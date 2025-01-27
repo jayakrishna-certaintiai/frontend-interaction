@@ -152,7 +152,7 @@ const ProjectsAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     let isValid = true;
 
     if (!client) {
-      setClientError('Please select a client.');
+      setClientError('Please select a account.');
       isValid = false;
     } else {
       setClientError('');
@@ -193,7 +193,7 @@ const ProjectsAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
               displayEmpty
               disabled={type === "reupload"}>
               <MenuItem value="" disabled>
-                Please select a client
+                Please select a account
               </MenuItem>
               {type === "upload" && clientList?.map(client => (
                 <MenuItem value={client?.companyId} key={client?.companyId}>
