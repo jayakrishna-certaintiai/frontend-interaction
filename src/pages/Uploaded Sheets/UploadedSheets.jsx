@@ -12,6 +12,10 @@ import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { useNavigate } from "react-router-dom";
 import { HiFilter } from "react-icons/hi";
+import { BaseURL } from "../../constants/Baseurl";
+import axios from "axios";
+import { Authorization_header } from "../../utils/helper/Constant";
+import uuid from "uuid";
 // import toast, { Toaster } from "react-hot-toast";
 // import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 
@@ -113,6 +117,7 @@ function UploadedSheets(page) {
     sheetid: "sheet_id",
     sheetname: "sheet_name",
     accountname: "account_name",
+    sheettype: "sheet_type",
     projectid: "project_code",
     projectname: "project_name",
     uploadedby: "uploaded_by",
@@ -120,15 +125,18 @@ function UploadedSheets(page) {
     status: "status",
     totalrecords: "Total_records",
     processedrecords: "processed_records",
+    accountid: "account_id",
+    projectid: "project_id",
   };
-
-  async function getSheetData() {
-
-  }
 
   // const getSheetsSortParams = ({ sortField, sortOrder }) => { };
 
-  const fetchSheets = (options) => { };
+  const fetchSheets = async (options) => { 
+    const url = `${BaseURL}/api/v1/sheets/get-upload-sheets`;
+    const response = await axios.get(url, Authorization_header());
+    console.log("response", response?.data?.data);
+    setUpoadedSheets(response?.data?.data);
+  };
 
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
@@ -178,11 +186,15 @@ function UploadedSheets(page) {
       Object.keys(fieldNameMapping).forEach((field) => {
         const mappedField = fieldNameMapping[field];
         mappedRow[field] = row[mappedField] || "";
+        console.log("mappedRow", mappedRow);
+        console.log("mappedField", mappedField);
       });
       mappedRow.id = row.documentid;
       return mappedRow;
     })
     : [];
+
+    console.log("mappedRows", mappedRows);
 
   const [rows, setRows] = useState(mappedRows);
 
@@ -411,28 +423,28 @@ function UploadedSheets(page) {
     }
   };
 
-  // const processRowUpdate = (newRow, oldRow) => {
-  //   const { id } = newRow;
-  //   const editedFields = Object.keys(newRow).filter(
-  //     (key) => newRow[key] !== oldRow[key]
-  //   );
-  //   if (editedFields.length > 0) {
-  //     const updatedFields = {};
+  const processRowUpdate = (newRow, oldRow) => {
+    const { id } = newRow;
+    const editedFields = Object.keys(newRow).filter(
+      (key) => newRow[key] !== oldRow[key]
+    );
+    if (editedFields.length > 0) {
+      const updatedFields = {};
 
-  //     editedFields.forEach((field) => {
-  //       const backendField = fieldNameMapping[field];
-  //       if (backendField) {
-  //         updatedFields[backendField] = newRow[field];
-  //       }
-  //     });
-  //     setRows((prevRows) =>
-  //       prevRows.map((row) =>
-  //         row.id === id ? { ...row, ...newRow } : row
-  //       )
-  //     );
-  //   }
-  //   return newRow;
-  // };
+      editedFields.forEach((field) => {
+        const backendField = fieldNameMapping[field];
+        if (backendField) {
+          updatedFields[backendField] = newRow[field];
+        }
+      });
+      setRows((prevRows) =>
+        prevRows.map((row) =>
+          row.id === id ? { ...row, ...newRow } : row
+        )
+      );
+    }
+    return newRow;
+  };
 
   const CustomToolbar = () => {
     return (
@@ -531,6 +543,8 @@ function UploadedSheets(page) {
     (currentPage - 1) * itemsPerPage,
     currentPage * itemsPerPage
   );
+
+  console.log("filteredRows", filteredRows);
   
 
   const placeholderRow = {};
@@ -644,11 +658,11 @@ function UploadedSheets(page) {
                       columns={columns}
                       rows={filteredRows}
                       getRowId={(row) => {
-                        const id = row.documentid;
+                        const id = row.sheetid;
                         return id;
                       }}
                       loading={false}
-                      // processRowUpdate={processRowUpdate}
+                      processRowUpdate={processRowUpdate}
                       onCellClick={handleRowClick}
                       itemsPerPage={itemsPerPage}
                       experimentalFeatures={{ newEditingApi: true }}
