@@ -66,24 +66,18 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
     }, [filteredSurvey]);
     const handleSummarySelectAllClick = (e) => {
         if (e.target.checked) {
-            // Select all IDs from the filtered survey list
             const allSelectedSurvey = newfilteredSurvey.map(f =>
-                updatePurpose === "Surveys" ? f?.caseProjectId : f?.surveyId
+                updatePurpose === "Surveys" ? f?.surveyId : f?.caseProjectId
             );
             setSelected(allSelectedSurvey);
             setselectedAllSurvey(allSelectedSurvey);
             handleSelectAllSurveys(true);
         } else {
-            // Clear selections
             setSelected([]);
             setselectedAllSurvey([]);
             handleSelectAllSurveys(false);
         }
     };
-    console.log("handleSelectAllSurveys", handleSelectAllSurveys);
-    useEffect(() => {
-        console.log("Selected IDs:", selected);
-    }, [selected]);
 
 
     useEffect(() => {
@@ -101,24 +95,27 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
     const handleClick = (event, id) => {
         const selectedIndex = selected.indexOf(id);
         let newSelected = [];
+
         if (selectedIndex === -1) {
             newSelected = newSelected.concat(selected, id);
         } else if (selectedIndex === 0) {
-            newSelected = newSelected.concat(selected.slice(1))
+            newSelected = newSelected.concat(selected.slice(1));
         } else if (selectedIndex === selected.length - 1) {
             newSelected = newSelected.concat(selected.slice(0, -1));
         } else if (selectedIndex > 0) {
             newSelected = newSelected.concat(selected.slice(0, selectedIndex), selected.slice(selectedIndex + 1));
         }
+
         setSelected(newSelected);
-        if (event.target.checked) {
+        handleSelectSurvey(id, event.target.checked);
+
+        if (event.target.checked && !selected.includes(id)) {
             setSelected([...selected, id]);
-            handleSelectSurvey(id, event.target.checked);
-        } else {
+        } else if (!event.target.checked && selected.includes(id)) {
             setSelected(selected.filter(p => p !== id));
-            handleSelectSurvey(id, event.target.checked);
         }
-    }
+    };
+
     const handlePageChange = (event, newPage) => {
         setPage(newPage >= 0 ? newPage : 0);
     }
@@ -128,13 +125,8 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
         setPage(0);
     }
     const itemsToDisplay = Array.isArray(newfilteredSurvey) ? newfilteredSurvey.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) : [];
-    console.log("Filtered Survey IDs:", newfilteredSurvey.map(f => f.surveyId));
+    const isSelected = (id) => selected.indexOf(id) !== -1;
 
-    const isSelected = (id) => selected.includes(id.toString()); // Ensure type 
-
-
-    console.log("Selected IDs:", isSelected);
-    console.log("Rendered IDs:", itemsToDisplay.map(item => item?.id));
 
     return (
         <Paper sx={styles.paperStyle}>
@@ -155,10 +147,6 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
                         </TableHead>
                         <TableBody>
                             {itemsToDisplay?.map((row, index) => {
-                                const id = updatePurpose === "Surveys" ? row.caseProjectId : row.surveyId;
-                                const checked = isSelected(id);
-                                console.log("itemsToDisplay", itemsToDisplay);
-
                                 const newRow = {};
                                 if (updatePurpose === "Surveys") {
                                     newRow.id = row?.surveyId;
@@ -166,14 +154,7 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
                                     newRow.caseCode = row?.caseCode;
                                     newRow.projectName = row?.projectName;
                                 }
-                                console.log("updatePurpose", updatePurpose);
-
-                                const isItemSelected = isSelected(newRow.id);
-                                console.log("newRow:", newRow);
-                                // console.log("newRow.caseCode:", newRow.caseCode);
-
-                                console.log("isItemSelected", isItemSelected);
-                                console.log("newRow.id", isSelected(newRow.id));
+                                const isItemSelected = isSelected(row?.surveyId);
 
                                 const labelId = `enhanced-table-checkbox-${index}`;
                                 return (
@@ -181,10 +162,10 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
                                         <TableCell padding='checkbox'>
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
                                                 <Checkbox
-                                                    checked={checked}
-                                                    onChange={(event) => handleClick(event, id)}
+                                                    checked={isItemSelected}
+                                                    onChange={(event) => handleClick(event, row?.surveyId)}
                                                     sx={{
-                                                        color: checked ? "red" : "inherit",
+                                                        color: isItemSelected ? "red" : "inherit",
                                                         "&.Mui-checked": {
                                                             color: "#00A398",
                                                         },
@@ -193,8 +174,8 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
                                             </div>
                                         </TableCell>
                                         <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{(newRow?.Code || "")}</TableCell>
-                                        <DataProjectTableCell id={row?.projectId} name={`${row?.projectCode}`} />
-                                        <DataProjectTableCell id={row?.projectId} name={`${row?.projectName}`} />
+                                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", textAlign: "left", }}>{(row?.projectName?.slice(0, 25) || "")}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", textAlign: "left" }}>{(row?.projectCode?.slice(0, 25) || "")}</TableCell>
                                     </TableRow>
                                 )
                             })}
