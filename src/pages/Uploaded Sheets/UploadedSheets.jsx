@@ -94,7 +94,6 @@ function UploadedSheets(page) {
   const [uploadedSheets, setUpoadedSheets] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [filteredRows, setFilteredRows] = useState([]);
-  // const [sortParams, setSortParams] = useState({ sortField: null, sortOrder: null });
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
@@ -111,23 +110,23 @@ function UploadedSheets(page) {
 
   const loading = false;
   const fieldNameMapping = {
-    sheetId: "sheet_id",
-    sheetName: "sheet_name",
-    accountName: "account_name",
-    projectId: "project_code",
-    projectName: "project_name",
-    uploadedBy: "uploaded_by",
-    uploadedOn: "uploaded_on",
+    sheetid: "sheet_id",
+    sheetname: "sheet_name",
+    accountname: "account_name",
+    projectid: "project_code",
+    projectname: "project_name",
+    uploadedby: "uploaded_by",
+    uploadedon: "uploaded_on",
     status: "status",
-    totalRecords: "Total_records",
-    processedRecords: "processed_records",
+    totalrecords: "Total_records",
+    processedrecords: "processed_records",
   };
 
   async function getSheetData() {
-    
+
   }
 
-  const getSheetsSortParams = ({ sortField, sortOrder }) => { };
+  // const getSheetsSortParams = ({ sortField, sortOrder }) => { };
 
   const fetchSheets = (options) => { };
 
@@ -188,7 +187,9 @@ function UploadedSheets(page) {
   const [rows, setRows] = useState(mappedRows);
 
   const handleColumnClick = (col) => {
+    console.log("column name :",col);
     const fieldName = removeSpecialCharsAndLowerCase(col);
+    console.log("fieldName", fieldName);
     const mappedField = fieldNameMapping[fieldName];
     if (sortField === mappedField) {
       if (sortOrder === "asc") {
@@ -207,7 +208,7 @@ function UploadedSheets(page) {
 
   useEffect(() => {
     if (Object.keys(page).length === 0) {
-      getSheetsSortParams({ sortField, sortOrder });
+      // getSheetsSortParams({ sortField, sortOrder });
       console.log("getSheetsSortParams", sortField, ": ", sortOrder);
 
       const options = {
@@ -368,6 +369,8 @@ function UploadedSheets(page) {
       },
     };
   });
+
+  console.log("sortParams, sortField, sortOrder", sortField, sortOrder);
 
   const activeColor = "#404040";
   const inactiveColor = "#ccc";
