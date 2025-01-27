@@ -55,9 +55,6 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [loading, setLoading] = useState(false);
     const [newfilteredSurvey, setNewfilteredSurvey] = useState([]);
-    console.log("filteredSurvey", filteredSurvey);
-    console.log("newfilteredSurvey", newfilteredSurvey);
-
 
     useEffect(() => {
         getfilteredSurvey(newfilteredSurvey);
@@ -69,22 +66,33 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
     }, [filteredSurvey]);
     const handleSummarySelectAllClick = (e) => {
         if (e.target.checked) {
-            const allSelectedSurvey = newfilteredSurvey.map(f => updatePurpose === "Surveys" ? f?.caseProjectId : f?.surveyId);
-            setselectedAllSurvey(allSelectedSurvey);
+            // Select all IDs from the filtered survey list
+            const allSelectedSurvey = newfilteredSurvey.map(f =>
+                updatePurpose === "Surveys" ? f?.caseProjectId : f?.surveyId
+            );
             setSelected(allSelectedSurvey);
+            setselectedAllSurvey(allSelectedSurvey);
+            handleSelectAllSurveys(true);
         } else {
-            setselectedAllSurvey([]);
+            // Clear selections
             setSelected([]);
+            setselectedAllSurvey([]);
+            handleSelectAllSurveys(false);
         }
-        handleSelectAllSurveys(e.target.checked);
-    }
+    };
+    console.log("handleSelectAllSurveys", handleSelectAllSurveys);
+    useEffect(() => {
+        console.log("Selected IDs:", selected);
+    }, [selected]);
+
+
     useEffect(() => {
         if (projects) {
             const trimmedSearch = search.trim();
             const filteredData = projects.filter((task) =>
                 task.surveyId?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.Code?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
-                task.projectIdentifier?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
+                task.surveyCode?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLowerCase()) ||
                 task.Status?.toString()?.toLowerCase()?.includes(trimmedSearch?.toLocaleLowerCase())
             );
             setFilteredSurvey(filteredData)
@@ -120,8 +128,14 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
         setPage(0);
     }
     const itemsToDisplay = Array.isArray(newfilteredSurvey) ? newfilteredSurvey.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage) : [];
+    console.log("Filtered Survey IDs:", newfilteredSurvey.map(f => f.surveyId));
 
-    const isSelected = (id) => { return selected.indexOf(id) !== -1 };
+    const isSelected = (id) => selected.includes(id.toString()); // Ensure type 
+
+
+    console.log("Selected IDs:", isSelected);
+    console.log("Rendered IDs:", itemsToDisplay.map(item => item?.id));
+
     return (
         <Paper sx={styles.paperStyle}>
             <Box sx={{ px: 2, display: 'flex', alignItems: "center", justifyContent: "space-between", margin: "0.3rem 0.3rem" }}>
@@ -141,23 +155,41 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
                         </TableHead>
                         <TableBody>
                             {itemsToDisplay?.map((row, index) => {
+                                const id = updatePurpose === "Surveys" ? row.caseProjectId : row.surveyId;
+                                const checked = isSelected(id);
+                                console.log("itemsToDisplay", itemsToDisplay);
+
                                 const newRow = {};
                                 if (updatePurpose === "Surveys") {
                                     newRow.id = row?.surveyId;
-                                    newRow.Code = row?.projectIdentifier;
+                                    newRow.Code = row?.surveyCode;
                                     newRow.caseCode = row?.caseCode;
                                     newRow.projectName = row?.projectName;
                                 }
+                                console.log("updatePurpose", updatePurpose);
 
                                 const isItemSelected = isSelected(newRow.id);
+                                console.log("newRow:", newRow);
+                                // console.log("newRow.caseCode:", newRow.caseCode);
+
+                                console.log("isItemSelected", isItemSelected);
+                                console.log("newRow.id", isSelected(newRow.id));
+
                                 const labelId = `enhanced-table-checkbox-${index}`;
                                 return (
                                     <TableRow hover role="checkbox" aria-checked={isItemSelected} tabIndex={-1} key={newRow?.id} selected={isItemSelected} sx={{ cursor: "pointer" }}>
                                         <TableCell padding='checkbox'>
                                             <div style={{ ...styles?.cellStyle, color: newRow?.caseCode ? 'initial' : '#9E9E9E' }}>
-                                                <Checkbox onClick={event => {
-                                                    handleClick(event, newRow?.id)
-                                                }} color="success" checked={isItemSelected} inputProps={{ "aria-labelledby": labelId, }} />
+                                                <Checkbox
+                                                    checked={checked}
+                                                    onChange={(event) => handleClick(event, id)}
+                                                    sx={{
+                                                        color: checked ? "red" : "inherit",
+                                                        "&.Mui-checked": {
+                                                            color: "#00A398",
+                                                        },
+                                                    }}
+                                                />
                                             </div>
                                         </TableCell>
                                         <TableCell sx={{ ...styles?.cellStyle, color: "#00A398", }}>{(newRow?.Code || "")}</TableCell>
