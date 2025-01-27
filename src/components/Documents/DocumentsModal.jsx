@@ -138,7 +138,7 @@ const DocumentsModal = ({
 
   const isValidFileType = (file) => {
     const lowerCaseFileName = file.name.toLowerCase();
-    return [".xlsx", ".pdf", ".docx", ".msg", ".ppt"].some((type) => lowerCaseFileName.endsWith(type));
+    return [".xlsx", ".pdf", ".docx", ".msg", ".ppt", ".pptx"].some((type) => lowerCaseFileName.endsWith(type));
   };
 
   const onFormSubmit = (e) => {
@@ -241,7 +241,7 @@ const DocumentsModal = ({
     const hasInvalidFiles = selectedFiles.length !== validFiles.length;
 
     if (hasInvalidFiles) {
-      setUploadError("Only .xlsx, .pdf, .msg, .ppt and .docx files are allowed.");
+      setUploadError("Only .xlsx, .pdf, .msg, .ppt, .pptx and .docx files are allowed.");
     } else {
       setFiles((prevFiles) => [...prevFiles, ...validFiles]);
       setFileNames((prevNames) => [...prevNames, ...validFiles.map((file) => file.name)]);
