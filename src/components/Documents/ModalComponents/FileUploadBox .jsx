@@ -46,7 +46,7 @@ const FileUploadBox = ({
           hidden
           multiple
           onChange={handleFileChange}
-          accept=".xlsx,.pdf,.Pdf,.PDF,.pDf,.pdF,.docx,.msg"
+          accept=".xlsx,.pdf,.Pdf,.PDF,.pDf,.pdF,.docx,.msg, .ppt"
         />
         <GoUpload style={{ fontSize: "17px", color: "#00A398" }} />
         <Typography sx={{ color: "#00A398" }}>Upload</Typography>
@@ -61,7 +61,7 @@ const FileUploadBox = ({
           from your computer
         </Typography>
         <Typography sx={{ color: "#FD5707", fontSize: "13px" }}>
-          Supported formats(".pdf", ".docx", ".xlsx", .msg)
+          Supported formats(".pdf", ".docx", ".xlsx", ".msg", ".ppt")
         </Typography>
         {fileNames?.length > 0 && (
           <Box
