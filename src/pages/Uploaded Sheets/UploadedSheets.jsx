@@ -15,11 +15,9 @@ import { HiFilter } from "react-icons/hi";
 import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
-import uuid from "uuid";
+import { throttle } from "lodash";
 // import toast, { Toaster } from "react-hot-toast";
 // import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
-
-
 
 const tableData = {
   columns: [
@@ -112,20 +110,22 @@ function UploadedSheets(page) {
   });
   const [itemsPerPage, setItemsPerPage] = useState(20);
 
+  const THROTTLE_DELAY = 300; 
+
   const loading = false;
+
+  const DEBOUNCE_DELAY = 300;
 
   const fetchSheets = async ({ sortField, sortOrder, page, otherParams } = {}) => {
     try {
       const queryParams = new URLSearchParams({
         sortField: sortField || "",
         sortOrder: sortOrder || "",
-        page: page || 1,
         ...otherParams, // Include any additional dynamic params here
       });
 
       const url = `${BaseURL}/api/v1/sheets/get-upload-sheets?${queryParams}`;
       const response = await axios.get(url, Authorization_header());
-      console.log("API Response:", response?.data?.data);
       setUpoadedSheets(response?.data?.data || []);
     } catch (error) {
       console.error("Error fetching sheets:", error);
@@ -157,20 +157,13 @@ function UploadedSheets(page) {
   };
 
 
-  // const fetchSheets = async (options) => {
-  //   const url = `${BaseURL}/api/v1/sheets/get-upload-sheets`;
-  //   const response = await axios.get(url, Authorization_header());
-  //   console.log("response", response?.data?.data);
-  //   setUpoadedSheets(response?.data?.data || []);
-  // };
-
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
 
-  useEffect(() => {
+  const throttledFilter = throttle((uploadedSheets, search, setFilteredRows, setRows) => {
     if (Array.isArray(uploadedSheets)) {
       const mappedRows = uploadedSheets.map((row) => {
         const mappedRow = {};
@@ -188,13 +181,26 @@ function UploadedSheets(page) {
         mappedRow.id = row.sheetid || `generated-id-${row.sheetid}`;
         return mappedRow;
       });
-      setFilteredRows(mappedRows);
+  
+      // Apply filtering based on the search value
+      const filteredRows = mappedRows.filter((row) =>
+        Object.values(row).some((value) =>
+          value?.toString().toLowerCase().includes(search.toLowerCase())
+        )
+      );
+  
+      setFilteredRows(filteredRows);
       setRows(mappedRows);
     } else {
       setFilteredRows([]);
       setRows([]);
     }
+  }, THROTTLE_DELAY);
+  
+  useEffect(() => {
+    throttledFilter(uploadedSheets, search, setFilteredRows, setRows);
   }, [uploadedSheets, search]);
+
 
 
   const mappedRows = Array.isArray(filteredRows)
@@ -210,9 +216,7 @@ function UploadedSheets(page) {
     : [];
   const [rows, setRows] = useState(mappedRows);
   const handleColumnClick = (col) => {
-    console.log("column name :", col);
     const fieldName = removeSpecialCharsAndLowerCase(col);
-    console.log("fieldName", fieldName);
     const mappedField = fieldNameMapping[fieldName];
     if (sortField === mappedField) {
       if (sortOrder === "asc") {
@@ -291,6 +295,15 @@ function UploadedSheets(page) {
     );
   };
 
+  const getAlignmentStyle = (field) => {
+    if (["sheetid", "projectid", "uploadedon", "status"].includes(field)) {
+      return { justifyContent: "center", textAlign: "center" };
+    } else if (["totalrecords", "processedrecords"].includes(field)) {
+      return { justifyContent: "flex-end", textAlign: "right" };
+    }
+    return { justifyContent: "flex-start", textAlign: "left" };
+  };
+
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
@@ -313,24 +326,14 @@ function UploadedSheets(page) {
         </Box>
       ),
       renderCell: (params) => {
-        // console.log("col", col);
-
-        console.log("params", params);
-        const isCentered = ["sheet id", "project id", "uploadedOn", "status"].includes(params.field);
-        const isRightAligned = ["total records", "processed records"].includes(params.field);
-        const alignmentStyle = isCentered
-          ? { justifyContent: "center", textAlign: "center" }
-          : isRightAligned
-            ? { justifyContent: "flex-end", textAlign: "right" }
-            : { justifyContent: "flex-start", textAlign: "left" };
+        const alignmentStyle = getAlignmentStyle(params.field);
         const displayValue = params.value || "";
-        console.log("displayValue", displayValue);
-
+  
         return (
           <Typography
             className="value-text"
             sx={{
-              justifyContent: "center",
+              ...alignmentStyle,
               display: "flex",
               alignItems: "center",
               height: "100%",
@@ -338,7 +341,7 @@ function UploadedSheets(page) {
               textOverflow: "ellipsis",
               overflow: "hidden",
               color: "#00A398",
-              textDecoration: "underline",
+              // textDecoration: "underline",
               fontSize: "13px",
               lineHeight: 2.5,
             }}
@@ -350,8 +353,7 @@ function UploadedSheets(page) {
       },
     };
   });
-
-  console.log("sortParams, sortField, sortOrder", sortField, sortOrder);
+  
 
   const activeColor = "#404040";
   const inactiveColor = "#ccc";
@@ -385,9 +387,10 @@ function UploadedSheets(page) {
   }
 
   const handleRowClick = (params) => {
-    if (params.field === "account") {
+    console.log("Row Clicked", params);
+    if (params.field === "accountname") {
       handleCompanyClick(params.row.companyid);
-    } else if (params.field === "project") {
+    } else if (params.field === "projectid" || params.field === "projectname") {
       handleProjectsClick(params.row.projectid);
     }
   };
@@ -465,11 +468,7 @@ function UploadedSheets(page) {
   }, [filterPanelOpen]);
 
   const handleFilterClick = () => {
-    console.log("Filter Clicked");
-    // setFilterPanelOpen(!filterPanelOpen);
-    // if (!filterPanelOpen) {
-    //   setFilterPanelOpen(true);
-    // }
+
   };
 
   const fetchDocuments = (filters) => { };
@@ -513,7 +512,6 @@ function UploadedSheets(page) {
     currentPage * itemsPerPage
   );
 
-  console.log("filteredRows", filteredRows);
 
 
   const placeholderRow = {};
