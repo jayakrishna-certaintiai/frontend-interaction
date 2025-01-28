@@ -4,7 +4,7 @@ import { Badge, Box, createTheme, Paper, TableContainer, ThemeProvider, Typograp
 import ProjectsTeamTableStack from "../../components/ProjectsTeams/ProjectsTeamTableStack";
 import { ProjectTeammemberContext } from "../../context/ProjectTeammemberContext";
 import TableIntro from "../../components/Common/TableIntro";
-import { toast,Toaster } from "react-hot-toast";
+import { toast, Toaster } from "react-hot-toast";
 import StraightIcon from '@mui/icons-material/Straight';
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
@@ -113,6 +113,25 @@ function UploadedSheets(page) {
   const [itemsPerPage, setItemsPerPage] = useState(20);
 
   const loading = false;
+
+  const fetchSheets = async ({ sortField, sortOrder, page, otherParams } = {}) => {
+    try {
+      const queryParams = new URLSearchParams({
+        sortField: sortField || "",
+        sortOrder: sortOrder || "",
+        page: page || 1,
+        ...otherParams, // Include any additional dynamic params here
+      });
+
+      const url = `${BaseURL}/api/v1/sheets/get-upload-sheets?${queryParams}`;
+      const response = await axios.get(url, Authorization_header());
+      console.log("API Response:", response?.data?.data);
+      setUpoadedSheets(response?.data?.data || []);
+    } catch (error) {
+      console.error("Error fetching sheets:", error);
+    }
+  };
+
   const fieldNameMapping = {
     sheetid: "sheet_id",
     sheetname: "sheet_name",
@@ -129,14 +148,21 @@ function UploadedSheets(page) {
     projectid: "project_id",
   };
 
-  // const getSheetsSortParams = ({ sortField, sortOrder }) => { };
-
-  const fetchSheets = async (options) => { 
-    const url = `${BaseURL}/api/v1/sheets/get-upload-sheets`;
-    const response = await axios.get(url, Authorization_header());
-    console.log("response", response?.data?.data);
-    setUpoadedSheets(response?.data?.data);
+  const getSheetsSortParams = ({ sortField, sortOrder }) => {
+    const mappedField = fieldNameMapping[sortField];
+    return {
+      sortField: mappedField || "",
+      sortOrder: sortOrder || "asc", // Default sort order
+    };
   };
+
+
+  // const fetchSheets = async (options) => {
+  //   const url = `${BaseURL}/api/v1/sheets/get-upload-sheets`;
+  //   const response = await axios.get(url, Authorization_header());
+  //   console.log("response", response?.data?.data);
+  //   setUpoadedSheets(response?.data?.data || []);
+  // };
 
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
@@ -159,26 +185,17 @@ function UploadedSheets(page) {
             mappedRow[field] = row[mappedField] || "";
           }
         });
-        mappedRow.id = row.sheet_id || `generated-id-${row.sheet_id}`;
+        mappedRow.id = row.sheetid || `generated-id-${row.sheetid}`;
         return mappedRow;
       });
-      if (search) {
-        const lowerCaseSearch = search.toLowerCase();
-        const filteredData = mappedRows.filter((row) =>
-          Object.values(row)
-            .filter(Boolean)
-            .some((value) =>
-              removeSpecialCharsAndLowerCase(value.toString()).includes(removeSpecialCharsAndLowerCase(lowerCaseSearch))
-            )
-        );
-        setFilteredRows(filteredData.length > 0 ? filteredData : []);
-      } else {
-        setFilteredRows(mappedRows);
-      }
+      setFilteredRows(mappedRows);
+      setRows(mappedRows);
     } else {
       setFilteredRows([]);
+      setRows([]);
     }
   }, [uploadedSheets, search]);
+
 
   const mappedRows = Array.isArray(filteredRows)
     ? filteredRows.map((row) => {
@@ -186,20 +203,14 @@ function UploadedSheets(page) {
       Object.keys(fieldNameMapping).forEach((field) => {
         const mappedField = fieldNameMapping[field];
         mappedRow[field] = row[mappedField] || "";
-        console.log("mappedRow", mappedRow);
-        console.log("mappedField", mappedField);
       });
-      mappedRow.id = row.documentid;
+      mappedRow.id = row.sheetid;
       return mappedRow;
     })
     : [];
-
-    console.log("mappedRows", mappedRows);
-
   const [rows, setRows] = useState(mappedRows);
-
   const handleColumnClick = (col) => {
-    console.log("column name :",col);
+    console.log("column name :", col);
     const fieldName = removeSpecialCharsAndLowerCase(col);
     console.log("fieldName", fieldName);
     const mappedField = fieldNameMapping[fieldName];
@@ -219,19 +230,18 @@ function UploadedSheets(page) {
   };
 
   useEffect(() => {
-    if (Object.keys(page).length === 0) {
-      // getSheetsSortParams({ sortField, sortOrder });
-      console.log("getSheetsSortParams", sortField, ": ", sortOrder);
+    const params = {
+      sortField,
+      sortOrder,
+      page,
+      otherParams: {
+        filter: "active",
+      },
+    };
 
-      const options = {
-        sortField,
-        sortOrder,
-      };
-      console.log("options", options);
-
-      fetchSheets(options);
-    }
+    fetchSheets(params);
   }, [sortField, sortOrder, page]);
+
 
   const renderSortIcons = (column, index) => {
     const fieldName = removeSpecialCharsAndLowerCase(column);
@@ -284,14 +294,6 @@ function UploadedSheets(page) {
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    const isCentered = ["sheet id", "project id", "uploadedOn", "status"].includes(fieldName);
-    const isRightAligned = ["total records", "processed records"].includes(fieldName);
-    const alignmentStyle = isCentered
-      ? { justifyContent: "center", textAlign: "center" }
-      : isRightAligned
-        ? { justifyContent: "flex-end", textAlign: "right" }
-        : { justifyContent: "flex-start", textAlign: "left" };
-
     return {
       field: fieldName,
       headerName: col,
@@ -311,71 +313,38 @@ function UploadedSheets(page) {
         </Box>
       ),
       renderCell: (params) => {
-        const handleDownloadClick = async (documentName) => {
-          console.log("documentName", documentName);
-          setDownloaded(true);
-          // await downloadDocument(documentName);
-        };
-        // console.log("data", documents);
+        // console.log("col", col);
 
-        let displayValue = params.value;
-        if (fieldName === "qrepotential" && displayValue !== "") {
-          displayValue = parseFloat(displayValue).toFixed(2);
-        }
-        if (fieldName === "account") {
-          return (
-            <Typography
-              className="value-text"
-              sx={{
-                textDecoration: "underline",
-                color: "#00A398",
-                fontSize: "13px",
-                lineHeight: 2.5,
-                padding: "0 10px",
-              }}
-              title={params.value}
-            >
-              {params.value}
-            </Typography>
-          );
-        }
-        const isSpecialField = fieldName === "documentname";
+        console.log("params", params);
+        const isCentered = ["sheet id", "project id", "uploadedOn", "status"].includes(params.field);
+        const isRightAligned = ["total records", "processed records"].includes(params.field);
+        const alignmentStyle = isCentered
+          ? { justifyContent: "center", textAlign: "center" }
+          : isRightAligned
+            ? { justifyContent: "flex-end", textAlign: "right" }
+            : { justifyContent: "flex-start", textAlign: "left" };
+        const displayValue = params.value || "";
+        console.log("displayValue", displayValue);
+
         return (
           <Typography
             className="value-text"
             sx={{
+              justifyContent: "center",
               display: "flex",
               alignItems: "center",
               height: "100%",
               width: "100%",
-              padding: "0 10px",
               textOverflow: "ellipsis",
               overflow: "hidden",
+              color: "#00A398",
+              textDecoration: "underline",
               fontSize: "13px",
               lineHeight: 2.5,
-              marginBottom: "0",
-              color: isSpecialField ? "#00A398" : "inherit",
-              textDecoration: isSpecialField ? "underline" : "none",
-              ...alignmentStyle,
             }}
             title={displayValue}
           >
-            {/* {isSpecialField && (
-              console.log("params.row.blobName", params.row.blobname),
-              <Tooltip title={downloaded ? "Downloaded!" : "Download"}>
-                <CloudDownloadOutlinedIcon
-                  style={{
-                    fontSize: "20px",
-                    marginRight: "5px",
-                    marginLeft: "-5px",
-                    color: "#00A398",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => handleDownloadClick(params.row.blobname)}
-                />
-              </Tooltip>
-            )}
-            {displayValue}*/}
+            {displayValue}
           </Typography>
         );
       },
@@ -545,7 +514,7 @@ function UploadedSheets(page) {
   );
 
   console.log("filteredRows", filteredRows);
-  
+
 
   const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
@@ -555,7 +524,7 @@ function UploadedSheets(page) {
   const countActiveFilters = () => {
     let count = 0;
 
-    if (docFilterState?.company?.length > 0 && docFilterState.company[0] !== "ALL") count += 1;
+    if (docFilterState?.sheetname?.length > 0 && docFilterState.company[0] !== "ALL") count += 1;
     if (docFilterState?.documentType?.length > 0) count += 1;
     if (docFilterState?.status?.some(phone => phone !== "")) count += 1;
     if (Array.isArray(docFilterState.uploadedBy) && docFilterState.uploadedBy.some(u => u !== "")) {
@@ -564,7 +533,7 @@ function UploadedSheets(page) {
     return count;
   };
 
-  
+
 
   const handleSearch = (input) => {
     setSearch(input);
@@ -657,10 +626,7 @@ function UploadedSheets(page) {
                     <DataGrid
                       columns={columns}
                       rows={filteredRows}
-                      getRowId={(row) => {
-                        const id = row.sheetid;
-                        return id;
-                      }}
+                      getRowId={(row) => row.sheetid || `generated-id-${row.sheetid}`}
                       loading={false}
                       processRowUpdate={processRowUpdate}
                       onCellClick={handleRowClick}
