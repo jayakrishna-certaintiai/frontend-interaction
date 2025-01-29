@@ -17,6 +17,7 @@ import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { throttle } from "lodash";
 import UploadSheetsModal from "../../components/UploadedSheets/UploadSheetsModal";
+import { DownloadSampleSheetsModal } from "../../components/UploadedSheets/DownloadSampleSheetsModal";
 // import toast, { Toaster } from "react-hot-toast";
 // import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 
@@ -105,6 +106,7 @@ function UploadedSheets(page) {
   const { pinnedObject } = usePinnedData();
   const docFilterState = {};
   const [modalOpen, setModalOpen] = useState(false);
+  const [downloadFileOpen, setDownloadFileOpen] = useState(false);
   const [currentState, setCurrentState] = useState("All Uploaded Sheets");
   const [pinStates, setPinStates] = useState({
     "All Uploaded Sheets": false,
@@ -112,7 +114,7 @@ function UploadedSheets(page) {
   });
   const [itemsPerPage, setItemsPerPage] = useState(20);
 
-  const THROTTLE_DELAY = 300; 
+  const THROTTLE_DELAY = 300;
 
   const loading = false;
 
@@ -150,7 +152,7 @@ function UploadedSheets(page) {
     projectid: "project_id",
   };
 
- 
+
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
@@ -159,11 +161,19 @@ function UploadedSheets(page) {
 
   const handleUploadClick = () => {
     setModalOpen(true);
-};
+  };
 
-const handleModalClose = () => {
+  const handleDownloadClick = () => {
+    setDownloadFileOpen(true);
+  }
+
+  const handleModalClose = () => {
     setModalOpen(false);
-};
+  };
+
+  const handleDownloadFileClose = () => {
+    setDownloadFileOpen(false);
+  };
 
   const throttledFilter = throttle((uploadedSheets, search, setFilteredRows, setRows) => {
     if (Array.isArray(uploadedSheets)) {
@@ -183,14 +193,14 @@ const handleModalClose = () => {
         mappedRow.id = row.sheetid || `generated-id-${row.sheetid}`;
         return mappedRow;
       });
-  
+
       // Apply filtering based on the search value
       const filteredRows = mappedRows.filter((row) =>
         Object.values(row).some((value) =>
           value?.toString().toLowerCase().includes(search.toLowerCase())
         )
       );
-  
+
       setFilteredRows(filteredRows);
       setRows(mappedRows);
     } else {
@@ -198,7 +208,7 @@ const handleModalClose = () => {
       setRows([]);
     }
   }, THROTTLE_DELAY);
-  
+
   useEffect(() => {
     throttledFilter(uploadedSheets, search, setFilteredRows, setRows);
   }, [uploadedSheets, search]);
@@ -296,12 +306,12 @@ const handleModalClose = () => {
   };
 
   const getAlignmentStyle = (field) => {
-    if (["sheetid", "projectid", "uploadedon", "status"].includes(field)) {
+    if (["sheetid", "projectid", "status", 'sheettype', 'totalrecords', 'processedrecords'].includes(field)) {
       return { justifyContent: "center", textAlign: "center" };
     } else if (["totalrecords", "processedrecords"].includes(field)) {
       return { justifyContent: "flex-end", textAlign: "right" };
     }
-    return { justifyContent: "flex-start", textAlign: "left" };
+    return { justifyContent: "flex-start", textAlign: "left", };
   };
 
   const columns = tableData.columns.map((col) => {
@@ -326,9 +336,10 @@ const handleModalClose = () => {
         </Box>
       ),
       renderCell: (params) => {
+
         const alignmentStyle = getAlignmentStyle(params.field);
         const displayValue = params.value || "";
-  
+
         return (
           <Typography
             className="value-text"
@@ -353,7 +364,7 @@ const handleModalClose = () => {
       },
     };
   });
-  
+
 
   const activeColor = "#404040";
   const inactiveColor = "#ccc";
@@ -387,7 +398,6 @@ const handleModalClose = () => {
   }
 
   const handleRowClick = (params) => {
-    console.log("Row Clicked", params);
     if (params.field === "accountname") {
       handleCompanyClick(params.row.companyid);
     } else if (params.field === "projectid" || params.field === "projectname") {
@@ -536,10 +546,11 @@ const handleModalClose = () => {
   const handleSearch = (input) => {
     setSearch(input);
   };
-  
+
   return (
     <>
-    <UploadSheetsModal open={modalOpen} handleClose={handleModalClose} fetchSheets={fetchSheets} />
+      <UploadSheetsModal open={modalOpen} handleClose={handleModalClose} fetchSheets={fetchSheets} />
+      <DownloadSampleSheetsModal open={downloadFileOpen} handleClose={handleDownloadFileClose} />
       <Box sx={{ transition: 'opacity 0.3s ease-in-out' }}>
         {useHasAccessToFeature("F029", "P000000008") && (
           <Paper sx={{
@@ -560,8 +571,8 @@ const handleModalClose = () => {
               currentPage={currentPage}
               itemsPerPage={itemsPerPage}
               onUploadClick={handleUploadClick}
+              onDownloadClick2={handleDownloadClick}
               onSearch={handleSearch}
-              // latestUpdateTime={latestUpdateTime?.difference}
               onApplyFilters={applyFiltersAndFetch}
               appliedFilters={appliedFilters}
               createPermission={isUpload}

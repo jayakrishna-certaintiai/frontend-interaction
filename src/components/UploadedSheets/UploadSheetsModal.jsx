@@ -97,7 +97,7 @@ const styles = {
     },
 };
 
-const fileTypes = ["projects", 'project team', 'employee', 'wages'];
+const fileTypes = ["Projects", 'Project Team', 'Employee', 'Wages'];
 
 const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
     const [file, setFile] = useState(null);
@@ -107,14 +107,8 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
     const [fileType, setFileType] = useState(null);
 
     useEffect(() => {
-        if (fileType !== 'surveys') {
-            fetchClientList();
-        }
-    }, [fileType]);
-
-    useEffect(() => {
-        console.log("clientList", clientList);
-    }, [clientList]);
+        fetchClientList();
+    }, []);
 
     const validateFileType = (file) => {
         const validTypes = [
@@ -160,12 +154,12 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
         if (!fileType) {
             return toast.error("Please select a file type.");
         }
-    
+
         const { file, companyId } = payload;
         const userId = localStorage.getItem("userid");
-    
+
         let apiUrl;
-        switch (fileType) {
+        switch (fileType.toLowerCase()) {
             case "project team":
                 apiUrl = `${BaseURL}/api/v1/contacts/${userId}/${companyId}/upload-project-team-sheet`;
                 break;
@@ -181,37 +175,36 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
             default:
                 return toast.error("Invalid file type selected.");
         }
-    
+
         const formData = new FormData();
-        if (fileType === "project team") {
+        if (fileType.toLowerCase() === "project team") {
             formData.append("projectTeam", file);
             toast.loading("Uploading team sheet...");
-        } else if (fileType === "projects") {
+        } else if (fileType.toLowerCase() === "projects") {
             formData.append("projects", file);
             toast.loading("Uploading projects sheet...");
-        } else if (fileType === "employee") {
+        } else if (fileType.toLowerCase() === "employee") {
             formData.append("employeea", file);
             toast.loading("Uploading employee sheet...");
-        } else if (fileType === "wages") {
+        } else if (fileType.toLowerCase() === "wages") {
             formData.append("payroll", file);
             toast.loading("Uploading wages sheet...");
         }
-    
-        if (fileType !== "surveys") {
+        if (fileType) {
             formData.append("companyId", companyId);
         }
-    
+
         try {
             const tokens = localStorage.getItem("tokens");
             const tokenObj = JSON.parse(tokens);
-    
+
             const response = await axios.post(apiUrl, formData, {
                 headers: {
                     "Content-Type": "multipart/form-data",
                     Authorization: `Bearer ${tokenObj?.accessToken}`,
                 },
             });
-    
+
             handleModalClose();
             fetchSheets();
             toast.dismiss();
@@ -222,7 +215,7 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
             toast.error(error?.response?.data?.message || "Failed to upload sheet.");
         }
     };
-    
+
 
     const onFormSubmit = (e) => {
         e.preventDefault();
@@ -277,26 +270,26 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
                             ))}
                         </Select>
                     </Box>
-                    {fileType && fileType !== "surveys" && (
-                        <Box>
-                            <InputLabel sx={styles.label}>Client</InputLabel>
-                            <Select
-                                value={client}
-                                onChange={(e) => setClient(e.target.value)}
-                                sx={{ ...styles.inputBase }}
-                                displayEmpty
-                            >
-                                <MenuItem value="" disabled>
-                                    Please select a client
+
+                    <Box>
+                        <InputLabel sx={styles.label}>Client</InputLabel>
+                        <Select
+                            value={client}
+                            onChange={(e) => setClient(e.target.value)}
+                            sx={{ ...styles.inputBase }}
+                            displayEmpty
+                        >
+                            <MenuItem value="" disabled>
+                                Please select a client
+                            </MenuItem>
+                            {clientList.map((client) => (
+                                <MenuItem key={client.companyId} value={client.companyId}>
+                                    {client.companyName}
                                 </MenuItem>
-                                {clientList.map((client) => (
-                                    <MenuItem key={client.companyId} value={client.companyId}>
-                                        {client.companyName}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                        </Box>
-                    )}
+                            ))}
+                        </Select>
+                    </Box>
+
                 </Box>
                 <Typography sx={{ px: 2, mb: "-2", fontWeight: 600 }}>Upload File</Typography>
                 <Box
