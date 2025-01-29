@@ -16,6 +16,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { throttle } from "lodash";
+import UploadSheetsModal from "../../components/UploadedSheets/UploadSheetsModal";
 // import toast, { Toaster } from "react-hot-toast";
 // import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 
@@ -103,6 +104,7 @@ function UploadedSheets(page) {
   const navigate = useNavigate();
   const { pinnedObject } = usePinnedData();
   const docFilterState = {};
+  const [modalOpen, setModalOpen] = useState(false);
   const [currentState, setCurrentState] = useState("All Uploaded Sheets");
   const [pinStates, setPinStates] = useState({
     "All Uploaded Sheets": false,
@@ -116,7 +118,7 @@ function UploadedSheets(page) {
 
   const DEBOUNCE_DELAY = 300;
 
-  const fetchSheets = async ({ sortField, sortOrder, page, otherParams } = {}) => {
+  const fetchSheets = async ({ sortField, sortOrder, otherParams } = {}) => {
     try {
       const queryParams = new URLSearchParams({
         sortField: sortField || "",
@@ -148,20 +150,20 @@ function UploadedSheets(page) {
     projectid: "project_id",
   };
 
-  const getSheetsSortParams = ({ sortField, sortOrder }) => {
-    const mappedField = fieldNameMapping[sortField];
-    return {
-      sortField: mappedField || "",
-      sortOrder: sortOrder || "asc", // Default sort order
-    };
-  };
-
-
+ 
   const removeSpecialCharsAndLowerCase = (str) => {
     return str
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
+
+  const handleUploadClick = () => {
+    setModalOpen(true);
+};
+
+const handleModalClose = () => {
+    setModalOpen(false);
+};
 
   const throttledFilter = throttle((uploadedSheets, search, setFilteredRows, setRows) => {
     if (Array.isArray(uploadedSheets)) {
@@ -200,8 +202,6 @@ function UploadedSheets(page) {
   useEffect(() => {
     throttledFilter(uploadedSheets, search, setFilteredRows, setRows);
   }, [uploadedSheets, search]);
-
-
 
   const mappedRows = Array.isArray(filteredRows)
     ? filteredRows.map((row) => {
@@ -536,14 +536,10 @@ function UploadedSheets(page) {
   const handleSearch = (input) => {
     setSearch(input);
   };
-
-  const handleUploadClick = () => {
-    console.log("Upload Clicked");
-  };
-
-
+  
   return (
     <>
+    <UploadSheetsModal open={modalOpen} handleClose={handleModalClose} fetchSheets={fetchSheets} />
       <Box sx={{ transition: 'opacity 0.3s ease-in-out' }}>
         {useHasAccessToFeature("F029", "P000000008") && (
           <Paper sx={{
