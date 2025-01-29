@@ -79,7 +79,9 @@ export const DocumentProvider = ({ children }) => {
 
   useEffect(() => {
     // getDocuments();
-    fetchDocuments(documentFilterOption);
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      fetchDocuments(documentFilterOption);
+    }
   }, [sortParams])
 
   const documentSort = async ({ sortField, sortOrder }) => {
@@ -143,7 +145,6 @@ export const DocumentProvider = ({ children }) => {
     try {
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
-
       setDocuments(response?.data?.data?.list);
       setDocumentFilterFields(response?.data?.data?.appliedFilter);
       setDocumentSortFields(response?.data?.data?.appliedSort);
@@ -200,6 +201,12 @@ export const DocumentProvider = ({ children }) => {
     if (options.maxRnDPotential != null) {
       queryParams.append("maxRnDPotential", options.maxRnDPotential);
 
+    }
+    if (options?.sortField != null && options?.sortField) {
+      queryParams.append("sortField", options.sortField)
+    }
+    if (options?.sortOrder != null && options?.sortOrder) {
+      queryParams.append("sortOrder", options.sortOrder)
     }
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
