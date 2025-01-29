@@ -285,7 +285,7 @@ function Contacts(page = "Employees", documentType = "") {
     return {
       field: fieldName,
       headerName: col,
-      width: 270,
+      flex: 1,
       sortable: false,
       headerAlign: 'center',
       renderHeader: () => (
