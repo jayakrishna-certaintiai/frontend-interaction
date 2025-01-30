@@ -18,12 +18,11 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import { throttle } from "lodash";
 import UploadSheetsModal from "../../components/UploadedSheets/UploadSheetsModal";
 import { DownloadSampleSheetsModal } from "../../components/UploadedSheets/DownloadSampleSheetsModal";
-// import toast, { Toaster } from "react-hot-toast";
 // import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 
 const tableData = {
   columns: [
-    "Sheet ID", "Sheet Name", "Sheet Type", "Account Name", "Project ID", "Project Name",
+    "Sheet ID", "Sheet Name", "Sheet Type", "Account Name",
     "Uploaded By", "Uploaded On", "Status", "Total Records", "Processed Records"
   ],
   rows: [{
@@ -101,13 +100,13 @@ function UploadedSheets(page) {
   const [sortField, setSortField] = useState(null);
   const [sortOrder, setSortOrder] = useState(null);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [downloaded, setDownloaded] = useState(false);
   const navigate = useNavigate();
   const { pinnedObject } = usePinnedData();
   const docFilterState = {};
   const [modalOpen, setModalOpen] = useState(false);
   const [downloadFileOpen, setDownloadFileOpen] = useState(false);
   const [currentState, setCurrentState] = useState("All Uploaded Sheets");
+  const [appliedSort, setAppliedSort] = useState(null);
   const [pinStates, setPinStates] = useState({
     "All Uploaded Sheets": false,
     "Recently Viewed": false,
@@ -123,14 +122,15 @@ function UploadedSheets(page) {
   const fetchSheets = async ({ sortField, sortOrder, otherParams } = {}) => {
     try {
       const queryParams = new URLSearchParams({
-        sortField: sortField || "",
-        sortOrder: sortOrder || "",
         ...otherParams, // Include any additional dynamic params here
       });
 
+      sortField && sortOrder && queryParams.append("sortField", sortField);
+      sortField && sortOrder && queryParams.append("sortOrder", sortOrder);
+
       const url = `${BaseURL}/api/v1/sheets/get-upload-sheets?${queryParams}`;
       const response = await axios.get(url, Authorization_header());
-      setUpoadedSheets(response?.data?.data || []);
+      setUpoadedSheets(response?.data?.data?.list || []);
     } catch (error) {
       console.error("Error fetching sheets:", error);
     }
@@ -522,8 +522,6 @@ function UploadedSheets(page) {
     currentPage * itemsPerPage
   );
 
-
-
   const placeholderRow = {};
   while (currentData?.length < itemsPerPage) {
     currentData.push(placeholderRow);
@@ -540,8 +538,6 @@ function UploadedSheets(page) {
     }
     return count;
   };
-
-
 
   const handleSearch = (input) => {
     setSearch(input);
