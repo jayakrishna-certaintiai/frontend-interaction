@@ -107,8 +107,6 @@ const theme = createTheme({
 });
 const documentType = ["SOW", "Technical Documents", "Project Status Reports", "JIRA Dumps", "Minutes of Meetings (MOMs)"];
 async function downloadDocument(documentName) {
-  console.log("APIdocumentName", documentName);
-
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
@@ -251,14 +249,10 @@ function Documents(page) {
   useEffect(() => {
     if (Object.keys(page).length === 0) {
       getDocumentsSortParams({ sortField, sortOrder });
-      console.log("getDocumentsSortParams", sortField);
-
       const options = {
         sortField,
         sortOrder,
       };
-      console.log("options", options);
-
       fetchDocuments(options);
     }
   }, [sortField, sortOrder, page]);
@@ -342,11 +336,9 @@ function Documents(page) {
       ),
       renderCell: (params) => {
         const handleDownloadClick = async (documentName) => {
-          console.log("documentName", documentName);
           setDownloaded(true);
           await downloadDocument(documentName);
         };
-        // console.log("data", documents);
 
         let displayValue = params.value;
         if (fieldName === "qrepotential" && displayValue !== "") {
@@ -391,7 +383,6 @@ function Documents(page) {
             title={displayValue}
           >
             {isSpecialField && (
-              console.log("params.row.blobName", params.row.blobname),
               <Tooltip title={downloaded ? "Downloaded!" : "Download"}>
                 <CloudDownloadOutlinedIcon
                   style={{

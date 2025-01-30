@@ -92,7 +92,6 @@ const InteractionDetailsBody = ({ open, handleClose, interactionId }) => {
         try {
             setLoading(true);
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${interactionId}/interaction`, Authorization_header());
-            // console.log(response?.data?.data);
             setInteractionDetails(response?.data?.data);
         } catch (error) {
             console.error("error :", error);
@@ -103,7 +102,6 @@ const InteractionDetailsBody = ({ open, handleClose, interactionId }) => {
 
     useEffect(() => {
         setInteractionDetail(interactionDetails?.interactionInformation ? interactionDetails?.interactionInformation[0] : {})
-        console.log(interactionDetails?.interactionInformation);
     }, [interactionDetails])
 
     useEffect(() => {

@@ -163,7 +163,6 @@ export const DownloadSampleSheetsModal = ({ open, handleClose }) => {
             link.setAttribute("download", `${fileType}.xlsx`);
             link.click();
             const successMessage = response.headers["x-success-message"] || "Sample sheet downloaded successfully";
-            console.log(response);
             successMessage && toast.success(successMessage);
             handleModalClose();
         } catch (error) {

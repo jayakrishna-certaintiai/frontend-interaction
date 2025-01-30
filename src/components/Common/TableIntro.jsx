@@ -656,8 +656,6 @@ function TableIntro({
                   <GoUpload style={styleConstants.iconStyle} />
                 )}{" "}{btnNameX}</Button>} </>)}
 
-                {console.log("page", page)}
-
               <Tooltip
                 title={
                   page === "company" ? "Create Account" :

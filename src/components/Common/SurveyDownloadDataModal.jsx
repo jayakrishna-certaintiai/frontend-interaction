@@ -55,8 +55,7 @@ const SurveyDownloadDataModal = ({ projects, handleSelectSurvey, handleSelectAll
     const [rowsPerPage, setRowsPerPage] = useState(5);
     const [loading, setLoading] = useState(false);
     const [newfilteredSurvey, setNewfilteredSurvey] = useState([]);
-    console.log("filteredSurvey", filteredSurvey);
-    console.log("newfilteredSurvey", newfilteredSurvey);
+  
 
 
     useEffect(() => {
