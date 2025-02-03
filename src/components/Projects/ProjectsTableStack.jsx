@@ -217,7 +217,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   const formatFiscalYear = (fiscalYear) => {
     const currentYear = fiscalYear;
     const previousYear = currentYear - 1;
-    return `${previousYear}-${currentYear.toString().slice(-2)}`;
+    return `${previousYear}-${currentYear?.toString()?.slice(-2)}`;
   };
 
   function formatCurrency(amount, locale, currency) {
@@ -237,32 +237,32 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   };
   useEffect(() => {
     if (Array.isArray(projects)) {
-      const mappedRows = projects.map((row) => {
+      const mappedRows = projects?.map((row) => {
         const mappedRow = {};
-        Object.keys(fieldNameMapping).forEach((field) => {
+        Object.keys(fieldNameMapping)?.forEach((field) => {
           const mappedField = fieldNameMapping[field];
           if (mappedField === "fiscalYear") {
             mappedRow[field] = formatFiscalYear(row[mappedField]);
           }
-          else if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"].includes(mappedField)) {
+          else if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"]?.includes(mappedField)) {
             mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
           }
-          else if (["surveySentDate", "reminderSentDate", "surveyResponseDate"].includes(mappedField)) {
+          else if (["surveySentDate", "reminderSentDate", "surveyResponseDate"]?.includes(mappedField)) {
             const rawDate = row[mappedField];
             mappedRow[field] = rawDate
-              ? rawDate.split("T")[0]
+              ? rawDate?.split("T")[0]
               : "";
           }
-          else if (["s_last_updated_timestamp"].includes(mappedField)) {
+          else if (["s_last_updated_timestamp"]?.includes(mappedField)) {
             const rawDate = row[mappedField];
             mappedRow[field] = rawDate
-              ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
+              ? rawDate?.replaceAll("Z", "").replaceAll("T", " ")
               : "";
           } else {
             mappedRow[field] = row[mappedField] || "";
           }
         });
-        mappedRow.id = row.projectId || `generated-id-${Math.random()}`;
+        mappedRow.id = row.projectId || `generated-id-${Math?.random()}`;
         return mappedRow;
       });
 
