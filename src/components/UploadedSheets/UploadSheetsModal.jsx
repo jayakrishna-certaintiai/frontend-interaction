@@ -184,7 +184,7 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
             formData.append("projects", file);
             toast.loading("Uploading projects sheet...");
         } else if (fileType.toLowerCase() === "employee") {
-            formData.append("employeea", file);
+            formData.append("employees", file);
             toast.loading("Uploading employee sheet...");
         } else if (fileType.toLowerCase() === "wages") {
             formData.append("payroll", file);
