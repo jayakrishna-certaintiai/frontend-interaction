@@ -37,7 +37,7 @@ const styles = {
         backgroundColor: "#ffdcbf",
         borderRadius: "20px",
         height: "35px",
-        width: "50%",
+        width: "100%",
         border: "none",
         cursor: "pointer",
         marginLeft: "-0.5%",
@@ -52,9 +52,12 @@ const validationSchema = yup.object({
         .string("Enter your email")
         .email("Enter a valid email")
         .required("Email is required"),
-    phoneNumber: yup
-        .string("Enter your phone number")
-        .required("Phone number is required")
+    // phoneNumber: yup
+    //     .string("Enter your phone number")
+    //     .required("Phone number is required"),
+    helpRequest: yup
+        .string("Enter your query number")
+        .required("Query is required")
 });
 
 const ContactSupports = () => {
@@ -67,7 +70,7 @@ const ContactSupports = () => {
             phoneNumber: "",
             helpRequest: "",
         },
-        // validationSchema: validationSchema,
+        validationSchema: validationSchema,
         onSubmit: (values) => {
             handleFormSubmit(values);
         },
@@ -80,7 +83,6 @@ const ContactSupports = () => {
                 phone: values.phoneNumber,
                 content: values.helpRequest,
             });
-
             const msgId = response?.data?.data?.messageId;
             const msg = response?.data?.message;
 
@@ -114,7 +116,7 @@ const ContactSupports = () => {
                     <FormControl fullWidth>
                         <InputBase
                             type="text"
-                            sx={{ pl: "10px" }}
+                            sx={{ pl: "10px", width: "300px" }}
                             placeholder="Enter email address"
                             name="Email"
                             value={formik.values.Email}
@@ -165,7 +167,8 @@ const ContactSupports = () => {
                             onChange={formik.handleChange}
                         />
                         {formik.touched.helpRequest && formik.errors.helpRequest ? (
-                            <p style={styles.error}>{formik.errors.helpRequest}</p>
+                            <p style={{ ...styles.error, position: 'absolute', top: '100%', left: '10px', marginTop: '1px' }}>
+                                {formik.errors.helpRequest}</p>
                         ) : null}
                     </FormControl>
                 </div>
