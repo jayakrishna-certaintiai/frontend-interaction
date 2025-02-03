@@ -186,8 +186,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const [surveyData, setSurveyData] = useState([]);
     UpdatePurposeRef.current = "Surveys"
 
-    console.log("caseSurveysList", caseSurveysList);
-
     const getSurveySortParams = ({ sortField, sortOrder }) => {
         switch (sortField) {
             case "Project Name":
@@ -417,7 +415,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         fetchSurveyList();
         // fetchAddedCaseProjects();
     }, [detailedCase?.caseId]);
-    console.log("fetchSurveyList", fetchSurveyList);
 
     useEffect(() => {
         setSpocUpdateList([...unsentSurveyList, ...caseSurveysList]);

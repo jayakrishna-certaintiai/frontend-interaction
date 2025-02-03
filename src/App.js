@@ -28,6 +28,7 @@ import Survey from "./pages/survey/Survey";
 import Interaction from "./pages/interaction/Interaction";
 import AuthCallback from "./components/Common/AuthCallback";
 import ProjectsTeam from "./pages/projects-team/ProjectsTeam";
+import UploadedSheets from "./pages/Uploaded Sheets/UploadedSheets";
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -95,6 +96,11 @@ function App() {
     {
       path: "projects-team",
       element: <ProjectsTeam />,
+      isAuth: useHasAccessToFeature("F018", "P000000003"),
+    },
+    {
+      path: "uploaded-sheets",
+      element: <UploadedSheets />,
       isAuth: useHasAccessToFeature("F018", "P000000003"),
     },
     {
