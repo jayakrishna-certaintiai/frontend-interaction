@@ -67,7 +67,7 @@ const ContactSupports = () => {
             phoneNumber: "",
             helpRequest: "",
         },
-        validationSchema: validationSchema,
+        // validationSchema: validationSchema,
         onSubmit: (values) => {
             handleFormSubmit(values);
         },
@@ -86,6 +86,7 @@ const ContactSupports = () => {
 
             if (msgId === 1) {
                 setError(null);
+                console.log('Navigating to Thank You page');
                 navigate('/thank-you');
             } else {
                 setError(msg);

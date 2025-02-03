@@ -28,6 +28,7 @@ import Survey from "./pages/survey/Survey";
 import Interaction from "./pages/interaction/Interaction";
 import AuthCallback from "./components/Common/AuthCallback";
 import ProjectsTeam from "./pages/projects-team/ProjectsTeam";
+import ThankYouPage from "./pages/login/ThankYouPage";
 
 function App() {
   const { authState, setAuthState } = useAuthContext();
@@ -141,6 +142,7 @@ function App() {
         <Route path="forgot-password" element={<Login page={"forgotPass"} />} />
         <Route path="contact-support" element={<Login page={"contactsupport"} />} />
       </Route>
+      <Route path="/thank-you" element={<ThankYouPage />} />
       <Route path="/auth/callback" element={<AuthCallback />} /> {/* Add the AuthCallback route */}
       <Route path="/" element={<Wrapper />}>
         <Route index element={<Home />}></Route>
