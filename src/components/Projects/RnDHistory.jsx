@@ -86,9 +86,7 @@ function RnDHistory({
   };
 
   const handleSelectSequence = (id) => {
-    console.log("Clicked row ID:", id);  // This should log the ID of the row you clicked
     const selectedRow = rows.find(row => row.id === id);
-    console.log("Selected row:", selectedRow);
   };
 
 
@@ -112,11 +110,6 @@ function RnDHistory({
 
   const [rows, setRows] = useState(mappedRows);  // Use the updated rows without indices
 
-  console.log("rows", mappedRows);
-  // console.log("mapped", mappedRows);
-
-  // console.log("rows", mappedRows[3]?.sequence);
-
   const sortRows = (rows) => {
     if (!Array.isArray(rows) || !sortField || !sortOrder) return rows || [];
     return [...rows].sort((a, b) => {
@@ -134,14 +127,11 @@ function RnDHistory({
   }, [sortField, sortOrder]);
 
   const getDynamicIndex = (row) => {
-    // const index = Math.floor(Math.random() * rows.length);
     const index = row.id;
-    // console.log("Generated index:", index);
     return index;
   };
 
   const dynamicIndex = rows.length > 0 ? getDynamicIndex() : 0;
-  console.log("dynamicIndex:", dynamicIndex);
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName]; return {
@@ -171,7 +161,6 @@ function RnDHistory({
           ? Number(params.value).toFixed(2)
           : params.value;
         const rowIndex = rows.findIndex(row => row.id === params.row.id);
-        console.log(";;;;", params.row.id);
 
         if (col === "Contents") {
           return (
@@ -217,7 +206,6 @@ function RnDHistory({
       }
     };
   });
-  console.log("rows[dynamicIndex]?.id", rows[dynamicIndex]?.id);
 
   return (
     <>
