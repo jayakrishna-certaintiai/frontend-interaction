@@ -122,7 +122,7 @@ const styles = {
     fontWeight: 500,
     color: "#FD5707",
     cursor: "pointer",
-    marginTop: "-7%",
+    marginTop: "-1.5%",
     marginLeft: "-55%",
     fontFamily: "Poppins, sans-serif",
   },
@@ -132,8 +132,8 @@ const styles = {
     fontWeight: 500,
     color: "#00A398",
     cursor: "pointer",
-    marginTop: "-7%",
-    marginLeft: "58%",
+    marginTop: "-4.9%",
+    marginLeft: "50%",
     fontFamily: "Poppins, sans-serif",
   },
   signInButton: {
@@ -776,7 +776,7 @@ function SignIn({ setIsLoginView }) {
             </div> */}
 
             {/* Microsoft Login Button */}
-            <div
+            {/* <div
               className="form-btn"
               style={{
                 ...styles.formBtn,
@@ -813,7 +813,7 @@ function SignIn({ setIsLoginView }) {
                 />
                 Continue with Microsoft
               </button>
-            </div>
+            </div> */}
 
             {/* <div
               className="form-btn"

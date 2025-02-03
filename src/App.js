@@ -139,6 +139,7 @@ function App() {
       <Route path="/login" element={<LoginLayout />}>
         <Route index element={<Login page={"signIn"} />} />
         <Route path="forgot-password" element={<Login page={"forgotPass"} />} />
+        <Route path="contact-support" element={<Login page={"contactsupport"} />} />
       </Route>
       <Route path="/auth/callback" element={<AuthCallback />} /> {/* Add the AuthCallback route */}
       <Route path="/" element={<Wrapper />}>
