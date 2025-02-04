@@ -399,7 +399,7 @@ function UploadedSheets(page) {
 
   const handleRowClick = (params) => {
     if (params.field === "accountname") {
-      handleCompanyClick(params.row.companyid);
+      handleCompanyClick(params.row.accountid);
     } else if (params.field === "projectid" || params.field === "projectname") {
       handleProjectsClick(params.row.projectid);
     }
