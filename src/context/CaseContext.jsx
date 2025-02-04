@@ -152,27 +152,24 @@ export const CaseContextProvider = ({ children }) => {
   }
 
   const fetchAllCases = async () => {
+    // Ensure API call is made only when URL endpoint is "/cases"
+    if (window.location.pathname !== "/cases") return;
+  
     const queryParams = new URLSearchParams();
     try {
-      // if (caseFilterOptions?.client || caseFilterState?.companyId?.length > 0) {
-      //   queryParams.append("companyIds", JSON.stringify(caseFilterOptions?.client || caseFilterState?.companyId));
-      // }
-      // if (caseFilterOptions?.countryName) {
-      //   queryParams.append("countryName", caseFilterOptions?.countryName);
-      // }
       if (Array.isArray(caseFilterOptions?.companyId) && caseFilterOptions.companyId?.length > 0) {
         queryParams.append("companyIds", JSON.stringify(caseFilterOptions.companyId));
       }
       if (caseFilterOptions?.countryName && caseFilterOptions.countryName?.length > 0)
         queryParams.append("countryName", JSON.stringify(caseFilterOptions.countryName));
-
+  
       if (caseFilterOptions?.caseOwners && caseFilterOptions.caseOwners?.length > 0)
         queryParams.append("caseOwners", JSON.stringify(caseFilterOptions.caseOwners));
-
+  
       if (sortParams?.sortField && sortParams?.sortOrder) {
         queryParams.append("sortField", sortParams?.sortField);
       }
-      if (sortParams?.sortOrder && sortParams?.sortOrder) {
+      if (sortParams?.sortOrder) {
         queryParams.append("sortOrder", sortParams?.sortOrder);
       }
       const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
@@ -204,14 +201,14 @@ export const CaseContextProvider = ({ children }) => {
         logout();
       }
       setLoading(false);
-      // toast.error("Error fetching cases");
       console.error("Error in fetching cases: ", error);
     }
-  }
+  };
 
   const getAllCases = async (options = {}) => {
     setCaseFilterOptions(options);
     try {
+      if (window.location.pathname !== "/cases") return;
       // Build query string from params
       const queryParams = new URLSearchParams();
       if (options.companyId && options.companyId?.length > 0)
@@ -294,6 +291,7 @@ export const CaseContextProvider = ({ children }) => {
     setIsCaseFilterApplied(Boolean(queryString));
 
     try {
+      if (window.location.pathname !== "/cases") return;
       const response = await axios.get(url, Authorization_header());
       setCase(response?.data?.data?.list);
       setLoading(false);

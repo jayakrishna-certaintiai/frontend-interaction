@@ -119,6 +119,9 @@ export const ClientProvider = ({ children }) => {
   }
 
   const getClientData = async () => {
+    // Ensure API call is made only when URL endpoint is "/accounts"
+    if (window.location.pathname !== "/accounts") return;
+  
     const queryParams = new URLSearchParams();
     if (clientFilterOptions?.companyId) queryParams.append("companyIds", JSON.stringify(clientFilterOptions?.companyId));
     if (clientFilterOptions.sendInteractions != null) queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
@@ -134,14 +137,15 @@ export const ClientProvider = ({ children }) => {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
     }
-
+  
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
       "userid"
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
+      if (window.location.pathname !== "/accounts") return;
       const response = await axios.get(url, Authorization_header());
-
+  
       setClientData(response?.data?.data?.list);
       setClientFilterFields(response?.data?.data?.appliedFilter);
       setClientSortFields(response?.data?.data?.appliedSort)
@@ -156,7 +160,7 @@ export const ClientProvider = ({ children }) => {
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   const fetchClientData = async (options = {}) => {
     setClientFilterOptions(options);
@@ -192,6 +196,7 @@ export const ClientProvider = ({ children }) => {
       "userid"
     )}/get-company-list${queryString ? `?${queryString}` : ""}`;
     try {
+      if (window.location.pathname !== "/accounts") return;
       const response = await axios.get(url, Authorization_header());
 
       setClientData(response?.data?.data?.list);

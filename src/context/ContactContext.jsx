@@ -98,6 +98,7 @@ export const ContactProvider = ({ children }) => {
     )}/1/get-contacts?${finalQueryString}`;
 
     try {
+      if (window.location.pathname !== "/employees") return;
       const response = await axios.get(url, Authorization_header());
       setContactData(response?.data?.data?.list);
       setContactFilterFields(response?.data?.data?.appliedFilter);
@@ -164,6 +165,7 @@ export const ContactProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts?${finalQueryString}`;
 
     try {
+      if (window.location.pathname !== "/employees") return;
       const response = await axios.get(url, Authorization_header());
       setContactData(response?.data?.data?.list);
       setContactFilterFields(response?.data?.data?.appliedFilter);

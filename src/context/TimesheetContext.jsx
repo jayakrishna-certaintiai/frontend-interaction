@@ -163,6 +163,7 @@ export const TimesheetProvider = ({ children }) => {
     setIsTimesheetFilterApplied(!!queryString);
 
     try {
+      if (window.location.pathname !== "/timesheets") return;
       const response = await axios.get(url, Authorization_header());
       setTimesheets(response?.data?.data?.list);
       setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
@@ -239,6 +240,7 @@ export const TimesheetProvider = ({ children }) => {
     setIsTimesheetFilterApplied(queryString);
 
     try {
+      if (window.location.pathname !== "/timesheets") return;
       const response = await axios.get(url, Authorization_header());
       setTimesheets(response?.data?.data?.list);
       setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
