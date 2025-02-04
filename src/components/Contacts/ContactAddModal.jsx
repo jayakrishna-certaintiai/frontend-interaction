@@ -16,7 +16,7 @@ import useFormValidation from '../../hooks/useFormValidations';
 import DocumentTypeSelect from '../Documents/ModalComponents/DocumentSelect';
 
 const styles = {
-    flexBoxItem: { display: "flex", justifyContent: "space-between", px: 2 }, 
+    flexBoxItem: { display: "flex", justifyContent: "space-between", px: 2 },
     label: { color: "#404040", fontSize: "14px", fontWeight: 600, mb: "5px" },
     inputBase: { borderRadius: "20px", height: "40px", border: "1px solid #E4E4E4", pl: 1, width: "200px" },
     iconStyle: { fontSize: "17px", color: "#00A398" },
@@ -62,7 +62,7 @@ const validateFileType = (file) => {
 
 const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     const { fetchClientList, clientList } = useContext(FilterListContext);
-    const [formData, setFormData] = useState({client: '',file: null,});
+    const [formData, setFormData] = useState({ client: '', file: null, });
     const [doc, setDoc] = useState("");
     const [docTypeError, setDocTypeError] = useState("");
     const docType = ["Employees", "Wages"];
@@ -73,7 +73,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
     const validationRules = useMemo(() => ({
         client: {
             required: type === 'upload',
-            message: 'Please select a client.',
+            message: 'Please select a account.',
         },
         file: {
             required: true,
@@ -132,7 +132,7 @@ const ContactAddModal = ({ open, handleClose, handleSubmit, type, data }) => {
                             displayEmpty
                             disabled={type === "reupload"}
                         >
-                            <MenuItem value="" disabled>Please select a client</MenuItem>
+                            <MenuItem value="" disabled>Please select a account</MenuItem>
                             {type === "upload" && clientList?.map(client => (
                                 <MenuItem value={client?.companyId} key={client?.companyId}>
                                     {client?.companyName}

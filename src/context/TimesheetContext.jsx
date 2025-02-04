@@ -74,7 +74,9 @@ export const TimesheetProvider = ({ children }) => {
   }
 
   useEffect(() => {
-    getTimeSheets();
+    if (sortParams?.sortField && sortParams?.sortOrder) {
+      getTimeSheets();
+    }
   }, [sortParams])
 
   const triggerTimesheetClearFilters = () => {
@@ -221,7 +223,12 @@ export const TimesheetProvider = ({ children }) => {
     }
     if (currentState === "Recently Viewed")
       queryParams.append("recentlyViewed", true);
-
+    if (options?.sortField != null && options?.sortField) {
+      queryParams.append("sortField", options.sortField)
+    }
+    if (options?.sortOrder != null && options?.sortOrder) {
+      queryParams.append("sortOrder", options.sortOrder)
+    }
     if (sortParams?.sortField && sortParams?.sortOrder) {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
