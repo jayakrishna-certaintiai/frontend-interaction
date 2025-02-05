@@ -29,6 +29,7 @@ const styles = {
   appleSpan: {
     // fontSize: "17px",
     color: "#00A398",
+    padding: 10
   },
   appleIncTypography: {
     display: "flex",
@@ -53,7 +54,7 @@ const styles = {
   buttonGroup: {
     display: "flex",
     alignItems: "center",
-    mt: -4,
+    mt: -2,
     p: 1,
     pb: -5,
   },
@@ -257,7 +258,7 @@ function TimesheetInfoboxHeader({
 
   return (
     <>
-      <Box sx={styles.containerBox} onScroll={handleContainerScroll}>
+      {/* <Box sx={styles.containerBox} onScroll={handleContainerScroll}>
         {data?.map((item, index) => (
           <Box
             ref={(el) => (itemRefs.current[index] = el)}
@@ -267,7 +268,7 @@ function TimesheetInfoboxHeader({
           >
           </Box>
         ))}
-      </Box>
+      </Box> */}
       <Box sx={styles.flexBox}>
         <Box sx={styles.paddingLeftBox}>
           <Typography sx={styles.appleIncTypography}>

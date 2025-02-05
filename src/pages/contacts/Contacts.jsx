@@ -121,8 +121,6 @@ function Contacts(page = "Employees", documentType = "") {
     "All Employees": false,
     "Recently Viewed": false,
   });
-  console.log("filteredRows", filteredRows);
-
   const fieldNameMapping = {
     employeeid: "employeeId",
     contactid: "contactId",
@@ -188,8 +186,6 @@ function Contacts(page = "Employees", documentType = "") {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = sortFieldUiMapping[fieldName];
     if (sortField === mappedField) {
-      console.log("sortOrder", sortOrder);
-      console.log("sortField", sortField);
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
@@ -287,7 +283,7 @@ function Contacts(page = "Employees", documentType = "") {
     return {
       field: fieldName,
       headerName: col,
-      width: 270,
+      flex: 1,
       sortable: false,
       headerAlign: 'center',
       renderHeader: () => (
@@ -358,7 +354,6 @@ function Contacts(page = "Employees", documentType = "") {
     }
   }
   const handleProjectClick = (id) => {
-    console.log("id,id", id);
     (async () => {
       await postRecentlyViewed(id, "employee");
       navigate(`/employees/info?contactId=${encodeURIComponent(id)}`);
@@ -371,8 +366,6 @@ function Contacts(page = "Employees", documentType = "") {
     })();
   };
   const handleRowClick = (params) => {
-    console.log("params", params);
-
     if (params.field === "employeeid") {
       handleProjectClick(params.row.contactid);
     }
@@ -999,13 +992,6 @@ function Contacts(page = "Employees", documentType = "") {
                   )}
                 </TableContainer>
               )}
-              {/* <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-                minRows={20}
-              /> */}
             </Box>
           </Paper>
         )}

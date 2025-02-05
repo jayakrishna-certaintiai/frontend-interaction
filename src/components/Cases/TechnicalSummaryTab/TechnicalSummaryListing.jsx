@@ -88,7 +88,6 @@ const TechnicalSummaryListing = ({ onApplyFilters, page, documentType = "", hand
 
     const UpdatePurposeRef = useRef();
     UpdatePurposeRef.current = "Summary"
-    console.log("caseSummaryData", caseSummaryData);
 
     const handleOpen = () => {
         setShowUpdateSpocModal(true);
