@@ -7,7 +7,7 @@ const ThankYouPage = () => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100vh' }}>
             <EmojiEmotionsIcon style={{ fontSize: '80px', color: '#00A398' }} />
-            <h1 style={{ marginTop: '20px', fontSize: '2rem', color: '#00A398' }}>Thank You!</h1>
+            <h1 style={{ marginTop: '1.5em', fontSize: '2rem', color: '#00A398' }}>Thank You!</h1>
             <p style={{ fontSize: '1.2rem', color: '#777', marginTop: '1em' }}>
                 Your request has been successfully submitted. We will get back to you shortly.
             </p>
@@ -15,9 +15,9 @@ const ThankYouPage = () => {
                 <Button
                     variant="contained"
                     color="primary"
-                    style={{ marginTop: '3em', backgroundColor: "#FD5707" }}
+                    style={{ marginTop: '2.5em', backgroundColor: "#FD5707" }}
                 >
-                    Go Back
+                    <b>Go Back</b>
                 </Button>
             </Link>
 
