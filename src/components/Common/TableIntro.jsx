@@ -612,10 +612,10 @@ function TableIntro({
         >
           {!(page === "workbench" || page === "alerts") && createPermission && (
             <>
-              {(page === "projectTeam") && (
+              {(page === "projectTeam" || page === "upload-sheet") && (
                 <>
                   {<Tooltip
-                    title={page === "projectTeam" ? "Download Sample Sheet" : "Perform action"}> <Button variant="contained" sx={{
+                    title={page === "projectTeam" || page === "upload-sheet" ? "Download Sample Sheet" : "Perform action"}> <Button variant="contained" sx={{
                       ...styleConstants.downloadButtonStyle,
                       minWidth: 42,
                       padding: "4px 8px",
@@ -665,7 +665,8 @@ function TableIntro({
                           page === "timesheet" ? "Upload Timesheet" :
                             page === "document" ? "Upload Document" :
                               page === "projectTeam" ? "Upload Team Members" :
-                                "Perform action"
+                                page === "upload-sheet" ? "Upload Sheets" :
+                                  "Perform action"
                 }
               >
                 <Button
@@ -687,7 +688,7 @@ function TableIntro({
                     page === "case") && (
                       <Add style={styleConstants.addIconStyle} />
                     )}{" "}
-                  {(page === "timesheet" || page === "document" || page === "projectTeam") && (
+                  {(page === "timesheet" || page === "document" || page === "projectTeam" || page === "upload-sheet") && (
                     <FileUpload style={styleConstants.iconStyle} />
                   )}{" "}
                   {/* {btnName} */}

@@ -7,7 +7,7 @@ const cellStyle = {
   whiteSpace: "nowrap",
   borderRight: "1px solid #ddd",
   textAlign: "left",
-  py: 1,
+  py: 1.5,
   fontSize: "12px",
 };
 
@@ -29,8 +29,10 @@ function ContactsProjectsTableBody({ filledRows }) {
       <TableBody>
         {rows?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
-            <ProjectTableCell id={row?.projectId} name={row?.projectName} />
+            {/* <ProjectTableCell id={row?.projectId} name={row?.projectCode} />
+            <ProjectTableCell id={row?.projectId} name={row?.projectName} /> */}
+            <TableCell sx={cellStyle}>{row?.projectCode || ""}</TableCell>
+            <TableCell sx={cellStyle}>{row?.projectName || ""}</TableCell>
             {/* <TableCell sx={cellStyle}>{row?.projectCode || ""}</TableCell> */}
             <TableCell sx={cellStyle}>{row?.projectRole || ""}</TableCell>
             <TableCell sx={cellStyle}>{row?.employeeTitle || ""}</TableCell>
