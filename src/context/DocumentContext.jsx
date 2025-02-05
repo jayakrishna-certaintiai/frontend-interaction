@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { options } from "marked";
 
+let sessionExpiredToastShown = false;
 
 export const DocumentContext = createContext();
 
@@ -32,6 +33,20 @@ export const DocumentProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
   );
+
+  
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 10000); // Adjust delay as needed
+    }
+  };
 
   const triggerClearFilters = () => {
     setClearFilterTrigger(!clearFilterTrigger);
@@ -143,6 +158,7 @@ export const DocumentProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}`;
 
     try {
+      if (window.location.pathname !== "/documents") return;
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
       setDocuments(response?.data?.data?.list);
@@ -152,7 +168,8 @@ export const DocumentProvider = ({ children }) => {
     } catch (error) {
       toast.dismiss()
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
         return;
       }
@@ -230,6 +247,7 @@ export const DocumentProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}`;
 
     try {
+      if (window.location.pathname !== "/documents") return;
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
       setDocuments(response?.data?.data?.list);
@@ -239,7 +257,8 @@ export const DocumentProvider = ({ children }) => {
     } catch (error) {
       toast.dismiss()
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
         return;
       }

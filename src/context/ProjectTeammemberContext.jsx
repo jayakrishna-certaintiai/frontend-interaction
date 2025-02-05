@@ -104,6 +104,7 @@ export const ProjectTeamProvider = ({ children }) => {
         setTriggerClear(false);
         setLoading(true);
         try {
+        if (window.location.pathname !== "/projects-team") return;
             const queryParams = new URLSearchParams();
             if (filter?.teamMembers && filter?.teamMembers?.length) queryParams.append("teamMembers", JSON.stringify(filter?.teamMembers));
             if (filter?.employeeIds && filter?.employeeIds?.length) queryParams.append("employeeIds", JSON.stringify(filter?.employeeIds));

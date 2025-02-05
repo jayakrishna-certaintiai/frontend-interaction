@@ -8,6 +8,8 @@ import toast from "react-hot-toast";
 import { intersection, isArray } from "lodash";
 import { useLocation } from "react-router-dom";
 
+let sessionExpiredToastShown = false;
+
 export const ProjectContext = createContext();
 
 export const ProjectProvider = ({ children }) => {
@@ -58,6 +60,7 @@ export const ProjectProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
   );
+
   // const [projectId, setProjectId] = useState("");
 
   // const location = useLocation();
@@ -108,6 +111,20 @@ export const ProjectProvider = ({ children }) => {
   //     sortOrder
   //   })
   // }
+
+
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 10000); // Adjust delay as needed
+    }
+  };
 
 
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
@@ -395,6 +412,7 @@ export const ProjectProvider = ({ children }) => {
     )}/projects${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
+      if (window.location.pathname !== "/projects") return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
@@ -406,7 +424,8 @@ export const ProjectProvider = ({ children }) => {
     } catch (error) {
       setLoading(false);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -556,6 +575,7 @@ export const ProjectProvider = ({ children }) => {
     setIsProjectFilterApplied(queryString);
 
     try {
+      if (window.location.pathname !== "/projects") return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectId(response?.data?.data?.list);
@@ -570,7 +590,8 @@ export const ProjectProvider = ({ children }) => {
         error?.response?.data?.logout === true ||
         error?.response?.data?.message === "session timed out"
       ) {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -591,6 +612,7 @@ export const ProjectProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/projects/get-project-field-options${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
+      if (window.location.pathname !== "/projects") return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data);
    
@@ -604,7 +626,8 @@ export const ProjectProvider = ({ children }) => {
         error?.response?.data?.logout === true ||
         error?.response?.data?.message === "session timed out"
       ) {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -675,6 +698,7 @@ export const ProjectProvider = ({ children }) => {
     setIsProjectFilterApplied(queryString);
 
     try {
+      if (window.location.pathname !== "/projects") return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
@@ -689,7 +713,8 @@ export const ProjectProvider = ({ children }) => {
         error?.response?.data?.logout === true ||
         error?.response?.data?.message === "session timed out"
       ) {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -756,6 +781,7 @@ export const ProjectProvider = ({ children }) => {
     )}/a0ds/get-projects?caseId=${detailedCase.caseId}${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
+      if (window.location.pathname !== "/projects") return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
@@ -767,7 +793,8 @@ export const ProjectProvider = ({ children }) => {
     } catch (error) {
       setLoading(false);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -833,6 +860,7 @@ export const ProjectProvider = ({ children }) => {
 
     // Perform the request
     try {
+      if (window.location.pathname !== "/projects") return;
       const response = await axios.get(url, Authorization_header());
 
       // Update the state with response data
@@ -849,7 +877,8 @@ export const ProjectProvider = ({ children }) => {
       setLoading(false);
       // Handle session expiration and other errors
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);

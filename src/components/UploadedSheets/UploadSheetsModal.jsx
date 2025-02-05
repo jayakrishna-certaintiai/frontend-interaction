@@ -359,4 +359,4 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
     )
 }
 
-export default UploadSheetsModal
+export default UploadSheetsModal;
