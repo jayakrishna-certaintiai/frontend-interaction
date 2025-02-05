@@ -107,8 +107,6 @@ const theme = createTheme({
 });
 const documentType = ["SOW", "Technical Documents", "Project Status Reports", "JIRA Dumps", "Minutes of Meetings (MOMs)"];
 async function downloadDocument(documentName) {
-  console.log("APIdocumentName", documentName);
-
   function getAccessToken() {
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
@@ -219,8 +217,8 @@ function Documents(page) {
       setFilteredRows([]);
     }
   }, [documents, search]);
-  const mappedRows = Array.isArray(documents)
-    ? documents.map((row) => {
+  const mappedRows = Array.isArray(filteredRows)
+    ? filteredRows.map((row) => {
       const mappedRow = {};
       Object.keys(fieldNameMapping).forEach((field) => {
         const mappedField = fieldNameMapping[field];
@@ -235,8 +233,6 @@ function Documents(page) {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
     if (sortField === mappedField) {
-      console.log("sortOrder", sortOrder);
-      console.log("sortField", sortField);
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
@@ -251,18 +247,12 @@ function Documents(page) {
     }
   };
   useEffect(() => {
-    console.log("page", page);
-
     if (Object.keys(page).length === 0) {
       getDocumentsSortParams({ sortField, sortOrder });
-      console.log("getDocumentsSortParams", sortField);
-
       const options = {
         sortField,
         sortOrder,
       };
-      console.log("options", options);
-
       fetchDocuments(options);
     }
   }, [sortField, sortOrder, page]);
@@ -314,25 +304,6 @@ function Documents(page) {
       </Box>
     );
   };
-  const sortRows = (rows) => {
-    if (!sortField || !sortOrder) return rows;
-    return [...rows].sort((a, b) => {
-      const fieldA = a[sortField];
-      const fieldB = b[sortField];
-      if (fieldA < fieldB) {
-        return sortOrder === "asc" ? -1 : 1;
-      }
-      if (fieldA > fieldB) {
-        return sortOrder === "asc" ? 1 : -1;
-      }
-      return 0;
-    });
-  };
-
-  useEffect(() => {
-    const sortedRows = sortRows(rows);
-    setRows(sortedRows);
-  }, [sortField, sortOrder]);
 
   const columns = tableData.columns.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
@@ -365,11 +336,9 @@ function Documents(page) {
       ),
       renderCell: (params) => {
         const handleDownloadClick = async (documentName) => {
-          console.log("documentName", documentName);
           setDownloaded(true);
           await downloadDocument(documentName);
         };
-        // console.log("data", documents);
 
         let displayValue = params.value;
         if (fieldName === "qrepotential" && displayValue !== "") {
@@ -414,7 +383,6 @@ function Documents(page) {
             title={displayValue}
           >
             {isSpecialField && (
-              console.log("params.row.blobName", params.row.blobname),
               <Tooltip title={downloaded ? "Downloaded!" : "Download"}>
                 <CloudDownloadOutlinedIcon
                   style={{
@@ -523,7 +491,6 @@ function Documents(page) {
       </Box>
     );
   };
-  const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";

@@ -101,7 +101,6 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
             link.download = "TeamMembersSheet.xlsx";
             link.click();
             const successMessage = response.headers['x-success-message'] || "";
-            console.log(response);
             successMessage && toast.success(successMessage);
         } catch (error) {
             console.error("Error downloading the file:", error);
@@ -134,6 +133,7 @@ function ProjectsTeamTableStack({ page, latestUpdateTime, }) {
             console.error(error);
         }
     };
+    
     const totalPages = Math.ceil(filteredRows?.length / itemsPerPage);
 
     const handleChangePage = (newPage) => {

@@ -111,25 +111,32 @@ const CaseSurveyDownload = ({ open, usedfor, handleClose, updatePurpose, project
     }
     const handleDownload = async () => {
         let isValid = true;
+
+        // Validate selectedDocumentType
         if (!selectedDocumentType || selectedDocumentType?.length === 0) {
             setDocTypeError("Please select document format!");
             isValid = false;
         } else {
             setDocTypeError("");
         }
-        if (selectedSurvey?.length === 0) {
+
+        // Validate selectedSurvey
+        if (!selectedSurvey || selectedSurvey?.length === 0) {
             setSurveyError("Please select at least one Survey to download.");
             isValid = false;
         } else {
             setSurveyError("");
         }
+
         if (!isValid) return;
+
         try {
             const token = localStorage.getItem("tokens");
             const token_obj = JSON.parse(token);
             const currentDocumentType = selectedDocumentType;
+
             const response = await axios.get(
-                `${BaseURL}/api/v1/projects/download-surveys-report`,
+                `${BaseURL}/api/v1/case/download-survey`,
                 {
                     headers: {
                         Authorization: `Bearer ${token_obj?.accessToken}`,
@@ -138,23 +145,35 @@ const CaseSurveyDownload = ({ open, usedfor, handleClose, updatePurpose, project
                         surveyIds: JSON.stringify(selectedSurvey),
                         format: currentDocumentType,
                     },
-                    responseType: "blob",
+                    responseType: "blob", // Ensure the response is received as a Blob
                 }
             );
+
             if (response.data) {
-                const blob = new Blob([response.data], {
-                    type: "application/zip",
-                });
+                // MIME types for pdf and docx
+                const mimeTypeMap = {
+                    pdf: "application/pdf",
+                    docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                };
+                const mimeType = mimeTypeMap[currentDocumentType] || "application/octet-stream";
+
+                const blob = new Blob([response.data], { type: mimeType });
                 const blobUrl = window.URL.createObjectURL(blob);
+
                 const link = document.createElement("a");
                 link.href = blobUrl;
 
+                // Extract file name from Content-Disposition or use a default
                 const contentDisposition = response.headers["content-disposition"];
-                let fileName = "survey-report.zip";
+                let fileName = `survey-report.${currentDocumentType}`;
                 if (contentDisposition) {
-                    fileName = contentDisposition
-                        .split("filename=")[1]?.replace(/"/g, "") || fileName;
+                    fileName =
+                        contentDisposition
+                            .split("filename=")[1]
+                            ?.replace(/"/g, "")
+                            ?.trim() || fileName;
                 }
+
                 link.download = fileName;
                 document.body.appendChild(link);
                 link.click();
@@ -170,6 +189,7 @@ const CaseSurveyDownload = ({ open, usedfor, handleClose, updatePurpose, project
             toast.error(error.response?.data?.message || "Error downloading file.");
         }
     };
+
     const handleDocumentTypeChange = (type) => {
         setSelectedDocumentType(type);
         if (type) {

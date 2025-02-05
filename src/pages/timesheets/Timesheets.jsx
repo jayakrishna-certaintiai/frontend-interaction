@@ -204,8 +204,6 @@ function Timesheets(page = "Timesheets", documentType = "") {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
     if (sortField === mappedField) {
-      console.log("sortOrder", sortOrder);
-      console.log("sortField", sortField);
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
@@ -220,18 +218,13 @@ function Timesheets(page = "Timesheets", documentType = "") {
     }
   };
   useEffect(() => {
-    console.log("page", page);
-
     if (Object.keys(page).length === 0) {
       getTimeSheetsortParams({ sortField, sortOrder });
-      console.log("getTimeSheetsortParams", sortField);
 
       const options = {
         sortField,
         sortOrder,
       };
-      console.log("options", options);
-
       fetchTimesheets(options);
     }
   }, [sortField, sortOrder, page]);

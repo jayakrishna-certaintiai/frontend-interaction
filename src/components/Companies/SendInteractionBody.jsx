@@ -51,7 +51,6 @@ function SendInteractionBody({ filledRows, mappedRows }) {
     const handleToggleChange = (companyId) => async (event) => {
         const newState = event.target.checked;
         setCurrentCompanyId(companyId);
-        console.log("companyId", companyId);
 
         setCurrentToggleState(newState);
         setDialogOpen(true);

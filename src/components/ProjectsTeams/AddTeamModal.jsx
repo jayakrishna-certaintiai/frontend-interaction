@@ -218,7 +218,7 @@ export const AddTeamModal = ({ open, handleClose, type, data }) => {
                             disabled={type === "reupload"}
                         >
                             <MenuItem value="" disabled>
-                                Please select a client
+                                Please select a account
                             </MenuItem>
                             {type === "upload" &&
                                 clientList?.map((client) => (
