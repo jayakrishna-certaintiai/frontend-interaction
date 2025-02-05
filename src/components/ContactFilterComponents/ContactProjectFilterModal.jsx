@@ -145,10 +145,15 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
     }, [])
 
     const getProjectsFilterFields = async () => {
-        const url = `${BaseURL}/api/v1/get-contact-filter-values`;
-        const payload = { headers: Authorization_header().headers, params: { contactId: contactId } };
-        const response = await axios.get(url, payload);
-        setFilterFields(response?.data?.data);
+        try {
+            const url = `${BaseURL}/api/v1/get-contact-filter-values`;
+            const payload = { headers: Authorization_header().headers, params: { contactId: contactId } };
+            const response = await axios.get(url, payload);
+            setFilterFields(response?.data?.data);
+        } catch (err) {
+            console.log(err);
+
+        }
     };
 
     useEffect(() => {
@@ -161,7 +166,7 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
             params.roles = selectedRole;
         } if (selectedEmployeeTitle?.length) {
             params.employeeTitles = selectedEmployeeTitle;
-        } 
+        }
         getFilterParams({ params });
     }, [selectedProjectNames, selectedProjectId, selectedRole, selectedEmployeeTitle]);
 
@@ -228,7 +233,7 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
                                             )}
                                             {field === "Employee Title" && (
                                                 <Collapse in={showEmployeeTitle}>
-                                                    { filterFields && filterFields?.employeeTitle && Array?.isArray(filterFields?.employeeTitle) && <PrimaryContactsFilter primaryContactsList={filterFields?.employeeTitle} primaryContacts={selectedEmployeeTitle} setPrimaryContacts={setSelectedEmployeeTitle} />}
+                                                    {filterFields && filterFields?.employeeTitle && Array?.isArray(filterFields?.employeeTitle) && <PrimaryContactsFilter primaryContactsList={filterFields?.employeeTitle} primaryContacts={selectedEmployeeTitle} setPrimaryContacts={setSelectedEmployeeTitle} />}
                                                 </Collapse>
                                             )}
                                         </Box>
