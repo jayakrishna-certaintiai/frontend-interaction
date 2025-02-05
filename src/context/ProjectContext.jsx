@@ -8,6 +8,8 @@ import toast from "react-hot-toast";
 import { intersection, isArray } from "lodash";
 import { useLocation } from "react-router-dom";
 
+let sessionExpiredToastShown = false;
+
 export const ProjectContext = createContext();
 
 export const ProjectProvider = ({ children }) => {
@@ -58,6 +60,7 @@ export const ProjectProvider = ({ children }) => {
   const [currentState, setCurrentState] = useState(
     pinnedObject?.PROJ === "RV" ? "Recently Viewed" : "All Projects"
   );
+
   // const [projectId, setProjectId] = useState("");
 
   // const location = useLocation();
@@ -109,7 +112,7 @@ export const ProjectProvider = ({ children }) => {
   //   })
   // }
 
-  let sessionExpiredToastShown = false;
+
 
   const showSessionExpiredToast = () => {
     if (!sessionExpiredToastShown) {
@@ -119,7 +122,7 @@ export const ProjectProvider = ({ children }) => {
       // Reset the flag after a few seconds to allow future toasts if needed
       setTimeout(() => {
         sessionExpiredToastShown = false;
-      }, 5000); // Adjust delay as needed
+      }, 10000); // Adjust delay as needed
     }
   };
 

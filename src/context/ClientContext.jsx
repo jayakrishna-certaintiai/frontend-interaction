@@ -6,6 +6,8 @@ import { Authorization_header } from "../utils/helper/Constant";
 import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
 
+let sessionExpiredToastShown = false;
+
 export const ClientContext = createContext();
 
 export const ClientProvider = ({ children }) => {
@@ -36,17 +38,17 @@ export const ClientProvider = ({ children }) => {
   const [clientSortFields, setClientSortFields] = useState("");
   const [detailedCompany, setDetailedCompany] = useState(null);
 
-  let sessionExpiredToastShown = false;
+ 
 
   const showSessionExpiredToast = () => {
     if (!sessionExpiredToastShown) {
       toast.error("Session expired, you need to login again");
       sessionExpiredToastShown = true;
-  
+
       // Reset the flag after a few seconds to allow future toasts if needed
       setTimeout(() => {
         sessionExpiredToastShown = false;
-      }, 5000); // Adjust delay as needed
+      }, 10000); // Adjust delay as needed
     }
   };
 
@@ -127,15 +129,20 @@ export const ClientProvider = ({ children }) => {
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
-      toast.error("Error in fetching client data");
-      console.error("Error in fetching client data : ", error);
+      console.error("error :", error);
+      if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
+        logout();
+      }
+      setError(error.toString());
     }
   }
 
   const getClientData = async () => {
     // Ensure API call is made only when URL endpoint is "/accounts"
     if (window.location.pathname !== "/accounts") return;
-  
+
     const queryParams = new URLSearchParams();
     if (clientFilterOptions?.companyId) queryParams.append("companyIds", JSON.stringify(clientFilterOptions?.companyId));
     if (clientFilterOptions.sendInteractions != null) queryParams.append("sendInteractions", clientFilterOptions.sendInteractions);
@@ -151,7 +158,7 @@ export const ClientProvider = ({ children }) => {
       queryParams.append("sortField", sortParams?.sortField);
       queryParams.append("sortOrder", sortParams?.sortOrder);
     }
-  
+
     const queryString = queryParams.toString();
     const url = `${BaseURL}/api/v1/company/${localStorage.getItem(
       "userid"
@@ -159,7 +166,7 @@ export const ClientProvider = ({ children }) => {
     try {
       if (window.location.pathname !== "/accounts") return;
       const response = await axios.get(url, Authorization_header());
-  
+
       setClientData(response?.data?.data?.list);
       setClientFilterFields(response?.data?.data?.appliedFilter);
       setClientSortFields(response?.data?.data?.appliedSort)

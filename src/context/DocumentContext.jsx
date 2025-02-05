@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import usePinnedData from "../components/CustomHooks/usePinnedData";
 import { options } from "marked";
 
+let sessionExpiredToastShown = false;
 
 export const DocumentContext = createContext();
 
@@ -33,7 +34,7 @@ export const DocumentProvider = ({ children }) => {
     pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
   );
 
-  let sessionExpiredToastShown = false;
+  
 
   const showSessionExpiredToast = () => {
     if (!sessionExpiredToastShown) {
@@ -43,7 +44,7 @@ export const DocumentProvider = ({ children }) => {
       // Reset the flag after a few seconds to allow future toasts if needed
       setTimeout(() => {
         sessionExpiredToastShown = false;
-      }, 5000); // Adjust delay as needed
+      }, 10000); // Adjust delay as needed
     }
   };
 

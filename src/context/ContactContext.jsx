@@ -48,7 +48,7 @@ export const ContactProvider = ({ children }) => {
       // Reset the flag after a few seconds to allow future toasts if needed
       setTimeout(() => {
         sessionExpiredToastShown = false;
-      }, 5000); // Adjust delay as needed
+      }, 10000); // Adjust delay as needed
     }
   };
 

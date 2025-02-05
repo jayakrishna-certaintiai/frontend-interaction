@@ -182,7 +182,7 @@ export const FilterListProvider = ({ children }) => {
 
   const parentFunction = () => {
     fetchTimesheetList();
-    fetchClientList();
+    // fetchClientList();
     fetchContactList();
     fetchUserDetails();
     fetchAccountList();

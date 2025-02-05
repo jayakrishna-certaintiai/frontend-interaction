@@ -7,6 +7,7 @@ import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
 
 export const TimesheetContext = createContext();
+let sessionExpiredToastShown = false;
 
 export const TimesheetProvider = ({ children }) => {
   const { pinnedObject } = usePinnedData();
@@ -40,7 +41,6 @@ export const TimesheetProvider = ({ children }) => {
     setSelectedTimeSheetId(id);
   };
 
-  let sessionExpiredToastShown = false;
 
   const showSessionExpiredToast = () => {
     if (!sessionExpiredToastShown) {
@@ -50,7 +50,7 @@ export const TimesheetProvider = ({ children }) => {
       // Reset the flag after a few seconds to allow future toasts if needed
       setTimeout(() => {
         sessionExpiredToastShown = false;
-      }, 5000); // Adjust delay as needed
+      }, 10000); // Adjust delay as needed
     }
   };
 

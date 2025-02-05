@@ -7,6 +7,7 @@ import { useAuthContext } from './AuthProvider';
 import toast from 'react-hot-toast';
 import usePinnedData from '../components/CustomHooks/usePinnedData';
 
+let sessionExpiredToastShown = false;
 
 export const CaseContext = React.createContext();
 
@@ -48,7 +49,6 @@ export const CaseContextProvider = ({ children }) => {
     caseOwners: [],
   });
 
-  let sessionExpiredToastShown = false;
 
   const showSessionExpiredToast = () => {
     if (!sessionExpiredToastShown) {
@@ -58,7 +58,7 @@ export const CaseContextProvider = ({ children }) => {
       // Reset the flag after a few seconds to allow future toasts if needed
       setTimeout(() => {
         sessionExpiredToastShown = false;
-      }, 5000); // Adjust delay as needed
+      }, 10000); // Adjust delay as needed
     }
   };
 
@@ -161,8 +161,8 @@ export const CaseContextProvider = ({ children }) => {
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
-      toast.error("Error in fetching Timesheet data");
-      console.error("Error in fetching client data : ", error);
+      toast.error("Error in fetching Case data");
+      console.error("Error in fetching Case data : ", error);
     }
   }
 
