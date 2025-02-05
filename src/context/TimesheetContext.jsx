@@ -38,7 +38,21 @@ export const TimesheetProvider = ({ children }) => {
 
   const getSlectedTimeSheetId = (id) => {
     setSelectedTimeSheetId(id);
-  }
+  };
+
+  let sessionExpiredToastShown = false;
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 5000); // Adjust delay as needed
+    }
+  };
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
 
@@ -172,7 +186,8 @@ export const TimesheetProvider = ({ children }) => {
     } catch (error) {
       console.error("error", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);
@@ -249,7 +264,8 @@ export const TimesheetProvider = ({ children }) => {
     } catch (error) {
       console.error("error", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);

@@ -33,6 +33,20 @@ export const DocumentProvider = ({ children }) => {
     pinnedObject?.DOCUMENTS === "RV" ? "Recently Viewed" : "All Documents"
   );
 
+  let sessionExpiredToastShown = false;
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 5000); // Adjust delay as needed
+    }
+  };
+
   const triggerClearFilters = () => {
     setClearFilterTrigger(!clearFilterTrigger);
     setIsDocFilterApplied(false);
@@ -153,7 +167,8 @@ export const DocumentProvider = ({ children }) => {
     } catch (error) {
       toast.dismiss()
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
         return;
       }
@@ -241,7 +256,8 @@ export const DocumentProvider = ({ children }) => {
     } catch (error) {
       toast.dismiss()
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
         return;
       }

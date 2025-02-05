@@ -36,6 +36,20 @@ export const ClientProvider = ({ children }) => {
   const [clientSortFields, setClientSortFields] = useState("");
   const [detailedCompany, setDetailedCompany] = useState(null);
 
+  let sessionExpiredToastShown = false;
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 5000); // Adjust delay as needed
+    }
+  };
+
 
   // const companyId = selectedCompany?.companyId;
 
@@ -153,7 +167,8 @@ export const ClientProvider = ({ children }) => {
     } catch (error) {
       console.error("error :", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setError(error.toString());
@@ -205,7 +220,8 @@ export const ClientProvider = ({ children }) => {
     } catch (error) {
       console.error("error :", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setError(error.toString());

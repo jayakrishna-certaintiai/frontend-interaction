@@ -47,6 +47,21 @@ export const CaseContextProvider = ({ children }) => {
     countryName: [],
     caseOwners: [],
   });
+
+  let sessionExpiredToastShown = false;
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 5000); // Adjust delay as needed
+    }
+  };
+
   const getCaseSortParams = ({ sortField, sortOrder }) => {
     setSortPrams({
       sortField,
@@ -197,7 +212,8 @@ export const CaseContextProvider = ({ children }) => {
       return caseList;
     } catch (error) {
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);
@@ -261,7 +277,8 @@ export const CaseContextProvider = ({ children }) => {
       return caseList;
     } catch (error) {
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);
@@ -298,7 +315,8 @@ export const CaseContextProvider = ({ children }) => {
     } catch (error) {
       console.error("error", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);

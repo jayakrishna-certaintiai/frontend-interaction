@@ -109,6 +109,20 @@ export const ProjectProvider = ({ children }) => {
   //   })
   // }
 
+  let sessionExpiredToastShown = false;
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 5000); // Adjust delay as needed
+    }
+  };
+
 
   const getProjectsSortParams = ({ sortField, sortOrder }) => {
     switch (sortField) {
@@ -407,7 +421,8 @@ export const ProjectProvider = ({ children }) => {
     } catch (error) {
       setLoading(false);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -572,7 +587,8 @@ export const ProjectProvider = ({ children }) => {
         error?.response?.data?.logout === true ||
         error?.response?.data?.message === "session timed out"
       ) {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -607,7 +623,8 @@ export const ProjectProvider = ({ children }) => {
         error?.response?.data?.logout === true ||
         error?.response?.data?.message === "session timed out"
       ) {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -693,7 +710,8 @@ export const ProjectProvider = ({ children }) => {
         error?.response?.data?.logout === true ||
         error?.response?.data?.message === "session timed out"
       ) {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -772,7 +790,8 @@ export const ProjectProvider = ({ children }) => {
     } catch (error) {
       setLoading(false);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
@@ -855,7 +874,8 @@ export const ProjectProvider = ({ children }) => {
       setLoading(false);
       // Handle session expiration and other errors
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       console.error("Failed to fetch Projects:", error);
