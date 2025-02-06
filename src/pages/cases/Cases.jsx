@@ -128,7 +128,8 @@ function Cases(page, documentType = "") {
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
-          mappedRow[field] = row[mappedField] || "N/A";
+          mappedRow[field] = row[mappedField] || "";
+
         });
         mappedRow.id = row.caseId || `generated-id-${row.caseId}`;
         return mappedRow;
@@ -269,19 +270,18 @@ function Cases(page, documentType = "") {
         </Box>
       ),
       renderCell: (params) => {
-        console.log("params", params);
-
         const cellStyle = {
           backgroundColor: "transparent",
           padding: "0px",
         };
-        const isCentered = [""].includes(params.field);
+        const isCentered = ["casecode", "createdon"].includes(params.field);
         const displayValue = params.value;
+        console.log("params.field", params.field);
+
 
         if (
           params.field === "casecode" ||
-          params.field === "account" ||
-          params.field === ""
+          params.field === "account"
         ) {
           return (
             <Typography
