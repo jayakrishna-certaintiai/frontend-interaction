@@ -13,8 +13,6 @@ import { CaseContext } from "../../context/CaseContext";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { HiFilter } from "react-icons/hi";
-import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
-import ContactFilters from "../../components/Contacts/ContactFilters";
 import CaseFilter from "../../components/Cases/CaseFilter";
 
 const tableData = {
@@ -28,7 +26,6 @@ const tableData = {
   ],
 };
 
-const opacityValue = -1;
 const styleConstants = {
   filterDownloadStyle: {
     color: "white",
@@ -38,15 +35,13 @@ const styleConstants = {
     padding: "5px",
     marginRight: "16px",
     cursor: "pointer",
-    // opacity: opacityValue,
   },
   tableContainerStyle: {
     borderLeft: "1px solid #E4E4E4",
-    // backgroundColor: `rgba(255, 255, 255, ${opacityValue})`,  // Apply the same opacity to TableContainer
   },
 };
 
-function Cases(page, documentType = "", onApplyFilters) {
+function Cases(page, documentType = "") {
   const { pinnedObject } = usePinnedData();
   const {
     getAllCases,
@@ -54,10 +49,6 @@ function Cases(page, documentType = "", onApplyFilters) {
     caseFilterState,
     currentState,
     loading,
-    setCaseFilterState,
-    setIsCaseFilterApplied,
-    triggerCaseClearFilters,
-    setCurrentState,
   } = useContext(CaseContext);
   const { clientList, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
@@ -66,8 +57,6 @@ function Cases(page, documentType = "", onApplyFilters) {
   const [search, setSearch] = useState("");
   const [filteredRows, setFilteredRows] = useState([]);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [filterClicked, setFilterClicked] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [pinStates, setPinStates] = useState({
     "All Cases": false,
@@ -93,9 +82,6 @@ function Cases(page, documentType = "", onApplyFilters) {
     setFilterPanelOpen(false);
     setFilterPanelOpen(false);
   };
-  // const handleFilterClose = () => {
-  //   setFilterPanelOpen(false);
-  // };
 
   const handleChangePage = (newPage) => {
     setCurrentPage(newPage);
@@ -145,9 +131,6 @@ function Cases(page, documentType = "", onApplyFilters) {
 
   useEffect(() => {
     fetchClientList();
-    // setCurrentState(
-    //   pinnedObject?.TIMESHEETS === "RV" ? "Recently Viewed" : "All Timesheets"
-    // );
   }, [Authorization_header]);
 
   useEffect(() => {
@@ -385,13 +368,6 @@ function Cases(page, documentType = "", onApplyFilters) {
                   </div>
                 )}
               </TableContainer>
-              {/* <CustomPagination
-                currentPage={currentPage}
-                totalPages={totalPages}
-                changePage={handleChangePage}
-                changeItemsPerPage={handleChangeItemsPerPage}
-                minRows={20}
-              /> */}
             </Box>
           </Paper>
         )}
