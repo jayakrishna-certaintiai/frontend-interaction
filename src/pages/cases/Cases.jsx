@@ -114,7 +114,8 @@ function Cases(page, documentType = "") {
     account: "companyName",
     location: "countryName",
     caseowner: "caseOwnerName",
-    createdon: "createdOn"
+    createdon: "createdOn",
+    companyid: "companyId"
   }
 
   const removeSpecialCharsAndLowerCase = (str) => {
@@ -122,21 +123,12 @@ function Cases(page, documentType = "") {
   };
 
   useEffect(() => {
-    if (Array.isArray(filteredRows)) {
-      const mappedRows = filteredRows.map((row) => {
+    if (Array.isArray(caseData)) {
+      const mappedRows = caseData.map((row) => {
         const mappedRow = {};
         Object.keys(fieldNameMapping).forEach((field) => {
           const mappedField = fieldNameMapping[field];
-          if (mappedField === "createdOn") {
-            const rawDate = row[mappedField];
-            mappedRow[field] = rawDate
-              ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
-              : "";
-          } else {
-            console.log("Mapped mappedField:", mappedField);
-
-            mappedRow[field] = row[mappedField] || "";
-          }
+          mappedRow[field] = row[mappedField] || "N/A";
         });
         mappedRow.id = row.caseId || `generated-id-${row.caseId}`;
         return mappedRow;
@@ -158,16 +150,13 @@ function Cases(page, documentType = "") {
     const mappedRow = {};
     Object.keys(fieldNameMapping).forEach((field) => {
       const mappedField = fieldNameMapping[field];
-      mappedRow[field] = row[mappedField] || "N/A";  // Set a default value
+      mappedRow[field] = row[mappedField] || "N/A";
     });
-    // console.log("Mapped Row:", mappedRow);  // Check if fields are set correctly
+    mappedRow.id = row.caseId;
     return mappedRow;
   });
 
-
   const [rows, setRows] = useState(mappedRows);
-  // console.log("mappedRows", mappedRows);
-
 
   const handleColumnClick = (col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
@@ -265,12 +254,8 @@ function Cases(page, documentType = "") {
   }, [sortField, sortOrder]);
 
   const columns = tableData.columns.map((col) => {
-    // console.log("tableData.columns", tableData.columns);
-
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    // console.log("fieldName", fieldName);
-
     return {
       field: fieldName,
       headerName: col,
@@ -284,8 +269,7 @@ function Cases(page, documentType = "") {
         </Box>
       ),
       renderCell: (params) => {
-        console.log("Cell Params Debug:", params);  // 🔍 Check full params
-        console.log("Value for field", params.field, ":", params.value);
+        console.log("params", params);
 
         const cellStyle = {
           backgroundColor: "transparent",
@@ -355,7 +339,7 @@ function Cases(page, documentType = "") {
   };
   const handleCompanyClick = (companyId) => {
     (async () => {
-      await postRecentlyViewed(companyId, "company");
+      await postRecentlyViewed(companyId, "account");
       navigate(`/accounts/info?companyId=${encodeURIComponent(companyId)}`);
     })();
   };
@@ -432,9 +416,6 @@ function Cases(page, documentType = "") {
       </Box>
     );
   };
-
-
-
   useEffect(() => {
     document.body.style.overflow = filterPanelOpen ? "hidden" : "";
     return () => {
@@ -518,25 +499,25 @@ function Cases(page, documentType = "") {
     setSearch(input);
   };
 
-  useEffect(() => {
-    if (caseData) {
-      const filteredData = caseData?.filter(
-        (task) => {
-          return task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.caseId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.caseType?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.countryName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-            task?.createdOn?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
-        }
-      );
-      setFilteredRows(filteredData);
-      setCurrentPage(1);
-    }
-  }, [caseData, search]);
+  // useEffect(() => {
+  //   if (caseData) {
+  //     const filteredData = caseData?.filter(
+  //       (task) => {
+  //         return task?.caseCode?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.primaryContactName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.primaryContactEmail?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.caseOwnerName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.caseId?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.caseType?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.countryName?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
+  //           task?.createdOn?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
+  //       }
+  //     );
+  //     setFilteredRows(filteredData);
+  //     setCurrentPage(1);
+  //   }
+  // }, [caseData, search]);
 
   const isSearch = useHasAccessToFeature("F018", "P000000009");
 
@@ -729,8 +710,11 @@ function Cases(page, documentType = "") {
                   <ThemeProvider theme={theme}>
                     <DataGrid
                       columns={columns}
-                      rows={mappedRows}
-                      getRowId={(row) => row.id}
+                      rows={filteredRows}
+                      getRowId={(row) => {
+                        const id = row.caseid;
+                        return id;
+                      }}
                       loading={false}
                       disableColumnResize={true}
                       processRowUpdate={processRowUpdate}
