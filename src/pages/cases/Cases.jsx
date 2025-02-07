@@ -276,8 +276,13 @@ function Cases(page, documentType = "") {
         };
         const isCentered = ["casecode", "createdon"].includes(params.field);
         const displayValue = params.value;
-        console.log("params.field", params.field);
-
+        if (params.field === "casetype") {
+          return (
+            <CasesTableBody
+              data={caseData}
+            />
+          );
+        }
 
         if (
           params.field === "casecode" ||

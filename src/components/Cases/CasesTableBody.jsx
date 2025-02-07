@@ -13,10 +13,10 @@ import { Authorization_header } from "../../utils/helper/Constant";
 
 const cellStyle = {
   whiteSpace: "nowrap",
-  borderRight: "1px solid #ddd",
+  // borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py: 1,
+  pl: 8,
 };
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -75,7 +75,7 @@ function CasesTableBody({ data }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} />
+            {/* <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} /> */}
             <TableCell sx={cellStyle}>
               {row.caseType ? (
                 <>
@@ -99,7 +99,7 @@ function CasesTableBody({ data }) {
                 ""
               )}
             </TableCell>
-            {row?.caseCode ? (
+            {/* {row?.caseCode ? (
               <CompanyTableCell
                 id={row.companyId}
                 name={`${row?.companyName}`}
@@ -114,7 +114,7 @@ function CasesTableBody({ data }) {
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.caseOwnerName}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdOn}</TableCell>
+            <TableCell sx={cellStyle}>{row?.createdOn}</TableCell> */}
           </TableRow>
         ))}
       </TableBody>
