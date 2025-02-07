@@ -632,15 +632,15 @@ function Cases(page, documentType = "") {
               clients={clientList}
               handleFetchAllCases={getAllCases}
             />
-            <CustomPagination
+            {/* <CustomPagination
               currentPage={currentPage}
               totalPages={totalPages}
               changePage={handleChangePage}
               changeItemsPerPage={handleChangeItemsPerPage}
               minRows={20}
-            />
+            /> */}
             <Box sx={{ display: "flex", pt: 0, pb: page === "activity" ? -1 : 0 }}>
-              <Box sx={{ marginLeft: "9px", marginTop: "-107px", display: "flex", alignItems: "center" }}>
+              <Box sx={{ marginLeft: "9px", marginTop: "-75px", display: "flex", alignItems: "center" }}>
                 {!(page === "alerts") && (
                   <Badge
                     badgeContent={countActiveFilters()}
@@ -692,6 +692,7 @@ function Cases(page, documentType = "") {
               sx={{
                 flexGrow: 1,
                 marginLeft: filterPanelOpen ? '300px' : '0',
+                mt: "20px"
               }}
             >
               <TableContainer sx={{
