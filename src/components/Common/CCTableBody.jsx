@@ -1,7 +1,7 @@
 import { IconButton, TableBody, TableCell, TableRow, TextField } from '@mui/material';
 import { GridDeleteIcon } from '@mui/x-data-grid';
 import React, { useEffect, useState } from 'react'
-import toast, { Toaster } from 'react-hot-toast';
+
 
 const cellStyle = {
     whiteSpace: "nowrap",
@@ -14,27 +14,16 @@ const cellStyle = {
 
 const CCTableBody = ({ editMode, filledRows, getUpdatedMails }) => {
     const [rows, setRows] = useState(filledRows);
-    const [updatedMails, setUpdatedMails] = useState([]);
 
     useEffect(() => {
         setRows(filledRows);
     }, [filledRows]);
 
-    const validateMail = (value) => {
-        const regex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/;
-        return !!value.match(regex)
-    }
-
     const handleUpdateMail = (index, mail) => {
-        if (!validateMail(mail)) {
-            toast.error("Invalid email format");
-            return;
-        }
         const newRows = [...rows];
         newRows[index] = mail;
         setRows(newRows);
-        // onUpdateRows(newRows);
-        setUpdatedMails(newRows);
+        getUpdatedMails(newRows);
     }
 
     return (
@@ -76,7 +65,7 @@ const CCTableBody = ({ editMode, filledRows, getUpdatedMails }) => {
                                 />
                             ) : row}
                         </TableCell>
-                        {editMode && (
+                        {/* {editMode && (
                             <TableCell sx={{ minWidth: 50, textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
                                 <IconButton
                                     onClick={() => {
@@ -88,11 +77,10 @@ const CCTableBody = ({ editMode, filledRows, getUpdatedMails }) => {
                                     <GridDeleteIcon />
                                 </IconButton>
                             </TableCell>
-                        )}
+                        )} */}
                     </TableRow>
                 ))}
             </TableBody>
-            <Toaster />
         </>
     )
 }

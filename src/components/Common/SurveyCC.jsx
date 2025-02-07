@@ -5,6 +5,9 @@ import { BaseURL } from "../../constants/Baseurl";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Authorization_header } from "../../utils/helper/Constant";
+import { GridDeleteIcon } from "@mui/x-data-grid";
+import { Add, Edit } from "@mui/icons-material";
+import toast, { Toaster } from "react-hot-toast";
 
 const styles = {
     upperBox: {
@@ -77,7 +80,8 @@ const tableData = {
 const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
     const [editMode, setEditMode] = useState(false);
     const [rows, setRows] = useState([]);
-    const [updatedMail, setUpdatedMails] = useState([]);
+    const [backupRows, setBackupRows] = useState([]); // Store original rows
+    const [updatedMails, setUpdatedMails] = useState([]);
 
     useEffect(() => {
         getMails();
@@ -105,10 +109,45 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
             const response = await axios.get(url, Authorization_header());
             console.log(response?.data?.data?.ccmails);
             setRows(response?.data?.data?.ccmails);
+            setBackupRows(response?.data?.data?.ccmails);
         } catch (error) {
             console.error(error);
         }
     }
+
+    const validateEmails = (emails) => {
+        const regex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/;
+        return emails.every(email => email === "" || regex.test(email));
+    };    
+
+    const handleSave = async () => {
+        if (!validateEmails(updatedMails)) {
+            toast.error("Invalid email format detected. Please check and correct them.");
+            return;
+        }
+
+        let url;
+        if (tab === "Account") {
+            url = `${BaseURL}/api/v1/company/${companyId}/update-ccmails?purpose=${subTab.toUpperCase()}`;
+        } else {
+            url = `${BaseURL}/api/v1/project/${projectId}/update-ccmails?purpose=${subTab.toUpperCase()}`;
+        }
+
+        try {
+            await axios.put(url, { emails: updatedMails }, Authorization_header());
+            toast.success("Emails updated successfully.");
+            getMails(); // Refresh table
+            setEditMode(false);
+        } catch (error) {
+            console.error("Error updating emails:", error);
+            toast.error("Failed to update emails. Please try again.");
+        }
+    };
+
+    const handleCancel = () => {
+        setRows(backupRows); // Restore original rows
+        setEditMode(false);
+    };
 
     return (
         <>
@@ -117,22 +156,26 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
                 <Button
                     variant="contained"
                     sx={styles.editButton}
-                    onclick={() => (console.log("Edit Columns"))}>
-                    Edit Mails
+                    onClick={() => {
+                        console.log("Edit Columns");
+                        setEditMode(true);
+                    }}>
+                    <Edit />
+
                 </Button>
                 <Button
                     variant="contained"
                     sx={styles.editButton}
-                    onclick={() => (console.log("Added Survey CC"))}
+                    onClick={() => (console.log("Added Survey CC"))}
                 >
-                    {`Add Mails`}
+                    <Add />
                 </Button>
                 <Button
                     variant="contained"
                     sx={styles.editButton}
-                    onclick={() => (console.log("Remove Survey CC"))}
+                    onClick={() => (console.log("Remove Survey CC"))}
                 >
-                    {`Remove Mails`}
+                    <GridDeleteIcon />
                 </Button>
 
             </Box>
@@ -140,6 +183,21 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
                 <MiniTableHeader2 tableData={tableData} />
                 <CCTableBody editMode={editMode} filledRows={rows} getUpdatedMails={getUpdatedMails} />
             </TableContainer>
+            {editMode && <Box sx={{
+                display: "flex",
+                gap: "10px",
+                padding: "20px"
+            }}>
+                <Button
+                    variant="contained"
+                    sx={styles.editButton}
+                    onClick={handleCancel}>Cancel</Button>
+                <Button
+                    variant="contained"
+                    sx={styles.editButton}
+                    onClick={handleSave}>Save</Button>
+            </Box>}
+            <Toaster />
         </>
     )
 }
