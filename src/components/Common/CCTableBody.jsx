@@ -8,6 +8,7 @@ const cellStyle = {
     borderRight: "1px solid #ddd",
     textAlign: "center",
     py: 1,
+    flex: 1,
     fontSize: "12px",
 };
 
@@ -41,10 +42,10 @@ const CCTableBody = ({ editMode, filledRows, getUpdatedMails }) => {
             <TableBody>
                 {rows.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                        <TableCell sx={{ minWidth: 50, textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
+                        <TableCell sx={{ width: "30rem", textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
                             {rowIndex + 1}
                         </TableCell>
-                        <TableCell sx={{ minWidth: 250, textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
+                        <TableCell sx={{ width: "90rem", textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
                             {editMode ? (
                                 <TextField
                                     variant='outlined'

@@ -10,6 +10,7 @@ const styles = {
     upperBox: {
         display: "flex",
         justifyContent: "flex-end",
+        gap: "10px",
         alignItems: "center",
         px: 3,
         py: 1,
@@ -32,7 +33,8 @@ const styles = {
         mr: 1,
     },
     tableContainer: {
-        width: "100%",
+        // width: "100%",
+        flex: 1,
         overflowX: "auto",
         maxHeight: "30rem",
         overflowY: "auto",
@@ -79,18 +81,18 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
 
     useEffect(() => {
         getMails();
-    }, [])
+    }, [subTab]);
 
     const getUpdatedMails = (mails) => {
         setUpdatedMails(mails);
     };
 
     useEffect(() => {
-        while(rows.length < 5) {
+        while (rows.length < 5) {
             rows.push("");
         }
         setRows(rows);
-    },[rows])
+    }, [rows])
 
     async function getMails() {
         let url;
@@ -104,28 +106,39 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
             console.log(response?.data?.data?.ccmails);
             setRows(response?.data?.data?.ccmails);
         } catch (error) {
-            
+            console.error(error);
         }
     }
 
     return (
         <>
+            {console.log(subTab)}
             <Box sx={styles.upperBox}>
-                {
-                    <Button
-                        variant="contained"
-                        sx={styles.editButton}
-                        onclick={() => console.log("Added Survey CC")}
-                    >
-                        {subTab === "Survey" ? "Add Survey CC" : "Add Interaction CC"}
-                    </Button>
-                }
+                <Button
+                    variant="contained"
+                    sx={styles.editButton}
+                    onclick={() => (console.log("Edit Columns"))}>
+                    Edit Mails
+                </Button>
+                <Button
+                    variant="contained"
+                    sx={styles.editButton}
+                    onclick={() => (console.log("Added Survey CC"))}
+                >
+                    {`Add Mails`}
+                </Button>
+                <Button
+                    variant="contained"
+                    sx={styles.editButton}
+                    onclick={() => (console.log("Remove Survey CC"))}
+                >
+                    {`Remove Mails`}
+                </Button>
+
             </Box>
-            <TableContainer sx={styles.tableContainer}>
-                <MiniTableHeader2 tableData={editMode ? tableData2 : tableData} />
-
+            <TableContainer sx={{ ...styles.tableContainer }}>
+                <MiniTableHeader2 tableData={tableData} />
                 <CCTableBody editMode={editMode} filledRows={rows} getUpdatedMails={getUpdatedMails} />
-
             </TableContainer>
         </>
     )

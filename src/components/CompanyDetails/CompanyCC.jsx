@@ -6,8 +6,8 @@ import SurveyCC from '../Common/SurveyCC';
 const CompanyCC = ({tab, companyId}) => {
     const [selectedSubTab, setSelectedSubTab] = useState("Survey");
     const arr = [
-        {name: "Surveys", isAuth: useHasAccessToFeature("F010", "P000000003")},
-        {name: "Interactions", isAuth: useHasAccessToFeature("F010", "P000000003")},
+        {name: "Survey", isAuth: useHasAccessToFeature("F010", "P000000003")},
+        {name: "Interaction", isAuth: useHasAccessToFeature("F010", "P000000003")},
     ];
 
     const handleSelectedTab = (tab) => {
