@@ -54,14 +54,16 @@ function NewRnDHistoryTableBody({ filledRows, rowsPerPage }) {
         setShowTechSummary(false);
     };
 
+
     return (
-        <> <ContentModal open={showTechSummary} textFieldRef={textFieldRef} handleClose={handleTechSummaryClose} selectedId={selectedId} />
+        <>
+            <ContentModal open={showTechSummary} textFieldRef={textFieldRef} handleClose={handleTechSummaryClose} selectedId={selectedId} />
             <TableBody>
                 {rows?.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
                         <TableCell sx={cellStyle}>{row?.sequence_no || ""}</TableCell>
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
-                            {row?.type}
+                            {row?.type || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, p: 1 }} onClick={() => {
                             if (row?.id) {
@@ -81,8 +83,12 @@ function NewRnDHistoryTableBody({ filledRows, rowsPerPage }) {
                                 )}
                             </Box>
                         </TableCell>
-                        <TableCell sx={{ ...cellStyle, textAlign: "right", color: "#FD5707" }}>{row?.rd_score}</TableCell>
-                        <TableCell sx={{ ...currencyCellStyle, textAlign: "center" }}>{row?.date}</TableCell>
+                        <TableCell sx={{ ...cellStyle, textAlign: "right", color: "#FD5707" }}>
+                            {row?.rd_score != null ? row.rd_score.toFixed(2) : ""}
+                        </TableCell>
+                        <TableCell sx={{ ...currencyCellStyle, textAlign: "center" }}>
+                            {row?.date || ""}
+                        </TableCell>
                     </TableRow>
                 ))}
             </TableBody>

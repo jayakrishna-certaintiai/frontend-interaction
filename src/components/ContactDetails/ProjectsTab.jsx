@@ -95,11 +95,11 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
   }, [search, data]);
 
   useEffect(() => {
-    if (sortParams?.sortField === "Project ID") getProjectsSortParams({sortField: "projectCode", sortOrder: sortParams?.sortOrder});
-    else if (sortParams?.sortField === "Project Name") getProjectsSortParams({sortField: "projectName", sortOrder: sortParams?.sortOrder});
-    else if (sortParams?.sortField === "Role") getProjectsSortParams({sortField: "projectRole", sortOrder: sortParams?.sortOrder});
-    else if (sortParams?.sortField === "Employee Title") getProjectsSortParams({sortField: "employeeTitle", sortOrder: sortParams?.sortOrder});
-    else getProjectsSortParams({sortField: "", sortOrder: ""});
+    if (sortParams?.sortField === "Project ID") getProjectsSortParams({ sortField: "projectCode", sortOrder: sortParams?.sortOrder });
+    else if (sortParams?.sortField === "Project Name") getProjectsSortParams({ sortField: "projectName", sortOrder: sortParams?.sortOrder });
+    else if (sortParams?.sortField === "Role") getProjectsSortParams({ sortField: "projectRole", sortOrder: sortParams?.sortOrder });
+    else if (sortParams?.sortField === "Employee Title") getProjectsSortParams({ sortField: "employeeTitle", sortOrder: sortParams?.sortOrder });
+    else getProjectsSortParams({ sortField: "", sortOrder: "" });
     callProjects();
   }, [sortParams])
 
@@ -152,16 +152,16 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
           flexDirection: "column",
         }}
       >
-        <Box sx={{ display: "flex", justifyContent: "space-between" }}>
-          <HiFilter
+        <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
+          {/* <HiFilter
             style={styleConstants.filterDownloadStyle}
             onClick={handleFilterClick}
-          />
-          <UpdationDetails2
+          /> */}
+          {/* <UpdationDetails2
             items={data?.length}
             latestUpdateTime={latestUpdateTime}
             modifiedBy={modifiedBy}
-          />
+          /> */}
           <InputBase
             type="text"
             placeholder="Search..."
@@ -202,7 +202,7 @@ function ProjectsTab({ data, modifiedBy, latestUpdateTime, getProjectsSortParams
           </Table>
         </TableContainer>
       </Box>
-      
+
     </>
   );
 }
