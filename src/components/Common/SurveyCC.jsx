@@ -151,7 +151,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
 
     return (
         <>
-            {console.log(subTab)}
+            
             <Box sx={styles.upperBox}>
                 <Button
                     variant="contained"
