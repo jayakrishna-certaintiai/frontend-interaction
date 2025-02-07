@@ -850,7 +850,7 @@ function Timesheets(page = "Timesheets", documentType = "") {
                         return id;
                       }}
                       loading={false}
-                      disableColumnResize={true}
+                      // disableColumnResize={true}
                       processRowUpdate={processRowUpdate}
                       onCellClick={handleRowClick}
                       itemsPerPage={itemsPerPage}
