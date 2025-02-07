@@ -9,7 +9,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 const styles = {
     upperBox: {
         display: "flex",
-        justifyContent: "space-between",
+        justifyContent: "flex-end",
         alignItems: "center",
         px: 3,
         py: 1,
@@ -85,6 +85,13 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
         setUpdatedMails(mails);
     };
 
+    useEffect(() => {
+        while(rows.length < 5) {
+            rows.push("");
+        }
+        setRows(rows);
+    },[rows])
+
     async function getMails() {
         let url;
         if (tab === "Account") {
@@ -94,7 +101,8 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
         }
         try {
             const response = await axios.get(url, Authorization_header());
-            console.log(response);
+            console.log(response?.data?.data?.ccmails);
+            setRows(response?.data?.data?.ccmails);
         } catch (error) {
             
         }
@@ -109,7 +117,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
                         sx={styles.editButton}
                         onclick={() => console.log("Added Survey CC")}
                     >
-                        {subTab === "surveys" ? "Add Survey CC" : "Add Interaction CC"}
+                        {subTab === "Survey" ? "Add Survey CC" : "Add Interaction CC"}
                     </Button>
                 }
             </Box>

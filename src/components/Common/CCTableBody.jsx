@@ -41,14 +41,14 @@ const CCTableBody = ({ editMode, filledRows, getUpdatedMails }) => {
             <TableBody>
                 {rows.map((row, rowIndex) => (
                     <TableRow key={rowIndex}>
-                        <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
+                        <TableCell sx={{ minWidth: 50, textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
                             {rowIndex + 1}
                         </TableCell>
-                        <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+                        <TableCell sx={{ minWidth: 250, textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
                             {editMode ? (
                                 <TextField
                                     variant='outlined'
-                                    width="40rem"
+                                    fullWidth
                                     size='small'
                                     value={row}
                                     onChange={(e) => {
@@ -76,7 +76,7 @@ const CCTableBody = ({ editMode, filledRows, getUpdatedMails }) => {
                             ) : row}
                         </TableCell>
                         {editMode && (
-                            <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
+                            <TableCell sx={{ minWidth: 50, textAlign: "center", flexGrow: 1, borderRight: "1px solid #ddd" }}>
                                 <IconButton
                                     onClick={() => {
                                         const newRows = rows.filter((_, index) => index !== rowIndex);

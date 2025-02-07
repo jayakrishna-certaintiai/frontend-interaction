@@ -247,7 +247,7 @@ export const DocumentProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/documents/${localStorage.getItem("userid")}/get-docs${queryString ? `?${queryString}` : ""}`;
 
     try {
-      if (window.location.pathname !== "/documents") return;
+      if (window.location.pathname !== "/documents" && window.location.pathname !== "/projects/info" && window.location.pathname !== "accounts/info") return;
       const response = await axios.get(url, Authorization_header());
       toast.dismiss();
       setDocuments(response?.data?.data?.list);
