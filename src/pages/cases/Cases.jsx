@@ -89,7 +89,8 @@ function Cases(page, documentType = "") {
     caseFilterState,
     currentState,
     loading,
-    getCaseSortParams
+    getCaseSortParams,
+    fetchAllCases
   } = useContext(CaseContext);
   const { clientList, fetchClientList } = useContext(FilterListContext);
   const [modalOpen, setModalOpen] = useState(false);
@@ -160,52 +161,49 @@ function Cases(page, documentType = "") {
   const [rows, setRows] = useState(mappedRows);
 
   const handleColumnClick = (col) => {
-    const fieldName = removeSpecialCharsAndLowerCase(col);
-    const mappedField = fieldNameMapping[fieldName];
-    if (sortField === mappedField) {
+    if (sortField === col) {
       if (sortOrder === "asc") {
         setSortOrder("dsc");
       } else if (sortOrder === "dsc") {
-        setSortOrder(null);
         setSortField(null);
+        setSortOrder(null);
       } else {
         setSortOrder("asc");
       }
     } else {
-      setSortField(mappedField);
+      setSortField(col);
       setSortOrder("asc");
     }
   };
-  useEffect(() => {
-    if (Object.keys(page).length === 0) {
-      getCaseSortParams({ sortField, sortOrder });
 
-      const options = {
-        sortField,
-        sortOrder,
-      };
-      getAllCases(options);
+  useEffect(() => {
+    const options = {};
+    if (sortField && sortOrder) {
+      options.sortField = sortField;
+      options.sortOrder = sortOrder;
     }
+    getCaseSortParams(options);
+    getAllCases(options);
   }, [sortField, sortOrder, page]);
 
-  const renderSortIcons = (column, index) => {
-    const fieldName = removeSpecialCharsAndLowerCase(column);
-    const mappedField = fieldNameMapping[fieldName];
-    let upColor = activeColor;
-    let downColor = activeColor;
-    let upOpacity = 0.6;
+
+
+  const renderSortIcons = (column) => {
+    let upColor = inactiveColor;
+    let downColor = inactiveColor;
+    let upOpacity = 0.8;
     let downOpacity = 0.6;
-    if (sortField === mappedField) {
+    if (sortField === column) {
       if (sortOrder === "asc") {
         upColor = "#FD5707";
         downColor = inactiveColor;
-        upOpacity = 10.8;
-        downOpacity = 0.8;
+        upOpacity = 1;
+        downOpacity = 0.6;
       } else if (sortOrder === "dsc") {
         upColor = inactiveColor;
         downColor = "#FD5707";
-        upOpacity = 0.2;
-        downOpacity = 0.8;
+        upOpacity = 0.6;
+        downOpacity = 1;
       }
     }
     return (
@@ -234,6 +232,7 @@ function Cases(page, documentType = "") {
       </Box>
     );
   };
+
   const sortRows = (rows) => {
     if (!sortField || !sortOrder) return rows;
     return [...rows].sort((a, b) => {
@@ -266,7 +265,7 @@ function Cases(page, documentType = "") {
       renderHeader: () => (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {col}
-          {renderSortIcons(col, mappedField)}
+          {renderSortIcons(col)}
         </Box>
       ),
       renderCell: (params) => {
@@ -285,14 +284,12 @@ function Cases(page, documentType = "") {
         if (params.field === "casetype") {
           return <CasesTableBody data={caseData} />;
         }
-
-        // Styling for casecode (centered + color + underline)
         if (params.field === "casecode" || params.field === "account") {
           return (
             <Typography
               className="value-text"
               sx={{
-                justifyContent: params.field === "casecode" ? "center" : "flex-start", // Align casecode center, account left
+                justifyContent: params.field === "casecode" ? "center" : "flex-start",
                 display: "flex",
                 alignItems: "center",
                 height: "100%",
@@ -312,18 +309,13 @@ function Cases(page, documentType = "") {
             </Typography>
           );
         }
-
-        // Center alignment for createdon but no special styling
         return <div style={cellStyle}>{displayValue}</div>;
       }
     };
   });
 
-
-
-
   const activeColor = "#404040";
-  const inactiveColor = "#ccc";
+  const inactiveColor = "#404040";
   let upColor = activeColor;
   let downColor = activeColor;
   if (sortField === columns) {
