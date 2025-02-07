@@ -1,0 +1,99 @@
+import { IconButton, TableBody, TableCell, TableRow, TextField } from '@mui/material';
+import { GridDeleteIcon } from '@mui/x-data-grid';
+import React, { useEffect, useState } from 'react'
+import toast, { Toaster } from 'react-hot-toast';
+
+const cellStyle = {
+    whiteSpace: "nowrap",
+    borderRight: "1px solid #ddd",
+    textAlign: "center",
+    py: 1,
+    fontSize: "12px",
+};
+
+const CCTableBody = ({ editMode, filledRows, getUpdatedMails }) => {
+    const [rows, setRows] = useState(filledRows);
+    const [updatedMails, setUpdatedMails] = useState([]);
+
+    useEffect(() => {
+        setRows(filledRows);
+    }, [filledRows]);
+
+    const validateMail = (value) => {
+        const regex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/;
+        return !!value.match(regex)
+    }
+
+    const handleUpdateMail = (index, mail) => {
+        if (!validateMail(mail)) {
+            toast.error("Invalid email format");
+            return;
+        }
+        const newRows = [...rows];
+        newRows[index] = mail;
+        setRows(newRows);
+        // onUpdateRows(newRows);
+        setUpdatedMails(newRows);
+    }
+
+    return (
+        <>
+            <TableBody>
+                {rows.map((row, rowIndex) => (
+                    <TableRow key={rowIndex}>
+                        <TableCell sx={{ ...cellStyle, borderLeft: "1px solid #ddd" }}>
+                            {rowIndex + 1}
+                        </TableCell>
+                        <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
+                            {editMode ? (
+                                <TextField
+                                    variant='outlined'
+                                    width="40rem"
+                                    size='small'
+                                    value={row}
+                                    onChange={(e) => {
+                                        handleUpdateMail(rowIndex, e.target.value)
+                                    }}
+                                    sx={{
+                                        '& .MuiOutlinedInput-root': {
+                                            borderRadius: '20px',
+                                            margin: 0,
+                                            height: '32px',
+                                            border: '0.1px solid #E4E4E4',
+                                            pl: 1,
+                                            '&:hover .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: '#E4E4E4', // Ensures the border color remains the same on hover
+                                            },
+                                            '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: '#E4E4E4', // Prevents color change when the field is focused
+                                            },
+                                            '& .MuiOutlinedInput-notchedOutline': {
+                                                borderColor: '#E4E4E4', // Sets the initial border color
+                                            },
+                                        },
+                                    }}
+                                />
+                            ) : row}
+                        </TableCell>
+                        {editMode && (
+                            <TableCell sx={{ ...cellStyle, textAlign: "center" }}>
+                                <IconButton
+                                    onClick={() => {
+                                        const newRows = rows.filter((_, index) => index !== rowIndex);
+                                        setRows(newRows);
+                                        setUpdatedMails(newRows);
+                                    }}
+                                >
+                                    <GridDeleteIcon />
+                                </IconButton>
+                            </TableCell>
+                        )}
+                    </TableRow>
+                ))}
+            </TableBody>
+            <Toaster />
+        </>
+    )
+}
+
+export default CCTableBody;
