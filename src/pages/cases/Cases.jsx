@@ -270,29 +270,29 @@ function Cases(page, documentType = "") {
         </Box>
       ),
       renderCell: (params) => {
+        const displayValue = params.value;
+
         const cellStyle = {
           backgroundColor: "transparent",
           padding: "0px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: params.field === "createdon" || params.field === "casecode" ? "center" : "flex-start", // Center for createdon & casecode, left for others
+          height: "100%",
+          width: "100%",
         };
-        const isCentered = ["casecode", "createdon"].includes(params.field);
-        const displayValue = params.value;
+
         if (params.field === "casetype") {
-          return (
-            <CasesTableBody
-              data={caseData}
-            />
-          );
+          return <CasesTableBody data={caseData} />;
         }
 
-        if (
-          params.field === "casecode" ||
-          params.field === "account"
-        ) {
+        // Styling for casecode (centered + color + underline)
+        if (params.field === "casecode" || params.field === "account") {
           return (
             <Typography
               className="value-text"
               sx={{
-                justifyContent: isCentered ? "center" : "flex-start",
+                justifyContent: params.field === "casecode" ? "center" : "flex-start", // Align casecode center, account left
                 display: "flex",
                 alignItems: "center",
                 height: "100%",
@@ -305,7 +305,6 @@ function Cases(page, documentType = "") {
                 fontSize: "13px",
                 lineHeight: 2.5,
                 marginBottom: "0",
-                ...cellStyle,
               }}
               title={displayValue}
             >
@@ -314,14 +313,14 @@ function Cases(page, documentType = "") {
           );
         }
 
-        return (
-          <div style={cellStyle}>
-            {displayValue}
-          </div>
-        );
+        // Center alignment for createdon but no special styling
+        return <div style={cellStyle}>{displayValue}</div>;
       }
     };
   });
+
+
+
 
   const activeColor = "#404040";
   const inactiveColor = "#ccc";
