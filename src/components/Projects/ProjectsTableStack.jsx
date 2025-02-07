@@ -1302,7 +1302,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
                   getRowId={(row) => row.projectId || row.id}
                   // hideFooter
                   loading={false}
-                  disableColumnResize={true}
+                  // disableColumnResize={true}
                   processRowUpdate={processRowUpdate}
                   // onProcessRowUpdateError={handleProcessRowUpdateError}
                   onCellEditStart={handleCellEditStart}
