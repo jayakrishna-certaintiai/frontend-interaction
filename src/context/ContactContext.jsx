@@ -38,6 +38,20 @@ export const ContactProvider = ({ children }) => {
   //   getContactData();
   // }, [sortParams]);
 
+  let sessionExpiredToastShown = false;
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 10000); // Adjust delay as needed
+    }
+  };
+
   useEffect(() => {
     if (sortParams?.sortField && sortParams?.sortOrder) {
       getContactData();
@@ -98,6 +112,7 @@ export const ContactProvider = ({ children }) => {
     )}/1/get-contacts?${finalQueryString}`;
 
     try {
+      if (window.location.pathname !== "/employees") return;
       const response = await axios.get(url, Authorization_header());
       setContactData(response?.data?.data?.list);
       setContactFilterFields(response?.data?.data?.appliedFilter);
@@ -106,7 +121,8 @@ export const ContactProvider = ({ children }) => {
     } catch (err) {
       setError(error);
       if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       } else {
         // toast.error("Error in fetching Employee data");
@@ -164,6 +180,7 @@ export const ContactProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/contacts/${localStorage.getItem("userid")}/1/get-contacts?${finalQueryString}`;
 
     try {
+      if (window.location.pathname !== "/employees") return;
       const response = await axios.get(url, Authorization_header());
       setContactData(response?.data?.data?.list);
       setContactFilterFields(response?.data?.data?.appliedFilter);
@@ -173,7 +190,8 @@ export const ContactProvider = ({ children }) => {
       setError(error);
       setLoading(false);
       if (error?.response?.data?.logout === true || error?.resposne?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
     }
