@@ -746,11 +746,11 @@ const CaseInteractionListing = ({
                 <Download sx={{ height: 20 }} />
               </Button>
             </Tooltip>
-            <NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
+            {usedfor === "case" ? (<NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
               <Tooltip title="Upload Survey List">
                 <OpenInNewIcon sx={iconStyle} />
               </Tooltip>
-            </NavigationWithId>
+            </NavigationWithId>) : null}
             {usedfor === "case" ? (<Tooltip title="Upload Survey">
               <Button
                 variant="contained"
