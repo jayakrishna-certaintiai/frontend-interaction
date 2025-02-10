@@ -6,8 +6,6 @@ import {
   Table,
   TableContainer,
   TablePagination,
-  Snackbar,
-  Alert,
   Tooltip,
   InputBase,
   InputAdornment,
@@ -16,7 +14,6 @@ import {
 } from "@mui/material";
 import React, { useContext, useEffect, useRef, useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
-// import { Switch } from '@mui/material';
 import MiniTableHeader from "../../Common/MiniTableHeader";
 import CaseInteractionListingData from "./CaseInteractionListingData";
 import { BaseURL } from "../../../constants/Baseurl";
@@ -29,16 +26,15 @@ import SpocIncludeProjectsModal from "../SpocIncludeProjectsModal";
 import FormatDatetime from "../../../utils/helper/FormatDatetime";
 import { HiFilter } from "react-icons/hi";
 import { areFiltersApplied } from "../../../utils/helper/AreFiltersApplied";
-import SummarySelector from "../../FilterComponents/SummarySelector";
 import InteractionFilters from "../../FilterComponents/InteractionFilters";
-import ProjectSummaryFilter from "../../FilterComponents/ProjectSummaryFilter";
 import ProjectinteractionFilter from "../../FilterComponents/ProjectInteractionFilter";
 import { ProjectContext } from "../../../context/ProjectContext";
-import { Download, Edit, Send, Update } from "@mui/icons-material";
-import DownloadModal from "../DownloadModal";
-import ProjectSummaryDownloadModal from "../ProjectSummaryDownloadModal";
+import { Download, Edit, Send, Update, UploadFile } from "@mui/icons-material";
 import CaseInteractionDownlaod from "../../Common/CaseInteractionDownlaod";
 import ProjectInteractionDownlaod from "../../Common/ProjectInteractionDownlaod";
+import NavigationWithId from "../../Common/NavigationWithId";
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import UploadInteractionModalForm from "./UploadInteractionModalForm";
 
 const columns = [
   "Interaction ID",
@@ -99,6 +95,20 @@ const styles = {
     width: "20px",
     height: "20px",
   },
+  uploadButtonStyle1: {
+    backgroundColor: "#00A398",
+    "&:hover": { backgroundColor: "#00A398" },
+    minWidth: 'auto',
+    padding: '0',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: "#00A398",
+    "&:hover": { backgroundColor: "#00A398" },
+    height: "2.2em",
+    width: "2.2em",
+    marginTop: "1px"
+  },
 };
 
 const styleConstants = {
@@ -116,6 +126,12 @@ const styleConstants = {
   },
 };
 
+const iconStyle = {
+  fontSize: "30px",
+  color: "#9F9F9F",
+  mb: -2.5
+};
+
 const CaseInteractionListing = ({
   onApplyFilters,
   documentType = "",
@@ -127,11 +143,8 @@ const CaseInteractionListing = ({
 }) => {
   const {
     caseFilterState,
-    caseSummaryData,
-    setCaseFilterState,
-    triggerCaseClearFilters,
-    setIsCaseFilterApplied,
     interactionFilterData,
+    detailedCase,
   } = useContext(CaseContext);
   const { projectInteractionData, projectFilterState } =
     useContext(ProjectContext);
@@ -143,20 +156,18 @@ const CaseInteractionListing = ({
   const [loader, setLoader] = useState(false);
   const [showSendInteractions, setShowSendInteractions] = useState(false);
   const [interactionIds, setInteractionIds] = useState([]);
-  const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] =
-    useState(false);
+  const [handleConfirmationModalOpen, setHandleConfirmationModalOpen] = useState(false);
   const [interactionPurpose, setInteractionPurpose] = useState(null);
   const [showUpdateSpocModal, setShowUpdateSpocModal] = useState(false);
   const [filterClicked, setFilterClicked] = useState(false);
-  // const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
   const [page, setPage] = React.useState(0);
   const [interactionSortParams, setInteractionSortParams] = useState({
     sortField: null,
     sortOrder: null,
   });
-  const [summaryDatas, setSummaryData] = useState([]);
   const [showUpdateDownloadModal, setShowUpdateDownloadModal] = useState(false);
+  const [showUpdateSurveyModal, setShowUpdateSurveyModal] = useState(false);
 
   const isCase = usedfor === "case";
   const isProject = usedfor === "project";
@@ -248,9 +259,9 @@ const CaseInteractionListing = ({
       toast.dismiss();
       toast.error(
         error?.response?.data?.message ||
-          `Failed to send ${capitalizeFirstLetter(
-            interactionPurpose
-          )}. Server error`
+        `Failed to send ${capitalizeFirstLetter(
+          interactionPurpose
+        )}. Server error`
       );
       console.error(error);
     }
@@ -266,6 +277,15 @@ const CaseInteractionListing = ({
 
   const handleClose = () => {
     setShowUpdateSpocModal(false);
+    setShowUpdateDownloadModal(false);
+  };
+
+  const handleSurveyUploadClick = () => {
+    setShowUpdateSurveyModal(true);
+  };
+
+  const handleModalClose = () => {
+    setShowUpdateSurveyModal(false);
     setShowUpdateDownloadModal(false);
   };
 
@@ -411,42 +431,6 @@ const CaseInteractionListing = ({
     }
   }, [interactionData, search, rowsPerPage, currentPageNumber]);
 
-  //for filter case intertaction data
-  // useEffect(() => {
-  //     if (usedfor === "project") {
-  //         const filtered = interactionFilterData.filter((data) =>
-  //             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.status?.toLowerCase().includes(search.toLowerCase()) ||
-  //             FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-  //             FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
-  //         );
-  //         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-  //         setFilteredData(newData);
-  //     }
-  // }, [interactionFilterData, search, rowsPerPage, currentPageNumber, interactionFilterData]);
-
-  // for project filter interaction data
-  // useEffect(() => {
-  //     if (usedfor === "project") {
-  //         const filtered = projectInteractionData.filter((data) =>
-  //             data?.interactionsIdentifier?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.projectId?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.projectCode?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.projectName?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.status?.toLowerCase().includes(search.toLowerCase()) ||
-  //             FormatDatetime(data?.sentDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-  //             FormatDatetime(data?.responseDate)?.toString()?.toLowerCase().includes(search.toLowerCase()) ||
-  //             data?.spocEmail?.toLowerCase().includes(search.toLowerCase())
-  //         );
-  //         const newData = filtered?.slice(currentPageNumber * rowsPerPage, currentPageNumber * rowsPerPage + rowsPerPage);
-  //         setFilteredData(newData);
-  //     }
-  // }, [projectInteractionData, search, rowsPerPage, currentPageNumber]);
-
   const handlePageChange = (event, value) => {
     setCurrentPageNumber(value);
   };
@@ -458,24 +442,6 @@ const CaseInteractionListing = ({
     setSearch(value);
   };
 
-  const clearFilters = () => {
-    if (page === "project") {
-      setCaseFilterState({
-        companyId: [],
-        spocName: [],
-        spockEmail: [],
-        accountingYear: [],
-        accYear: [],
-        company: [],
-        totalefforts: [0, null],
-        rndExpense: [0, null],
-        rndPotential: [0, null],
-      });
-      onApplyFilters({});
-      triggerCaseClearFilters();
-      setIsCaseFilterApplied(false);
-    }
-  };
   useEffect(() => {
     if (usedfor === "case") {
       const shouldFetchWithFiltersProjects =
@@ -620,6 +586,32 @@ const CaseInteractionListing = ({
     return count;
   };
 
+  const handleFormSubmit = async (formData) => {
+    const data = new FormData();
+    const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/upload-interaction?caseId=${formData.caseId}`;
+    formData?.files?.forEach((file) => {
+      data.append("files", file);
+    });
+    toast.loading("Uploading interaction...");
+    try {
+      const tokens = localStorage.getItem('tokens');
+      const token_obj = JSON.parse(tokens);
+      const response = await axios.post(apiUrl, data, {
+        headers: {
+          "Content-Type": "multipart/form-data",
+          'Authorization': `Bearer ${token_obj?.accessToken}`
+        },
+      });
+      toast.dismiss();
+      toast.success(response?.data?.message || "The files have been uploaded successfully and are currently in the processing queue.");
+      handleModalClose();
+    } catch (error) {
+      console.error("er", error);
+      toast.dismiss();
+      toast.error(error?.response?.data?.message || "Failed to upload survey.");
+    }
+  };
+
   return (
     <>
       <Box
@@ -728,26 +720,6 @@ const CaseInteractionListing = ({
               alignItems: "right",
             }}
           />
-          {/* <Box sx={{ ml: "20px" }}>
-                        <Tooltip title="Download Summary">
-                            <Button
-                                variant="contained"
-                                sx={{
-                                    borderRadius: "10px",
-                                    backgroundColor: "#00A398",
-                                    height: "2.2em",
-                                    minWidth: "5px",
-                                    padding: "0 0.5em",
-                                    "&:hover": {
-                                        backgroundColor: "#00A398",
-                                    },
-                                }}
-                                onClick={handleDownlaodOpen}
-                            >
-                                <Download sx={{ height: 20 }} />
-                            </Button>
-                        </Tooltip>
-                    </Box> */}
           <Box
             sx={{
               display: "flex",
@@ -774,6 +746,20 @@ const CaseInteractionListing = ({
                 <Download sx={{ height: 20 }} />
               </Button>
             </Tooltip>
+            <NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
+              <Tooltip title="Upload Survey List">
+                <OpenInNewIcon sx={iconStyle} />
+              </Tooltip>
+            </NavigationWithId>
+            {usedfor === "case" ? (<Tooltip title="Upload Survey">
+              <Button
+                variant="contained"
+                sx={styles.uploadButtonStyle1}
+                onClick={handleSurveyUploadClick}
+              >
+                <UploadFile />
+              </Button>
+            </Tooltip>) : null}
             <Tooltip title="Update SPOC">
               <Button
                 variant="contained"
@@ -919,6 +905,13 @@ const CaseInteractionListing = ({
         handleConfirmationModalOpen={handleConfirmationModalOpen}
         interactionData={interactionData}
         interactionPurpose={interactionPurpose}
+      />
+      <UploadInteractionModalForm
+        open={showUpdateSurveyModal}
+        handleClose={handleModalClose}
+        handleFormSubmit={handleFormSubmit}
+        type={"upload"}
+        caseId={detailedCase?.caseId}
       />
     </>
   );
