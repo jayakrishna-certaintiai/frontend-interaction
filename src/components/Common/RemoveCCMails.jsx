@@ -4,6 +4,7 @@ import CancelIcon from '@mui/icons-material/Cancel';
 import toast from 'react-hot-toast';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
+import { AuthProvider } from '../../context/AuthProvider';
 
 const styles = {
     paperStyle: {
@@ -222,7 +223,7 @@ const RemoveCCMails = ({ ccmails, open, handleClose, tab, subTab, id }) => {
         const data = { emails: updatedMails };
 
         try {
-            const response = await axios.post(URL, data);
+            const response = await axios.put(URL, data, AuthProvider());
             toast.success("CC Mails deleted successfully!");
             console.log(response);
         } catch (error) {
