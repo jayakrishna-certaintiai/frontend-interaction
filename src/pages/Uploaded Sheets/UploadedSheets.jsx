@@ -18,6 +18,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import { throttle } from "lodash";
 import UploadSheetsModal from "../../components/UploadedSheets/UploadSheetsModal";
 import { DownloadSampleSheetsModal } from "../../components/UploadedSheets/DownloadSampleSheetsModal";
+import { formatStatus } from "../../utils/helper/FormatStatus";
 // import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 
 const tableData = {
@@ -186,6 +187,8 @@ function UploadedSheets(page) {
             mappedRow[field] = rawDate
               ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
               : "";
+          } else if (mappedField === "status") {
+            mappedRow[field] = formatStatus(row[mappedField] || "");
           } else {
             mappedRow[field] = row[mappedField] || "";
           }
