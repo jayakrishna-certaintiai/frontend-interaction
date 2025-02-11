@@ -8,6 +8,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import { GridDeleteIcon } from "@mui/x-data-grid";
 import { Add, Edit } from "@mui/icons-material";
 import toast, { Toaster } from "react-hot-toast";
+import AddCCMails from "./AddCCMails";
 
 const styles = {
     upperBox: {
@@ -67,11 +68,6 @@ const styles = {
     }
 };
 
-const tableData2 = {
-    columns: ["Sr.No", "CC Mails", "Actions"],
-    rows: [],
-}
-
 const tableData = {
     columns: ["Sr.No", "CC Mails"],
     rows: [],
@@ -82,6 +78,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
     const [rows, setRows] = useState([]);
     const [backupRows, setBackupRows] = useState([]); // Store original rows
     const [updatedMails, setUpdatedMails] = useState([]);
+    const [showAddCCModal, setShowAddCCModal] = useState(false);
 
     useEffect(() => {
         getMails();
@@ -90,13 +87,6 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
     const getUpdatedMails = (mails) => {
         setUpdatedMails(mails);
     };
-
-    useEffect(() => {
-        while (rows.length < 5) {
-            rows.push("");
-        }
-        setRows(rows);
-    }, [rows])
 
     async function getMails() {
         let url;
@@ -149,15 +139,23 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
         setEditMode(false);
     };
 
+    function handleAdd() {
+        setShowAddCCModal(true);
+    }
+
+    function handleAddClose() {
+        setShowAddCCModal(false);
+    }
+
     return (
         <>
-            
+        { showAddCCModal && <AddCCMails ccMails={rows} handleModalClose={handleAddClose} Id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showAddCCModal} />}
             <Box sx={styles.upperBox}>
                 <Button
                     variant="contained"
                     sx={styles.editButton}
                     onClick={() => {
-                        console.log("Edit Columns");
+                        
                         setEditMode(true);
                     }}>
                     <Edit />
@@ -166,7 +164,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
                 <Button
                     variant="contained"
                     sx={styles.editButton}
-                    onClick={() => (console.log("Added Survey CC"))}
+                    onClick={handleAdd}
                 >
                     <Add />
                 </Button>

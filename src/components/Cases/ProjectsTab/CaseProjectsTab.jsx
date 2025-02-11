@@ -46,6 +46,7 @@ import SurveysIcon from "./SurveysModal/SurveysIcon";
 import SurveyModal from "./SurveysModal/SurveyModal";
 import InteractionIcon from "./InteractionsModal/InteractionsIcon";
 import InteractionsListModal from "./InteractionsModal/InteractionsListModal";
+import { formatStatus } from "../../../utils/helper/FormatStatus";
 // import TechSummaryIcon from "./TechSummaryIcon";
 
 
@@ -1155,7 +1156,7 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         </TableCell>
                         
                         <TableCell sx={styles?.cellCurrencyStyle}>
-                          {row?.s_project_status ? row?.s_project_status : ""}
+                          {row?.s_project_status ? formatStatus(row?.s_project_status) : ""}
                         </TableCell>
                         
                         
@@ -1190,13 +1191,13 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                           {row?.s_pending_data || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_timesheet_status || ""}
+                          {formatStatus(row?.s_timesheet_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_fte_cost_status || ""}
+                          {formatStatus(row?.s_fte_cost_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_subcon_cost_status || ""}
+                          {formatStatus(row?.s_subcon_cost_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {row?.surveyStatus
@@ -1211,22 +1212,22 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
                         <TableCell sx={styles?.cellCurrencyStyle}>{row?.surveyResponseDate?.replaceAll('Z', '').replaceAll('T', ' ')}</TableCell>
 
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_interaction_status || ""}
+                          {formatStatus(row?.s_interaction_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_technical_interview_status || ""}
+                          {formatStatus(row?.s_technical_interview_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_technical_summary_status || ""}
+                          {formatStatus(row?.s_technical_summary_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_financial_summary_status || ""}
+                          {formatStatus(row?.s_financial_summary_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_claims_form_status || ""}
+                          {formatStatus(row?.s_claims_form_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
-                          {row?.s_final_review_status || ""}
+                          {formatStatus(row?.s_final_review_status) || ""}
                         </TableCell>
                         <TableCell sx={{ ...styles?.cellStyle, textAlign: "left" }}>
                           {row?.s_notes || ""}
