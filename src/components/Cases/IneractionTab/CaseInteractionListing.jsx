@@ -32,8 +32,6 @@ import { ProjectContext } from "../../../context/ProjectContext";
 import { Download, Edit, Send, Update, UploadFile } from "@mui/icons-material";
 import CaseInteractionDownlaod from "../../Common/CaseInteractionDownlaod";
 import ProjectInteractionDownlaod from "../../Common/ProjectInteractionDownlaod";
-import NavigationWithId from "../../Common/NavigationWithId";
-import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import UploadInteractionModalForm from "./UploadInteractionModalForm";
 
 const columns = [
@@ -126,14 +124,7 @@ const styleConstants = {
   },
 };
 
-const iconStyle = {
-  fontSize: "30px",
-  color: "#9F9F9F",
-  mb: -2.5
-};
-
 const CaseInteractionListing = ({
-  onApplyFilters,
   documentType = "",
   handleShowInteractionListing,
   handleInteractionId,
