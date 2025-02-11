@@ -9,6 +9,7 @@ import { GridDeleteIcon } from "@mui/x-data-grid";
 import { Add, Edit } from "@mui/icons-material";
 import toast, { Toaster } from "react-hot-toast";
 import AddCCMails from "./AddCCMails";
+import RemoveCCMails from "./RemoveCCMails";
 
 const styles = {
     upperBox: {
@@ -79,6 +80,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
     const [backupRows, setBackupRows] = useState([]); // Store original rows
     const [updatedMails, setUpdatedMails] = useState([]);
     const [showAddCCModal, setShowAddCCModal] = useState(false);
+    const [showRemoveCCModal, setShowRemoveCCModal] = useState(false);
 
     useEffect(() => {
         getMails();
@@ -147,9 +149,18 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
         setShowAddCCModal(false);
     }
 
+    function handleShowRemove() {
+        setShowRemoveCCModal(true);
+    }
+
+    function handleCloseRemove() {
+        setShowRemoveCCModal(false);
+    }
+
     return (
         <>
-        { showAddCCModal && <AddCCMails ccMails={rows} handleModalClose={handleAddClose} Id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showAddCCModal} />}
+        { showAddCCModal && <AddCCMails ccMails={rows} handleModalClose={handleAddClose} Id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showAddCCModal} /> }
+        { showRemoveCCModal && <RemoveCCMails ccmails={rows} handleClose={handleShowRemove} id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showRemoveCCModal} /> }
             <Box sx={styles.upperBox}>
                 <Button
                     variant="contained"
