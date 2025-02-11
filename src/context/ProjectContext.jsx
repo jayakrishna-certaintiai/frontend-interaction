@@ -412,7 +412,7 @@ export const ProjectProvider = ({ children }) => {
     )}/projects${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
-      if (window.location.pathname !== "/projects") return;
+      if (window.location.pathname !== "/projects" && window.location.pathname !== '/timesheets/details') return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
@@ -575,7 +575,7 @@ export const ProjectProvider = ({ children }) => {
     setIsProjectFilterApplied(queryString);
 
     try {
-      if (window.location.pathname !== "/projects") return;
+      if (window.location.pathname !== "/projects" && window.location.pathname !== '/timesheets/details') return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectId(response?.data?.data?.list);
@@ -612,7 +612,7 @@ export const ProjectProvider = ({ children }) => {
     const url = `${BaseURL}/api/v1/projects/get-project-field-options${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
-      if (window.location.pathname !== "/projects") return;
+      if (window.location.pathname !== "/projects" && window.location.pathname !== '/timesheets/details') return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data);
    
@@ -698,7 +698,7 @@ export const ProjectProvider = ({ children }) => {
     setIsProjectFilterApplied(queryString);
 
     try {
-      if (window.location.pathname !== "/projects") return;
+      if (window.location.pathname !== "/projects" && window.location.pathname !== '/timesheets/details') return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
@@ -781,7 +781,7 @@ export const ProjectProvider = ({ children }) => {
     )}/a0ds/get-projects?caseId=${detailedCase.caseId}${queryString ? `?${queryString}` : ""}`;
     setIsProjectFilterApplied(queryString);
     try {
-      if (window.location.pathname !== "/projects") return;
+      if (window.location.pathname !== "/projects" && window.location.pathname !== '/timesheets/details') return;
       const response = await axios.get(url, Authorization_header());
       setProjects(response?.data?.data?.list);
       setProjectsFilterFields(response?.data?.data?.appliedFilter);
@@ -860,7 +860,7 @@ export const ProjectProvider = ({ children }) => {
 
     // Perform the request
     try {
-      if (window.location.pathname !== "/projects") return;
+      if (window.location.pathname !== "/projects" && window.location.pathname !== '/timesheets/details') return;
       const response = await axios.get(url, Authorization_header());
 
       // Update the state with response data
