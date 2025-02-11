@@ -10,23 +10,6 @@ import {
 } from "@mui/material";
 import { GoUpload } from "react-icons/go";
 const styles = {
-    flexBoxItem: {
-        display: "flex",
-        justifyContent: "space-between",
-        px: 2,
-    },
-    label: {
-        color: "#404040",
-        fontSize: "14px",
-        fontWeight: 600,
-    },
-    inputBase: {
-        borderRadius: "20px",
-        height: "40px",
-        border: "1px solid #E4E4E4",
-        pl: 1,
-        width: "200px",
-    },
     iconStyle: { fontSize: "17px", color: "#00A398" },
     paperStyle: {
         boxShadow: "0px 3px 6px #0000001F",
@@ -101,7 +84,6 @@ const UploadInteractionModalForm = ({
     const [files, setFiles] = useState([]);
     const [fileNames, setFileNames] = useState([]);
     const [errorMessage, setErrorMessage] = useState("");
-    // const [caseId, setCaseId] = useState("");
 
     const onFormSubmit = (e) => {
         e.preventDefault();
@@ -169,10 +151,9 @@ const UploadInteractionModalForm = ({
 
         setFiles([...files, ...validFiles]);
         setFileNames([...fileNames, ...validFiles.map((file) => file.name)]);
-        setErrorMessage("");  // Clear error message on valid file
+        setErrorMessage("");
     };
     return (
-        // <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
         <Modal
             open={open}
             onClose={() => {
