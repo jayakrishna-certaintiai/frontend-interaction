@@ -19,13 +19,15 @@ const TechnicalSummaryDetail = ({ handleShowSummaryListing, TechnicalSummaryId, 
     const getSummaryDetails = async () => {
         setLoading(true);
         let url_suffix;
-        if (usedfor == 'case') {
-            url_suffix = `caseId=${caseId}`;
-        } else if (usedfor == 'project') {
-            url_suffix = `projectId=${projectId}`;
-        }
+        // if (usedfor == 'case') {
+        //     url_suffix = `caseId=${caseId}`;
+        // } else if (usedfor == 'project') {
+        //     url_suffix = `projectId=${projectId}`;
+        // }
         try {
             const response = await axios.get(`${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/${TechnicalSummaryId}/summary?${url_suffix}`, Authorization_header());
+            console.log("TechnicalSummaryId", TechnicalSummaryId);
+
             setTextValue(response?.data?.data[0].TechnicalSummary);
             setSavedText(response?.data?.data[0].TechnicalSummary);
             setSummaryDetails(response?.data?.data[0]);
