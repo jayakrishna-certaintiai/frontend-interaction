@@ -5,6 +5,7 @@ import FormatDatetime from '../../../../utils/helper/FormatDatetime';
 const cellStyle = {
     whiteSpace: "nowrap",
     borderRight: "1px solid #ddd",
+    borderLeft: "1px solid #ddd",
     textAlign: "center",
     py: 1,
     fontSize: "12px",
@@ -46,6 +47,6 @@ const InteractionModalTableBody = ({ rowData, getSelectedInteractiondetails }) =
             </TableBody>
         </>
     )
-} 
+}
 
 export default InteractionModalTableBody;
