@@ -13,15 +13,19 @@ const styles = {
         gap: 2,
         borderRadius: "20px",
         margin: "auto",
-        maxWidth: "90%",
-        width: 1200,
-        height: "800",
+        width: "50%", // Set max width to 50% of screen width
+        height: "50vh", // Set max height to 50% of screen height
         position: "absolute",
-        transform: "translate(-0%, -0%)",
+        top: "50%",
+        left: "50%",
+        transform: "translate(-50%, -50%)",
+        backgroundColor: "white",
+        overflow: "hidden",
     },
     topBoxStyle: {
         borderBottom: "1px solid #E4E4E4",
-        px: 2.5,
+        paddingLeft: 7,
+        paddingRight: 2,
         textAlign: "left",
         py: 1,
     },
@@ -68,7 +72,7 @@ const styles = {
         gap: 2,
         px: 2,
     },
-    
+
     inputBase: {
         borderRadius: "20px",
         height: "40px",
@@ -117,27 +121,16 @@ const styles = {
         width: "180px",
         textAlign: "center",
     },
-    
+
     label: {
         color: "#404040",
         fontSize: "14px",
         fontWeight: 600,
     },
-    
+
     iconStyle: { fontSize: "17px", color: "#00A398" },
-    paperStyle: {
-        display: "flex",
-        flexDirection: "column",
-        gap: "0 2rem",
-        margin: "auto",
-        width: "95%",
-        maxWidth: "1150px"
-    },
-    titleStyle: {
-        textAlign: "left",
-        fontWeight: 600,
-        fontSize: "13px",
-    },
+    tableContainer: { maxHeight: "200px", overflowY: "auto" },
+
     uploadBoxStyle: {
         border: "1px dashed #E4E4E4",
         borderWidth: "2px",
@@ -163,9 +156,7 @@ const styles = {
         backgroundColor: "#00A398",
         "&:hover": { backgroundColor: "#00A398" },
     },
-    modalStyle: {
-        display: "flex",
-    },
+
     innerBox: {
         display: "flex",
         alignItems: "center",
@@ -196,12 +187,7 @@ const styles = {
     headerRowStyle: {
         backgroundColor: "rgba(64, 64, 64, 0.1)",
     },
-    topBoxStyle: {
-        borderBottom: "1px solid #E4E4E4",
-        px: 2.5,
-        textAlign: "left",
-        py: 1,
-    },
+
 };
 
 const RemoveCCMails = ({ ccmails, open, handleClose, tab, subTab, id }) => {
@@ -227,9 +213,9 @@ const RemoveCCMails = ({ ccmails, open, handleClose, tab, subTab, id }) => {
     async function handleSendMail() {
         let URL;
         if (tab === 'Account') {
-            URL = `${BaseURL}/api/v1/company/${id}/update-ccmail?purpose=${subTab.toUpperCase()}`;
+            URL = `${BaseURL}/api/v1/company/${id}/update-ccmails?purpose=${subTab.toUpperCase()}`;
         } else {
-            URL = `${BaseURL}/api/v1/project/${id}/update-ccmail?purpose=${subTab.toUpperCase()}`;
+            URL = `${BaseURL}/api/v1/project/${id}/update-ccmails?purpose=${subTab.toUpperCase()}`;
         }
 
         const updatedMails = ccmails.filter(mail => !selectedMails.includes(mail));
@@ -266,32 +252,39 @@ const RemoveCCMails = ({ ccmails, open, handleClose, tab, subTab, id }) => {
                             onClick={handleClose}
                         />
                     </Box>
-                    <TableContainer sx={styles.tableContainer}>
-                        <Table stickyHeader>
-                            <TableHead>
-                                <TableRow>
-                                    <TableCell padding="checkbox">
+                    <TableContainer sx={{ height: 300 }}>
+                        <Table stickyHeader aria-label="simple table">
+                            <TableHead >
+                                <TableRow sx={styles.headerRowStyle}>
+                                    <TableCell padding="checkbox" sx={{ ...styles?.cellStyle, backgroundColor: "#ECECEC" }}>
                                         <Checkbox
-                                            color="primary"
+                                            color="success"
                                             checked={selectedMails.length === ccmails.length && ccmails.length > 0}
                                             indeterminate={selectedMails.length > 0 && selectedMails.length < ccmails.length}
                                             onChange={(e) => handleSelectAllMails(e.target.checked)}
+                                            inputProps={{ "aria-label": "select all desserts" }}
                                         />
                                     </TableCell>
-                                    <TableCell>Email Address</TableCell>
+                                    <TableCell sx={{
+                                        ...styles?.cellStyle,
+                                        textAlign: "center",
+                                        backgroundColor: "#ECECEC",
+                                    }}>Email Address</TableCell>
                                 </TableRow>
                             </TableHead>
                             <TableBody>
                                 {ccmails.map((mail, index) => (
                                     <TableRow key={index}>
                                         <TableCell padding="checkbox">
-                                            <Checkbox
-                                                color="primary"
-                                                checked={selectedMails.includes(mail)}
-                                                onChange={(e) => handleSelectMails(mail, e.target.checked)}
-                                            />
+                                            <div style={{ ...styles?.cellStyle }}>
+                                                <Checkbox
+                                                    color="success"
+                                                    checked={selectedMails.includes(mail)}
+                                                    onChange={(e) => handleSelectMails(mail, e.target.checked)}
+                                                />
+                                            </div>
                                         </TableCell>
-                                        <TableCell>{mail}</TableCell>
+                                        <TableCell sx={{ ...styles?.cellStyle, textAlign: "center", color: "#00A398", }}>{mail}</TableCell>
                                     </TableRow>
                                 ))}
                             </TableBody>

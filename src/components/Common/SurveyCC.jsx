@@ -160,7 +160,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
     return (
         <>
         { showAddCCModal && <AddCCMails ccMails={rows} handleModalClose={handleAddClose} Id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showAddCCModal} /> }
-        { showRemoveCCModal && <RemoveCCMails ccmails={rows} handleClose={handleShowRemove} id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showRemoveCCModal} /> }
+        { showRemoveCCModal && <RemoveCCMails ccmails={rows} handleClose={handleCloseRemove} id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showRemoveCCModal} /> }
             <Box sx={styles.upperBox}>
                 <Button
                     variant="contained"
@@ -182,7 +182,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
                 <Button
                     variant="contained"
                     sx={styles.editButton}
-                    onClick={() => (console.log("Remove Survey CC"))}
+                    onClick={handleShowRemove}
                 >
                     <GridDeleteIcon />
                 </Button>
