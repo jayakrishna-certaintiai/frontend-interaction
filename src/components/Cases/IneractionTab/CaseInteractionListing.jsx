@@ -588,7 +588,7 @@ const CaseInteractionListing = ({
 
   const handleFormSubmit = async (formData) => {
     const data = new FormData();
-    const apiUrl = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/upload-interaction?caseId=${formData.caseId}`;
+    const apiUrl = `${BaseURL}/api/v1/assessment/${localStorage.getItem("userid")}/upload-interactions`;
     formData?.files?.forEach((file) => {
       data.append("files", file);
     });
@@ -746,12 +746,12 @@ const CaseInteractionListing = ({
                 <Download sx={{ height: 20 }} />
               </Button>
             </Tooltip>
-            {usedfor === "case" ? (<NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
+            {/* {usedfor === "case" ? (<NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
               <Tooltip title="Upload Survey List">
                 <OpenInNewIcon sx={iconStyle} />
               </Tooltip>
-            </NavigationWithId>) : null}
-            {usedfor === "case" ? (<Tooltip title="Upload Survey">
+            </NavigationWithId>) : null} */}
+            <Tooltip title="Upload Survey">
               <Button
                 variant="contained"
                 sx={styles.uploadButtonStyle1}
@@ -759,7 +759,7 @@ const CaseInteractionListing = ({
               >
                 <UploadFile />
               </Button>
-            </Tooltip>) : null}
+            </Tooltip>
             <Tooltip title="Update SPOC">
               <Button
                 variant="contained"
