@@ -33,8 +33,14 @@ function Home() {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        if (window.location.pathname !== "/") return;
+        const userId = localStorage.getItem("userid");
+        if (!userId) {
+          console.error("User ID not found in localStorage");
+          return;
+        }
         const response1 = await axios.get(
-          `${BaseURL}/api/v1/home/${localStorage.getItem("userid")}/get-kpis`, Authorization_header()
+          `${BaseURL}/api/v1/home/${userId}/get-kpis`, Authorization_header()
         );
         setCompaniwiseMatrix(response1.data.data.companyWiseMetrics);
       } catch (error) {

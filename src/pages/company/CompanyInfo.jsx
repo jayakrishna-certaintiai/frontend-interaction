@@ -20,11 +20,7 @@ import { DocumentContext } from "../../context/DocumentContext";
 import { NotificationContext } from "../../context/NotificationContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
-import {
-  getTimeDifference,
-  updateTimeDiff,
-  updateTimeDifference,
-} from "../../utils/helper/UpdateTimeDifference";
+import { getTimeDifference, updateTimeDiff, updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import { FilterListContext } from "../../context/FiltersListContext";
 import CompanyUsers from "../../components/CompanyDetails/CompanyUsers";
 import { UserManagementContext } from "../../context/UserManagementContext";
@@ -32,6 +28,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import Financial from "../../components/Projects/Financial";
 import Graph from "../../components/CompanyDetails/Graph";
 import Mapper from "../../components/CompanyDetails/Mapper";
+import CompanyCC from "../../components/CompanyDetails/CompanyCC";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -47,6 +44,7 @@ function CompanyInfo() {
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     { name: "Mappers", isAuth: useHasAccessToFeature("F010", "P000000003") },
+    // { name: "CC Mails", isAuth: useHasAccessToFeature("F010", "P000000003") },
     // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
@@ -71,14 +69,10 @@ function CompanyInfo() {
   const [callFetchContacts, setCallFetchContacts] = useState(true);
   const [callFetchProjects, setCallFetchProjects] = useState(false);
   const [latestUpdateTime, setLatestUpdateTime] = useState("Just now");
-  const [latestDetailUpdateTime, setLatestDetailUpdateTime] =
-    useState("Just now");
-  const [latestContactUpdateTime, setLatestContactUpdateTime] =
-    useState("Just now");
-  const [latestProjectUpdateTime, setLatestProjectUpdateTime] =
-    useState("Just now");
-  const [latestDocumentUpdateTime, setLatestDocumentUpdateTime] =
-    useState("Just now");
+  const [latestDetailUpdateTime, setLatestDetailUpdateTime] = useState("Just now");
+  const [latestContactUpdateTime, setLatestContactUpdateTime] = useState("Just now");
+  const [latestProjectUpdateTime, setLatestProjectUpdateTime] = useState("Just now");
+  const [latestDocumentUpdateTime, setLatestDocumentUpdateTime] = useState("Just now");
   const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
   const isReUpload = useHasAccessToFeature("F018", "P000000002");
@@ -683,6 +677,9 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
+              {selectedTab === "CC Mails" && (
+                <CompanyCC tab="Account" companyId={companyId} />
+              )}
               {/* {selectedTab === "Users" && (
                 <CompanyUsers
                   userList={userList}
