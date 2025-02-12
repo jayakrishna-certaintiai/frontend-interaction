@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal, Paper, Box, Typography, Button, Checkbox, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import CancelIcon from '@mui/icons-material/Cancel';
-import toast from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
 import { Authorization_header } from '../../utils/helper/Constant';
