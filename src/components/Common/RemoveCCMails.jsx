@@ -226,6 +226,7 @@ const RemoveCCMails = ({ ccmails, open, handleClose, tab, subTab, id }) => {
             const response = await axios.put(URL, data, Authorization_header());
             toast.success("CC Mails deleted successfully!");
             console.log(response);
+            handleClose();
         } catch (error) {
             toast.error("Failed to update CC Mails");
         }
