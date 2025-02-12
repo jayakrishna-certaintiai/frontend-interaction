@@ -234,8 +234,6 @@ const RemoveCCMails = ({ ccmails, open, handleClose, tab, subTab, id }) => {
     return (
         <>
             <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
-                {console.log("tab",tab)}
-                {console.log("subTab", subTab)}
                 <Paper sx={styles.paperStyle}>
                     <Box
                         sx={{
