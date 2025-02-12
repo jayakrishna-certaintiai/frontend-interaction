@@ -30,6 +30,7 @@ import ProjectsInfoboxHeader from "../../components/Common/ProjectsInfoboxHeader
 import InfoboxHeader from "../../components/Common/InfoboxHeader";
 import RnDHistory from "../../components/Projects/RnDHistory";
 import NewRndHistory from "../../components/Projects/NewRnDHistory";
+import CompanyCC from "../../components/CompanyDetails/CompanyCC";
 
 const fieldMapping = {
   Field0: "companyName",
@@ -80,6 +81,7 @@ function ProjectsInfo() {
     { name: "Interactions", isAuth: useHasAccessToFeature("F023", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F021", "P000000003") },
     { name: "QRE (%) - History", isAuth: useHasAccessToFeature("F021", "P000000003") },
+    { name: "CC Mails", isAuth: useHasAccessToFeature("F021", "P000000003") }
   ];
   const { pinnedObject } = usePinnedData();
   const {
@@ -803,6 +805,10 @@ function ProjectsInfo() {
                     page={"project"}
                   />
                 )}
+                {useHasAccessToFeature("F021", "P000000003") &&
+                 selectedTab === "CC Mails" && (
+                  <CompanyCC tab="Projects" projectId={projectId}/>
+                 )}
             </Paper>
           </Box>
         </Box>
