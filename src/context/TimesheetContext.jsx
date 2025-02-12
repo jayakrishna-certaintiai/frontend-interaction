@@ -7,6 +7,7 @@ import { useAuthContext } from "./AuthProvider";
 import toast from "react-hot-toast";
 
 export const TimesheetContext = createContext();
+let sessionExpiredToastShown = false;
 
 export const TimesheetProvider = ({ children }) => {
   const { pinnedObject } = usePinnedData();
@@ -38,7 +39,20 @@ export const TimesheetProvider = ({ children }) => {
 
   const getSlectedTimeSheetId = (id) => {
     setSelectedTimeSheetId(id);
-  }
+  };
+
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 10000); // Adjust delay as needed
+    }
+  };
 
   const getTimeSheetsortParams = ({ sortField, sortOrder }) => {
 
@@ -165,6 +179,7 @@ export const TimesheetProvider = ({ children }) => {
     setIsTimesheetFilterApplied(!!queryString);
 
     try {
+      if (window.location.pathname !== "/timesheets") return;
       const response = await axios.get(url, Authorization_header());
       setTimesheets(response?.data?.data?.list);
       setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
@@ -173,7 +188,8 @@ export const TimesheetProvider = ({ children }) => {
     } catch (error) {
       console.error("error", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);
@@ -241,6 +257,7 @@ export const TimesheetProvider = ({ children }) => {
     setIsTimesheetFilterApplied(queryString);
 
     try {
+      if (window.location.pathname !== "/timesheets") return;
       const response = await axios.get(url, Authorization_header());
       setTimesheets(response?.data?.data?.list);
       setTimeSheetFilterfields(response?.data?.data?.appliedFilter);
@@ -249,7 +266,8 @@ export const TimesheetProvider = ({ children }) => {
     } catch (error) {
       console.error("error", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);

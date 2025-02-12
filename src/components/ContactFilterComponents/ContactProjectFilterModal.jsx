@@ -146,13 +146,12 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
 
     const getProjectsFilterFields = async () => {
         try {
-            const url = `${BaseURL}/api/v1/get-contact-filter-values`;
-            const payload = { headers: Authorization_header().headers, params: { contactId: contactId } };
-            const response = await axios.get(url, payload);
-            setFilterFields(response?.data?.data);
+          const url = `${BaseURL}/api/v1/contacts/get-contacts-filter-values`;
+          const payload = { headers: Authorization_header().headers, params: { contactId: contactId } };
+          const response = await axios.get(url, payload);
+          setFilterFields(response?.data?.data);
         } catch (err) {
             console.log(err);
-
         }
     };
 
@@ -215,6 +214,7 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
                                             }
                                                 label={field}
                                             />
+                                            {console.log("filter fields", filterFields)}
 
                                             {field === "Project Names" && (
                                                 <Collapse in={showProjectNames}>

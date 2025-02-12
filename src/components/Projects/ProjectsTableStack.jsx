@@ -26,6 +26,7 @@ import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
 import StraightIcon from '@mui/icons-material/Straight';
 import { useNavigate } from "react-router-dom";
+import { formatStatus } from "../../utils/helper/FormatStatus";
 const tableData = {
   columns: [
     "Project Code", "Project Name", "Account", "Fiscal Year", "Project Cost - FTE",
@@ -235,52 +236,65 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
+
   useEffect(() => {
-    if (Array.isArray(projects)) {
-      const mappedRows = projects?.map((row) => {
-        const mappedRow = {};
-        Object.keys(fieldNameMapping)?.forEach((field) => {
-          const mappedField = fieldNameMapping[field];
-          if (mappedField === "fiscalYear") {
-            mappedRow[field] = formatFiscalYear(row[mappedField]);
-          }
-          else if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"]?.includes(mappedField)) {
-            mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
-          }
-          else if (["surveySentDate", "reminderSentDate", "surveyResponseDate"]?.includes(mappedField)) {
-            const rawDate = row[mappedField];
-            mappedRow[field] = rawDate
-              ? rawDate?.split("T")[0]
-              : "";
-          }
-          else if (["s_last_updated_timestamp"]?.includes(mappedField)) {
-            const rawDate = row[mappedField];
-            mappedRow[field] = rawDate
-              ? rawDate?.replaceAll("Z", "").replaceAll("T", " ")
-              : "";
-          } else {
-            mappedRow[field] = row[mappedField] || "";
-          }
-        });
-        mappedRow.id = row.projectId || `generated-id-${Math?.random()}`;
-        return mappedRow;
+    console.log(projects);
+  }, [projects])
+
+  useEffect(() => {
+  if (Array.isArray(projects)) {
+    const mappedRows = projects?.map((row) => {
+      const mappedRow = {};
+      Object.keys(fieldNameMapping)?.forEach((field) => {
+        const mappedField = fieldNameMapping[field];
+
+        if (mappedField === "fiscalYear") {
+          mappedRow[field] = formatFiscalYear(row[mappedField]);
+        } 
+        else if (["s_fte_cost", "s_subcon_cost", "s_total_project_cost", "s_fte_qre_cost", "s_subcon_qre_cost", "s_qre_cost"]?.includes(mappedField)) {
+          mappedRow[field] = formatCurrency(row[mappedField], 'en-US', row?.currency || 'USD');
+        } 
+        else if (["surveySentDate", "reminderSentDate", "surveyResponseDate"]?.includes(mappedField)) {
+          const rawDate = row[mappedField];
+          mappedRow[field] = rawDate ? rawDate?.split("T")[0] : "";
+        } 
+        else if (["s_last_updated_timestamp"]?.includes(mappedField)) {
+          const rawDate = row[mappedField];
+          mappedRow[field] = rawDate ? rawDate?.replaceAll("Z", "").replaceAll("T", " ") : "";
+        } 
+        else if ([
+          "s_claims_form_status", "s_data_gathering", "s_final_review_status", "s_financial_summary_status",
+          "s_fte_cost_status", "s_interaction_status", "s_project_status", "s_rnd_status",
+          "s_technical_interview_status", "s_technical_summary_status", "s_timesheet_status", "surveyStatus", "s_subcon_cost_status"
+        ]?.includes(mappedField)) {
+          mappedRow[field] = formatStatus(row[mappedField] || "");
+        } 
+        else {
+          mappedRow[field] = row[mappedField] || "";
+        }
       });
 
-      const lowerCaseSearch = search?.toLowerCase();
-      const filteredData = search
-        ? mappedRows.filter((row) =>
+      mappedRow.id = row.projectId || `generated-id-${Math?.random()}`;
+      return mappedRow;
+    });
+
+    const lowerCaseSearch = search?.toLowerCase();
+    const filteredData = search
+      ? mappedRows.filter((row) =>
           Object.values(row)
             .filter(Boolean)
             .some((value) =>
               value.toString().toLowerCase().includes(lowerCaseSearch)
             )
         )
-        : mappedRows;
-      setFilteredRows(filteredData);
-    } else {
-      setFilteredRows([]);
-    }
-  }, [projects, search]);
+      : mappedRows;
+
+    setFilteredRows(filteredData);
+  } else {
+    setFilteredRows([]);
+  }
+}, [projects, search]);
+
 
   const mappedRows = Array.isArray(projects)
     ? projects.map((row) => {

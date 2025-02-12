@@ -101,7 +101,7 @@ function Companies(page) {
   };
 
   useEffect(() => {
-    fetchData();
+    // fetchData();
     setCurrentState(
       (pinnedObject) => {
         if (pinnedObject && pinnedObject?.CLNT && pinnedObject?.CLNT === "RV") {

@@ -7,6 +7,7 @@ import { useAuthContext } from './AuthProvider';
 import toast from 'react-hot-toast';
 import usePinnedData from '../components/CustomHooks/usePinnedData';
 
+let sessionExpiredToastShown = false;
 
 export const CaseContext = React.createContext();
 
@@ -47,6 +48,20 @@ export const CaseContextProvider = ({ children }) => {
     countryName: [],
     caseOwners: [],
   });
+
+
+  const showSessionExpiredToast = () => {
+    if (!sessionExpiredToastShown) {
+      toast.error("Session expired, you need to login again");
+      sessionExpiredToastShown = true;
+  
+      // Reset the flag after a few seconds to allow future toasts if needed
+      setTimeout(() => {
+        sessionExpiredToastShown = false;
+      }, 10000); // Adjust delay as needed
+    }
+  };
+
   const getCaseSortParams = ({ sortField, sortOrder }) => {
     setSortPrams({
       sortField,
@@ -146,33 +161,30 @@ export const CaseContextProvider = ({ children }) => {
       toast.success(response?.data?.message || "Succesfully fetched data");
     } catch (error) {
       toast.dismiss();
-      toast.error("Error in fetching Timesheet data");
-      console.error("Error in fetching client data : ", error);
+      toast.error("Error in fetching Case data");
+      console.error("Error in fetching Case data : ", error);
     }
   }
 
   const fetchAllCases = async () => {
+    // Ensure API call is made only when URL endpoint is "/cases"
+    if (window.location.pathname !== "/cases") return;
+  
     const queryParams = new URLSearchParams();
     try {
-      // if (caseFilterOptions?.client || caseFilterState?.companyId?.length > 0) {
-      //   queryParams.append("companyIds", JSON.stringify(caseFilterOptions?.client || caseFilterState?.companyId));
-      // }
-      // if (caseFilterOptions?.countryName) {
-      //   queryParams.append("countryName", caseFilterOptions?.countryName);
-      // }
       if (Array.isArray(caseFilterOptions?.companyId) && caseFilterOptions.companyId?.length > 0) {
         queryParams.append("companyIds", JSON.stringify(caseFilterOptions.companyId));
       }
       if (caseFilterOptions?.countryName && caseFilterOptions.countryName?.length > 0)
         queryParams.append("countryName", JSON.stringify(caseFilterOptions.countryName));
-
+  
       if (caseFilterOptions?.caseOwners && caseFilterOptions.caseOwners?.length > 0)
         queryParams.append("caseOwners", JSON.stringify(caseFilterOptions.caseOwners));
-
+  
       if (sortParams?.sortField && sortParams?.sortOrder) {
         queryParams.append("sortField", sortParams?.sortField);
       }
-      if (sortParams?.sortOrder && sortParams?.sortOrder) {
+      if (sortParams?.sortOrder) {
         queryParams.append("sortOrder", sortParams?.sortOrder);
       }
       const url = `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/cases${queryParams ? `?${queryParams}` : ""}`;
@@ -200,18 +212,19 @@ export const CaseContextProvider = ({ children }) => {
       return caseList;
     } catch (error) {
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);
-      // toast.error("Error fetching cases");
       console.error("Error in fetching cases: ", error);
     }
-  }
+  };
 
   const getAllCases = async (options = {}) => {
     setCaseFilterOptions(options);
     try {
+      if (window.location.pathname !== "/cases") return;
       // Build query string from params
       const queryParams = new URLSearchParams();
       if (options.companyId && options.companyId?.length > 0)
@@ -264,7 +277,8 @@ export const CaseContextProvider = ({ children }) => {
       return caseList;
     } catch (error) {
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);
@@ -294,13 +308,15 @@ export const CaseContextProvider = ({ children }) => {
     setIsCaseFilterApplied(Boolean(queryString));
 
     try {
+      if (window.location.pathname !== "/cases") return;
       const response = await axios.get(url, Authorization_header());
       setCase(response?.data?.data?.list);
       setLoading(false);
     } catch (error) {
       console.error("error", error);
       if (error?.response?.data?.logout === true || error?.response?.data?.message === "session timed out") {
-        toast.error("Session expired, you need to login again");
+        // toast.error("Session expired, you need to login again");
+        showSessionExpiredToast();
         logout();
       }
       setLoading(false);
