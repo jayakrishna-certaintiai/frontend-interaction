@@ -44,7 +44,7 @@ function CompanyInfo() {
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     { name: "Mappers", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "CC Mails", isAuth: useHasAccessToFeature("F010", "P000000003") },
+    { name: "Manage CC Recipents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
@@ -678,7 +678,7 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {selectedTab === "CC Mails" && (
+              {selectedTab === "Manage CC Recipents" && (
                 <CompanyCC tab="Account" companyId={companyId} />
               )}
               {/* {selectedTab === "Users" && (

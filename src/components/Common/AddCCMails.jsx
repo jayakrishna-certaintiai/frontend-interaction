@@ -171,11 +171,11 @@ const AddCCMails = ({ ccMails, handleModalClose, Id, open, tab, subTab }) => {
     
         try {
             const response = await axios.put(url, data, Authorization_header());
-            toast.success("CC Mails added successfully!");
+            toast.success("CC Recipents added successfully!");
             console.log(response);
             handleModalClose();
         } catch (error) {
-            toast.error("Failed to save CC Mails.");
+            toast.error("Failed to save CC Recipents.");
         }
     };
     
@@ -192,7 +192,7 @@ const AddCCMails = ({ ccMails, handleModalClose, Id, open, tab, subTab }) => {
                             justifyContent: "space-between",
                         }}>
                         <Typography variant="h6" sx={styles.titleStyle}>
-                            Add CC Mails
+                            Add CC Recipents
                         </Typography>
                         <CancelIcon
                             sx={{

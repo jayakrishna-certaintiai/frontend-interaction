@@ -1,7 +1,7 @@
 import { Box, Button, Modal, Paper, Typography } from "@mui/material";
 import axios from "axios";
 import { useFormik } from "formik";
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
@@ -15,10 +15,10 @@ const validationSchema = yup.object({
   companyName: yup
     .string("Enter your Account Name")
     .required("Account Name is required"),
-  billingCountry: yup
+  countryName: yup
     .string("Select a Billing Country")
     .required("Billing Country is required"),
-  year: yup
+  fiscalYear: yup
     .number("Select a Fiscal Year")
     .typeError("Fiscal Year must be a number")
     .required("Fiscal Year is required"),
@@ -131,52 +131,103 @@ const styles = {
   },
 };
 
-const countries = [
-  "Australia",
-  "Canada",
-  "Ireland",
-  "Romania",
-  "Sweden",
-  "United Kingdom",
-  "United States"
-];
-
 const CompanyModal = ({ open, handleClose, getData }) => {
+  const [countriesObj, setCountriesObj] = useState([]);
+  const [countries, setCountries] = useState([]);
   const { clientList } = useContext(FilterListContext);
+
+  useEffect(() => {
+    const countryArray = countriesObj.map(co => co?.countryName);
+    setCountries(countryArray);
+    console.log(countryArray);
+  }, [countriesObj]);
+
+  const getCountries = async (signal) => {
+    const url = `${BaseURL}/api/v1/company/get-country-data`;
+    try {
+      const response = await axios.get(url, {
+        ...Authorization_header(),
+        signal, // Pass signal to abort if needed
+      });
+      // console.log(response?.data?.data);
+      setCountriesObj(response?.data?.data);
+    } catch (err) {
+      if (axios.isCancel(err)) {
+        console.log("Request canceled:", err.message);
+      } else {
+        console.error("Error fetching countries:", err);
+      }
+    }
+  };
+
+  useEffect(() => {
+    const controller = new AbortController();
+    getCountries(controller.signal);
+
+    return () => controller.abort(); // Cleanup on unmount
+  }, []);
+
   const formik = useFormik({
     initialValues: {
       companyName: "",
       parentCompanyId: "",
-      billingCountry: "",
+      countryName: "",  // Renamed from billingCountry
       annualRevenue: "",
       employeesCount: "",
-      year: "",
+      fiscalYear: "",   // Renamed from year
       phone: "",
       email: "",
+      sequence: "",     // To store the sequence from countriesObj
     },
     validationSchema: validationSchema,
     validateOnBlur: false,
     validateOnChange: false,
-    onSubmit: (values) => {
-      const errors = validationSchema.validateSync(values, { abortEarly: false });
-      if (errors.inner && errors.inner.length > 0) {
-        toast.error(errors.inner[0].message);
-        return;
-      }
-      addCompany(values);
+    onSubmit: async (values) => {
+      // Find the matching country object from countriesObj
+      const selectedCountry = countriesObj.find(co => co?.countryName === values.countryName);
+      console.log(selectedCountry);
+
+      // Add sequence if country is found
+      const updatedValues = {
+        companyName: values.companyName,
+        parentCompanyId: values.parentCompanyId,
+        countryName: values.countryName,  // Renamed from billingCountry
+        annualRevenue: values.annualRevenue,
+        employeesCount: values.employeesCount,
+        fiscalYear: values.fiscalYear,    // Renamed from year
+        phone: values.phone,
+        email: values.email,
+        sequence: selectedCountry ? selectedCountry.sequence : null, // Add sequence or null
+      };
+
+      console.log("Submitting values:", updatedValues);  // Debugging
+      addCompany(updatedValues);
     },
   });
 
+
+  useEffect(() => {
+    if (formik.values.countryName) {
+      const selectedCountry = countriesObj.find(
+        (co) => co.countryName === formik.values.countryName
+      );
+      if (selectedCountry) {
+        formik.setFieldValue("currency", selectedCountry.currency || "");
+        formik.setFieldValue("currencySymbol", selectedCountry.currencySymbol || "");
+      }
+    }
+  }, [formik.values.countryName, countriesObj]);
+
   const currentYear = new Date().getFullYear();
+
+  console.log(formik.values)
 
   const addCompany = async (values) => {
     toast.promise(
       (async () => {
         try {
           const response = await axios.post(
-            `${BaseURL}/api/v1/company/${localStorage.getItem(
-              "userid"
-            )}/create-company`,
+            `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/create-company`,
             values,
             Authorization_header()
           );
@@ -187,9 +238,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
           }
           return response;
         } catch (error) {
-          throw error.response
-            ? error.response
-            : new Error("Network or server error");
+          throw error.response ? error.response : new Error("Network or server error");
         }
       })(),
       {
@@ -205,7 +254,6 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     formik.resetForm(); // Clear form fields and errors
     handleClose(); // Trigger parent `handleClose`
   };
-
 
   return (
     <Modal open={open} onClose={handleClose} sx={styles.modalStyle}>
@@ -237,7 +285,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
             <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <SelectBox
                 label="Billing Country"
-                name="billingCountry"
+                name="countryName"
                 formik={formik}
                 required={true}
                 selectOptions={countries?.map((item) => ({
@@ -245,26 +293,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                   name: item,
                 }))}
               />
-              <InputBox
-                label="Annual Revenue"
-                name="annualRevenue"
-                formik={formik}
-                type="number"
-              />
-            </Box>
-          </Box>
-          <Box sx={styles.flexBox}>
-            <Box sx={styles.flexBoxItem}>
-              <YearPicker label="Fiscal Year" startYear={currentYear - 5} endYear={currentYear + 1} name="year" formik={formik} required={true} />
-              <InputBox
-                label="Number of Employees"
-                name="employeesCount"
-                formik={formik}
-                type="number"
-              />
 
-            </Box>
-            <Box sx={{ ...styles.flexBoxItem, mb: 1 }}>
               <InputBox
                 label="Phone"
                 name="phone"
@@ -272,6 +301,11 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 type="tel"
                 inputProps={{ pattern: "[0-9]{10}" }}
               />
+            </Box>
+          </Box>
+          <Box sx={styles.flexBox}>
+            <Box sx={styles.flexBoxItem}>
+              <YearPicker label="Fiscal Year" startYear={currentYear - 5} endYear={currentYear + 1} name="fiscalYear" formik={formik} required={true} />
               <InputBox
                 label="Email Address"
                 name="email"
@@ -279,10 +313,9 @@ const CompanyModal = ({ open, handleClose, getData }) => {
                 type="email"
                 required={false}
               />
+
             </Box>
           </Box>
-
-
           <Box sx={styles.buttonBox}>
             <Button
               variant="contained"
