@@ -848,15 +848,6 @@ const CaseInteractionListing = ({
           />
         </Box>
       </Box>
-      {/* <Snackbar
-                open={openSnackbar}
-                autoHideDuration={3000}
-                onClose={() => setOpenSnackbar(false)}
-            >
-                <Alert onClose={() => setOpenSnackbar(false)} severity="success">
-                    Automatic Send Interaction On
-                </Alert>
-            </Snackbar> */}
       {isCase && (
         <CaseInteractionDownlaod
           open={showUpdateDownloadModal}
