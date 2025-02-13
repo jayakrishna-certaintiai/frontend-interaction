@@ -85,6 +85,7 @@ const UploadInteractionModalForm = ({
     const [fileNames, setFileNames] = useState([]);
     const [errorMessage, setErrorMessage] = useState("");
 
+    //submit function
     const onFormSubmit = (e) => {
         e.preventDefault();
         if (type === "upload" && files?.length && caseId) {
@@ -111,12 +112,10 @@ const UploadInteractionModalForm = ({
         const validFiles = selectedFiles.filter((file) =>
             file.name.endsWith(".xlsx")
         );
-
         if (validFiles.length !== selectedFiles.length) {
             setErrorMessage("Upload valid file please (only .xlsx allowed).");
             return;
         }
-
         setFiles([...files, ...validFiles]);
         setFileNames([...fileNames, ...validFiles.map((file) => file.name)]);
         setErrorMessage("");
@@ -143,12 +142,10 @@ const UploadInteractionModalForm = ({
         const validFiles = droppedFiles.filter((file) =>
             file.name.endsWith(".xlsx")
         );
-
         if (validFiles.length !== droppedFiles.length) {
             setErrorMessage("Upload valid file please (only .xlsx allowed).");
             return;
         }
-
         setFiles([...files, ...validFiles]);
         setFileNames([...fileNames, ...validFiles.map((file) => file.name)]);
         setErrorMessage("");
@@ -164,9 +161,7 @@ const UploadInteractionModalForm = ({
             id="update-modal"
         >
             <Paper sx={styles.paperStyle}>
-                <Typography variant="h6" sx={styles.titleStyle}>
-                    Upload Interaction
-                </Typography>
+                <Typography variant="h6" sx={styles.titleStyle}>Upload Interaction</Typography>
                 <Box
                     sx={styles.uploadBoxStyle}
                     onDragOver={(e) => e.preventDefault()}
@@ -185,9 +180,7 @@ const UploadInteractionModalForm = ({
                         />
                         <GoUpload style={styles.iconStyle} />
                         <Typography sx={{ color: "#00A398" }}>Select Files </Typography>
-                        <Typography sx={{ color: "#9F9F9F" }}>
-                            (Drag and drop your files)
-                        </Typography>
+                        <Typography sx={{ color: "#9F9F9F" }}>(Drag and drop your files)</Typography>
                         {fileNames.length > 0 && (
                             <Box
                                 sx={{
@@ -226,9 +219,7 @@ const UploadInteractionModalForm = ({
                         )}
                     </Box>
                     {errorMessage && (
-                        <Typography color="error" sx={{ mt: 1 }}>
-                            {errorMessage}
-                        </Typography>
+                        <Typography color="error" sx={{ mt: 1 }}>{errorMessage}</Typography>
                     )}
                     {fileNames.length > 0 && (
                         <Button color="error" onClick={handleClearFiles}>
@@ -236,6 +227,7 @@ const UploadInteractionModalForm = ({
                         </Button>
                     )}
                 </Box>
+                {/* submit */}
                 <Box sx={styles.buttonBox}>
                     <Button
                         variant="contained"
