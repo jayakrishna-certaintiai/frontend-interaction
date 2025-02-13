@@ -521,10 +521,6 @@ const CaseInteractionListing = ({
     }, 0);
   };
 
-  const handleFilterClose = () => {
-    setFilterPanelOpen(false);
-  };
-
   const countActiveFilters = () => {
     let count = 0;
     if (Array.isArray(caseFilterState?.interactionProjectNames)) {
@@ -738,11 +734,11 @@ const CaseInteractionListing = ({
                 <Download sx={{ height: 20 }} />
               </Button>
             </Tooltip>
-            {/* {usedfor === "case" ? (<NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
+            {/* <NavigationWithId route={`/projects?tabName=Uploaded Sheets`}>
               <Tooltip title="Upload Survey List">
                 <OpenInNewIcon sx={iconStyle} />
               </Tooltip>
-            </NavigationWithId>) : null} */}
+            </NavigationWithId> */}
             <Tooltip title="Upload Survey">
               <Button
                 variant="contained"
