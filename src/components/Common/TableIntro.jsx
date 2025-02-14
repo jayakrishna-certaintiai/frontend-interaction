@@ -669,7 +669,7 @@ function TableIntro({
                                   "Perform action"
                 }
               >
-                <Button
+                {<Button
                   sx={{
                     ...styleConstants.newCompanyButtonStyle,
                     width: "0.5em",
@@ -692,7 +692,7 @@ function TableIntro({
                     <FileUpload style={styleConstants.iconStyle} />
                   )}{" "}
                   {/* {btnName} */}
-                </Button>
+                </Button>}
               </Tooltip>
             </>
           )}
