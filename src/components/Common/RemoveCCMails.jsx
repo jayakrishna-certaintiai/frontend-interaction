@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Modal, Paper, Box, Typography, Button, Checkbox, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from '@mui/material';
 import CancelIcon from '@mui/icons-material/Cancel';
-import toast from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import { BaseURL } from '../../constants/Baseurl';
 import axios from 'axios';
-import { AuthProvider } from '../../context/AuthProvider';
+import { Authorization_header } from '../../utils/helper/Constant';
 
 const styles = {
     paperStyle: {
@@ -223,9 +223,10 @@ const RemoveCCMails = ({ ccmails, open, handleClose, tab, subTab, id }) => {
         const data = { emails: updatedMails };
 
         try {
-            const response = await axios.put(URL, data, AuthProvider());
+            const response = await axios.put(URL, data, Authorization_header());
             toast.success("CC Mails deleted successfully!");
             console.log(response);
+            handleClose();
         } catch (error) {
             toast.error("Failed to update CC Mails");
         }

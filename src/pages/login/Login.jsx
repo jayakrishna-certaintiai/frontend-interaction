@@ -5,6 +5,7 @@ import SignIn from "../../components/Common/SignIn";
 import { CompanyLogo } from "../../constants/Baseurl";
 import NameLogo from "../../assets/login-certainti.png";
 import ForgotPassword from "./ForgotPassword";
+import ContactSupport from "./ContactSupport";
 import R_and_D_logo from "../../assets/r&d-credits.png";
 import defaultCompanyLogo from "../../assets/artificial-intelligence.png";
 import BeaconRD from "../../assets/MicrosoftTeams-image.png"
@@ -36,6 +37,7 @@ const Login = (page) => {
           >
             {page.page == "signIn" && <SignIn />}
             {page.page == "forgotPass" && <ForgotPassword />}
+            {page.page == "contactsupport" && <ContactSupport />}
           </div>
           <div
             style={{

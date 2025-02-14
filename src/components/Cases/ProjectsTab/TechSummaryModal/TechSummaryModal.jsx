@@ -11,25 +11,18 @@ import noTechSummary from "../../../../assets/No tech summary (2).webp";
 
 const styles = {
     paperStyle: {
-        
-        boxShadow: "0px 3px 6px #0000001F",
-        display: "flex",
-        flexDirection: "column",
-        gap: 2,
         borderRadius: "20px",
-        margin: "auto",
-        maxWidth: "90%",
-        width: 1200,
-        maxHeight: "80vh", // Limit height to 80% of the viewport height
-        overflowY: "auto", // Enable scrolling for the modal content
+        maxWidth: "80%",
+        maxHeight: "100vh",
         position: "absolute",
         transform: "translate(-0%, -0%)",
     },
     titleStyle: {
-        mx: -6,
+        mx: -0,
         textAlign: "left",
         fontWeight: 600,
         fontSize: "13px",
+        p: 1
     },
     modalStyle: {
         display: "flex",
@@ -40,7 +33,6 @@ const styles = {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        p: 2,
         borderBottom: "1px solid #E4E4E4",
         alignItems: "center",
     },
@@ -83,14 +75,14 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
         try {
             const queryParams = new URLSearchParams();
             queryParams.append("projectId", projectId);
-    
+
             const response = await axios.get(
                 `${BaseURL}/api/v1/projects/${localStorage.getItem("userid")}/dummy/summary?${queryParams}`,
                 Authorization_header()
             );
-    
+
             const responseData = response?.data?.data;
-    
+
             if (responseData && responseData.length > 0) {
                 setSummaryDetails(responseData[0]);
                 setTextValue(responseData[0]?.TechnicalSummary || "");
@@ -100,14 +92,14 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
                 setTextValue("");
                 setShowTechSummary(false);
             }
-    
+
             setIsLoading(false);
         } catch (err) {
             setIsLoading(false);
             console.error(err);
         }
     };
-    
+
 
     useEffect(() => {
         if (isVisible) {
@@ -146,6 +138,7 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
                                     justifyContent: "space-between",
                                     width: "100%",
                                     fontSize: "30px",
+                                    height: "100%"
                                 }}
                             >
                                 <Typography
@@ -164,7 +157,7 @@ const TechSummaryModal = ({ open, handleClose, projectId, textFieldRef }) => {
                                     />
                                     <Box
                                         sx={{
-                                            width: "96%",
+                                            width: "98%",
                                             marginLeft: "15px",
                                             border: "none",
                                             maxHeight: "60%"

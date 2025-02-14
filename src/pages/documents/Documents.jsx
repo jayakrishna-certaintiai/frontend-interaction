@@ -818,7 +818,7 @@ function Documents(page) {
                         return id;
                       }}
                       loading={false}
-                      disableColumnResize={true}
+                      // disableColumnResize={true}
                       processRowUpdate={processRowUpdate}
                       onCellClick={handleRowClick}
                       itemsPerPage={itemsPerPage}

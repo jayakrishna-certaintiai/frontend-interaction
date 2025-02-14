@@ -84,7 +84,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
 
     useEffect(() => {
         getMails();
-    }, [subTab]);
+    }, [subTab, showAddCCModal, showRemoveCCModal]);
 
     const getUpdatedMails = (mails) => {
         setUpdatedMails(mails);
