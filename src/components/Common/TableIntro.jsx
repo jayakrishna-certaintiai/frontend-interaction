@@ -658,7 +658,7 @@ function TableIntro({
 
               <Tooltip
                 title={
-                  /*page === "company" ? "Create Account" :*/
+                  page === "company" ? "Create Account" :
                     page === "project" ? "Add Project" :
                       page === "Employees" ? "Create Employee" :
                         page === "case" ? "Create Case" :
@@ -669,7 +669,7 @@ function TableIntro({
                                   "Perform action"
                 }
               >
-                { page !== "company" && <Button
+                {<Button
                   sx={{
                     ...styleConstants.newCompanyButtonStyle,
                     width: "0.5em",
@@ -680,7 +680,7 @@ function TableIntro({
                   }}
                   onClick={onUploadClick}
                 >
-                  {(/*page === "company" ||*/
+                  {(page === "company" ||
                     page === "project" ||
                     page === "Employees" ||
                     page === "activity" ||

@@ -13,10 +13,9 @@ import { Authorization_header } from "../../utils/helper/Constant";
 
 const cellStyle = {
   whiteSpace: "nowrap",
-  // borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  pl: 8,
+  pl: 10,
 };
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -76,7 +75,7 @@ function CasesTableBody({ data }) {
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
             {/* <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} /> */}
-            <TableCell sx={cellStyle}>
+            <TableCell sx={{ ...cellStyle, paddingTop: "7px" }}>
               {row.caseType ? (
                 <>
                   {row.caseType}{" "}
