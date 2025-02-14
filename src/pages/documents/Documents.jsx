@@ -25,6 +25,7 @@ import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import StraightIcon from '@mui/icons-material/Straight';
 import { useNavigate } from "react-router-dom";
 import CloudDownloadOutlinedIcon from '@mui/icons-material/CloudDownloadOutlined';
+import { formatStatus } from "../../utils/helper/FormatStatus";
 
 const tableData = {
   columns: [
@@ -182,6 +183,11 @@ function Documents(page) {
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "");
   };
+
+  useEffect(() => {
+    console.log(documents);
+  }, [documents]);
+
   useEffect(() => {
     if (Array.isArray(documents)) {
       const mappedRows = documents.map((row) => {
@@ -193,6 +199,8 @@ function Documents(page) {
             mappedRow[field] = rawDate
               ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
               : "";
+          } else if (["aistatus"]?.includes(mappedField))  {
+            mappedRow[field] = formatStatus(row[mappedField] || "")
           } else {
             mappedRow[field] = row[mappedField] || "";
           }
