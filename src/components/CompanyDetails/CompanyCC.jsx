@@ -9,11 +9,9 @@ const CompanyCC = ({ tab, companyId, projectId }) => {
         {name: "Survey", isAuth: useHasAccessToFeature("F010", "P000000003")},
         {name: "Interaction", isAuth: useHasAccessToFeature("F010", "P000000003")},
     ];
-
     const handleSelectedTab = (tab) => {
         setSelectedSubTab(tab);
     };
-
   return (
     <>
         <MainPanelHeader arr={arr} first={arr[0]?.name} onSelectedChange={handleSelectedTab} />
