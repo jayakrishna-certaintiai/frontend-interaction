@@ -1,4 +1,4 @@
-import { Box, Button, TableContainer } from "@mui/material";
+import { Box, Button, InputAdornment, InputBase, TableContainer } from "@mui/material";
 import MiniTableHeader2 from "./MiniTableHeader2";
 import CCTableBody from "./CCTableBody";
 import { BaseURL } from "../../constants/Baseurl";
@@ -10,6 +10,7 @@ import { Add, Edit } from "@mui/icons-material";
 import toast, { Toaster } from "react-hot-toast";
 import AddCCMails from "./AddCCMails";
 import RemoveCCMails from "./RemoveCCMails";
+import SearchIcon from "@mui/icons-material/Search";
 
 const styles = {
     upperBox: {
@@ -66,7 +67,22 @@ const styles = {
     formControl: {
         width: '100%',
         mt: 2
-    }
+    },
+    searchIconStyle: {
+        color: "#9F9F9F",
+        ml: "3px",
+        mr: "-3px",
+        width: "20px",
+        height: "20px",
+    },
+    inputStyle: {
+        borderRadius: "20px",
+        width: "30%",
+        height: "33px",
+        border: "1px solid #9F9F9F",
+        mr: 5,
+        ml: 10
+    },
 };
 
 const tableData = {
@@ -81,6 +97,13 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
     const [updatedMails, setUpdatedMails] = useState([]);
     const [showAddCCModal, setShowAddCCModal] = useState(false);
     const [showRemoveCCModal, setShowRemoveCCModal] = useState(false);
+    const [search, setSearch] = useState('');
+    const [filteredRows, setFilteredRows] = useState([]);
+
+    useEffect(() => {
+        const filteredData = rows.filter((row) => row?.toString()?.toLowerCase()?.includes(search?.toString().toLowerCase()))
+        setFilteredRows(filteredData);
+    }, [search, rows])
 
     useEffect(() => {
         getMails();
@@ -110,7 +133,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
     const validateEmails = (emails) => {
         const regex = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/;
         return emails.every(email => email === "" || regex.test(email));
-    };    
+    };
 
     const handleSave = async () => {
         if (!validateEmails(updatedMails)) {
@@ -157,16 +180,26 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
         setShowRemoveCCModal(false);
     }
 
+    const handleSearchInputChange = (event) => {
+        setSearch(event?.target?.value);
+    }
+
     return (
         <>
-        { showAddCCModal && <AddCCMails ccMails={rows} handleModalClose={handleAddClose} Id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showAddCCModal} /> }
-        { showRemoveCCModal && <RemoveCCMails ccmails={rows} handleClose={handleCloseRemove} id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showRemoveCCModal} /> }
+            {showAddCCModal && <AddCCMails ccMails={rows} handleModalClose={handleAddClose} Id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showAddCCModal} />}
+            {showRemoveCCModal && <RemoveCCMails ccmails={rows} handleClose={handleCloseRemove} id={tab === 'Account' ? companyId : projectId} tab={tab} subTab={subTab} open={showRemoveCCModal} />}
             <Box sx={styles.upperBox}>
+                <InputBase type="text" placeholder="Search..." onChange={handleSearchInputChange} startAdornment={
+                    <InputAdornment position="start">
+                        <SearchIcon sx={styles.searchIconStyle} />
+                        
+                    </InputAdornment>
+                }
+                sx={styles.inputStyle} />
                 <Button
                     variant="contained"
                     sx={styles.editButton}
                     onClick={() => {
-                        
                         setEditMode(true);
                     }}>
                     <Edit />
@@ -190,7 +223,7 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
             </Box>
             <TableContainer sx={{ ...styles.tableContainer }}>
                 <MiniTableHeader2 tableData={tableData} />
-                <CCTableBody editMode={editMode} filledRows={rows} getUpdatedMails={getUpdatedMails} />
+                <CCTableBody editMode={editMode} filledRows={filteredRows} getUpdatedMails={getUpdatedMails} />
             </TableContainer>
             {editMode && <Box sx={{
                 display: "flex",

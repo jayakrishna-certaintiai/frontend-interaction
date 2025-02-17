@@ -45,6 +45,7 @@ function CasesTableBody({ data }) {
   const handleModalClose = () => {
     setinteractionOpen(false);
     // handleClose();
+
   };
 
   const handleSendMail = async (recieversEmail, description, subject, cc) => {
