@@ -122,7 +122,6 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
         }
         try {
             const response = await axios.get(url, Authorization_header());
-            console.log(response?.data?.data?.ccmails);
             setRows(response?.data?.data?.ccmails);
             setBackupRows(response?.data?.data?.ccmails);
         } catch (error) {

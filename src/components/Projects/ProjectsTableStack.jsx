@@ -178,6 +178,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
     projectcode: "projectCode",
     projectname: "projectName",
     account: "companyName",
+    companyId: 'companyId',
     fiscalyear: "fiscalYear",
     spocname: "spocName",
     spocemail: "spocEmail",
@@ -589,7 +590,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
       handleProjectClick(params.row.id);
     }
     else if (params.field === "account") {
-      handleCompanyClick(params.row.companyid);
+      handleCompanyClick(params?.row?.companyId);
     }
   };
   const handleCellEditStart = (params) => {
@@ -1310,6 +1311,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
               }}
             >
               <ThemeProvider theme={theme}>
+                                                                             
                 <DataGrid
                   columns={columns}
                   rows={filteredRows}

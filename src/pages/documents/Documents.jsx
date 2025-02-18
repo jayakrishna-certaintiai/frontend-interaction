@@ -185,10 +185,6 @@ function Documents(page) {
   };
 
   useEffect(() => {
-    console.log(documents);
-  }, [documents]);
-
-  useEffect(() => {
     if (Array.isArray(documents)) {
       const mappedRows = documents.map((row) => {
         const mappedRow = {};

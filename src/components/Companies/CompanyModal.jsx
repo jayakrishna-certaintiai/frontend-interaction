@@ -153,7 +153,6 @@ const CompanyModal = ({ open, handleClose, getData }) => {
       setCountriesObj(response?.data?.data);
     } catch (err) {
       if (axios.isCancel(err)) {
-        console.log("Request canceled:", err.message);
       } else {
         console.error("Error fetching countries:", err);
       }

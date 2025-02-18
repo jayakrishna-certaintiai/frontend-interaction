@@ -172,7 +172,6 @@ const AddCCMails = ({ ccMails, handleModalClose, Id, open, tab, subTab }) => {
         try {
             const response = await axios.put(url, data, Authorization_header());
             toast.success("CC Recipents added successfully!");
-            console.log(response);
             handleModalClose();
         } catch (error) {
             toast.error("Failed to save CC Recipents.");

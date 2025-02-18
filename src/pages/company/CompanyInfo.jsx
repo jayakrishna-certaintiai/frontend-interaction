@@ -29,6 +29,8 @@ import Financial from "../../components/Projects/Financial";
 import Graph from "../../components/CompanyDetails/Graph";
 import Mapper from "../../components/CompanyDetails/Mapper";
 import CompanyCC from "../../components/CompanyDetails/CompanyCC";
+import { useLocation } from "react-router-dom";
+
 
 const fieldMapping = {
   Field0: "companyName",
@@ -81,6 +83,15 @@ function CompanyInfo() {
   const [employeeSortState, setEmployeeSortState] = useState({});
   const [projectFilterState, setProjectFilterState] = useState({});
   const [projectSortState, setProjectSortState] = useState({});
+  const [companyId, setCompanyId] = useState('');
+  const location = useLocation();
+
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    setCompanyId(queryParams.get("companyId"));
+  }, [location]);
+
+
 
   const {
     clientFilters,
@@ -138,9 +149,9 @@ function CompanyInfo() {
   }
 
   const handleSelectedItem = (selectedItemData) => {
+
     setData(selectedItemData);
   };
-  const companyId = data?.companyId;
 
   useEffect(() => {
     if (companyId) {
