@@ -151,7 +151,7 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
           const response = await axios.get(url, payload);
           setFilterFields(response?.data?.data);
         } catch (err) {
-            console.log(err);
+            console.error(err);
         }
     };
 
@@ -214,7 +214,6 @@ const ContactProjectFilterModal = ({ open, handleClose, contactId, getFilterPara
                                             }
                                                 label={field}
                                             />
-                                            {console.log("filter fields", filterFields)}
 
                                             {field === "Project Names" && (
                                                 <Collapse in={showProjectNames}>
