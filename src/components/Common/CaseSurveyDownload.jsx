@@ -102,7 +102,7 @@ const CaseSurveyDownload = ({ open, usedfor, handleClose, updatePurpose, project
     }
     const handleSelectAllSurveys = (checked) => {
         if (checked) {
-            const allSurveys = filteredSurvey.map(pr => (updatePurpose === "Surveys" ? pr?.caseProjectId : updatePurpose === "Surveys" ? pr.surveyId : ""))
+            const allSurveys = filteredSurvey.map(pr => (updatePurpose === "Surveys" ? pr?.surveyId : updatePurpose === "Surveys" ? pr.surveyId : ""))
             setselectedSurvey(allSurveys);
             setSurveyError("");
         } else {

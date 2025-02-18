@@ -13,10 +13,9 @@ import { Authorization_header } from "../../utils/helper/Constant";
 
 const cellStyle = {
   whiteSpace: "nowrap",
-  borderRight: "1px solid #ddd",
   textAlign: "center",
   fontSize: "13px",
-  py: 1,
+  pl: 10,
 };
 
 const LightTooltip = styled(({ className, ...props }) => (
@@ -46,6 +45,7 @@ function CasesTableBody({ data }) {
   const handleModalClose = () => {
     setinteractionOpen(false);
     // handleClose();
+
   };
 
   const handleSendMail = async (recieversEmail, description, subject, cc) => {
@@ -75,8 +75,8 @@ function CasesTableBody({ data }) {
       <TableBody>
         {data?.map((row, rowIndex) => (
           <TableRow key={rowIndex}>
-            <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} />
-            <TableCell sx={cellStyle}>
+            {/* <CasesTableCell name={row?.caseCode} id={row?.caseId} sCase={row} /> */}
+            <TableCell sx={{ ...cellStyle, paddingTop: "7px" }}>
               {row.caseType ? (
                 <>
                   {row.caseType}{" "}
@@ -99,7 +99,7 @@ function CasesTableBody({ data }) {
                 ""
               )}
             </TableCell>
-            {row?.caseCode ? (
+            {/* {row?.caseCode ? (
               <CompanyTableCell
                 id={row.companyId}
                 name={`${row?.companyName}`}
@@ -114,7 +114,7 @@ function CasesTableBody({ data }) {
             <TableCell sx={{ ...cellStyle, color: "#FD5707", textAlign: "left" }}>
               {row?.caseOwnerName}
             </TableCell>
-            <TableCell sx={cellStyle}>{row?.createdOn}</TableCell>
+            <TableCell sx={cellStyle}>{row?.createdOn}</TableCell> */}
           </TableRow>
         ))}
       </TableBody>
