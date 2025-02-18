@@ -34,7 +34,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
     const [surveyCode, setSurveyCode] = useState(null);
     const [projectId, setProjectId] = useState(null);
     const [projectName, setProjectName] = useState(null);
-    const [projectIdentifier, setProjectIdentifier] = useState(null);
+    const [projectCode, setProjectCode] = useState(null);
     const [loading, setLoading] = useState(false);
 
     const handleAnswerChange = (e, index) => {
@@ -59,7 +59,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 setSurveyCode(surveyDetails?.surveyCode);
                 setProjectId(surveyDetails?.projectId);
                 setProjectName(surveyDetails?.projectName);
-                setProjectIdentifier(surveyDetails?.projectIdentifier);
+                setProjectCode(surveyDetails?.projectCode);
                 setQuestionAnswer(res?.data?.data?.questionAnswer);
                 setAnswers(res?.data?.data?.questionAnswer.map(q => ({ ans: q.answer })));
                 setLoading(false);
@@ -144,7 +144,7 @@ const CaseSurveysQuestionDetails = ({ handleShowSurveyDetails, selectedSurveyId,
                 </Box>
                 <Box>
                     <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
-                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project ID - <span style={{ color: "#FD5707" }}>{projectIdentifier}</span></Typography>
+                        <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project Code - <span style={{ color: "#FD5707" }}>{projectCode}</span></Typography>
                         <Typography sx={{ fontSize: "15px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
                         <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent Date - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography>
                     </Box>

@@ -13,6 +13,8 @@ import {
 import axios from "axios";
 import toast, { Toaster } from "react-hot-toast";
 import { Add } from '@mui/icons-material';
+import { BaseURL } from '../../constants/Baseurl';
+import { Authorization_header } from '../../utils/helper/Constant';
 
 const styles = {
     paperStyle: {
@@ -156,15 +158,23 @@ const AddCCMails = ({ ccMails, handleModalClose, Id, open, tab, subTab }) => {
             toast.error(`Invalid email(s): ${invalidEmails.join(", ")}`);
             return;
         }
+
+        let url;
+        if (tab === 'Account') {
+            url = `${BaseURL}/api/v1/company/${Id}/update-ccmails?purpose=${subTab.toUpperCase()}`;
+        } else {
+            url = `${BaseURL}/api/v1/project/${Id}/update-ccmails?purpose=${subTab.toUpperCase()}`;
+        }
     
         const updatedMails = [...ccMails, ...addedMails];
+        const data = {emails: updatedMails};
     
         try {
-            await axios.post("/api/save-cc-mails", { Id, ccMails: updatedMails });
-            toast.success("CC Mails saved successfully!");
+            const response = await axios.put(url, data, Authorization_header());
+            toast.success("CC Recipents added successfully!");
             handleModalClose();
         } catch (error) {
-            toast.error("Failed to save CC Mails.");
+            toast.error("Failed to save CC Recipents.");
         }
     };
     
@@ -181,7 +191,7 @@ const AddCCMails = ({ ccMails, handleModalClose, Id, open, tab, subTab }) => {
                             justifyContent: "space-between",
                         }}>
                         <Typography variant="h6" sx={styles.titleStyle}>
-                            Add CC Mails
+                            Add CC Recipents
                         </Typography>
                         <CancelIcon
                             sx={{

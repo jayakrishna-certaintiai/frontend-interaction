@@ -185,10 +185,6 @@ function Documents(page) {
   };
 
   useEffect(() => {
-    console.log(documents);
-  }, [documents]);
-
-  useEffect(() => {
     if (Array.isArray(documents)) {
       const mappedRows = documents.map((row) => {
         const mappedRow = {};
@@ -818,7 +814,7 @@ function Documents(page) {
                         return id;
                       }}
                       loading={false}
-                      disableColumnResize={true}
+                      // disableColumnResize={true}
                       processRowUpdate={processRowUpdate}
                       onCellClick={handleRowClick}
                       itemsPerPage={itemsPerPage}

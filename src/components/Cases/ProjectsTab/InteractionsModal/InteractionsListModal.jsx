@@ -13,25 +13,18 @@ import toast from 'react-hot-toast';
 
 const styles = {
     paperStyle: {
-        boxShadow: "0px 4px 10px rgba(0, 0, 0, 0.1)",
-        display: "flex",
-        flexDirection: "column",
-        gap: "16px",
-        borderRadius: "16px",
-        margin: "10%",
-        padding: "1%",
-        maxWidth: "80%",
-        // width: "1000px",
-        height: "auto",
-        position: "relative",
-        backgroundColor: "#fff",
-        minWidth: "600px"
+        borderRadius: "20px",
+        // margin: "auto",
+        maxWidth: "59%",
+        maxHeight: "100vh",
+        position: "absolute",
     },
     titleStyle: {
         textAlign: "left",
         fontWeight: 600,
         fontSize: "18px",
         color: "#333",
+        mx: 5
     },
     buttonStyle: {
         borderRadius: "20px",
@@ -59,11 +52,13 @@ const styles = {
         padding: "16px",
     },
     tableContainerStyle: {
-        maxHeight: "200px",
+        maxHeight: "500px",
         overflowY: "auto",
-        borderRadius: "5px",
+        borderRadius: "20px",
         marginTop: "2px",
         border: "1px solid #ddd",
+        p: 5,
+        borderLeft: "1px solid #ddd"
     },
 };
 
@@ -124,10 +119,10 @@ const InteractionsListModal = ({ open, handleClose, projectId }) => {
 
     return (
         <>
-        {openInteractionDetails && <InteractionDetailsBody open={openInteractionDetails} handleClose={handleInteractionDetailsClose} interactionId={selectedInteractionID} />}
+            {openInteractionDetails && <InteractionDetailsBody open={openInteractionDetails} handleClose={handleInteractionDetailsClose} interactionId={selectedInteractionID} />}
             <Modal open={isVisible} onClose={handleClose} sx={styles.modalStyle}>
                 <Paper sx={styles.paperStyle}>
-                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px" }}>
+                    <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "5px", height: "100%", width: "100%" }}>
                         <Typography variant="h6" sx={styles.titleStyle}>
                             Interactions
                         </Typography>
