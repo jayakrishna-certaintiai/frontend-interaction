@@ -103,11 +103,16 @@ function Documents({
   }, [filterPanelOpen]);
 
   useEffect(() => {
+
     // Ensure comId and projId are not null or undefined
-    if (comId && projId) {
+    if (comId || projId) {
       const companyIds = [comId.toString()];
-      const relationId = projId.toString();
-      fetchDocuments({ companyIds, relatedTo: "projects", relationId });
+      const relationId = projId ? projId.toString() : '';
+      if (page === "clients") {
+        fetchDocuments({ companyIds, relatedTo: 'clients', relationId });
+      } else {
+        fetchDocuments({ companyIds, relatedTo: "projects", relationId });
+      }
     }
   }, [comId, projId]);
 
@@ -119,7 +124,7 @@ function Documents({
       task?.aistatus?.toString()?.toLowerCase()?.includes(search?.toString()?.toLowerCase()) ||
       formattedDate(task?.createdTime)?.toString()?.toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       task?.createdBy?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
-      task?.documentType?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) 
+      task?.documentType?.toString().toLowerCase().includes(search?.toString()?.toLowerCase())
       // task?.spocName?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.totalCosts?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||
       // task?.rndExpense?.toString().toLowerCase().includes(search?.toString()?.toLowerCase()) ||

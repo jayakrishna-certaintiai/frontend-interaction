@@ -139,7 +139,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
   useEffect(() => {
     const countryArray = countriesObj.map(co => co?.countryName);
     setCountries(countryArray);
-    console.log(countryArray);
+    
   }, [countriesObj]);
 
   const getCountries = async (signal) => {
@@ -149,7 +149,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         ...Authorization_header(),
         signal, // Pass signal to abort if needed
       });
-      // console.log(response?.data?.data);
+      
       setCountriesObj(response?.data?.data);
     } catch (err) {
       if (axios.isCancel(err)) {
@@ -185,7 +185,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
     onSubmit: async (values) => {
       // Find the matching country object from countriesObj
       const selectedCountry = countriesObj.find(co => co?.countryName === values.countryName);
-      console.log(selectedCountry);
+      
 
       // Add sequence if country is found
       const updatedValues = {
@@ -200,7 +200,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
         sequence: selectedCountry ? selectedCountry.sequence : null, // Add sequence or null
       };
 
-      console.log("Submitting values:", updatedValues);  // Debugging
+       // Debugging
       addCompany(updatedValues);
     },
   });
@@ -220,7 +220,7 @@ const CompanyModal = ({ open, handleClose, getData }) => {
 
   const currentYear = new Date().getFullYear();
 
-  console.log(formik.values)
+  
 
   const addCompany = async (values) => {
     toast.promise(

@@ -238,7 +238,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   };
 
   useEffect(() => {
-    console.log(projects);
+    // console.log(projects);
   }, [projects])
 
   useEffect(() => {
@@ -877,7 +877,7 @@ function ProjectsTableStack({ onApplyFilters, page, documentType = "", data, lat
   }
 
   const handleDownloadClick2 = () => {
-    console.log("Download sheet");
+    // console.log("Download sheet");
   }
 
   const handleShowSendUpdates = () => {
