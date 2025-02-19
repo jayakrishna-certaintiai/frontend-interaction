@@ -29,6 +29,8 @@ import Financial from "../../components/Projects/Financial";
 import Graph from "../../components/CompanyDetails/Graph";
 import Mapper from "../../components/CompanyDetails/Mapper";
 import CompanyCC from "../../components/CompanyDetails/CompanyCC";
+import { useLocation } from "react-router-dom";
+
 
 const fieldMapping = {
   Field0: "companyName",
@@ -44,7 +46,7 @@ function CompanyInfo() {
     { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
     { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     { name: "Mappers", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    // { name: "CC Mails", isAuth: useHasAccessToFeature("F010", "P000000003") },
+    { name: "Manage CC Recipents", isAuth: useHasAccessToFeature("F010", "P000000003") },
     // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
@@ -81,6 +83,15 @@ function CompanyInfo() {
   const [employeeSortState, setEmployeeSortState] = useState({});
   const [projectFilterState, setProjectFilterState] = useState({});
   const [projectSortState, setProjectSortState] = useState({});
+  const [companyId, setCompanyId] = useState('');
+  const location = useLocation();
+
+  useEffect(() => {
+    const queryParams = new URLSearchParams(location.search);
+    setCompanyId(queryParams.get("companyId"));
+  }, [location]);
+
+
 
   const {
     clientFilters,
@@ -138,9 +149,9 @@ function CompanyInfo() {
   }
 
   const handleSelectedItem = (selectedItemData) => {
+
     setData(selectedItemData);
   };
-  const companyId = data?.companyId;
 
   useEffect(() => {
     if (companyId) {
@@ -288,6 +299,7 @@ function CompanyInfo() {
     }
     setCallFetchProjects(false);
   };
+  
   const fetchCompanyHighlights = async () => {
     try {
       const response4 = await axios.get(
@@ -677,7 +689,7 @@ function CompanyInfo() {
                     modifiedBy={latestDocumentUpdateTime?.modifiedBy}
                   />
                 )}
-              {selectedTab === "CC Mails" && (
+              {selectedTab === "Manage CC Recipents" && (
                 <CompanyCC tab="Account" companyId={companyId} />
               )}
               {/* {selectedTab === "Users" && (

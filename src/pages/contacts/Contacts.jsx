@@ -928,7 +928,7 @@ function Contacts(page = "Employees", documentType = "") {
                         rows={filteredRows}
                         getRowId={(row) => row.contactid || row.id}
                         loading={false}
-                        disableColumnResize={true}
+                        // disableColumnResize={true}
                         processRowUpdate={processRowUpdate}
                         onCellClick={handleRowClick}
                         itemsPerPage={itemsPerPage}

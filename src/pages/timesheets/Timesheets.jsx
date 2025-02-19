@@ -1,11 +1,11 @@
 import { CircularProgress, Paper, Table, TableContainer, Box, Drawer, Badge, Typography, createTheme, ThemeProvider } from "@mui/material";
 import axios from "axios";
 import React, { useContext, useEffect, useState } from "react";
-import CustomPagination from "../../components/Common/CustomPagination";
-import TableHeader from "../../components/Common/TableHeader";
+// import CustomPagination from "../../components/Common/CustomPagination";
+// import TableHeader from "../../components/Common/TableHeader";
 import TableIntro from "../../components/Common/TableIntro";
 import ModalForm from "../../components/Timesheets/ModalForm";
-import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
+// import TimesheetTableBody from "../../components/Timesheets/TimesheetTableBody";
 import { BaseURL } from "../../constants/Baseurl";
 import { updateTimeDifference } from "../../utils/helper/UpdateTimeDifference";
 import toast, { Toaster } from "react-hot-toast";
@@ -13,12 +13,10 @@ import usePinnedData from "../../components/CustomHooks/usePinnedData";
 import { FilterListContext } from "../../context/FiltersListContext";
 import { TimesheetContext } from "../../context/TimesheetContext";
 import { areFiltersApplied } from "../../utils/helper/AreFiltersApplied";
-import { Authorization_header, token_obj } from "../../utils/helper/Constant";
+import { Authorization_header } from "../../utils/helper/Constant";
 import { useHasAccessToFeature } from "../../utils/helper/HasAccessToFeature";
 import { HiFilter } from "react-icons/hi";
 import TimesheetFilters from "../../components/Timesheets/TimesheetFilter";
-import ContactFilters from "../../components/Contacts/ContactFilters";
-import { formattedDate } from "../../utils/helper/FormatDatetime";
 import { DataGrid, GridToolbarColumnsButton } from "@mui/x-data-grid";
 import StraightIcon from '@mui/icons-material/Straight';
 import { postRecentlyViewed } from "../../utils/helper/PostRecentlyViewed";
@@ -26,7 +24,6 @@ import { useNavigate } from "react-router-dom";
 
 const tableData = {
   columns: [
-    // "",
     "Timesheet Name",
     "Fiscal Year",
     "Account",
@@ -110,7 +107,6 @@ function Timesheets(page = "Timesheets", documentType = "") {
     currentState,
     setCurrentState,
     getTimeSheetsortParams,
-    getTimeSheets,
     loading
   } = useContext(TimesheetContext);
   const { clientList, fetchUserDetails, fetchClientList } = useContext(FilterListContext);
@@ -153,16 +149,16 @@ function Timesheets(page = "Timesheets", documentType = "") {
   };
   useEffect(() => {
     if (Array.isArray(timesheets)) {
-      const mappedRows = timesheets.map((row) => {
+      const mappedRows = timesheets?.map((row) => {
         const mappedRow = {};
-        Object.keys(fieldNameMapping).forEach((field) => {
+        Object.keys(fieldNameMapping)?.forEach((field) => {
           const mappedField = fieldNameMapping[field];
           if (mappedField === "accountingYear") {
             mappedRow[field] = formatFiscalYear(row[mappedField])
           } else if (mappedField === "uploadedOn") {
             const rawDate = row[mappedField];
             mappedRow[field] = rawDate
-              ? rawDate.replaceAll("Z", "").replaceAll("T", " ")
+              ? rawDate?.replaceAll("Z", "")?.replaceAll("T", " ")
               : "";
           } else {
             mappedRow[field] = row[mappedField] || "";
@@ -188,10 +184,10 @@ function Timesheets(page = "Timesheets", documentType = "") {
       setFilteredRows([]);
     }
   }, [timesheets, search]);
-  const mappedRows = Array.isArray(timesheets)
-    ? timesheets.map((row) => {
+  const mappedRows = Array?.isArray(timesheets)
+    ? timesheets?.map((row) => {
       const mappedRow = {};
-      Object.keys(fieldNameMapping).forEach((field) => {
+      Object.keys(fieldNameMapping)?.forEach((field) => {
         const mappedField = fieldNameMapping[field];
         mappedRow[field] = row[mappedField] || "";
       });
@@ -296,10 +292,10 @@ function Timesheets(page = "Timesheets", documentType = "") {
     setRows(sortedRows);
   }, [sortField, sortOrder]);
 
-  const columns = tableData.columns.map((col) => {
+  const columns = tableData.columns?.map((col) => {
     const fieldName = removeSpecialCharsAndLowerCase(col);
     const mappedField = fieldNameMapping[fieldName];
-    const isCentered = ["fiscalyear", "uploadedon"].includes(fieldName);
+    const isCentered = ["fiscalyear", "uploadedon"]?.includes(fieldName);
     const isRightAligned = ["totalhours"].includes(fieldName);
     const alignmentStyle = isCentered
       ? { justifyContent: "center", textAlign: "center" }
@@ -324,7 +320,7 @@ function Timesheets(page = "Timesheets", documentType = "") {
         if (fieldName === "totalhours" && displayValue !== "") {
           displayValue = parseFloat(displayValue).toFixed(2);
         }
-        const isSpecialField = ["timesheetname", "account"].includes(fieldName);
+        const isSpecialField = ["timesheetname", "account"]?.includes(fieldName);
         return (
           <Typography
             className="value-text"
@@ -602,26 +598,6 @@ function Timesheets(page = "Timesheets", documentType = "") {
     setSearch(input);
   };
 
-  // useEffect(() => {
-  //   if (timesheets) {
-  //     const filteredData = timesheets?.filter(
-  //       (task) => {
-  //         return task?.timesheetId?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.originalFileName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.uploadedBy?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.companyName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.totalhours?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.status?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           formattedDate(task?.uploadedOn)?.toString()?.toLowerCase()?.includes(search?.toLowerCase()) ||
-  //           task?.accountingYear?.toString()?.toLowerCase()?.includes(search?.toLowerCase())
-  //       }
-  //     );
-  //     setFilteredRows(filteredData);
-  //     setCurrentPage(1);
-  //   }
-  // }, [timesheets, search]);
-
   useEffect(() => {
     const timeDifference = updateTimeDifference(timesheets, "uploadedOn");
     setLatestUpdateTime(timeDifference);
@@ -690,7 +666,6 @@ function Timesheets(page = "Timesheets", documentType = "") {
 
     if (newState) {
       const newStateValue = newState === "All Timesheets" ? "ALL" : "RV";
-
       updatePinState(newStateValue)
         .then(() => {
         })
@@ -830,8 +805,6 @@ function Timesheets(page = "Timesheets", documentType = "") {
                   maxHeight: "82vh",
                   overflowY: "auto",
                   borderTopLeftRadius: "20px",
-                  // mt: -2.2
-
                 }}>
                 <div
                   style={{
@@ -850,7 +823,6 @@ function Timesheets(page = "Timesheets", documentType = "") {
                         return id;
                       }}
                       loading={false}
-                      disableColumnResize={true}
                       processRowUpdate={processRowUpdate}
                       onCellClick={handleRowClick}
                       itemsPerPage={itemsPerPage}
