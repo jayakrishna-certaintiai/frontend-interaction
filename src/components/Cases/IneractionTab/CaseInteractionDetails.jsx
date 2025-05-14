@@ -8,6 +8,7 @@ import { Authorization_header } from '../../../utils/helper/Constant';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { TextField } from "@mui/material";
 import { toast } from 'react-hot-toast';
+import { Tooltip } from '@mui/material';
 
 
 const styles = {
@@ -144,7 +145,7 @@ const hasAnyAnswer = editableQA.some((qa) => qa?.answer && qa.answer.trim() !== 
                     {/* Edit/Save Button */}
                     <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0 25px", gap: "10px", marginTop: "10px" }}>
                         {!isEditing ? (
-                            <Tooltip title={hasAnyANswer ? "Cannot edit after answer is submitted" : "Edit questions"}>
+                            <Tooltip title={hasAnyAnswer ? "Cannot edit..." : "Edit questions"}>
                                 <span>
                                     <Button
                                         variant="contained"
