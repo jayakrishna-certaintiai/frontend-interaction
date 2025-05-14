@@ -31,6 +31,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
 
     const [isEditing, setIsEditing] = useState(false);
     const [editableQA, setEditableQA] = useState([]);
+    const [isSaving, setIsSaving] = useState(false);
 
 
     const [InteractionSentTo, setInteractionSentTo] = useState(null);
@@ -138,12 +139,23 @@ const handleSave = async () => {
                     {/* Edit/Save Button */}
                     <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0 25px", gap: "10px", marginTop: "10px" }}>
                         {!isEditing ? (
-                            <Button variant="contained" size="small" sx={styles.buttonStyle} onClick={() => setIsEditing(true)}>
+                            <Button
+                                variant="contained"
+                                size="small"
+                                sx={styles.buttonStyle}
+                                onClick={() => setIsEditing(true)}
+                            >
                                 Edit
                             </Button>
                         ) : (
-                            <Button variant="contained" size="small" sx={styles.buttonStyle} onClick={handleSave}>
-                            Save
+                            <Button
+                                variant="contained"
+                                size="small"
+                                sx={styles.buttonStyle}
+                                 onClick={handleSave}
+                                disabled={isSaving}
+                            >
+                            {isSaving ? "Saving..." : "Save"}
                             </Button>
                         )}
                     </Box>
