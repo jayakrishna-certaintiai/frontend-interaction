@@ -101,6 +101,17 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                         </span>
                         {intrIndentifier}
                     </Typography>
+                    <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0 25px", gap: "10px", marginTop: "10px" }}>
+                        {!isEditing ? (
+                            <Button variant="contained" size="small" sx={styles.buttonStyle} onClick={() => setIsEditing(true)}>
+                                Edit
+                            </Button>
+                        ) : (
+                            <Button variant="contained" size="small" sx={styles.buttonStyle} onClick={handleSave}>
+                                Save
+                            </Button>
+                        )}
+                    </Box>
                     <Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                             <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
