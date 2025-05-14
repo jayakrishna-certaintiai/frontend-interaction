@@ -86,12 +86,30 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const formattedResponseDate = formatDate(responseDate);
     const formattedSentDate = formatDate(interactionSentDate);
 
-    const handleSave = () => {
-      console.log("Saving edited Q&A:", editableQA);
-      setQuestionAnswers(editableQA);
-      setIsEditing(false);
-      // TODO: Add actual API save logic here
-    };
+const handleSave = async () => {
+    try {
+        const userId = localStorage.getItem("userid");
+        const companyId = localStorage.getItem("companyid"); // Replace if stored differently
+        const payload = {
+            interactionDetails: editableQA,
+            modifiedBy: userId
+        };
+
+    await axios.put(
+      `${BaseURL}/api/v1/interactions/${userId}/${companyId}/${interactionId}/questions`,
+      payload,
+      Authorization_header()
+    );
+
+    // Optional: sync local state
+    setQuestionAnswers(editableQA);
+    setIsEditing(false);
+  } catch (error) {
+    console.error("Failed to save interaction Q&A:", error);
+    alert("Failed to save. Please try again.");
+  }
+};
+
 
 
 
