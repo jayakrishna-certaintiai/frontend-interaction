@@ -7,6 +7,7 @@ import TypographyDemo from '../../Common/TypographyDemo';
 import { Authorization_header } from '../../../utils/helper/Constant';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { TextField } from "@mui/material";
+import { toast } from 'react-hot-toast';
 
 
 const styles = {
@@ -15,9 +16,9 @@ const styles = {
         ml: 14,
         borderRadius: "20px",
         textTransform: "capitalize",
-        backgroundColor: "#9F9F9F",
+        backgroundColor: "#29B1A8",
         color: "white",
-        "&:hover": { backgroundColor: "#9F9F9F" }
+        "&:hover": { backgroundColor: "#FD5707" }
     }
 }
 
@@ -88,6 +89,7 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const formattedSentDate = formatDate(interactionSentDate);
 
 const handleSave = async () => {
+    setIsSaving(true);
     try {
         const userId = localStorage.getItem("userid");
         const companyId = localStorage.getItem("companyid"); // Replace if stored differently
@@ -105,12 +107,15 @@ const handleSave = async () => {
     // Optional: sync local state
     setQuestionAnswers(editableQA);
     setIsEditing(false);
+    toast.success("Changes saved successfully!");
   } catch (error) {
     console.error("Failed to save interaction Q&A:", error);
+    toast.error("Failed to save. Please try again.");
     alert("Failed to save. Please try again.");
   }
 };
 
+const hasAnyAnswer = editableQA.some((qa) => qa?.answer && qa.answer.trim() !== "");
 
 
 
@@ -139,24 +144,33 @@ const handleSave = async () => {
                     {/* Edit/Save Button */}
                     <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0 25px", gap: "10px", marginTop: "10px" }}>
                         {!isEditing ? (
-                            <Button
-                                variant="contained"
-                                size="small"
-                                sx={styles.buttonStyle}
-                                onClick={() => setIsEditing(true)}
-                            >
-                                Edit
-                            </Button>
+                            <Tooltip title={hasAnyANswer ? "Cannot edit after answer is submitted" : "Edit questions"}>
+                                <span>
+                                    <Button
+                                        variant="contained"
+                                        size="small"
+                                        sx={styles.buttonStyle}
+                                        onClick={() => setIsEditing(true)}
+                                        disabled={hasAnyAnswer}
+                                            >
+                                        Edit
+                                    </Button>
+                                </span>
+                            </Tooltip>
                         ) : (
-                            <Button
-                                variant="contained"
-                                size="small"
-                                sx={styles.buttonStyle}
-                                 onClick={handleSave}
-                                disabled={isSaving}
-                            >
-                            {isSaving ? "Saving..." : "Save"}
-                            </Button>
+                            <Tooltip title={isSaving ? "Saving in progress..." : "Save changes"}>
+                                <span>
+                                    <Button
+                                        variant="contained"
+                                        size="small"
+                                        sx={styles.buttonStyle}
+                                         onClick={handleSave}
+                                        disabled={isSaving}
+                                    >
+                                    {isSaving ? "Saving..." : "Save"}
+                                    </Button>
+                                </span>
+                            </Tooltip>
                         )}
                     </Box>
 

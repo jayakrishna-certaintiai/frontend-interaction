@@ -86,16 +86,7 @@ const styles = {
   },
   iconStyle: { fontSize: "20px", color: "#9F9F9F" },
 
-  searchIconStyle: {
-    color: "#9F9F9F",
-    ml: "3px",
-    mr: "-3px",
-    width: "20px",
-    height: "20px",
-  },
   uploadButtonStyle1: {
-    backgroundColor: "#00A398",
-    "&:hover": { backgroundColor: "#00A398" },
     minWidth: 'auto',
     padding: '0',
     display: 'flex',
