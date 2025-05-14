@@ -6,6 +6,8 @@ import { BaseURL } from '../../../constants/Baseurl';
 import TypographyDemo from '../../Common/TypographyDemo';
 import { Authorization_header } from '../../../utils/helper/Constant';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { TextField } from "@mui/material";
+
 
 const styles = {
     buttonStyle: {
@@ -136,12 +138,50 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                             {/* <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Last Reminder Sent Date - <span style={{ color: "#29B1A8" }}>{formattedReminderDate}</span></Typography> */}
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
-                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent to - <span style={{ color: "#29B1A8" }}> {InteractionSentTo} </span></Typography>
-                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction Responded Date - <span style={{ color: "#29B1A8" }}>{formattedResponseDate}</span></Typography>
+                            <Typography
+                                sx={{
+                                    fontSize: "12px",
+                                    color: "black",
+                                    fontWeight: "500"
+                            }}>Interaction sent to -
+                                <span
+                                    style={{
+                                        color: "#29B1A8" }}
+                                > {InteractionSentTo}
+                                </span>
+                            </Typography>
+                            <Typography
+                                sx={{
+                                    fontSize: "12px",
+                                    color: "black",
+                                    fontWeight: "500"
+                            }}>Interaction Responded Date -
+                                <span style={{
+                                    color: "#29B1A8"
+                                }}>{formattedResponseDate}
+                                </span>
+                            </Typography>
                         </Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
-                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction Status - <span style={{ color: "#29B1A8" }}>{interactionStatus}</span></Typography>
-                            <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent Date - <span style={{ color: "#29B1A8" }}>{formattedSentDate}</span></Typography>
+                            <Typography
+                                sx={{
+                                    fontSize: "12px",
+                                    color: "black",
+                                    fontWeight: "500"
+                            }}>Interaction Status -
+                                <span
+                                    style={{
+                                        color: "#29B1A8" }}>{interactionStatus}
+                                </span>
+                            </Typography>
+                            <Typography sx={{
+                                fontSize: "12px",
+                                color: "black",
+                                fontWeight: "500" }}>Interaction sent Date -
+                                <span style={{
+                                    color: "#29B1A8" }}>{formattedSentDate}
+                                </span>
+                            </Typography>
                         </Box>
                     </Box>
                     {/* Q&A Content */}
@@ -149,47 +189,69 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                         <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", overflowY: "auto" }}>
                             {editableQA?.map((qn, index) => (
                                 <Box
-                                  sx={{
-                                    display: "flex",
-                                    flexDirection: "column",
-                                    boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px",
-                                    marginBottom: "10px",
-                                    padding: "10px",
-                                    borderRadius: "5px"
-                                  }}
-                                  key={qn?.id}
+                                    key={qn?.id}
+                                    sx={{
+                                        display: "flex",
+                                        flexDirection: "column",
+                                        boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px",
+                                        marginBottom: "10px",
+                                        padding: "10px",
+                                        borderRadius: "5px"
+                                }}
                                 >
-                                    <Box width={"97%"}>
-                                        {index + 1}.{" "}
+                                {/* Question */}
+                                    <Box sx={{ display: "flex", alignItems: "flex-start", gap: "10px", marginBottom: "6px" }}>
+                                        <Typography sx={{ minWidth: "24px", fontWeight: 600 }}>{index + 1}.</Typography>
+                                        <Box sx={{ flexGrow: 1 }}>
                                         {isEditing ? (
-                                            <input
-                                                type="text"
+                                            <TextField
+                                                variant="outlined"
+                                                fullWidth
                                                 value={qn?.question}
                                                 onChange={(e) => {
                                                     const updated = [...editableQA];
                                                     updated[index].question = e.target.value;
                                                     setEditableQA(updated);
                                                 }}
-                                                style={{ width: "100%", padding: "4px" }}
-                                            />
-                                        ) :
-                                            (qn?.question)}
-                                    </Box>
-                                    <Box width={"97%"}>
-                                        <MultiLineTextField
-                                            value={qn?.answer}
-                                            onChange={(e) => {
-                                                if (!isEditing) return;
-                                                const updated = [...editableQA];
-                                                updated[index].answer = e.target.value;
-                                                setEditableQA(updated);
+                                                sx={{
+                                                    marginBottom: "8px",
+                                                    "& .MuiOutlinedInput-root": {
+                                                        backgroundColor: "#fffbea"
+                                                    }
                                             }}
-                                            multiline
-                                        />
+                                            />
+                                        ) : (
+                                            <Typography>{qn?.question}</Typography>
+                                        )}
+                                        </Box>
+                                    </Box>
+                                    {/* Answer */}
+                                    <Box
+                                        width={"97%"}
+                                        sx={{ marginLeft: "34px" }}
+                                    >
+                                        {isEditing ? (
+                                            <TextField
+                                                multiline
+                                                minRows={3}
+                                                fullWidth
+                                                value={qn?.answer}
+                                                onChange={(e) => {
+                                                    const updated = [...editableQA];
+                                                    updated[index].answer = e.target.value;
+                                                    setEditableQA(updated);
+                                                }}
+                                                  sx={{
+                                                      backgroundColor: "#f0f9ff"
+                                            }}
+                                            />
+                                        ) : (
+                                            <MultiLineTextField value={qn?.answer} multiline />
+                                        )}
                                     </Box>
                                 </Box>
-
                             ))}
+
                         </Box>
                     }
                 </Box>
