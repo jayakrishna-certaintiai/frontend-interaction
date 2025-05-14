@@ -26,6 +26,11 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const [message, setMessage] = useState("");
     const [questionAnswers, setQuestionAnswers] = useState([]);
     const [loading, setLoading] = useState(false);
+
+    const [isEditing, setIsEditing] = useState(false);
+    const [editableQA, setEditableQA] = useState([]);
+
+
     const [InteractionSentTo, setInteractionSentTo] = useState(null);
     const [interactionStatus, setInteractionStatus] = useState(null);
     const [responseDate, setResponseDate] = useState(null);
@@ -42,6 +47,9 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
             // const inteactionDetails = res?.data?.data?.surveyDetails;
             setMessage(response?.data?.data?.message);
             setQuestionAnswers(response?.data?.data?.interactionDetails);
+
+            setEditableQA(response?.data?.data?.interactionDetails || []);
+
             const interactionInformation = response?.data?.data?.interactionInformation || [];
             const sentTo = interactionInformation.map(info => info.sentTo);
             const status = interactionInformation.map(info => info.status);
@@ -76,6 +84,12 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
     const formattedResponseDate = formatDate(responseDate);
     const formattedSentDate = formatDate(interactionSentDate);
 
+    const handleSave = () => {
+      console.log("Saving edited Q&A:", editableQA);
+      setQuestionAnswers(editableQA);
+      setIsEditing(false);
+      // TODO: Add actual API save logic here
+    };
 
 
 
@@ -101,6 +115,20 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                         </span>
                         {intrIndentifier}
                     </Typography>
+                    {/* Edit/Save Button */}
+                    <Box sx={{ display: "flex", justifyContent: "flex-end", padding: "0 25px", gap: "10px", marginTop: "10px" }}>
+                        {!isEditing ? (
+                            <Button variant="contained" size="small" sx={styles.buttonStyle} onClick={() => setIsEditing(true)}>
+                                Edit
+                            </Button>
+                        ) : (
+                            <Button variant="contained" size="small" sx={styles.buttonStyle} onClick={handleSave}>
+                            Save
+                            </Button>
+                        )}
+                    </Box>
+
+                    {/* Project Metadata */}
                     <Box>
                         <Box sx={{ display: "flex", justifyContent: "space-between", padding: "0 25px" }}>
                             <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Project Name - <span style={{ color: "#FD5707" }}>{projectName}</span></Typography>
@@ -116,15 +144,51 @@ const CaseInteractionDetails = ({ handleShowInteractionListing, interactionId, i
                             <Typography sx={{ fontSize: "12px", color: "black", fontWeight: "500" }}>Interaction sent Date - <span style={{ color: "#29B1A8" }}>{formattedSentDate}</span></Typography>
                         </Box>
                     </Box>
+                    {/* Q&A Content */}
                     {loading ? <TypographyDemo /> :
                         <Box sx={{ display: "flex", flexDirection: "column", gap: "10px", padding: "10px", overflowY: "auto" }}>
-                            {questionAnswers?.map((qn, index) => (
-                                <Box sx={{ display: "flex", flexDirection: "column", boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px", marginBottom: "10px", padding: "10px", borderRadius: "5px" }} key={qn?.id}>
-                                    <Box width={"97%"}>{index + 1}. {qn?.question}</Box>
+                            {editableQA?.map((qn, index) => (
+                                <Box
+                                  sx={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    boxShadow: "rgba(0, 0, 0, 0.1) 0px 4px 12px",
+                                    marginBottom: "10px",
+                                    padding: "10px",
+                                    borderRadius: "5px"
+                                  }}
+                                  key={qn?.id}
+                                >
                                     <Box width={"97%"}>
-                                        <MultiLineTextField value={qn?.answer} />
+                                        {index + 1}.{" "}
+                                        {isEditing ? (
+                                            <input
+                                                type="text"
+                                                value={qn?.question}
+                                                onChange={(e) => {
+                                                    const updated = [...editableQA];
+                                                    updated[index].question = e.target.value;
+                                                    setEditableQA(updated);
+                                                }}
+                                                style={{ width: "100%", padding: "4px" }}
+                                            />
+                                        ) :
+                                            (qn?.question)}
+                                    </Box>
+                                    <Box width={"97%"}>
+                                        <MultiLineTextField
+                                            value={qn?.answer}
+                                            onChange={(e) => {
+                                                if (!isEditing) return;
+                                                const updated = [...editableQA];
+                                                updated[index].answer = e.target.value;
+                                                setEditableQA(updated);
+                                            }}
+                                            multiline
+                                        />
                                     </Box>
                                 </Box>
+
                             ))}
                         </Box>
                     }
