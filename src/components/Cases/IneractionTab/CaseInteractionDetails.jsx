@@ -260,24 +260,16 @@ const handleSave = async () => {
                                         width={"97%"}
                                         sx={{ marginLeft: "34px" }}
                                     >
-                                        {isEditing ? (
-                                            <TextField
-                                                multiline
-                                                minRows={3}
-                                                fullWidth
-                                                value={qn?.answer}
-                                                onChange={(e) => {
-                                                    const updated = [...editableQA];
-                                                    updated[index].answer = e.target.value;
-                                                    setEditableQA(updated);
-                                                }}
-                                                  sx={{
-                                                      backgroundColor: "#f0f9ff"
+                                        <TextField
+                                            multiline
+                                            minRows={3}
+                                            fullWidth
+                                            value={qn?.answer}
+                                            InputProps={{
+                                                readOnly: true,
                                             }}
-                                            />
-                                        ) : (
-                                            <MultiLineTextField value={qn?.answer} multiline />
-                                        )}
+                                        sx={{ backgroundColor: "#f5f5f5" }}
+                                      />
                                     </Box>
                                 </Box>
                             ))}
