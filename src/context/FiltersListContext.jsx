@@ -156,7 +156,7 @@ export const FilterListProvider = ({ children }) => {
   const fetchAccountList = async () => {
     try {
       const response = await axios.get(
-        `${BaseURL}/api/v1company/${localStorage.getItem("userid")}/get-company-list`, Authorization_header()
+        `${BaseURL}/api/v1/company/${localStorage.getItem("userid")}/get-company-list`, Authorization_header()
       );
       setClientList(response?.data?.data?.list);
     } catch (error) {
