@@ -1,40 +1,46 @@
 import { useAuthContext } from "../../context/AuthProvider";
 
-// const Authorization_header() = {headers: { Authorization: `Bearer ${token_obj.accessToken}`}};
-let tokens = localStorage.getItem('tokens');
-let token_obj = JSON.parse(tokens);
+const token_obj = (() => {
+  try {
+    const tokens = localStorage.getItem("tokens");
+    return tokens ? JSON.parse(tokens) : {};
+  } catch (e) {
+    console.error("Failed to parse token object:", e);
+    return {};
+  }
+})();
 
-// useEffect(() => {
-//     tokens = localStorage.getItem('tokens');
-//     token_obj = JSON.parse(tokens);
-// }, [])
+function Authorization_header() {
+  const accessToken = token_obj?.accessToken;
 
-function Authorization_header2()  {
-    const tokens = localStorage.getItem('tokens');
-    const token_obj = JSON.parse(tokens);
-  
-    return (
-         { Authorization: `Bearer ${token_obj.accessToken}` }
-    )
+  return {
+    headers: {
+      Authorization: `Bearer ${accessToken ?? ""}`, // Fallback to empty string
+    },
+  };
 }
 
-function Authorization_header(){
-    const tokens = localStorage.getItem('tokens');
-    const token_obj = JSON.parse(tokens);
-  
-    return (
-        { headers: { Authorization: `Bearer ${token_obj.accessToken}` } }
-    )
+/**
+ * Returns raw Authorization pair (for fetch or manual headers).
+ */
+function Authorization_header2() {
+  const accessToken = token_obj?.accessToken;
+  return {
+    Authorization: `Bearer ${accessToken ?? ""}`,
+  };
 }
 
+/**
+ * Checks for session timeout and logs out the user.
+ */
 const Check_Authorised = (message) => {
-    const logout = useAuthContext();
-    if (message === "session timed out") {
-        logout();
-    }
-}
+  const logout = useAuthContext();
+  if (message === "session timed out") {
+    logout();
+  }
+};
 
-export { Authorization_header, Authorization_header2,token_obj, Check_Authorised};
+export { token_obj, Authorization_header, Authorization_header2, Check_Authorised };
 
 // function Authorization_header() {
 //     const tokens = localStorage.getItem('tokens');
