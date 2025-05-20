@@ -12,7 +12,7 @@ let token_obj = JSON.parse(tokens);
 function Authorization_header2()  {
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
-  
+
     return (
          { Authorization: `Bearer ${token_obj.accessToken}` }
     )
@@ -21,7 +21,7 @@ function Authorization_header2()  {
 function Authorization_header(){
     const tokens = localStorage.getItem('tokens');
     const token_obj = JSON.parse(tokens);
-  
+
     return (
         { headers: { Authorization: `Bearer ${token_obj.accessToken}` } }
     )
