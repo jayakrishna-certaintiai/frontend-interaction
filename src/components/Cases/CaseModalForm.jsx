@@ -15,9 +15,11 @@ import toast, { Toaster } from "react-hot-toast";
 import * as yup from "yup";
 import { BaseURL } from "../../constants/Baseurl";
 import { ClientContext } from "../../context/ClientContext";
+import { FilterListContext } from "../../context/FiltersListContext";
 import SelectBox from "../Common/SelectBox";
 import CaseExitsModal from "./CaseModalComponets/CaseExistsModal";
 import { Authorization_header } from "../../utils/helper/Constant";
+
 
 const styles = {
   paperStyle: {
@@ -118,6 +120,7 @@ const validationSchema = yup.object({
 const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) => {
   const [visibility, setVisibility] = useState({});
   const { clientData, fetchClientData } = useContext(ClientContext);
+  const { clientList, fetchClientList } = useContext(FilterListContext);
   const [caseType, setCaseType] = useState([]);
   const [existingCases, setExistingCases] = useState([]);
   const [isCaseExist, setIsCaseExist] = useState(false);
@@ -137,7 +140,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
   useEffect(() => {
     const fetchData = async () => {
       try {
-        fetchClientData();
+        fetchClientList();
         const response3 = await axios.get(
           `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/casetypes`, Authorization_header()
         );
@@ -250,7 +253,7 @@ const CaseModalForm = ({ open, handleClose, comId = "", handleFetchAllCases }) =
                 width="515px"
                 formik={addProjectFormik}
                 required={true}
-                selectOptions={clientData?.map((item) => ({
+                selectOptions={clientList?.map((item) => ({
                   id: item.companyId,
                   name: item?.companyName,
                 }))}
