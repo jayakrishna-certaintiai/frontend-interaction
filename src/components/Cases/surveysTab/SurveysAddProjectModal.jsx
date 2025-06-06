@@ -364,7 +364,7 @@ const SurveysAddProjectModal = ({ getSelectedProjects, purpose, caseSurveysList,
                                 >
                                     <Checkbox
                                         color="success"
-                                        // color = "##ddd"
+                                        // color: "#ddd"
                                         onChange={(e) => {
                                             handleSurveySelectAllClick(e);
                                         }}
