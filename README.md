@@ -20,7 +20,7 @@ vim .env
 ### Alternately if there is an envs folder above this directory and there is a fe_env_file then use that to overwrite the .env file in the current directory
 ```bash
 cp ../envs/fe_env_file .env
-````
+```
 
 ## 3. Build the docker image using 'fe' as the repo and for the tag use the branch name here 'release-1.4'
 ```bash
