@@ -208,12 +208,14 @@ const CaseAddSurveysModal = ({ open, company, handleClose, data }) => {
         }
         setSelected(newSelected);
     };
-    const handleChangePage = (newPage) => {
-        setPage(newPage);
+    const handleChangePage = (event, newPage) => {
+        const pageNum = Number(newPage);
+        setPage(Number.isFinite(pageNum) ? pageNum : 0);
     };
 
     const handleChangeRowsPerPage = (event) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
+        const value = parseInt(event.target.value, 10);
+        setRowsPerPage(Number.isFinite(value) ? value : 5);
         setPage(0);
     };
     const isSelected = (id) => selected.indexOf(id) !== -1;
