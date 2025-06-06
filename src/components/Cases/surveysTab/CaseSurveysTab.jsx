@@ -292,11 +292,14 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     }, [showUpdateSurveyModal])
 
     const handleChangePage = (event, newPage) => {
-        setPage(newPage);
+        const pageNum = Number(newPage);
+        setPage(Number.isFinite(pageNum) ? pageNum : 0);
         if (Array.isArray(caseSurveysList)) {
-            setFilteredSurvey(caseSurveysList?.filter((_, index) => {
-                return (index >= ((newPage) * rowsPerPage)) && (index < ((newPage + 1) * rowsPerPage));
-            }));
+            setFilteredSurvey(
+                caseSurveysList.filter((_, index) =>
+                    index >= pageNum * rowsPerPage && index < (pageNum + 1) * rowsPerPage
+                )
+            );
         }
         // if (Array.isArray(filterCaseSurveysList)) {
         //     setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
@@ -306,7 +309,8 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     };
 
     const handleChangeRowsPerPage = (event) => {
-        setRowsPerPage(parseInt(event.target.value, 10));
+        const value = parseInt(event.target.value, 10);
+        setRowsPerPage(Number.isFinite(value) ? value : 5);
         setPage(0);
     };
 
