@@ -820,11 +820,13 @@ const CaseProjectsTab = ({ company, currencySymbol, currency, documentType = "" 
   }, [caseProject, search]);
 
   const handleChangePage = (event, newPage) => {
-    setPage(newPage);
+    const pageNum = Number(newPage);
+    setPage(Number.isFinite(pageNum) ? pageNum : 0);
   };
 
   const handleChangeRowsPerPage = (event) => {
-    setRowsPerPage(parseInt(event.target.value, 10));
+    const value = parseInt(event.target.value, 10);
+    setRowsPerPage(Number.isFinite(value) ? value : 5);
     setPage(0);
   };
 
