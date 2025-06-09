@@ -162,7 +162,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     const [rowsPerPage, setRowsPerPage] = React.useState(5);
     const [page, setPage] = React.useState(0);
     const [interactionOpen, setinteractionOpen] = React.useState(false);
-    const [selectedEmail, setSelectedEmail] = React.useState("");
     const [openSurveyMailModal, setOpenSurveyMailModal] = React.useState(false);
     const [caseProjects, setCaseProjects] = useState([]);
     const { detailedCase } = useContext(CaseContext);
@@ -423,7 +422,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     // }, [unsentSurveyList, filterCaseSurveysList])
 
     const handleUploadClick = (val) => {
-        // setSelectedEmail(val);
         setPurpose(val)
         setinteractionOpen(true);
     };
@@ -824,7 +822,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                                     variant="contained"
                                     sx={styles.uploadButtonStyle}
                                     onClick={handleSpocShow}
-                                // setSelectedEmail={selectedEmail}
                                 >
                                     <Edit sx={{ mr: 0.2, height: 16 }} />
                                     SPOC
@@ -835,7 +832,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                                     variant="contained"
                                     sx={styles.uploadButtonStyle}
                                     onClick={() => handleUploadClick("Survey")}
-                                // setSelectedEmail={selectedEmail}
                                 >
                                     <Send sx={{ mr: 0.2, height: 16 }} />
                                     Surveys
@@ -846,7 +842,6 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                                     variant="contained"
                                     sx={styles.uploadButtonStyle}
                                     onClick={() => handleUploadClick("Reminder")}
-                                // setSelectedEmail={selectedEmail}
                                 >
                                     <Send sx={{ mr: 0.2, height: 16 }} />
                                     Reminder
@@ -943,8 +938,8 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
                 caseId={detailedCase?.caseId}
             />
             <SpocIncludeProjectsModal open={showUpdateSpocModal} handleClose={handleSpocClose} updatePurpose={UpdatePurposeRef.current} projects={spocUpdateList} postUpdate={fetchSurveyList} />
-            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} recieversEmail={selectedEmail} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} />
-            {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal}  handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} recieversEmail={selectedEmail} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
+            <NewSurveysInteractionModal open={interactionOpen} handleClose={handleMailModalClose} handleSendMail={handleSendMail} handleSurveysMailOpen={handleSurveysMailOpen} caseProjects={caseProjects} company={company} handleConfirmationModalOpen={handleConfirmationModalOpen} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} />
+            {/* <SurveysMailSendModal mailModalOpen={openSurveyMailModal} handleCaseExistModal={handleCloseSurveysMailModal} caseId={detailedCase?.caseId} client={"Techm India"} code={code} fetchSurveyList={fetchSurveyList} handleConfirmationModalClose={handleConfirmationModalClose} /> */}
             <Toaster />
         </>
     );
