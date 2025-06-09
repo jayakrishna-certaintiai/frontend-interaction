@@ -290,14 +290,11 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     }, [showUpdateSurveyModal])
 
     const handleChangePage = (event, newPage) => {
-        const pageNum = Number(newPage);
-        setPage(Number.isFinite(pageNum) ? pageNum : 0);
+        setPage(newPage);
         if (Array.isArray(caseSurveysList)) {
-            setFilteredSurvey(
-                caseSurveysList.filter((_, index) =>
-                    index >= pageNum * rowsPerPage && index < (pageNum + 1) * rowsPerPage
-                )
-            );
+            setFilteredSurvey(caseSurveysList?.filter((_, index) => {
+                return (index >= ((newPage) * rowsPerPage)) && (index < ((newPage + 1) * rowsPerPage));
+            }));
         }
         // if (Array.isArray(filterCaseSurveysList)) {
         //     setFilteredSurvey(filterCaseSurveysList?.filter((_, index) => {
@@ -307,8 +304,7 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
     };
 
     const handleChangeRowsPerPage = (event) => {
-        const value = parseInt(event.target.value, 10);
-        setRowsPerPage(Number.isFinite(value) ? value : 5);
+        setRowsPerPage(parseInt(event.target.value, 10));
         setPage(0);
     };
 
@@ -452,29 +448,11 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         try {
             let res;
             if (purpose === "Survey") {
-                res = await axios.post(
-                    `${BaseURL}/api/v1/case/${localStorage.getItem(
-                        "userid"
-                    )}/${detailedCase?.caseId}/sendsurvey`,
-                    {
-                        toMail: recieversEmail,
-                        message: description,
-                        ccMails: cc,
-                        caseProjectIds: selectedProjects,
-                    },
-                    Authorization_header()
-                );
+                res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
+                    "userid"
+                )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects }, Authorization_header());
             } else if (purpose === "Reminder") {
-                                res = await axios.post(
-                    `${BaseURL}/api/v1/case/send-reminder`,
-                    {
-                        toMail: recieversEmail,
-                        message: description,
-                        ccMails: cc,
-                        surveyIds: detailedSelectedSurveyIds,
-                    },
-                    Authorization_header()
-                );
+                res = await axios.post(`${BaseURL}/api/v1/case/send-reminder`, { toMail: recieversEmail, mailBody: description, ccMails: cc, surveyIds: detailedSelectedSurveyIds }, Authorization_header());
             }
             toast.dismiss();
             if (purpose === "Survey") {
