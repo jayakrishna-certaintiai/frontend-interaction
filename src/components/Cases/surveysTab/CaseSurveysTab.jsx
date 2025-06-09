@@ -79,8 +79,6 @@ const styles = {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: "#00A398",
-        "&:hover": { backgroundColor: "#00A398" },
         height: "2.2em",
         width: "2.2em",
         marginTop: "1px"
@@ -454,11 +452,29 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         try {
             let res;
             if (purpose === "Survey") {
-                res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
-                    "userid"
-                )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects }, Authorization_header());
+                res = await axios.post(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem(
+                        "userid"
+                    )}/${detailedCase?.caseId}/sendsurvey`,
+                    {
+                        toMail: recieversEmail,
+                        message: description,
+                        ccMails: cc,
+                        caseProjectIds: selectedProjects,
+                    },
+                    Authorization_header()
+                );
             } else if (purpose === "Reminder") {
-                res = await axios.post(`${BaseURL}/api/v1/case/send-reminder`, { toMail: recieversEmail, mailBody: description, ccMails: cc, surveyIds: detailedSelectedSurveyIds }, Authorization_header());
+                                res = await axios.post(
+                    `${BaseURL}/api/v1/case/send-reminder`,
+                    {
+                        toMail: recieversEmail,
+                        message: description,
+                        ccMails: cc,
+                        surveyIds: detailedSelectedSurveyIds,
+                    },
+                    Authorization_header()
+                );
             }
             toast.dismiss();
             if (purpose === "Survey") {
