@@ -448,6 +448,15 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         try {
             let res;
             if (purpose === "Survey") {
+                                    console.log({
+                      toMail: recieversEmail,
+                      mailBody: description,
+                      ccMails: cc,
+                      caseProjectIds: selectedProjects,
+                      surveyIds: detailedSelectedSurveyIds,
+                      purpose,
+                    });
+
                 res = await axios.post(
                     `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/sendsurvey`,
                     {
