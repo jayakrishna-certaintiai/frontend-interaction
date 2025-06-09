@@ -448,11 +448,27 @@ const CaseSurvrysTab = ({ handleShowSurveyDetails, handleSelectedSurveyId, getRe
         try {
             let res;
             if (purpose === "Survey") {
-                res = await axios.post(`${BaseURL}/api/v1/case/${localStorage.getItem(
-                    "userid"
-                )}/${detailedCase?.caseId}/sendsurvey`, { toMail: recieversEmail, mailBody: description, ccMails: cc, caseProjectIds: selectedProjects }, Authorization_header());
+                res = await axios.post(
+                    `${BaseURL}/api/v1/case/${localStorage.getItem("userid")}/${detailedCase?.caseId}/sendsurvey`,
+                    {
+                        toMail: recieversEmail,
+                        mailBody: description,
+                        ccMails: cc,
+                        caseProjectIds: selectedProjects,
+                    },
+                    Authorization_header()
+                );
             } else if (purpose === "Reminder") {
-                res = await axios.post(`${BaseURL}/api/v1/case/send-reminder`, { toMail: recieversEmail, mailBody: description, ccMails: cc, surveyIds: detailedSelectedSurveyIds }, Authorization_header());
+                res = await axios.post(
+                    `${BaseURL}/api/v1/case/send-reminder`,
+                    {
+                        toMail: recieversEmail,
+                        mailBody: description,
+                        ccMails: cc,
+                        surveyIds: detailedSelectedSurveyIds,
+                    },
+                    Authorization_header()
+                );
             }
             toast.dismiss();
             if (purpose === "Survey") {
