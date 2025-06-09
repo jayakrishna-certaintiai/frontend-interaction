@@ -21,6 +21,7 @@ import { BaseURL } from "../../constants/Baseurl";
 import { CaseContext } from "../../context/CaseContext";
 import SurveysAddProjectModal from "../Cases/surveysTab/SurveysAddProjectModal";
 import SurveysMailSendModal from "../Cases/CaseModalComponets/SurveysMailSendModal";
+import { EmailInput } from "./EmailInput";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { token_obj } from "../../utils/helper/Constant";
 
@@ -352,6 +353,23 @@ function NewSurveysInteractionModal({
                         <SurveysAddProjectModal open={addProjectsOpen} company={company} getSelectedProjects={getSelectedProjects} handleClose={handleAddClose} confirmationProjects={confirmationProjects} purpose={purpose} fetchSurveyList={fetchSurveyList} caseSurveysList={caseSurveysList} handleAllReminderSurveys={handleAllReminderSurveys} />
                     </Box>
 
+                    <div style={styles.divStyle}>
+                        <div style={styles.divTitleStyle}>To</div>
+                        <EmailInput
+                            name="interactionTo"
+                            formik={addNewInteractionFormik}
+                            defaultValue={addNewInteractionFormik.values.interactionTo.join(', ')}
+                        />
+                    </div>
+                    <div style={styles.divStyle}>
+                        <div style={styles.divTitleStyle}>CC</div>
+                        <EmailInput
+                            name="ccRecipients"
+                            formik={addNewInteractionFormik}
+                            defaultValue={addNewInteractionFormik.values.ccRecipients ? addNewInteractionFormik.values.ccRecipients.join(', ') : ''}
+                        />
+                    </div>
+
                     <Box style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingLeft: "1rem" }}>
                         <Box><Typography>Selected {selectedProjects.length} projects out of {purpose === "Survey" ? allProjects.length : purpose === "Reminder" ? allReminderSurveys.length : 0}</Typography></Box>
                         <Box sx={styles.buttonBox}>
@@ -368,9 +386,12 @@ function NewSurveysInteractionModal({
                                 type="submit"
                                 onClick={(e) => {
                                     e.preventDefault();
-                                    handleConfimationModalOpen()
-                                }
-                                }
+                                    if (addNewInteractionFormik.values.interactionTo && addNewInteractionFormik.values.interactionTo.length > 0) {
+                                        handleConfimationModalOpen();
+                                    } else {
+                                        toast.error("Please add at least one email");
+                                    }
+                                }}
                             >
                                 Proceed
                             </Button>
