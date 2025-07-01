@@ -6,7 +6,7 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { Authorization_header } from "../../utils/helper/Constant";
 import { GridDeleteIcon } from "@mui/x-data-grid";
-import { Add, Edit } from "@mui/icons-material";
+import { Add } from "@mui/icons-material";
 import toast, { Toaster } from "react-hot-toast";
 import AddCCMails from "./AddCCMails";
 import RemoveCCMails from "./RemoveCCMails";
@@ -33,10 +33,6 @@ const styles = {
         textTransform: "capitalize",
         height: "30px",
         "&:hover": { backgroundColor: "#00A398" },
-    },
-    editIcon: {
-        fontSize: "20px",
-        mr: 1,
     },
     tableContainer: {
         // width: "100%",
@@ -195,15 +191,6 @@ const SurveyCC = ({ tab, subTab, companyId, projectId }) => {
                     </InputAdornment>
                 }
                 sx={styles.inputStyle} />
-                <Button
-                    variant="contained"
-                    sx={styles.editButton}
-                    onClick={() => {
-                        setEditMode(true);
-                    }}>
-                    <Edit />
-
-                </Button>
                 <Button
                     variant="contained"
                     sx={styles.editButton}
