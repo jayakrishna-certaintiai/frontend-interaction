@@ -9,6 +9,7 @@ import { Authorization_header } from "../../utils/helper/Constant";
 import TypographyDemo from "../Common/TypographyDemo";
 import { useLocation } from "react-router-dom";
 import noTechSummary from "../../assets/No tech summary (2).webp";
+import RnDAssessmentDisplay from "./RnDAssessmentDisplay";
 
 const styles = {
     paperStyle: {
@@ -57,9 +58,16 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
     const [isLoading, setIsLoading] = useState(false);
     const [showTechSummary, setShowTechSummary] = useState(false);
     const [textValue, setTextValue] = useState("");
+    const [isRnDAssessment, setIsRnDAssessment] = useState(false);
+    const [assessmentData, setAssessmentData] = useState(null);
 
     useEffect(() => {
         setIsVisible(open);
+        if (!open) {
+            // Reset state when modal is closed
+            setIsRnDAssessment(false);
+            setAssessmentData(null);
+        }
     }, [open]);
 
     const handleTextChange = () => {
@@ -82,47 +90,82 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
 
             // Handle different response formats
             if (responseData) {
-                if (Array.isArray(responseData) && responseData.length > 0) {
-                    // Handle array response (like in the commented-out version)
-                    const content = responseData[0]?.TechnicalSummary || responseData[0] || "";
-                    if (typeof content === 'string' && content.trim().length > 0) {
-                        const formattedContent = content
-                            .replace(/\n/g, "<br />")
-                            .replace(
-                                /(Q\).*?)(?=<br \/>)/g,
-                                '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
-                            )
-                            .replace(
-                                /(Ans\).*?)(?=<br \/>|$)/g,
-                                '<span style="display: block; margin-top: -19px;">$1</span>'
-                            );
+                // Check if the response is an RnD assessment JSON
+                const isRnDJson = (data) => {
+                    try {
+                        // If it's a string, try to parse it
+                        const parsedData = typeof data === 'string' ? JSON.parse(data) : data;
 
-                        setTextValue(formattedContent);
+                        // Check if it has the required fields for an RnD assessment
+                        return (
+                            parsedData &&
+                            typeof parsedData === 'object' &&
+                            'stage' in parsedData &&
+                            'rnd_score' in parsedData &&
+                            'all_questions' in parsedData &&
+                            'all_answers' in parsedData &&
+                            'all_weights' in parsedData
+                        );
+                    } catch (e) {
+                        return false;
+                    }
+                };
+
+                // Check if the response is an RnD assessment
+                if (isRnDJson(responseData)) {
+                    // It's an RnD assessment, parse and display it
+                    const parsedData = typeof responseData === 'string' ? JSON.parse(responseData) : responseData;
+                    setAssessmentData(parsedData);
+                    setIsRnDAssessment(true);
+                    setShowTechSummary(true);
+                    setTextValue(""); // Clear text value as we'll use the assessment display
+                } else if (Array.isArray(responseData) && responseData.length > 0) {
+                    // Check if the first item in the array is an RnD assessment
+                    if (isRnDJson(responseData[0])) {
+                        const parsedData = typeof responseData[0] === 'string' ? JSON.parse(responseData[0]) : responseData[0];
+                        setAssessmentData(parsedData);
+                        setIsRnDAssessment(true);
                         setShowTechSummary(true);
+                        setTextValue(""); // Clear text value as we'll use the assessment display
                     } else {
-                        setTextValue("");
-                        setShowTechSummary(false);
+                        // Handle array response (like in the commented-out version)
+                        setIsRnDAssessment(false);
+                        const content = responseData[0]?.TechnicalSummary || responseData[0] || "";
+                        if (typeof content === 'string' && content.trim().length > 0) {
+                            const formattedContent = content
+                                .replace(/\n/g, "<br />")
+                                .replace(
+                                    /(Q\).*?)(?=<br \/>)/g,
+                                    '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
+                                )
+                                .replace(
+                                    /(Ans\).*?)(?=<br \/>|$)/g,
+                                    '<span style="display: block; margin-top: -19px;">$1</span>'
+                                );
+
+                            setTextValue(formattedContent);
+                            setShowTechSummary(true);
+                        } else {
+                            setTextValue("");
+                            setShowTechSummary(false);
+                        }
                     }
                 } else if (typeof responseData === 'string' && responseData.trim().length > 0) {
-                    // Handle string response (like in the current version)
-                    const formattedContent = responseData
-                        .replace(/\n/g, "<br />")
-                        .replace(
-                            /(Q\).*?)(?=<br \/>)/g,
-                            '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
-                        )
-                        .replace(
-                            /(Ans\).*?)(?=<br \/>|$)/g,
-                            '<span style="display: block; margin-top: -19px;">$1</span>'
-                        );
-
-                    setTextValue(formattedContent);
-                    setShowTechSummary(true);
-                } else if (typeof responseData === 'object' && responseData !== null) {
-                    // Handle object response
-                    const content = responseData.TechnicalSummary || responseData.content || JSON.stringify(responseData);
-                    if (content && content.trim().length > 0) {
-                        const formattedContent = content
+                    // Try to parse the string as JSON to check if it's an RnD assessment
+                    try {
+                        const parsedData = JSON.parse(responseData);
+                        if (isRnDJson(parsedData)) {
+                            setAssessmentData(parsedData);
+                            setIsRnDAssessment(true);
+                            setShowTechSummary(true);
+                            setTextValue(""); // Clear text value as we'll use the assessment display
+                        } else {
+                            throw new Error("Not an RnD assessment");
+                        }
+                    } catch (e) {
+                        // Not a valid JSON or not an RnD assessment, handle as a regular string
+                        setIsRnDAssessment(false);
+                        const formattedContent = responseData
                             .replace(/\n/g, "<br />")
                             .replace(
                                 /(Q\).*?)(?=<br \/>)/g,
@@ -135,11 +178,39 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
 
                         setTextValue(formattedContent);
                         setShowTechSummary(true);
+                    }
+                } else if (typeof responseData === 'object' && responseData !== null) {
+                    // Check if the object is an RnD assessment
+                    if (isRnDJson(responseData)) {
+                        setAssessmentData(responseData);
+                        setIsRnDAssessment(true);
+                        setShowTechSummary(true);
+                        setTextValue(""); // Clear text value as we'll use the assessment display
                     } else {
-                        setTextValue("");
-                        setShowTechSummary(false);
+                        // Handle object response
+                        setIsRnDAssessment(false);
+                        const content = responseData.TechnicalSummary || responseData.content || JSON.stringify(responseData);
+                        if (content && content.trim().length > 0) {
+                            const formattedContent = content
+                                .replace(/\n/g, "<br />")
+                                .replace(
+                                    /(Q\).*?)(?=<br \/>)/g,
+                                    '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
+                                )
+                                .replace(
+                                    /(Ans\).*?)(?=<br \/>|$)/g,
+                                    '<span style="display: block; margin-top: -19px;">$1</span>'
+                                );
+
+                            setTextValue(formattedContent);
+                            setShowTechSummary(true);
+                        } else {
+                            setTextValue("");
+                            setShowTechSummary(false);
+                        }
                     }
                 } else {
+                    setIsRnDAssessment(false);
                     setTextValue("");
                     setShowTechSummary(false);
                 }
@@ -191,13 +262,17 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
                         {isLoading ? (
                             <TypographyDemo />
                         ) : showTechSummary ? (
-                            <EditMultiLineText
-                                width="20rem"
-                                editable={false}
-                                value={textValue}
-                                onChange={handleTextChange}
-                                inputRef={textFieldRef}
-                            />
+                            isRnDAssessment && assessmentData ? (
+                                <RnDAssessmentDisplay data={assessmentData} />
+                            ) : (
+                                <EditMultiLineText
+                                    width="20rem"
+                                    editable={false}
+                                    value={textValue}
+                                    onChange={handleTextChange}
+                                    inputRef={textFieldRef}
+                                />
+                            )
                         ) : (
                             <Box sx={styles.noTechSummaryContainer}>
                                 <Typography variant="body1" sx={{ mb: 2 }}>
