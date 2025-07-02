@@ -3,8 +3,11 @@ import { Box } from '@mui/material';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import Tooltip from '@mui/material/Tooltip';
 
-const ContentIcon = ({ width = 24, height = 24, className = "", showTechSummary, setShowTechSummary }) => {
+const ContentIcon = ({ width = 24, height = 24, className = "", showTechSummary, setShowTechSummary, rowId, setSelectedId }) => {
     const handleClick = () => {
+        if (rowId) {
+            setSelectedId(rowId);
+        }
         setShowTechSummary(!showTechSummary);
     };
 
