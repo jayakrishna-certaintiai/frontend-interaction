@@ -52,6 +52,7 @@ const styles = {
     },
 };
 
+
 const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
     const [isVisible, setIsVisible] = useState(open);
     const [isLoading, setIsLoading] = useState(false);
