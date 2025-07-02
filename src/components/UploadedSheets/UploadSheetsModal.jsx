@@ -204,6 +204,54 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
                 },
             });
 
+            // Call the rnd_calculate API for each project that received new information
+            if (response?.data?.data) {
+                try {
+                    let projectsToProcess = [];
+
+                    // Handle different response structures based on file type
+                    if (fileType.toLowerCase() === "projects") {
+                        // For projects file type, we might get a single projectId or an array of projects
+                        if (response.data.data.projectId) {
+                            projectsToProcess.push({ projectId: response.data.data.projectId });
+                        } else if (Array.isArray(response.data.data.projects)) {
+                            projectsToProcess = response.data.data.projects;
+                        }
+                    } else if (fileType.toLowerCase() === "project team") {
+                        // For project team file type, we might get project information in a different format
+                        if (response.data.data.projectId) {
+                            projectsToProcess.push({ projectId: response.data.data.projectId });
+                        } else if (Array.isArray(response.data.data.projectTeams)) {
+                            // Extract unique project IDs from project teams
+                            const uniqueProjectIds = new Set();
+                            response.data.data.projectTeams.forEach(team => {
+                                if (team.projectId) uniqueProjectIds.add(team.projectId);
+                            });
+                            projectsToProcess = Array.from(uniqueProjectIds).map(id => ({ projectId: id }));
+                        }
+                    }
+
+                    // Process each project
+                    for (const project of projectsToProcess) {
+                        const projectId = project.projectId || project.project_id;
+                        if (projectId) {
+                            const rndCalculateUrl = `${BaseURL}/api/v1/projects/${projectId}/rnd_calculate`;
+
+                            await axios.post(rndCalculateUrl, {}, {
+                                headers: {
+                                    Authorization: `Bearer ${tokenObj?.accessToken}`,
+                                },
+                            });
+
+                            console.log("QRE potential calculation initiated for project:", projectId);
+                        }
+                    }
+                } catch (rndError) {
+                    console.error("Error calculating QRE potential:", rndError);
+                    // We don't want to block the main flow if this fails
+                }
+            }
+
             handleModalClose();
             fetchSheets();
             toast.dismiss();
