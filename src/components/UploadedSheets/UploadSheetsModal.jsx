@@ -40,7 +40,6 @@ const styles = {
         display: "flex",
         flexDirection: "column",
         gap: 2,
-        boxShadow: 3,
         borderRadius: "20px",
         margin: "auto",
         maxWidth: "90%",
