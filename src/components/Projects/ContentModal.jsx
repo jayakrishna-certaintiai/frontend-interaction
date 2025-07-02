@@ -76,20 +76,73 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
                 Authorization_header()
             );
             const responseData = response?.data?.content;
-            if (responseData && responseData.trim().length > 0) {
-                const formattedContent = responseData
-                    .replace(/\n/g, "<br />")
-                    .replace(
-                        /(Q\).*?)(?=<br \/>)/g,
-                        '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
-                    )
-                    .replace(
-                        /(Ans\).*?)(?=<br \/>|$)/g,
-                        '<span style="display: block; margin-top: -19px;">$1</span>'
-                    );
+            console.log("API Response Data:", response.data);
+            console.log("Content Data Type:", typeof responseData);
+            console.log("Content Value:", responseData);
 
-                setTextValue(formattedContent || "");
-                setShowTechSummary(true);
+            // Handle different response formats
+            if (responseData) {
+                if (Array.isArray(responseData) && responseData.length > 0) {
+                    // Handle array response (like in the commented-out version)
+                    const content = responseData[0]?.TechnicalSummary || responseData[0] || "";
+                    if (typeof content === 'string' && content.trim().length > 0) {
+                        const formattedContent = content
+                            .replace(/\n/g, "<br />")
+                            .replace(
+                                /(Q\).*?)(?=<br \/>)/g,
+                                '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
+                            )
+                            .replace(
+                                /(Ans\).*?)(?=<br \/>|$)/g,
+                                '<span style="display: block; margin-top: -19px;">$1</span>'
+                            );
+
+                        setTextValue(formattedContent);
+                        setShowTechSummary(true);
+                    } else {
+                        setTextValue("");
+                        setShowTechSummary(false);
+                    }
+                } else if (typeof responseData === 'string' && responseData.trim().length > 0) {
+                    // Handle string response (like in the current version)
+                    const formattedContent = responseData
+                        .replace(/\n/g, "<br />")
+                        .replace(
+                            /(Q\).*?)(?=<br \/>)/g,
+                            '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
+                        )
+                        .replace(
+                            /(Ans\).*?)(?=<br \/>|$)/g,
+                            '<span style="display: block; margin-top: -19px;">$1</span>'
+                        );
+
+                    setTextValue(formattedContent);
+                    setShowTechSummary(true);
+                } else if (typeof responseData === 'object' && responseData !== null) {
+                    // Handle object response
+                    const content = responseData.TechnicalSummary || responseData.content || JSON.stringify(responseData);
+                    if (content && content.trim().length > 0) {
+                        const formattedContent = content
+                            .replace(/\n/g, "<br />")
+                            .replace(
+                                /(Q\).*?)(?=<br \/>)/g,
+                                '<span style="color: #FD5707; display: block; margin-top: 1px;">$1</span>'
+                            )
+                            .replace(
+                                /(Ans\).*?)(?=<br \/>|$)/g,
+                                '<span style="display: block; margin-top: -19px;">$1</span>'
+                            );
+
+                        setTextValue(formattedContent);
+                        setShowTechSummary(true);
+                    } else {
+                        setTextValue("");
+                        setShowTechSummary(false);
+                    }
+                } else {
+                    setTextValue("");
+                    setShowTechSummary(false);
+                }
             } else {
                 setTextValue("");
                 setShowTechSummary(false);
@@ -99,11 +152,19 @@ const ContentModal = ({ open, handleClose, selectedId, id, textFieldRef }) => {
         } catch (err) {
             setIsLoading(false);
             console.error("Error fetching data:", err);
+            console.error("Error details:", {
+                message: err.message,
+                status: err.response?.status,
+                statusText: err.response?.statusText,
+                data: err.response?.data
+            });
+            setTextValue("");
             setShowTechSummary(false);
         }
     };
     useEffect(() => {
-        if (isVisible) {
+        if (isVisible && selectedId) {
+            console.log("Fetching content for selectedId:", selectedId);
             getSummaryDetails();
         }
     }, [selectedId, isVisible]);
