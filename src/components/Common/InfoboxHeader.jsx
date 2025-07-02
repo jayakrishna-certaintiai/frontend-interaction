@@ -135,9 +135,6 @@ const styles = {
     // borderBottom: "1px solid #E4E4E4",
     // cursor: "pointer",
   }),
-  companyTypography: {
-    fontWeight: 600,
-  },
   detailBox: {
     justifyContent: "space-between",
     display: "flex",
@@ -186,7 +183,7 @@ function InfoboxHeader({
       loading && toast.loading("Triggering Ai")
       let api;
       if (page === "projects") {
-        api = `${BaseURL}/api/v1/projects/${projectId}/trigger-ai`;
+        api = `${BaseURL}/api/v1/projects/${projectId}//generate_project_summary`;
 
       } else if (page === "companies") {
 
