@@ -252,6 +252,7 @@ const UploadSheetsModal = ({ open, handleClose, fetchSheets }) => {
             //     }
             // }
 
+
             handleModalClose();
             fetchSheets();
             toast.dismiss();
