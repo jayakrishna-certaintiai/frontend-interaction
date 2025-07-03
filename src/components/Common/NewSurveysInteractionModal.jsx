@@ -102,14 +102,7 @@ const styles = {
         transition: "transform 0.3s ease",
     },
     sectionStyle: { fontWeight: 600, px: 2, cursor: "pointer" },
-    inputBase: {
-        borderRadius: "20px",
-        height: "40px",
-        border: "1px solid #c4c4c4",
-        pl: 1,
-        mb: 0.5,
-        width: "600px",
-    },
+
     box1Style: {
         display: "flex",
         justifyContent: "space-between",

@@ -65,11 +65,7 @@ function NewRnDHistoryTableBody({ filledRows, rowsPerPage }) {
                         <TableCell sx={{ ...cellStyle, textAlign: "left" }}>
                             {row?.type || ""}
                         </TableCell>
-                        <TableCell sx={{ ...styles?.cellStyle, p: 1 }} onClick={() => {
-                            if (row?.id) {
-                                setselectedId(row?.id);
-                            }
-                        }}>
+                        <TableCell sx={{ ...styles?.cellStyle, p: 1 }}>
                             <Box
                                 sx={{
                                     display: 'flex',
@@ -79,7 +75,12 @@ function NewRnDHistoryTableBody({ filledRows, rowsPerPage }) {
                                 }}
                             >
                                 {row?.id && (
-                                    <ContentIcon showTechSummary={showTechSummary} setShowTechSummary={setShowTechSummary} />
+                                    <ContentIcon 
+                                        showTechSummary={showTechSummary} 
+                                        setShowTechSummary={setShowTechSummary} 
+                                        rowId={row.id}
+                                        setSelectedId={setselectedId}
+                                    />
                                 )}
                             </Box>
                         </TableCell>

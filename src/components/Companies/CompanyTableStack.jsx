@@ -255,10 +255,6 @@ function CompanyTableStack({
   };
 
   const updatePinState = async (newState) => {
-      if (!token_obj?.accessToken) {
-    console.error("No access token found. Skipping API call.");
-    return;
-  }
     const newPinnedObject = {
       ...pinnedObject,
       CLNT: newState,

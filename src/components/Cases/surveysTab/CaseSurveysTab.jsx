@@ -79,8 +79,6 @@ const styles = {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: "#00A398",
-        "&:hover": { backgroundColor: "#00A398" },
         height: "2.2em",
         width: "2.2em",
         marginTop: "1px"
