@@ -183,7 +183,7 @@ function InfoboxHeader({
       loading && toast.loading("Triggering Ai")
       let api;
       if (page === "projects") {
-        api = `${BaseURL}/api/v1/projects/${projectId}//generate_project_summary`;
+        api = `${BaseURL}/api/v1/projects/${projectId}/trigger-ai`;
 
       } else if (page === "companies") {
 
