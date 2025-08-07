@@ -29,6 +29,7 @@ import Financial from "../../components/Projects/Financial";
 import Graph from "../../components/CompanyDetails/Graph";
 import Mapper from "../../components/CompanyDetails/Mapper";
 import CompanyCC from "../../components/CompanyDetails/CompanyCC";
+import ChatAssistant from "../../components/CompanyDetails/ChatAssistant";
 import { useLocation } from "react-router-dom";
 
 
@@ -39,14 +40,28 @@ const fieldMapping = {
 };
 
 function CompanyInfo() {
+  // Move all hook calls to the top level
+  const hasHighlightsAccess = useHasAccessToFeature("F014", "P000000003");
+  const hasDetailsAccess = useHasAccessToFeature("F007", "P000000003");
+  const hasEmployeesAccess = useHasAccessToFeature("F011", "P000000003");
+  const hasProjectsAccess = useHasAccessToFeature("F008", "P000000003");
+  const hasDocumentsAccess = useHasAccessToFeature("F010", "P000000003");
+  const hasMappersAccess = useHasAccessToFeature("F010", "P000000003");
+  const hasManageCCAccess = useHasAccessToFeature("F010", "P000000003");
+  const hasChatAssistantAccess = useHasAccessToFeature("F010", "P000000003");
+  const isReUpload = useHasAccessToFeature("F018", "P000000002");
+  const isDownload = useHasAccessToFeature("F005", "P000000006");
+  const hasSearchPermission = useHasAccessToFeature("F005", "P000000009");
+
   const arr = [
-    { name: "Highlights", isAuth: useHasAccessToFeature("F014", "P000000003") },
-    { name: "Details", isAuth: useHasAccessToFeature("F007", "P000000003") },
-    { name: "Employees", isAuth: useHasAccessToFeature("F011", "P000000003") },
-    { name: "Projects", isAuth: useHasAccessToFeature("F008", "P000000003") },
-    { name: "Documents", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "Mappers", isAuth: useHasAccessToFeature("F010", "P000000003") },
-    { name: "Manage CC Recipents", isAuth: useHasAccessToFeature("F010", "P000000003") },
+    { name: "Highlights", isAuth: hasHighlightsAccess },
+    { name: "Details", isAuth: hasDetailsAccess },
+    { name: "Employees", isAuth: hasEmployeesAccess },
+    { name: "Projects", isAuth: hasProjectsAccess },
+    { name: "Documents", isAuth: hasDocumentsAccess },
+    { name: "Mappers", isAuth: hasMappersAccess },
+    { name: "Manage CC Recipents", isAuth: hasManageCCAccess },
+    { name: "Chat Assistant", isAuth: hasChatAssistantAccess },
     // { name: "Users", isAuth: true },
   ];
   const [selectedTab, setSelectedTab] = useState("Highlights");
@@ -77,7 +92,6 @@ function CompanyInfo() {
   const [latestDocumentUpdateTime, setLatestDocumentUpdateTime] = useState("Just now");
   const [latestUserUpdateTime, setLatestUserUpdateTime] = useState("Just now");
   const { documents, fetchDocuments } = useContext(DocumentContext);
-  const isReUpload = useHasAccessToFeature("F018", "P000000002");
   const [shouldRefetch, setShouldRefetch] = useState(false);
   const [employeeFilterState, setEmployeeFilterState] = useState({});
   const [employeeSortState, setEmployeeSortState] = useState({});
@@ -121,6 +135,10 @@ function CompanyInfo() {
 
   const handleSelectedTab = (tab) => {
     setSelectedTab(tab);
+  };
+
+  const handleBackFromChat = () => {
+    setSelectedTab("Highlights"); // Return to the default tab
   };
 
   const getEmployeeFilterState = (options) => {
@@ -457,8 +475,6 @@ function CompanyInfo() {
     setCurrentState(item);
   };
 
-  const isDownload = useHasAccessToFeature("F005", "P000000006");
-
   useEffect(() => {
     const updatedPinStates = {
       "All Accounts": pinnedObject.CLNT === "ALL",
@@ -540,171 +556,181 @@ function CompanyInfo() {
 
   return (
     <>
-      <Box
-        sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1 }}
-      >
-        {/* <Paper
-          sx={{
-            display: "flex",
-            width: "23%",
-            borderRadius: "20px",
-            flexDirection: "column",
-            height: "100vh",
-            mb: 3,
-            overflowY: "hidden",
-            boxShadow: "0px 3px 6px #0000001F",
-          }}
-        > */}
-        {/* <SearchboxHeader
-            type={
-              pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
-            }
-            onSearch={handleSearch}
-            data={filteredRows}
-            latestUpdateTime={latestUpdateTime}
-            items={["All Accounts", "Recently Viewed"]}
-            page="company"
-            onApplyFilters={applyFiltersAndFetch}
-            searchPermission={useHasAccessToFeature("F005", "P000000009")}
-            onSelectedItem={handleSelectedHeaderItem}
-            isPinnedState={pinStates[currentState]}
-            onPinClicked={() => togglePinState(currentState)}
-          /> */}
-        {/* <Box sx={{ overflowY: "auto" }}>
-          <CompanySearchboxBody
-            data={filteredRows}
-            fieldMapping={fieldMapping}
-            onItemSelected={handleSelectedItem}
-          />
-        </Box> */}
-        {/* </Paper> */}
-        <Box sx={{ width: "100%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
-          <Paper
+      {/* Chat Assistant Full Page Mode */}
+      {selectedTab === "Chat Assistant" && (
+        <Box sx={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, zIndex: 1300, backgroundColor: '#f8f9fa' }}>
+          <ChatAssistant companyId={companyId} companyName={data?.companyName} onBack={handleBackFromChat} />
+        </Box>
+      )}
+
+      {/* Regular Page Layout */}
+      {selectedTab !== "Chat Assistant" && (
+        <Box
+          sx={{ display: "flex", width: "98%", mx: "auto", gap: "20px", mt: 1 }}
+        >
+          {/* <Paper
             sx={{
+              display: "flex",
+              width: "23%",
               borderRadius: "20px",
-              boxShadow: "0px 3px 6px #0000001F",
+              flexDirection: "column",
+              height: "100vh",
               mb: 3,
+              overflowY: "hidden",
+              boxShadow: "0px 3px 6px #0000001F",
             }}
-          >
-            <InfoboxHeader
-              head={companyDetails?.companyCode}
-              head1={data?.companyName}
+          > */}
+          {/* <SearchboxHeader
+              type={
+                pinnedObject?.CLNT === "ALL" ? "All Accounts" : "Recently Viewed"
+              }
+              onSearch={handleSearch}
+              data={filteredRows}
+              latestUpdateTime={latestUpdateTime}
+              items={["All Accounts", "Recently Viewed"]}
+              page="company"
+              onApplyFilters={applyFiltersAndFetch}
+              searchPermission={useHasAccessToFeature("F005", "P000000009")}
+              onSelectedItem={handleSelectedHeaderItem}
+              isPinnedState={pinStates[currentState]}
+              onPinClicked={() => togglePinState(currentState)}
+            /> */}
+          {/* <Box sx={{ overflowY: "auto" }}>
+            <CompanySearchboxBody
               data={filteredRows}
               fieldMapping={fieldMapping}
               onItemSelected={handleSelectedItem}
-              downloadPermission={isDownload}
-              uploadPermission={isReUpload}
-              page={"companies"}
-              comId={companyId}
-              fetchCompanyContacts={fetchCompanyContacts}
             />
-            <CompanyInfoboxTable info={companyDetails} />
-          </Paper>
-          <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
+          </Box> */}
+          {/* </Paper> */}
+          <Box sx={{ width: "100%", display: "flex", flexDirection: "column", marginBottom: 3, borderRadius: "20px 20px" }}>
             <Paper
               sx={{
                 borderRadius: "20px",
-                width: "100%",
                 boxShadow: "0px 3px 6px #0000001F",
+                mb: 3,
               }}
             >
-              <MainPanelHeader
-                arr={arr}
-                first={arr[0]?.name}
-                onSelectedChange={handleSelectedTab}
+              <InfoboxHeader
+                head={companyDetails?.companyCode}
+                head1={data?.companyName}
+                data={filteredRows}
+                fieldMapping={fieldMapping}
+                onItemSelected={handleSelectedItem}
+                downloadPermission={isDownload}
+                uploadPermission={isReUpload}
+                page={"companies"}
+                comId={companyId}
+                fetchCompanyContacts={fetchCompanyContacts}
               />
-
-              {useHasAccessToFeature("F014", "P000000003") &&
-                selectedTab === "Highlights" && (
-                  <>
-                    <Graph
-                      symbol={companyDetails?.primaryCurrency}
-                      data={details?.overview}
-                      info={details?.overview[0]}
-                      totalExpense={totalExpense}
-                      rndExpenseCumulative={rndExpenseCumulative}
-                      cumulativeRndDisplay={cumulativeRndDisplay}
-                      cumulativeTotalExpenseDisplay={cumulativeTotalExpenseDisplay}
-                      date={date}
-                      latestUpdateTime={latestDetailUpdateTime}
-                      modifiedBy={details?.modifiedBy}
-                    />
-                  </>
-                )}
-              {useHasAccessToFeature("F007", "P000000003") &&
-                selectedTab === "Details" && (
-                  <CompanyDetails
-                    data={companyDetails}
-                    latestUpdateTime={latestDetailUpdateTime}
-                    modifiedBy={companyDetails?.modifiedBy}
-                  />
-                )}
-              {useHasAccessToFeature("F011", "P000000003") &&
-                selectedTab === "Employees" && (
-                  <CompanyContacts
-                    data={companyContacts}
-                    latestUpdateTime={latestContactUpdateTime?.difference}
-                    modifiedBy={latestContactUpdateTime?.modifiedBy}
-                    comId={companyId}
-                    // fetchCompanyContacts={fetchCompanyContacts}
-                    getEmployeeFilterState={getEmployeeFilterState}
-                    getEmployeeSortState={getEmployeeSortState}
-                    callFetchFunction={callFetchFunction}
-                  />
-                )}
-              {useHasAccessToFeature("F008", "P000000003") &&
-                selectedTab === "Projects" && (
-                  <CompanyProjects
-                    data={companyProjects}
-                    latestUpdateTime={latestProjectUpdateTime?.difference}
-                    modifiedBy={latestContactUpdateTime?.modifiedBy}
-                    comId={companyId}
-                    callFetchFunction={callFetchProjectsFunction}
-                    getProjectsFilterState={getProjectsFilterState}
-                    getProjectsSortState={getProjectsSortState}
-                  />
-                )}
-              {useHasAccessToFeature("F010", "P000000003") &&
-                selectedTab === "Documents" && (
-                  <Documents
-                    data={documents}
-                    onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
-                    page="clients"
-                    comId={companyId}
-                    comName={data?.companyName}
-                    latestUpdateTime={latestDocumentUpdateTime?.difference}
-                    modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                    fetchDocuments={fetchDocuments}
-                  />
-                )}
-              {useHasAccessToFeature("F010", "P000000003") &&
-                selectedTab === "Mappers" && (
-                  <Mapper
-                    data={documents}
-                    onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
-                    page="company"
-                    companyId={companyId}
-                    comName={data?.companyName}
-                    latestUpdateTime={latestDocumentUpdateTime?.difference}
-                    modifiedBy={latestDocumentUpdateTime?.modifiedBy}
-                  />
-                )}
-              {selectedTab === "Manage CC Recipents" && (
-                <CompanyCC tab="Account" companyId={companyId} />
-              )}
-              {/* {selectedTab === "Users" && (
-                <CompanyUsers
-                  userList={userList}
-                  latestUpdateTime={latestUserUpdateTime?.difference}
-                  modifiedBy={latestUserUpdateTime?.modifiedBy}
-                  fetchUsers={fetchUsers}
-                  companyId={companyId}
-                />
-              )} */}
+              <CompanyInfoboxTable info={companyDetails} />
             </Paper>
+            <Box sx={{ display: "flex", gap: "10px", mt: -1.5 }}>
+              <Paper
+                sx={{
+                  borderRadius: "20px",
+                  width: "100%",
+                  boxShadow: "0px 3px 6px #0000001F",
+                }}
+              >
+                <MainPanelHeader
+                  arr={arr}
+                  first={arr[0]?.name}
+                  onSelectedChange={handleSelectedTab}
+                />
+
+                {hasHighlightsAccess &&
+                  selectedTab === "Highlights" && (
+                    <>
+                      <Graph
+                        symbol={companyDetails?.primaryCurrency}
+                        data={details?.overview}
+                        info={details?.overview[0]}
+                        totalExpense={totalExpense}
+                        rndExpenseCumulative={rndExpenseCumulative}
+                        cumulativeRndDisplay={cumulativeRndDisplay}
+                        cumulativeTotalExpenseDisplay={cumulativeTotalExpenseDisplay}
+                        date={date}
+                        latestUpdateTime={latestDetailUpdateTime}
+                        modifiedBy={details?.modifiedBy}
+                      />
+                    </>
+                  )}
+                {hasDetailsAccess &&
+                  selectedTab === "Details" && (
+                    <CompanyDetails
+                      data={companyDetails}
+                      latestUpdateTime={latestDetailUpdateTime}
+                      modifiedBy={companyDetails?.modifiedBy}
+                    />
+                  )}
+                {hasEmployeesAccess &&
+                  selectedTab === "Employees" && (
+                    <CompanyContacts
+                      data={companyContacts}
+                      latestUpdateTime={latestContactUpdateTime?.difference}
+                      modifiedBy={latestContactUpdateTime?.modifiedBy}
+                      comId={companyId}
+                      // fetchCompanyContacts={fetchCompanyContacts}
+                      getEmployeeFilterState={getEmployeeFilterState}
+                      getEmployeeSortState={getEmployeeSortState}
+                      callFetchFunction={callFetchFunction}
+                    />
+                  )}
+                {hasProjectsAccess &&
+                  selectedTab === "Projects" && (
+                    <CompanyProjects
+                      data={companyProjects}
+                      latestUpdateTime={latestProjectUpdateTime?.difference}
+                      modifiedBy={latestContactUpdateTime?.modifiedBy}
+                      comId={companyId}
+                      callFetchFunction={callFetchProjectsFunction}
+                      getProjectsFilterState={getProjectsFilterState}
+                      getProjectsSortState={getProjectsSortState}
+                    />
+                  )}
+                {hasDocumentsAccess &&
+                  selectedTab === "Documents" && (
+                    <Documents
+                      data={documents}
+                      onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
+                      page="clients"
+                      comId={companyId}
+                      comName={data?.companyName}
+                      latestUpdateTime={latestDocumentUpdateTime?.difference}
+                      modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                      fetchDocuments={fetchDocuments}
+                    />
+                  )}
+                {hasMappersAccess &&
+                  selectedTab === "Mappers" && (
+                    <Mapper
+                      data={documents}
+                      onClientDocumentUploadSuccess={handleDocumentUploadSuccess}
+                      page="company"
+                      companyId={companyId}
+                      comName={data?.companyName}
+                      latestUpdateTime={latestDocumentUpdateTime?.difference}
+                      modifiedBy={latestDocumentUpdateTime?.modifiedBy}
+                    />
+                  )}
+                {selectedTab === "Manage CC Recipents" && (
+                  <CompanyCC tab="Account" companyId={companyId} />
+                )}
+                {/* {selectedTab === "Users" && (
+                  <CompanyUsers
+                    userList={userList}
+                    latestUpdateTime={latestUserUpdateTime?.difference}
+                    modifiedBy={latestUserUpdateTime?.modifiedBy}
+                    fetchUsers={fetchUsers}
+                    companyId={companyId}
+                  />
+                )} */}
+              </Paper>
+            </Box>
           </Box>
         </Box>
-      </Box>
+      )}
     </>
   );
 }

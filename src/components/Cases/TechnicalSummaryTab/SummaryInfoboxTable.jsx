@@ -1,108 +1,137 @@
-
 import {
     Box,
-    Table,
-    TableBody,
-    TableCell,
-    TableContainer,
-    TableHead,
-    TableRow,
+    Card,
+    CardContent,
+    Grid,
+    Typography,
+    Chip,
+    Divider,
 } from "@mui/material";
-import React, { useState } from "react";
+import React from "react";
 import FormatDatetime from "../../../utils/helper/FormatDatetime";
 
 const styles = {
-    boxStyle: {
-        p: 0.5,
-        borderTop: "1px solid #E4E4E4",
+    mainContainer: {
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        borderRadius: "20px",
+        padding: "24px",
+        boxShadow: "0 10px 30px rgba(0, 0, 0, 0.15)",
+        margin: "16px 0",
     },
-    tableStyle: {
-        minWidth: 650,
+    card: {
+        background: "rgba(255, 255, 255, 0.95)",
+        borderRadius: "16px",
+        backdropFilter: "blur(10px)",
+        border: "1px solid rgba(255, 255, 255, 0.2)",
+        transition: "transform 0.3s ease, box-shadow 0.3s ease",
+        "&:hover": {
+            transform: "translateY(-5px)",
+            boxShadow: "0 15px 35px rgba(0, 0, 0, 0.2)",
+        },
     },
-    tableHeadCell: {
-        border: "none",
-        paddingBottom: 0,
+    title: {
+        fontWeight: 800,
+        fontSize: "24px",
+        textAlign: "center",
+        color: "#fff",
+        marginBottom: "20px",
+        textShadow: "0 2px 4px rgba(0, 0, 0, 0.3)",
+    },
+    fieldContainer: {
+        marginBottom: "16px",
+        padding: "12px",
+        backgroundColor: "rgba(255, 255, 255, 0.8)",
+        borderRadius: "12px",
+        border: "1px solid #e0e0e0",
+    },
+    fieldLabel: {
         fontWeight: 600,
-        fontSize: "13px",
-        textAlign: "center"
+        fontSize: "12px",
+        color: "#666",
+        textTransform: "uppercase",
+        letterSpacing: "0.5px",
+        marginBottom: "4px",
     },
-    tableHeadCell2: {
-        border: "none",
-        paddingBottom: 0,
-        fontWeight: 600,
-        fontSize: "13px",
-        paddingLeft: "0%",
+    fieldValue: {
+        fontWeight: 500,
+        fontSize: "16px",
+        color: "#333",
+        wordBreak: "break-word",
     },
-    tableRow: {
-        "&:last-child td, &:last-child th": { border: 0 },
+    highlightedValue: {
+        color: "#FD5707",
+        fontWeight: 700,
     },
-    tableCell: {
-        fontSize: "13px",
-        width: "17.5%",
-        color: "#29B1A8",
-        fontWeight: 400,
-        pt: "2px",
-        textAlign: "center"
-    },
-    tableCell1: {
-        pl: "0%",
-        pt: "1.5px",
-    },
-    tableCell2: {
-        fontSize: "13px",
-        width: "17.5%",
-        paddingLeft: "-10%",
-        color: "#29B1A8",
-        fontWeight: 400,
-        pt: "2px",
+    chip: {
+        backgroundColor: "#FD5707",
+        color: "#fff",
+        fontWeight: "bold",
+        fontSize: "14px",
     },
 };
 
 function SummaryInfoboxTable({ summaryDetails }) {
-    const [modalOpen, setModalOpen] = useState(false);
-
-    const handleModalClose = () => {
-        setModalOpen(false);
+    const formatValue = (value, isHighlighted = false) => {
+        if (!value) return "N/A";
+        return (
+            <Typography sx={isHighlighted ? { ...styles.fieldValue, ...styles.highlightedValue } : styles.fieldValue}>
+                {value}
+            </Typography>
+        );
     };
 
     return (
-        <>
-            <Box sx={styles.boxStyle}>
-                <TableContainer>
-                    <Table sx={styles.tableStyle} aria-label="simple table">
-                        <TableHead>
-                            <TableRow>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Technical Summary ID</TableCell>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Project Name</TableCell>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Project ID</TableCell>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Created By</TableCell>
-                                <TableCell sx={{ ...styles.tableHeadCell }}>Created On</TableCell>
-                            </TableRow>
-                        </TableHead>
-                        <TableBody>
-                            <TableRow sx={styles.tableRow}>
-                                <TableCell sx={styles.tableCell}>
-                                    {summaryDetails?.TechnicalSummaryId}
-                                </TableCell>
-                                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                                    {summaryDetails?.projectName}
-                                </TableCell>
-                                <TableCell sx={{ ...styles.tableCell, color: "#FD5707" }}>
-                                    {summaryDetails?.projectCode}
-                                </TableCell>
-                                <TableCell sx={styles.tableCell}>
-                                    {summaryDetails?.createdBy}
-                                </TableCell>
-                                <TableCell sx={styles.tableCell}>
-                                    {FormatDatetime(summaryDetails?.createdTime)}
-                                </TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
+        <Box sx={styles.mainContainer}>
+            <Typography sx={styles.title}>Technical Summary Overview</Typography>
+            
+            <Card sx={styles.card}>
+                <CardContent>
+                    <Grid container spacing={3}>
+                        <Grid item xs={12} md={6}>
+                            <Box sx={styles.fieldContainer}>
+                                <Typography sx={styles.fieldLabel}>Technical Summary ID</Typography>
+                                <Box display="flex" alignItems="center" gap={1}>
+                                    <Chip 
+                                        label={summaryDetails?.TechnicalSummaryId || "N/A"} 
+                                        sx={styles.chip}
+                                        size="small"
+                                    />
+                                </Box>
+                            </Box>
+                        </Grid>
 
-                </TableContainer>
-            </Box>
-        </>
+                        <Grid item xs={12} md={6}>
+                            <Box sx={styles.fieldContainer}>
+                                <Typography sx={styles.fieldLabel}>Project Name</Typography>
+                                {formatValue(summaryDetails?.projectName, true)}
+                            </Box>
+                        </Grid>
+
+                        <Grid item xs={12} md={6}>
+                            <Box sx={styles.fieldContainer}>
+                                <Typography sx={styles.fieldLabel}>Project ID</Typography>
+                                {formatValue(summaryDetails?.projectCode, true)}
+                            </Box>
+                        </Grid>
+
+                        <Grid item xs={12} md={6}>
+                            <Box sx={styles.fieldContainer}>
+                                <Typography sx={styles.fieldLabel}>Created By</Typography>
+                                {formatValue(summaryDetails?.createdBy)}
+                            </Box>
+                        </Grid>
+
+                        <Grid item xs={12}>
+                            <Divider sx={{ margin: "16px 0" }} />
+                            <Box sx={styles.fieldContainer}>
+                                <Typography sx={styles.fieldLabel}>Created On</Typography>
+                                {formatValue(FormatDatetime(summaryDetails?.createdTime))}
+                            </Box>
+                        </Grid>
+                    </Grid>
+                </CardContent>
+            </Card>
+        </Box>
     );
 }
 
